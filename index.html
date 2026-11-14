@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="themeColorMeta" name="theme-color" content="#05070A" />
+  <title>Citadel Triad — Support Operations, Managed IT & Custom Software</title>
+  <link rel="preload" as="image" href="assets/images/590915.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/images/599396.jpg" fetchpriority="high" />
+  <script>
+    try {
+      if (localStorage.getItem('citadel-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch (error) {
+      console.warn('Unable to read the saved theme preference; using dark mode.', error);
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="p-4 md:p-6 min-h-screen overflow-x-hidden bg-[#05070A] text-[#F8FAFC]">
+
+  <!-- ====================================================================== -->
+  <!-- OUTER OBSIDIAN BLACK FRAME (#05070A)                                   -->
+  <!-- ====================================================================== -->
+  <div id="appFrame" class="obsidian-outer-frame space-y-6">
+
+    <!-- ==================================================================== -->
+    <!-- 1. HEADER AND HERO CONTAINER                                        -->
+    <!-- ==================================================================== -->
+    <div class="relative">
+
+      <header class="site-header">
+        <a href="#hero" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 3 28 9.5 16 16 4 9.5 16 3Z" fill="#F8FAFC"/>
+              <path d="m4 13 12 6.5L28 13v6.5L16 26 4 19.5V13Z" fill="#3B82F6"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <a class="nav-home-badge" href="#hero" aria-label="Citadel Triad home">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 3 28 9.5 16 16 4 9.5 16 3Z" fill="currentColor"/>
+              <path d="m4 13 12 6.5L28 13v6.5L16 26 4 19.5V13Z" fill="#2563EB"/>
+            </svg>
+          </a>
+          <div class="primary-nav-links">
+            <button type="button" data-nav="services" data-target="section-services" class="nav-trigger nav-pill-item">Solutions</button>
+            <button type="button" data-nav="industries" data-target="section-industries" class="nav-trigger nav-pill-item">Industries</button>
+            <button type="button" data-nav="methodology" data-target="section-methodology" class="nav-trigger nav-pill-item">Methodology</button>
+            <button type="button" data-nav="about" data-target="section-about" class="nav-trigger nav-pill-item">Company</button>
+          </div>
+          <button type="button" data-nav="contact" data-target="section-contact" class="nav-trigger nav-contact-cta">Contact us</button>
+        </nav>
+
+        <div class="utility-dock">
+          <div class="header-action-capsule">
+            <button type="button" id="letsConnectTopBtn" class="top-cta" aria-label="Build Your Team">
+              <span class="top-cta-label">Build Your Team</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="theme-toggle theme-toggle-header" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
+              <span class="sr-only">Switch to light mode</span>
+              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="m17.5 3 .55 1.45L19.5 5l-1.45.55L17.5 7l-.55-1.45L15.5 5l1.45-.55L17.5 3Z" fill="currentColor"/>
+              </svg>
+              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 3v2m6.36.64-1.42 1.42M21 12h-2M5 12H3m2.64-6.36 1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-controls="mobileNavPanel" aria-expanded="false">
+              <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <nav id="mobileNavPanel" aria-label="Mobile Navigation" class="mobile-nav-panel" hidden>
+        <button type="button" data-nav="services" data-target="section-services" class="nav-trigger mobile-nav-link">Solutions</button>
+        <button type="button" data-nav="industries" data-target="section-industries" class="nav-trigger mobile-nav-link">Industries</button>
+        <button type="button" data-nav="methodology" data-target="section-methodology" class="nav-trigger mobile-nav-link">Methodology</button>
+        <button type="button" data-nav="about" data-target="section-about" class="nav-trigger mobile-nav-link">Company</button>
+        <button type="button" data-nav="contact" data-target="section-contact" class="nav-trigger mobile-nav-link">Contact us</button>
+        <div class="mobile-theme-row">
+          <span class="font-mono-tech text-xs text-slate-400">Appearance</span>
+          <button type="button" class="theme-toggle theme-toggle-mobile" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
+            <span class="sr-only">Switch to light mode</span>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="m17.5 3 .55 1.45L19.5 5l-1.45.55L17.5 7l-.55-1.45L15.5 5l1.45-.55L17.5 3Z" fill="currentColor"/>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 3v2m6.36.64-1.42 1.42M21 12h-2M5 12H3m2.64-6.36 1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <button type="button" data-target="section-contact" class="nav-trigger mobile-nav-cta">Build Your Team</button>
+      </nav>
+
+      <!-- MAIN HERO CANVAS (Full-Bleed Image and Hex Grid) -->
+      <main id="hero" class="hero-canvas-body px-6 sm:px-12 lg:px-16 pt-10 sm:pt-14 pb-16 lg:pb-14 relative overflow-hidden">
+
+        <div class="hero-background-stack" aria-hidden="true">
+          <div id="heroBackgroundFrame" class="hero-background-frame">
+            <img id="heroBackgroundDarkImage" class="hero-background-image hero-background-image-dark" src="assets/images/590915.jpg" alt="" decoding="async" fetchpriority="high">
+            <img id="heroBackgroundLightImage" class="hero-background-image hero-background-image-light" src="assets/images/599396.jpg" alt="" decoding="async" fetchpriority="high">
+          </div>
+          <div class="hero-background-grade">
+            <div class="hero-background-left-grade"></div>
+            <div class="hero-background-atmosphere"></div>
+            <div class="hero-background-bottom-fade"></div>
+            <div class="hero-background-vignette"></div>
+          </div>
+        </div>
+
+        <div id="hexGridOverlay" class="hex-grid-overlay" aria-hidden="true">
+          <svg class="hex-base-layer" preserveAspectRatio="none">
+            <defs>
+              <pattern id="micro-hex-base" width="24" height="41.57" patternUnits="userSpaceOnUse">
+                <path d="M12 0 L24 6.93 L24 20.78 L12 27.71 L0 20.78 L0 6.93 Z M0 20.78 L12 27.71 L12 41.57 M24 20.78 L12 27.71 M12 0 L12 -13.86"
+                      fill="none" stroke="var(--hex-base-stroke, rgba(148, 163, 184, 0.12))" stroke-width="0.75"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#micro-hex-base)"/>
+          </svg>
+
+          <div class="hex-cursor-glow"></div>
+
+          <div class="hex-active-layer">
+            <svg class="hex-active-pattern" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="hex-blue-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2563EB"/>
+                  <stop offset="52%" stop-color="#3B82F6"/>
+                  <stop offset="100%" stop-color="#06B6D4"/>
+                </linearGradient>
+                <pattern id="micro-hex-glow" width="24" height="41.57" patternUnits="userSpaceOnUse">
+                  <path d="M12 0 L24 6.93 L24 20.78 L12 27.71 L0 20.78 L0 6.93 Z"
+                        fill="rgba(37, 99, 235, 0.06)"/>
+                  <path d="M12 0 L24 6.93 L24 20.78 L12 27.71 L0 20.78 L0 6.93 Z M0 20.78 L12 27.71 L12 41.57 M24 20.78 L12 27.71 M12 0 L12 -13.86"
+                        fill="none" stroke="url(#hex-blue-gradient)" stroke-width="1"/>
+                  <circle cx="12" cy="0" r="0.8" fill="#60A5FA" opacity="0.7"/>
+                  <circle cx="0" cy="20.78" r="0.8" fill="#38BDF8" opacity="0.7"/>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#micro-hex-glow)"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hero-layout grid items-center my-auto relative z-10 pt-4 lg:pt-6">
+
+          <!-- ============================================================== -->
+          <!-- LEFT COLUMN: Monumental Typography, Inline Icon & Conversion   -->
+          <!-- ============================================================== -->
+          <div class="hero-copy-column flex flex-col justify-center">
+
+            <!-- Pillar Chips Selector -->
+            <div class="inline-flex flex-wrap items-center gap-1.5 mb-6">
+              <span class="text-[11px] font-mono-tech uppercase tracking-wider text-slate-500 mr-1">Pillar:</span>
+              <button type="button" data-pillar="all" class="pillar-chip active px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-[#2563EB] text-white transition">
+                All Triad
+              </button>
+              <button type="button" data-pillar="support" class="pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition">
+                01 · CX &amp; Support
+              </button>
+              <button type="button" data-pillar="workforce" class="pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition">
+                02 · Workforce &amp; Finance
+              </button>
+              <button type="button" data-pillar="software" class="pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition">
+                03 · IT &amp; Software
+              </button>
+            </div>
+
+            <!-- 3-LINE DISPLAY HEADLINE (Exact geometry & inline isometric stack) -->
+            <h1 class="hero-headline font-display text-[#F8FAFC] select-none">
+              <span class="hero-headline-line hero-line-one block">Operations, IT,</span>
+
+                <span class="hero-headline-line hero-line-two flex items-center gap-2 sm:gap-3 my-1">
+                <!-- Inline Isometric 3-Layer Stack Icon with Electric Blue Highlight -->
+                <button type="button" id="triadIconBtn" title="Click to cycle Citadel Triad pillars" class="triad-badge-btn relative inline-flex items-center justify-center shrink-0 focus:outline-none group">
+                  <svg class="triad-badge-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                    <!-- Bottom Layer: Obsidian / Dark Slate -->
+                    <g class="layer-bot">
+                      <path d="M40 66L12 50.5V56.5L40 72L68 56.5V50.5L40 66Z" fill="var(--triad-dark-face)" stroke="var(--triad-outline)" stroke-width="1.8" stroke-linejoin="round"/>
+                      <path d="M40 60L12 44.5L40 29L68 44.5L40 60Z" fill="var(--triad-mid-face)" stroke="var(--triad-outline)" stroke-width="1.8" stroke-linejoin="round"/>
+                    </g>
+                    <!-- Middle Layer: Vibrant Electric Cobalt Blue (#2563EB / #3B82F6) -->
+                    <g class="layer-mid">
+                      <path d="M40 55L12 39.5V45.5L40 61L68 45.5V39.5L40 55Z" fill="#1D4ED8" stroke="#3B82F6" stroke-width="1.8" stroke-linejoin="round"/>
+                      <path d="M40 49L12 33.5L40 18L68 33.5L40 49Z" fill="#2563EB" stroke="#60A5FA" stroke-width="1.8" stroke-linejoin="round"/>
+                    </g>
+                    <!-- Top Layer: Sleek Dark Slate with Cyber Cyan Node -->
+                    <g class="layer-top">
+                      <path d="M40 44L12 28.5V34.5L40 50L68 34.5V28.5L40 44Z" fill="var(--triad-mid-face)" stroke="var(--triad-outline)" stroke-width="1.8" stroke-linejoin="round"/>
+                      <path d="M40 38L12 22.5L40 7L68 22.5L40 38Z" fill="var(--triad-top-face)" stroke="var(--triad-top-outline)" stroke-width="1.8" stroke-linejoin="round"/>
+                      <!-- Security Node / Sensor -->
+                      <rect x="34.5" y="20.5" width="11" height="8.5" rx="2" fill="var(--triad-node-face)" stroke="#06B6D4" stroke-width="1.8"/>
+                      <path d="M37 20.5V17.5C37 15.8431 38.3431 14.5 40 14.5C41.6569 14.5 43 15.8431 43 17.5V20.5" stroke="#06B6D4" stroke-width="1.8" stroke-linecap="round"/>
+                      <circle cx="40" cy="24.8" r="1.2" fill="#22D3EE"/>
+                    </g>
+                  </svg>
+                </button>
+                <span class="hero-headline-second-text">&amp; Software</span>
+              </span>
+
+              <span class="hero-headline-line hero-line-three block" id="heroActionPhrase">Engineered as One.</span>
+            </h1>
+
+            <!-- Action Link, Horizontal Divider & Subheadline Paragraph -->
+            <div class="hero-copy-block mt-8 max-w-[340px]">
+              <!-- Primary Action Link: Circular Electric Blue Chevron Button + Explore The Triad -->
+              <button type="button" id="heroExploreBtn" class="group inline-flex items-center gap-3 cursor-pointer text-[14.5px] font-medium text-white hover:text-[#3B82F6] transition focus:outline-none">
+                <span class="w-7 h-7 rounded-full bg-[#2563EB] group-hover:bg-[#3B82F6] text-white flex items-center justify-center transition-all shadow-[0_0_16px_rgba(37,99,235,0.4)] group-hover:translate-x-0.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M9 5l7 7-7 7" />
+                    </svg>
+                </span>
+                <span id="heroCtaLabel">Explore The Triad</span>
+              </button>
+
+              <!-- Crisp 1px Horizontal Rule -->
+              <div class="w-64 h-[1px] bg-gradient-to-r from-slate-700 via-slate-800 to-transparent my-4"></div>
+
+              <!-- Subheadline Paragraph -->
+              <p id="heroDescription" class="text-[13px] leading-[1.6] text-slate-400 font-normal">
+                Citadel Triad builds dedicated 24/7 support teams, resilient IT infrastructure, and custom software from Sri Lanka for fast-moving global businesses.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <ul class="hero-status-badges font-mono-tech" aria-label="Tactical HUD status">
+          <li class="hero-status-badge">01 // 24/7 GLOBAL BPO &amp; CX</li>
+          <li class="hero-status-badge">02 // WORKFORCE &amp; COMPLIANCE OPS</li>
+          <li class="hero-status-badge">03 // MANAGED IT &amp; CUSTOM SOFTWARE</li>
+        </ul>
+
+        <!-- BOTTOM METRICS & STATUS BAR INSIDE CANVAS -->
+        <div class="relative z-10 mt-8 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 lg:pr-64 text-[12px] text-slate-400">
+          <div class="flex flex-wrap items-center gap-5 sm:gap-6">
+            <button type="button" data-nav="services" class="nav-trigger flex items-center gap-2 hover:text-white transition">
+              <span class="font-mono-tech font-medium text-white bg-[#0F172A] border border-slate-800 px-2 py-0.5 rounded">03</span>
+              <span>Integrated Pillars</span>
+            </button>
+            <span class="text-slate-700">|</span>
+            <button type="button" data-nav="services" class="nav-trigger flex items-center gap-2 hover:text-white transition">
+              <span class="font-mono-tech font-medium text-white bg-[#0F172A] border border-slate-800 px-2 py-0.5 rounded">06</span>
+              <span>Capability Suites</span>
+            </button>
+            <span class="text-slate-700 hidden sm:inline">|</span>
+            <button type="button" data-nav="industries" class="nav-trigger hidden sm:flex items-center gap-2 hover:text-white transition">
+              <span class="font-mono-tech font-medium text-white bg-[#0F172A] border border-slate-800 px-2 py-0.5 rounded">15</span>
+              <span>Global Industry Verticals</span>
+            </button>
+            <span class="text-slate-700 hidden md:inline">|</span>
+            <button type="button" data-nav="methodology" class="nav-trigger hidden md:flex items-center gap-2 hover:text-white transition">
+              <span class="font-mono-tech font-medium text-white bg-[#0F172A] border border-slate-800 px-2 py-0.5 rounded">04-Step</span>
+              <span>Build · Assist · Manage · Scale</span>
+            </button>
+          </div>
+
+          <!-- Mobile Mode Toggle (Shown below lg) -->
+          <div class="mobile-mode-toggle flex items-center gap-2 bg-[#0F172A] border border-slate-800 text-white px-3 py-1 rounded-full text-xs">
+            <span class="text-slate-400 font-mono-tech">Tactical HUD:</span>
+            <button type="button" data-hud-mode="on" aria-pressed="false" class="hud-mode-btn px-2.5 py-0.5 rounded-full border border-slate-700 text-slate-300">On</button>
+            <button type="button" data-hud-mode="off" aria-pressed="true" class="hud-mode-btn px-2.5 py-0.5 rounded-full bg-[#2563EB] text-white font-medium">Off</button>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- DESKTOP BOTTOM-RIGHT NOTCHED BLACK DOCK (Tactical HUD Toggle) -->
+      <div class="bottom-right-dock">
+        <div class="flex items-center gap-2.5 text-[12.5px] text-white/90">
+          <span class="font-normal font-mono-tech text-slate-400 text-xs">Tactical HUD:</span>
+          <div class="inline-flex items-center gap-1.5">
+            <button
+              type="button"
+              id="hudModeOnBtn"
+              data-hud-mode="on"
+              aria-pressed="false"
+              class="hud-mode-btn h-[30px] px-3.5 rounded-full border border-slate-700 text-slate-300 hover:text-white text-[12px] transition"
+            >
+              On
+            </button>
+            <button
+              type="button"
+              id="hudModeOffBtn"
+              data-hud-mode="off"
+              aria-pressed="true"
+              class="hud-mode-btn h-[30px] px-3.5 rounded-full bg-[#2563EB] text-white font-medium text-[12px] transition"
+            >
+              Off
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- 2. TECHNICAL PROOF BANNER & THE TRIAD CONCEPT (Phase 2)              -->
+    <!-- ==================================================================== -->
+    <section class="space-y-6">
+
+      <!-- 4-METRIC TECHNICAL PROOF STRIP -->
+      <div id="metricsGrid" class="metrics-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-slate-800 bg-[#0B111E] divide-y sm:divide-y-0 sm:divide-x divide-slate-800/80 overflow-hidden shadow-lg">
+        <div class="metric-card p-6 sm:p-7 flex flex-col justify-between" data-start-delay="0">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono-tech text-[#2563EB] mb-2">
+              <span class="metric-index" data-count-value="1" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
+              <span class="sr-only">Metric 01</span>
+              <span class="metric-status-dot w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+            </div>
+            <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
+              <span class="sr-only">24/7/365</span>
+              <span class="metric-count-composite" aria-hidden="true"><span data-count-value="24">0</span>/<span data-count-value="7">0</span>/<span data-count-value="365">0</span></span>
+            </div>
+            <div class="text-sm font-medium text-slate-200 mt-1">Continuous Operational Coverage</div>
+          </div>
+          <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+            Colombo delivery center (GMT+5:30) delivering zero-downtime voice, back-office, and SecOps coverage across US, UK/EU, and APAC shifts.
+          </p>
+        </div>
+
+        <div class="metric-card p-6 sm:p-7 flex flex-col justify-between" data-start-delay="80">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono-tech text-[#06B6D4] mb-2">
+              <span class="metric-index" data-count-value="2" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
+              <span class="sr-only">Metric 02</span>
+              <span class="metric-status-dot w-2 h-2 rounded-full bg-[#06B6D4]" aria-hidden="true"></span>
+            </div>
+            <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
+              <span class="sr-only">3 Pillars</span>
+              <span aria-hidden="true"><span data-count-value="3">0</span> Pillars</span>
+            </div>
+            <div class="text-sm font-medium text-slate-200 mt-1">Unified Under One SLA</div>
+          </div>
+          <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+            Customer Experience, Workforce &amp; Finance, and Custom Software &amp; IT infrastructure engineered as a single, coordinated growth engine.
+          </p>
+        </div>
+
+        <div class="metric-card p-6 sm:p-7 flex flex-col justify-between" data-start-delay="160">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono-tech text-[#3B82F6] mb-2">
+              <span class="metric-index" data-count-value="3" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
+              <span class="sr-only">Metric 03</span>
+              <span class="metric-status-dot w-2 h-2 rounded-full bg-[#3B82F6]" aria-hidden="true"></span>
+            </div>
+            <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
+              <span class="sr-only">99.8%</span>
+              <span aria-hidden="true"><span data-count-value="99.8" data-count-format="decimal">0.0</span>%</span>
+            </div>
+            <div class="text-sm font-medium text-slate-200 mt-1">Contractual SLA Adherence</div>
+          </div>
+          <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+            Dedicated pods with named leads, weekly KPI reporting, and direct Slack/Teams integration into your organization's daily rhythm.
+          </p>
+        </div>
+
+        <div class="metric-card p-6 sm:p-7 flex flex-col justify-between" data-start-delay="240">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono-tech text-emerald-400 mb-2">
+              <span class="metric-index" data-count-value="4" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
+              <span class="sr-only">Metric 04</span>
+              <span class="metric-status-dot w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+            </div>
+            <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
+              <span class="sr-only">Zero-Trust</span>
+              <span class="metric-decode-text" aria-hidden="true">
+                <span class="metric-decode-char" style="--char-index: 0">Z</span><span class="metric-decode-char" style="--char-index: 1">e</span><span class="metric-decode-char" style="--char-index: 2">r</span><span class="metric-decode-char" style="--char-index: 3">o</span><span class="metric-decode-char" style="--char-index: 4">-</span><span class="metric-decode-char" style="--char-index: 5">T</span><span class="metric-decode-char" style="--char-index: 6">r</span><span class="metric-decode-char" style="--char-index: 7">u</span><span class="metric-decode-char" style="--char-index: 8">s</span><span class="metric-decode-char" style="--char-index: 9">t</span>
+              </span>
+            </div>
+            <div class="text-sm font-medium text-slate-200 mt-1">Security-First Delivery</div>
+          </div>
+          <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+            ISO/IEC <span class="sr-only">27001</span><span class="metric-iso-count" aria-hidden="true"><span data-count-value="27001">0</span></span> &amp; GDPR aligned protocols, comprehensive employee background verification, and encrypted cloud workspaces.
+          </p>
+        </div>
+      </div>
+
+      <div id="section-about" class="trust-statement-section">
+        <ul class="trust-strip" aria-label="Operational standards and capabilities">
+          <li><span class="trust-strip-mark" aria-hidden="true"></span>24/7 SL DELIVERY HQ</li>
+          <li><span class="trust-strip-mark" aria-hidden="true"></span>ISO/IEC 27001 ALIGNED</li>
+          <li><span class="trust-strip-mark" aria-hidden="true"></span>99.8% SLA ADHERENCE</li>
+          <li><span class="trust-strip-mark" aria-hidden="true"></span>DEDICATED PODS</li>
+          <li><span class="trust-strip-mark" aria-hidden="true"></span>ZERO-TRUST OPS</li>
+          <li><span class="trust-strip-mark" aria-hidden="true"></span>FULL-STACK &amp; CLOUD</li>
+        </ul>
+
+        <div class="statement-card">
+          <h2 class="statement-copy">
+            With a track record of resilient operations and zero-downtime delivery across industries, we turn complex workflows into dependable, high-performing systems.
+          </h2>
+          <p class="statement-punchline">24/7 coverage. 15+ industries. One unified partner.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- 3. FOUR-PILLAR SOLUTIONS SHOWCASE                                    -->
+    <!-- ==================================================================== -->
+    <section id="section-services" class="dark-section-card solution-showcase p-6 sm:p-10 lg:p-12">
+      <div class="solution-heading">
+        <span class="font-mono-tech text-xs uppercase tracking-wider text-[#3B82F6]">Our Solutions</span>
+        <h2 id="section-methodology" class="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal text-white mt-3">
+          Delivering impact through four strategic, high-value pillars.
+        </h2>
+      </div>
+
+      <div class="solution-card-grid mt-10">
+        <div class="solution-card-wrap">
+          <span class="solution-card-number" aria-hidden="true">01</span>
+          <article class="solution-card">
+            <div class="solution-card-header">
+              <span class="solution-card-kicker">PILLAR 01</span>
+              <a class="solution-card-arrow" href="#section-contact" aria-label="Discuss Customer Ops and 24/7 BPO">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+            <div class="solution-card-main">
+              <ul class="solution-card-tags" aria-label="Customer experience capabilities">
+                <li>Inbound &amp; Outbound</li><li>Live Chat &amp; Non-Voice</li><li>Tier-1/2 Helpdesk</li><li>Back-Office &amp; CRM</li>
+              </ul>
+              <p class="solution-card-hook">Scale 24/7 omnichannel support in days, not months.</p>
+              <h3 class="solution-card-title">Customer Ops &amp; 24/7 BPO</h3>
+            </div>
+          </article>
+        </div>
+
+        <div class="solution-card-wrap">
+          <span class="solution-card-number" aria-hidden="true">02</span>
+          <article class="solution-card">
+            <div class="solution-card-header">
+              <span class="solution-card-kicker">PILLAR 02</span>
+              <a class="solution-card-arrow" href="#section-contact" aria-label="Discuss Workforce and Finance Ops">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+            <div class="solution-card-main">
+              <ul class="solution-card-tags" aria-label="Workforce and finance capabilities">
+                <li>Dedicated Pods</li><li>Talent Acquisition</li><li>AP/AR &amp; Bookkeeping</li><li>Background Checks</li>
+              </ul>
+              <p class="solution-card-hook">Deploy vetted domain pods and streamlined back-office ledgers.</p>
+              <h3 class="solution-card-title">Workforce &amp; Finance Ops</h3>
+            </div>
+          </article>
+        </div>
+
+        <div class="solution-card-wrap">
+          <span class="solution-card-number" aria-hidden="true">03</span>
+          <article class="solution-card">
+            <div class="solution-card-header">
+              <span class="solution-card-kicker">PILLAR 03</span>
+              <a class="solution-card-arrow" href="#section-contact" aria-label="Discuss Managed IT and Cloud Infrastructure">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+            <div class="solution-card-main">
+              <ul class="solution-card-tags" aria-label="Managed IT capabilities">
+                <li>L1–L3 Service Desk</li><li>Endpoint &amp; IAM Security</li><li>24/7 Uptime Monitoring</li><li>Cloud &amp; DevOps</li>
+              </ul>
+              <p class="solution-card-hook">Resilient, zero-trust infrastructure and L1–L3 technical desks.</p>
+              <h3 class="solution-card-title">Managed IT &amp; Cloud Infra</h3>
+            </div>
+          </article>
+        </div>
+
+        <div class="solution-card-wrap">
+          <span class="solution-card-number" aria-hidden="true">04</span>
+          <article class="solution-card">
+            <div class="solution-card-header">
+              <span class="solution-card-kicker">PILLAR 04</span>
+              <a class="solution-card-arrow" href="#section-contact" aria-label="Discuss Custom Software and Automation">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+            <div class="solution-card-main">
+              <ul class="solution-card-tags" aria-label="Software and automation capabilities">
+                <li>SaaS &amp; Web Apps</li><li>Workflow Automation</li><li>Legacy Refactoring</li><li>IoT &amp; API Systems</li>
+              </ul>
+              <p class="solution-card-hook">Modernize legacy codebases and ship scalable web &amp; cloud products.</p>
+              <h3 class="solution-card-title">Custom Software &amp; Automation</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- 4. INDUSTRIES WE SERVE — 15 CORE VERTICALS                           -->
+    <!-- ==================================================================== -->
+    <section id="section-industries" class="dark-section-card p-6 sm:p-10 lg:p-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-slate-800">
+        <div>
+          <span class="font-mono-tech text-xs uppercase tracking-wider text-[#2563EB]">04 // INDUSTRY SPECIALIZATION</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-normal text-white mt-2">
+            Domain-Ready Across 15 Verticals.
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl leading-relaxed">
+            Pre-built compliance frameworks, workflow templates, and trained specialist pods across global industries.
+          </p>
+        </div>
+
+        <div class="w-full md:w-80">
+          <input
+            type="search"
+            id="industrySearchInput"
+            placeholder="Search 15 industries (e.g. FinTech, Healthcare, Retail)..."
+            class="w-full px-4 py-2.5 rounded-full bg-[#0F172A] border border-slate-700/70 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#2563EB] transition"
+          />
+        </div>
+      </div>
+
+      <div id="industriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 mt-8">
+        <!-- Dynamically rendered via js/app.js -->
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- 5. CONTACT US & DUAL-PATH WHATSAPP PORTAL                            -->
+    <!-- ==================================================================== -->
+    <section id="section-contact" class="dark-section-card p-6 sm:p-10 lg:p-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Column: Direct Contact & Channels -->
+        <div class="lg:col-span-5 bg-[#0B111E] p-7 sm:p-8 rounded-2xl border border-blue-500/20 space-y-6">
+          <div>
+            <span class="text-[11px] font-mono-tech uppercase tracking-wider text-[#2563EB]">05 // LET'S CONNECT</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-normal text-white mt-1.5">Start Your Triad Partnership.</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+              Whether you need a dedicated 24/7 customer support pod, financial accounting, background screening, or custom software engineering, our team is ready to scope your requirements.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-xs border-t border-slate-800 pt-5">
+            <div>
+              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase">Head Office &amp; Delivery Center</div>
+              <div class="text-slate-200 mt-1">Colombo Commercial Hub &amp; Regional Delivery Facility, Sri Lanka</div>
+            </div>
+            <div>
+              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase">Hotline / WhatsApp Desk</div>
+              <div class="text-slate-200 mt-1 font-mono-tech">+94 77 000 0000</div>
+            </div>
+            <div>
+              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase">Corporate Inquiries</div>
+              <div class="text-slate-200 mt-1 font-mono-tech">hello@citadeltriad.com</div>
+            </div>
+            <div>
+              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase">Global Time Zone Delivery</div>
+              <div class="text-slate-300 mt-1">UK/EU (GMT/BST) · US Eastern (EST) · APAC (AEST) · Colombo (GMT+5:30)</div>
+            </div>
+            <div>
+              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase">Follow &amp; Verify</div>
+              <div class="flex items-center gap-3 mt-1.5 text-slate-400 font-mono-tech text-[11px]">
+                <span class="hover:text-white cursor-pointer transition">LinkedIn</span>
+                <span>·</span>
+                <span class="hover:text-white cursor-pointer transition">GitHub</span>
+                <span>·</span>
+                <span class="hover:text-white cursor-pointer transition">WhatsApp</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Consultation & WhatsApp Brief Form -->
+        <div class="lg:col-span-7 bg-[#0F172A] p-7 sm:p-8 rounded-2xl border border-slate-800">
+          <h3 class="font-display text-xl font-medium text-white mb-1">Generate a Consultation Brief</h3>
+          <p class="text-xs text-slate-400 mb-6">Fill in your specifications below to generate a structured brief for direct WhatsApp or email routing.</p>
+
+          <form id="contactForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Your Name *</label>
+                <input type="text" id="formName" required placeholder="e.g. Sarah Jenkins" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Company Name *</label>
+                <input type="text" id="formCompany" required placeholder="e.g. Vanguard Logistics Ltd" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Corporate Email *</label>
+                <input type="email" id="formEmail" required placeholder="sarah@vanguard.co.uk" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Country / Region *</label>
+                <input type="text" id="formCountry" required placeholder="e.g. United Kingdom / United States" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Core Service Requirement *</label>
+              <select id="formService" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 focus:outline-none focus:border-[#2563EB] transition">
+                <option value="Customer Experience (24/7 Inbound, Outbound & Non-Voice)">Customer Experience (24/7 Inbound, Outbound &amp; Non-Voice)</option>
+                <option value="Back-Office Operations & Document Processing">Back-Office Operations &amp; Document Processing</option>
+                <option value="Dedicated Workforce & HR Outsourcing">Dedicated Workforce &amp; HR Outsourcing</option>
+                <option value="End-to-End Custom Software & Web/Mobile Engineering">End-to-End Custom Software &amp; Web/Mobile Engineering</option>
+                <option value="Financial Accounting, Bookkeeping & Ledger Ops">Financial Accounting, Bookkeeping &amp; Ledger Ops</option>
+                <option value="Background Verification, Screening & Trust Ops">Background Verification, Screening &amp; Trust Ops</option>
+                <option value="Managed IT Infrastructure, Cloud (AWS/Azure) & SecOps">Managed IT Infrastructure, Cloud (AWS/Azure) &amp; SecOps</option>
+                <option value="AI Cloud POS, IoT Hardware & Workflow Automation">AI Cloud POS, IoT Hardware &amp; Workflow Automation</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Project Scope, Pod Size or System Needs</label>
+              <textarea id="formMessage" rows="3" placeholder="Tell us about your team size, tech stack, SLA targets, or timeline..." class="w-full px-3.5 py-2 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button type="submit" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white text-xs font-medium transition shadow-[0_0_24px_rgba(37,99,235,0.35)]">
+                <span class="w-5 h-5 rounded-full bg-white text-[#2563EB] flex items-center justify-center font-bold">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                  </svg>
+                </span>
+                <span>Generate Consultation Brief</span>
+              </button>
+              <span id="formFeedback" class="text-xs font-mono-tech text-[#06B6D4] hidden"></span>
+            </div>
+
+            <!-- WhatsApp Brief Preview Box -->
+            <div id="whatsappPreviewBox" class="hidden mt-4 p-4 rounded-xl bg-[#0B111E] border border-blue-500/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-tech text-[10.5px] uppercase text-[#06B6D4]">Consultation Brief Generated</span>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="copyBriefBtn" class="text-[11px] font-mono-tech text-slate-300 hover:text-[#3B82F6] underline">Copy Brief</button>
+                  <a id="openWhatsAppBtn" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-mono-tech transition">
+                    <span>Open in WhatsApp</span>
+                    <span>→</span>
+                  </a>
+                </div>
+              </div>
+              <p id="whatsappBriefPreview" class="text-xs text-slate-300 font-mono-tech leading-relaxed bg-[#05070A] p-3 rounded-lg border border-slate-800"></p>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- 6. COMPREHENSIVE 5-COLUMN GLOBAL FOOTER                              -->
+    <!-- ==================================================================== -->
+    <footer class="rounded-2xl bg-[#0B111E] border border-slate-800 p-8 sm:p-12 text-xs text-slate-400">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-slate-800">
+
+        <!-- Column 1: Brand & Mission -->
+        <div class="lg:col-span-1 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-[6px] border border-white/80 flex items-center justify-center bg-[#05070A]">
+              <svg width="10" height="10" viewBox="0 0 14 14" fill="none">
+                <rect x="1" y="1" width="5" height="5" rx="1" fill="#2563EB"/>
+                <rect x="8" y="1" width="5" height="5" rx="1" fill="#F8FAFC"/>
+                <rect x="1" y="8" width="5" height="5" rx="1" fill="#F8FAFC"/>
+                <rect x="8" y="8" width="5" height="5" rx="1" fill="#06B6D4"/>
+              </svg>
+            </span>
+            <span class="font-display text-white font-semibold tracking-wider uppercase text-sm">CITADEL TRIAD</span>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.
+          </p>
+          <div class="flex items-center gap-2 text-[11px] font-mono-tech text-emerald-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>COLOMBO HUB // 24/7 ONLINE</span>
+          </div>
+        </div>
+
+        <!-- Column 2: Pillar 01 CX & BPO -->
+        <div class="space-y-3">
+          <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Pillar 01 // CX &amp; BPO</div>
+          <ul class="space-y-2 text-slate-400 text-xs">
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">24/7 Inbound Call Centers</a></li>
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">Outbound Sales &amp; Lead Desks</a></li>
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">Live Chat &amp; WhatsApp Support</a></li>
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">Back-Office Data Processing</a></li>
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">Document Verification Workflows</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Pillar 02 Workforce & Finance -->
+        <div class="space-y-3">
+          <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Pillar 02 // Workforce &amp; Fin</div>
+          <ul class="space-y-2 text-slate-400 text-xs">
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">Dedicated Manpower Staffing</a></li>
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">End-to-End HR Lifecycle</a></li>
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">Background Employee Screening</a></li>
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">AP/AR Ledger Management</a></li>
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">Daily Xero/QuickBooks Books</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Pillar 03 IT & Software -->
+        <div class="space-y-3">
+          <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Pillar 03 // IT &amp; Software</div>
+          <ul class="space-y-2 text-slate-400 text-xs">
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">Custom Enterprise Web Portals</a></li>
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">Native &amp; React Native Mobile</a></li>
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">AWS, Azure &amp; GCP Cloud DevOps</a></li>
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">Managed IT Helpdesk (L1–L3)</a></li>
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">AI-Powered Cloud POS &amp; IoT</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 5: Company & Legal -->
+        <div class="space-y-3">
+          <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Company &amp; Delivery</div>
+          <ul class="space-y-2 text-slate-400 text-xs">
+            <li><a href="#section-about" class="hover:text-[#3B82F6] transition">About Citadel Triad</a></li>
+            <li><a href="#section-services" class="hover:text-[#3B82F6] transition">Four Strategic Pillars</a></li>
+            <li><a href="#section-industries" class="hover:text-[#3B82F6] transition">15 Industry Verticals</a></li>
+            <li><a href="#section-contact" class="hover:text-[#3B82F6] transition">Consultation &amp; Brief Desk</a></li>
+            <li><a href="#hero" class="hover:text-[#3B82F6] transition">Return to Top ↑</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-xs">
+        <div>
+          © 2026 Citadel Triad IT, Software &amp; BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.
+        </div>
+        <div class="flex items-center gap-6">
+          <span class="hover:text-slate-300 cursor-pointer">ISO/IEC 27001 Aligned</span>
+          <span>·</span>
+          <span class="hover:text-slate-300 cursor-pointer">GDPR Compliant</span>
+          <span>·</span>
+          <span class="hover:text-slate-300 cursor-pointer">Security First</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
