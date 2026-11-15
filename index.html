@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,14 +12,20 @@
       if (localStorage.getItem('citadel-theme') === 'light') {
         document.documentElement.dataset.theme = 'light';
       }
+      const savedLanguage = localStorage.getItem('citadel-lang');
+      if (savedLanguage === 'en' || savedLanguage === 'si') {
+        document.documentElement.dataset.lang = savedLanguage;
+        document.documentElement.lang = savedLanguage;
+      }
     } catch (error) {
-      console.warn('Unable to read the saved theme preference; using dark mode.', error);
+      console.warn('Unable to read saved preferences; using the default theme and language.', error);
     }
   </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body class="p-4 md:p-6 min-h-screen overflow-x-hidden bg-[#05070A] text-[#F8FAFC]">
@@ -42,13 +48,13 @@
             <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
           </a>
 
-          <nav class="primary-nav" aria-label="Primary Navigation">
+          <nav class="primary-nav" aria-label="Primary Navigation" data-i18n-aria-label="nav.ariaLabel">
             <div class="primary-nav-links">
-              <button type="button" data-nav="services" data-target="section-services" class="nav-trigger nav-pill-item">Solutions</button>
-              <button type="button" data-nav="industries" data-target="section-industries" class="nav-trigger nav-pill-item">Industries</button>
-              <button type="button" data-nav="methodology" data-target="section-methodology" class="nav-trigger nav-pill-item">Methodology</button>
-              <button type="button" data-nav="about" data-target="section-about" class="nav-trigger nav-pill-item">Company</button>
-              <button type="button" data-nav="contact" data-target="section-contact" class="nav-trigger nav-pill-item">Contact us</button>
+              <button type="button" data-nav="services" data-target="section-services" data-i18n="nav.solutions" class="nav-trigger nav-pill-item font-sinhala-heading">Solutions</button>
+              <button type="button" data-nav="industries" data-target="section-industries" data-i18n="nav.industries" class="nav-trigger nav-pill-item font-sinhala-heading">Industries</button>
+              <button type="button" data-nav="methodology" data-target="section-methodology" data-i18n="nav.methodology" class="nav-trigger nav-pill-item font-sinhala-heading">Methodology</button>
+              <button type="button" data-nav="about" data-target="section-about" data-i18n="nav.company" class="nav-trigger nav-pill-item font-sinhala-heading">Company</button>
+              <button type="button" data-nav="contact" data-target="section-contact" data-i18n="nav.contact" class="nav-trigger nav-pill-item font-sinhala-heading">Contact us</button>
             </div>
           </nav>
 
@@ -71,16 +77,16 @@
         </div>
       </header>
 
-      <nav id="mobileNavPanel" aria-label="Mobile Navigation" class="mobile-nav-panel" hidden>
-        <button type="button" data-nav="services" data-target="section-services" class="nav-trigger mobile-nav-link">Solutions</button>
-        <button type="button" data-nav="industries" data-target="section-industries" class="nav-trigger mobile-nav-link">Industries</button>
-        <button type="button" data-nav="methodology" data-target="section-methodology" class="nav-trigger mobile-nav-link">Methodology</button>
-        <button type="button" data-nav="about" data-target="section-about" class="nav-trigger mobile-nav-link">Company</button>
-        <button type="button" data-nav="contact" data-target="section-contact" class="nav-trigger mobile-nav-link">Contact us</button>
+      <nav id="mobileNavPanel" aria-label="Mobile Navigation" data-i18n-aria-label="nav.ariaLabel" class="mobile-nav-panel" hidden>
+        <button type="button" data-nav="services" data-target="section-services" data-i18n="nav.solutions" class="nav-trigger mobile-nav-link font-sinhala-heading">Solutions</button>
+        <button type="button" data-nav="industries" data-target="section-industries" data-i18n="nav.industries" class="nav-trigger mobile-nav-link font-sinhala-heading">Industries</button>
+        <button type="button" data-nav="methodology" data-target="section-methodology" data-i18n="nav.methodology" class="nav-trigger mobile-nav-link font-sinhala-heading">Methodology</button>
+        <button type="button" data-nav="about" data-target="section-about" data-i18n="nav.company" class="nav-trigger mobile-nav-link font-sinhala-heading">Company</button>
+        <button type="button" data-nav="contact" data-target="section-contact" data-i18n="nav.contact" class="nav-trigger mobile-nav-link font-sinhala-heading">Contact us</button>
       </nav>
 
       <!-- MAIN HERO CANVAS (Full-Bleed Image and Hex Grid) -->
-      <main id="hero" class="hero-canvas-body px-6 sm:px-12 lg:px-16 pt-10 sm:pt-14 pb-16 lg:pb-14 relative overflow-hidden">
+      <main id="hero" class="hero-canvas-body px-6 sm:px-12 lg:px-14 py-8 md:py-12 lg:py-14 relative overflow-hidden">
 
         <div class="hero-background-stack" aria-hidden="true">
           <div id="heroBackgroundFrame" class="hero-background-frame">
@@ -139,24 +145,24 @@
 
             <!-- Pillar Chips Selector -->
             <div class="inline-flex flex-wrap items-center gap-1.5 mb-6">
-              <span class="text-[11px] font-mono-tech uppercase tracking-wider text-slate-500 mr-1">Pillar:</span>
-              <button type="button" data-pillar="all" class="pillar-chip active px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-[#2563EB] text-white transition">
+              <span class="text-[11px] font-mono-tech uppercase tracking-wider text-slate-500 mr-1 font-sinhala-heading" data-i18n="pillars.label">PILLAR:</span>
+              <button type="button" data-pillar="all" class="pillar-chip active px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-[#2563EB] text-white transition font-sinhala-heading" data-i18n="pillars.all">
                 All Triad
               </button>
-              <button type="button" data-pillar="support" class="pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition">
+              <button type="button" data-pillar="support" class="pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition font-sinhala-heading" data-i18n="pillars.p1">
                 01 · CX &amp; Support
               </button>
-              <button type="button" data-pillar="workforce" class="pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition">
+              <button type="button" data-pillar="workforce" class="pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition font-sinhala-heading" data-i18n="pillars.p2">
                 02 · Workforce &amp; Finance
               </button>
-              <button type="button" data-pillar="software" class="pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition">
+              <button type="button" data-pillar="software" class="pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition font-sinhala-heading" data-i18n="pillars.p3">
                 03 · IT &amp; Software
               </button>
             </div>
 
             <!-- 3-LINE DISPLAY HEADLINE (Exact geometry & inline isometric stack) -->
-            <h1 class="hero-headline font-display text-[#F8FAFC] select-none">
-              <span class="hero-headline-line hero-line-one block">Operations, IT,</span>
+            <h1 class="hero-headline font-display text-[#F8FAFC] select-none font-sinhala-heading">
+              <span class="hero-headline-line hero-line-one block" data-i18n="hero.line1">Operations, IT,</span>
 
                 <span class="hero-headline-line hero-line-two flex items-center gap-2 sm:gap-3 my-1">
                 <!-- Inline Isometric 3-Layer Stack Icon with Electric Blue Highlight -->
@@ -183,10 +189,10 @@
                     </g>
                   </svg>
                 </button>
-                <span class="hero-headline-second-text">&amp; Software</span>
+                <span class="hero-headline-second-text" data-i18n="hero.line2">&amp; Software</span>
               </span>
 
-              <span class="hero-headline-line hero-line-three block" id="heroActionPhrase">Engineered as One.</span>
+              <span class="hero-headline-line hero-line-three block" id="heroActionPhrase" data-i18n-fade>Engineered as One.</span>
             </h1>
 
             <!-- Action Link, Horizontal Divider & Subheadline Paragraph -->
@@ -198,25 +204,19 @@
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M9 5l7 7-7 7" />
                     </svg>
                 </span>
-                <span id="heroCtaLabel">Explore The Triad</span>
+                <span id="heroCtaLabel" class="font-sinhala-heading" data-i18n-fade>Explore The Triad</span>
               </button>
 
               <!-- Crisp 1px Horizontal Rule -->
               <div class="w-64 h-[1px] bg-gradient-to-r from-slate-700 via-slate-800 to-transparent my-4"></div>
 
               <!-- Subheadline Paragraph -->
-              <p id="heroDescription" class="text-[13px] leading-[1.6] text-slate-400 font-normal">
+              <p id="heroDescription" class="text-[13px] leading-[1.6] text-slate-400 font-normal font-sinhala-body" data-i18n-fade>
                 Citadel Triad builds dedicated 24/7 support teams, resilient IT infrastructure, and custom software from Sri Lanka for fast-moving global businesses.
               </p>
             </div>
           </div>
         </div>
-
-        <ul class="hero-status-badges font-mono-tech" aria-label="Tactical HUD status">
-          <li class="hero-status-badge">01 // 24/7 GLOBAL BPO &amp; CX</li>
-          <li class="hero-status-badge">02 // WORKFORCE &amp; COMPLIANCE OPS</li>
-          <li class="hero-status-badge">03 // MANAGED IT &amp; CUSTOM SOFTWARE</li>
-        </ul>
 
         <!-- BOTTOM METRICS & STATUS BAR INSIDE CANVAS -->
         <div class="relative z-10 mt-8 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 lg:pr-64 text-[12px] text-slate-400">
@@ -242,42 +242,24 @@
             </button>
           </div>
 
-          <!-- Mobile Mode Toggle (Shown below lg) -->
-          <div class="mobile-mode-toggle flex items-center gap-2 bg-[#0F172A] border border-slate-800 text-white px-3 py-1 rounded-full text-xs">
-            <span class="text-slate-400 font-mono-tech">Tactical HUD:</span>
-            <button type="button" data-hud-mode="on" aria-pressed="false" class="hud-mode-btn px-2.5 py-0.5 rounded-full border border-slate-700 text-slate-300">On</button>
-            <button type="button" data-hud-mode="off" aria-pressed="true" class="hud-mode-btn px-2.5 py-0.5 rounded-full bg-[#2563EB] text-white font-medium">Off</button>
+          <div class="mobile-language-dock language-switch-dock" role="group" data-i18n-aria-label="language.groupLabel">
+            <span class="language-label font-sinhala-body" data-i18n="hero.langLabel">Language:</span>
+            <div class="language-switch-control">
+              <button type="button" class="language-switch-option is-active" data-language-choice="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+              <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල" aria-pressed="false">සිං</button>
+            </div>
           </div>
         </div>
 
       </main>
 
-      <!-- DESKTOP BOTTOM-RIGHT NOTCHED BLACK DOCK (Tactical HUD Toggle) -->
-      <div class="bottom-right-dock">
-        <div class="flex items-center gap-2.5 text-[12.5px] text-white/90">
-          <span class="font-normal font-mono-tech text-slate-400 text-xs">Tactical HUD:</span>
-          <div class="inline-flex items-center gap-1.5">
-            <button
-              type="button"
-              id="hudModeOnBtn"
-              data-hud-mode="on"
-              aria-pressed="false"
-              class="hud-mode-btn h-[30px] px-3.5 rounded-full border border-slate-700 text-slate-300 hover:text-white text-[12px] transition"
-            >
-              On
-            </button>
-            <button
-              type="button"
-              id="hudModeOffBtn"
-              data-hud-mode="off"
-              aria-pressed="true"
-              class="hud-mode-btn h-[30px] px-3.5 rounded-full bg-[#2563EB] text-white font-medium text-[12px] transition"
-            >
-              Off
-            </button>
-          </div>
+      <div class="desktop-language-dock language-switch-dock" role="group" data-i18n-aria-label="language.groupLabel">
+        <span class="language-label font-sinhala-body" data-i18n="hero.langLabel">Language:</span>
+        <div class="language-switch-control">
+          <button type="button" class="language-switch-option is-active" data-language-choice="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+          <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල" aria-pressed="false">සිං</button>
         </div>
-      </div>
+          </div>
 
     </div>
 
@@ -292,16 +274,16 @@
           <div>
             <div class="flex items-center justify-between text-xs font-mono-tech text-[#2563EB] mb-2">
               <span class="metric-index" data-count-value="1" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
-              <span class="sr-only">Metric 01</span>
+              <span class="sr-only" data-i18n="metrics.m1TagAccessible">Metric 01</span>
               <span class="metric-status-dot w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
             </div>
             <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
               <span class="sr-only">24/7/365</span>
               <span class="metric-count-composite" aria-hidden="true"><span data-count-value="24">0</span>/<span data-count-value="7">0</span>/<span data-count-value="365">0</span></span>
             </div>
-            <div class="text-sm font-medium text-slate-200 mt-1">Continuous Operational Coverage</div>
+            <div class="text-sm font-medium text-slate-200 mt-1 font-sinhala-heading" data-i18n="metrics.m1Title">Continuous Operational Coverage</div>
           </div>
-          <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+          <p class="text-xs text-slate-400 mt-3 leading-relaxed font-sinhala-body" data-i18n="metrics.m1Desc">
             Colombo delivery center (GMT+5:30) delivering zero-downtime voice, back-office, and SecOps coverage across US, UK/EU, and APAC shifts.
           </p>
         </div>
@@ -310,16 +292,16 @@
           <div>
             <div class="flex items-center justify-between text-xs font-mono-tech text-[#06B6D4] mb-2">
               <span class="metric-index" data-count-value="2" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
-              <span class="sr-only">Metric 02</span>
+              <span class="sr-only" data-i18n="metrics.m2TagAccessible">Metric 02</span>
               <span class="metric-status-dot w-2 h-2 rounded-full bg-[#06B6D4]" aria-hidden="true"></span>
             </div>
             <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
-              <span class="sr-only">3 Pillars</span>
-              <span aria-hidden="true"><span data-count-value="3">0</span> Pillars</span>
+              <span class="sr-only" data-i18n="metrics.m2ValueAccessible">3 Pillars</span>
+              <span aria-hidden="true"><span data-count-value="3">0</span> <span class="font-sinhala-heading" data-i18n="metrics.m2ValueSuffix">Pillars</span></span>
             </div>
-            <div class="text-sm font-medium text-slate-200 mt-1">Unified Under One SLA</div>
+            <div class="text-sm font-medium text-slate-200 mt-1 font-sinhala-heading" data-i18n="metrics.m2Title">Unified Under One SLA</div>
           </div>
-          <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+          <p class="text-xs text-slate-400 mt-3 leading-relaxed font-sinhala-body" data-i18n="metrics.m2Desc">
             Customer Experience, Workforce &amp; Finance, and Custom Software &amp; IT infrastructure engineered as a single, coordinated growth engine.
           </p>
         </div>
@@ -328,16 +310,16 @@
           <div>
             <div class="flex items-center justify-between text-xs font-mono-tech text-[#3B82F6] mb-2">
               <span class="metric-index" data-count-value="3" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
-              <span class="sr-only">Metric 03</span>
+              <span class="sr-only" data-i18n="metrics.m3TagAccessible">Metric 03</span>
               <span class="metric-status-dot w-2 h-2 rounded-full bg-[#3B82F6]" aria-hidden="true"></span>
             </div>
             <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
               <span class="sr-only">99.8%</span>
               <span aria-hidden="true"><span data-count-value="99.8" data-count-format="decimal">0.0</span>%</span>
             </div>
-            <div class="text-sm font-medium text-slate-200 mt-1">Contractual SLA Adherence</div>
+            <div class="text-sm font-medium text-slate-200 mt-1 font-sinhala-heading" data-i18n="metrics.m3Title">Contractual SLA Adherence</div>
           </div>
-          <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+          <p class="text-xs text-slate-400 mt-3 leading-relaxed font-sinhala-body" data-i18n="metrics.m3Desc">
             Dedicated pods with named leads, weekly KPI reporting, and direct Slack/Teams integration into your organization's daily rhythm.
           </p>
         </div>
@@ -346,19 +328,17 @@
           <div>
             <div class="flex items-center justify-between text-xs font-mono-tech text-emerald-400 mb-2">
               <span class="metric-index" data-count-value="4" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
-              <span class="sr-only">Metric 04</span>
+              <span class="sr-only" data-i18n="metrics.m4TagAccessible">Metric 04</span>
               <span class="metric-status-dot w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
             </div>
             <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
-              <span class="sr-only">Zero-Trust</span>
-              <span class="metric-decode-text" aria-hidden="true">
-                <span class="metric-decode-char" style="--char-index: 0">Z</span><span class="metric-decode-char" style="--char-index: 1">e</span><span class="metric-decode-char" style="--char-index: 2">r</span><span class="metric-decode-char" style="--char-index: 3">o</span><span class="metric-decode-char" style="--char-index: 4">-</span><span class="metric-decode-char" style="--char-index: 5">T</span><span class="metric-decode-char" style="--char-index: 6">r</span><span class="metric-decode-char" style="--char-index: 7">u</span><span class="metric-decode-char" style="--char-index: 8">s</span><span class="metric-decode-char" style="--char-index: 9">t</span>
-              </span>
+              <span class="sr-only" data-i18n="metrics.m4ValueText">Zero-Trust</span>
+              <span id="metricDecodedValue" class="metric-decode-text font-sinhala-heading" aria-hidden="true" data-i18n="metrics.m4ValueText">Zero-Trust</span>
             </div>
-            <div class="text-sm font-medium text-slate-200 mt-1">Security-First Delivery</div>
+            <div class="text-sm font-medium text-slate-200 mt-1 font-sinhala-heading" data-i18n="metrics.m4Title">Security-First Delivery</div>
           </div>
-          <p class="text-xs text-slate-400 mt-3 leading-relaxed">
-            ISO/IEC <span class="sr-only">27001</span><span class="metric-iso-count" aria-hidden="true"><span data-count-value="27001">0</span></span> &amp; GDPR aligned protocols, comprehensive employee background verification, and encrypted cloud workspaces.
+          <p class="text-xs text-slate-400 mt-3 leading-relaxed font-sinhala-body">
+            <span data-i18n="metrics.m4DescPrefix">ISO/IEC </span><span class="sr-only">27001</span><span class="metric-iso-count" aria-hidden="true"><span data-count-value="27001">0</span></span><span data-i18n="metrics.m4DescSuffix"> &amp; GDPR aligned protocols, comprehensive employee background verification, and encrypted cloud workspaces.</span>
           </p>
         </div>
       </div>

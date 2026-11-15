@@ -1,6 +1,108 @@
 
 
 const THEME_STORAGE_KEY = 'citadel-theme';
+const LANGUAGE_STORAGE_KEY = 'citadel-lang';
+
+const TRANSLATIONS = {
+  en: {
+    nav: {
+      ariaLabel: 'Primary navigation',
+      solutions: 'Solutions',
+      industries: 'Industries',
+      methodology: 'Methodology',
+      company: 'Company',
+      contact: 'Contact us'
+    },
+    pillars: {
+      label: 'PILLAR:',
+      all: 'All Triad',
+      p1: '01 · CX & Support',
+      p2: '02 · Workforce & Finance',
+      p3: '03 · IT & Software'
+    },
+    hero: {
+      line1: 'Operations, IT,',
+      line2: '& Software',
+      line3: 'Engineered as One.',
+      cta: 'Explore The Triad',
+      subheadline: 'Citadel Triad builds dedicated 24/7 support teams, resilient IT infrastructure, and custom software from Sri Lanka for fast-moving global businesses.',
+      langLabel: 'Language:'
+    },
+    language: {
+      groupLabel: 'Language',
+      englishOption: 'English',
+      sinhalaOption: 'Sinhala'
+    },
+    metrics: {
+      m1Tag: 'METRIC',
+      m1TagAccessible: 'Metric 01',
+      m1Title: 'Continuous Operational Coverage',
+      m1Desc: 'Colombo delivery center (GMT+5:30) delivering zero-downtime voice, back-office, and SecOps coverage across US, UK/EU, and APAC shifts.',
+      m2TagAccessible: 'Metric 02',
+      m2ValueAccessible: '3 Pillars',
+      m2ValueSuffix: 'Pillars',
+      m2Title: 'Unified Under One SLA',
+      m2Desc: 'Customer Experience, Workforce & Finance, and Custom Software & IT infrastructure engineered as a single, coordinated growth engine.',
+      m3TagAccessible: 'Metric 03',
+      m3Title: 'Contractual SLA Adherence',
+      m3Desc: "Dedicated pods with named leads, weekly KPI reporting, and direct Slack/Teams integration into your organization's daily rhythm.",
+      m4TagAccessible: 'Metric 04',
+      m4ValueText: 'Zero-Trust',
+      m4Title: 'Security-First Delivery',
+      m4DescPrefix: 'ISO/IEC ',
+      m4DescSuffix: ' & GDPR aligned protocols, comprehensive employee background verification, and encrypted cloud workspaces.'
+    }
+  },
+  si: {
+    nav: {
+      ariaLabel: 'ප්‍රධාන සංචාලනය',
+      solutions: 'විසඳුම්',
+      industries: 'ක්ෂේත්‍ර',
+      methodology: 'ක්‍රමවේදය',
+      company: 'ආයතනය',
+      contact: 'අපව අමතන්න'
+    },
+    pillars: {
+      label: 'අංශය:',
+      all: 'සියලුම සේවා',
+      p1: '01 · පාරිභෝගික සහාය',
+      p2: '02 · මානව සම්පත් හා මූල්‍ය',
+      p3: '03 · තොරතුරු තාක්ෂණ හා මෘදුකාංග'
+    },
+    hero: {
+      line1: 'මෙහෙයුම්, තොරතුරු තාක්ෂණ,',
+      line2: 'සහ මෘදුකාංග',
+      line3: 'එකම තැනකින්.',
+      cta: 'ත්‍රිත්ව සේවාවන් ගවේෂණය කරන්න',
+      subheadline: 'වේගයෙන් වර්ධනය වන ගෝලීය ව්‍යාපාර සඳහා 24/7 පාරිභෝගික සහාය කණ්ඩායම්, ශක්තිමත් තොරතුරු තාක්ෂණ යටිතල පහසුකම් සහ නවීන මෘදුකාංග විසඳුම් Citadel Triad විසින් ශ්‍රී ලංකාවේ සිට නිර්මාණය කරයි.',
+      langLabel: 'භාෂාව:'
+    },
+    language: {
+      groupLabel: 'භාෂාව',
+      englishOption: 'English',
+      sinhalaOption: 'සිංහල'
+    },
+    metrics: {
+      m1Tag: 'මිනුම',
+      m1TagAccessible: 'මිනුම 01',
+      m1Title: 'අඛණ්ඩ මෙහෙයුම් ආවරණය',
+      m1Desc: 'කොළඹ මෙහෙයුම් මධ්‍යස්ථානය (GMT+5:30) මගින් ඇමරිකානු, යුරෝපීය සහ ආසියා-පැසිෆික් කලාප සඳහා අඛණ්ඩ හඬ, කාර්යාලයීය සහ ආරක්ෂක මෙහෙයුම් සේවා සපයයි.',
+      m2TagAccessible: 'මිනුම 02',
+      m2ValueAccessible: '3 ප්‍රධාන අංශ',
+      m2ValueSuffix: 'ප්‍රධාන අංශ',
+      m2Title: 'එකම සේවා ගිවිසුමක් (SLA) යටතේ',
+      m2Desc: 'පාරිභෝගික අත්දැකීම්, මානව සම්පත් හා මූල්‍ය සහ නවීන මෘදුකාංග හා තොරතුරු තාක්ෂණ සේවාවන් එකම සම්බන්ධීකරණ පද්ධතියක් ලෙස ක්‍රියාත්මක වේ.',
+      m3TagAccessible: 'මිනුම 03',
+      m3Title: 'ගිවිසුම්ගත SLA ප්‍රමිති අනුකූලතාව',
+      m3Desc: 'විශේෂිත කණ්ඩායම්, සතිපතා කාර්යසාධන වාර්තා (KPI) සහ ඔබේ ආයතනයේ එදිනෙදා කටයුතු සමඟ සෘජු Slack/Teams සම්බන්ධතාවය.',
+      m4TagAccessible: 'මිනුම 04',
+      m4ValueText: 'පූර්ණ-ආරක්ෂිත',
+      m4Title: 'ආරක්ෂාවට මුල්තැන දුන් සේවා සැපයුම',
+      m4DescPrefix: 'ISO/IEC ',
+      m4DescSuffix: ' හා GDPR ප්‍රමිතීන්ට අනුකූල ආරක්ෂක ක්‍රමවේද, පූර්ණ සේවක පසුබිම් පරීක්ෂාව සහ සංකේතනය කළ (Encrypted) ආරක්ෂිත ක්ලවුඩ් පද්ධති.'
+    }
+  }
+};
 
 const INDUSTRIES_LIST = [
   { name: 'Finance & Accounting', focus: 'AP/AR processing, Xero/QuickBooks bookkeeping, and audit-ready back-office pods.' },
@@ -21,31 +123,56 @@ const INDUSTRIES_LIST = [
 ];
 
 const PILLAR_CONTENT = {
-  all: {
-    verb: 'Engineered as One.',
-    cta: 'Explore The Triad',
-    desc: 'Citadel Triad builds dedicated 24/7 support teams, resilient IT infrastructure, and custom software from Sri Lanka for fast-moving global businesses.'
+  en: {
+    all: {
+      verb: TRANSLATIONS.en.hero.line3,
+      cta: TRANSLATIONS.en.hero.cta,
+      desc: TRANSLATIONS.en.hero.subheadline
+    },
+    support: {
+      verb: 'to Support 24/7.',
+      cta: 'Build Your Support Pod',
+      desc: '24/7 Inbound, Outbound, and Non-Voice customer experience paired with structured Back-Office, HR, and Financial Accounting teams operating from Sri Lanka.'
+    },
+    workforce: {
+      verb: 'to Staff & Scale.',
+      cta: 'Scope Workforce Pod',
+      desc: 'Dedicated manpower outsourcing, certified payroll specialists, UK-accredited CIMA/ACCA bookkeepers, and employee background verification workflows.'
+    },
+    software: {
+      verb: 'to Engineer & Secure.',
+      cta: 'Scope Custom Software',
+      desc: 'Bespoke enterprise web and mobile applications, cloud migration (AWS/Azure/GCP), IoT hardware integration, AI-powered POS systems, and zero-trust SecOps.'
+    }
   },
-  support: {
-    verb: 'to Support 24/7.',
-    cta: 'Build Your Support Pod',
-    desc: '24/7 Inbound, Outbound, and Non-Voice customer experience paired with structured Back-Office, HR, and Financial Accounting teams operating from Sri Lanka.'
-  },
-  workforce: {
-    verb: 'to Staff & Scale.',
-    cta: 'Scope Workforce Pod',
-    desc: 'Dedicated manpower outsourcing, certified payroll specialists, UK-accredited CIMA/ACCA bookkeepers, and employee background verification workflows.'
-  },
-  software: {
-    verb: 'to Engineer & Secure.',
-    cta: 'Scope Custom Software',
-    desc: 'Bespoke enterprise web and mobile applications, cloud migration (AWS/Azure/GCP), IoT hardware integration, AI-powered POS systems, and zero-trust SecOps.'
+  si: {
+    all: {
+      verb: TRANSLATIONS.si.hero.line3,
+      cta: TRANSLATIONS.si.hero.cta,
+      desc: TRANSLATIONS.si.hero.subheadline
+    },
+    support: {
+      verb: '24/7 සහාය සඳහා.',
+      cta: 'ඔබේ සහාය කණ්ඩායම ගොඩනඟන්න',
+      desc: 'ශ්‍රී ලංකාවේ සිට ක්‍රියාත්මක වන 24/7 පැමිණෙන සහ පිටතට යන පාරිභෝගික ඇමතුම්, ඩිජිටල් සහාය, පසු කාර්යාල, මානව සම්පත් සහ මූල්‍ය ගිණුම්කරණ සේවා.'
+    },
+    workforce: {
+      verb: 'කාර්ය මණ්ඩලය හා ව්‍යාප්තිය සඳහා.',
+      cta: 'ඔබේ කණ්ඩායම ව්‍යාප්ත කරන්න',
+      desc: 'විශේෂිත කාර්ය මණ්ඩල බඳවාගැනීම, සහතිකලත් වැටුප් ගෙවීම් විශේෂඥයන්, CIMA/ACCA ගණකාධිකාරීවරුන් සහ සේවක පසුබිම් පරීක්ෂණ සේවා.'
+    },
+    software: {
+      verb: 'ඉංජිනේරුකරණය සහ ආරක්ෂාව සඳහා.',
+      cta: 'අභිරුචි මෘදුකාංග සැලසුම් කරන්න',
+      desc: 'ව්‍යාපාරික වෙබ් හා ජංගම යෙදුම්, cloud migration, IoT ඒකාබද්ධ කිරීම, AI-සහාය POS පද්ධති සහ zero-trust ආරක්ෂක මෙහෙයුම්.'
+    }
   }
 };
 
 const pillarOrder = ['all', 'support', 'workforce', 'software'];
 let currentPillarIndex = 0;
-let hudModeActive = false;
+let currentPillarKey = 'all';
+let currentLanguage = 'en';
 
 // Smooth Scrolling Helper
 function scrollToSection(sectionId) {
@@ -59,7 +186,10 @@ const easeOutExpo = progress => (progress === 1 ? 1 : 1 - Math.pow(2, -10 * prog
 
 function formatMetricCount(value, format) {
   if (format === 'decimal') return value.toFixed(1);
-  if (format === 'metric-index') return `METRIC ${String(Math.round(value)).padStart(2, '0')}`;
+  if (format === 'metric-index') {
+    const prefix = currentLanguage === 'si' ? 'මිනුම' : 'METRIC';
+    return `${prefix} ${String(Math.round(value)).padStart(2, '0')}`;
+  }
   return String(Math.floor(value));
 }
 
@@ -67,6 +197,7 @@ function setMetricsToFinalState(cards) {
   cards.forEach(card => {
     card.querySelectorAll('[data-count-value]').forEach(counter => {
       const target = Number(counter.dataset.countValue);
+      counter.dataset.countProgress = '1';
       counter.textContent = formatMetricCount(target, counter.dataset.countFormat);
     });
     card.querySelector('.metric-status-dot')?.classList.add('is-complete');
@@ -100,6 +231,7 @@ function animateMetricCards(grid) {
 
       card.querySelectorAll('[data-count-value]').forEach(counter => {
         const target = Number(counter.dataset.countValue);
+        counter.dataset.countProgress = String(easedProgress);
         counter.textContent = formatMetricCount(target * easedProgress, counter.dataset.countFormat);
       });
 
@@ -170,6 +302,82 @@ function initializeThemeToggle() {
   });
 }
 
+function getTranslation(language, key) {
+  return key.split('.').reduce((value, part) => value?.[part], TRANSLATIONS[language]);
+}
+
+function initializeLanguage() {
+  const root = document.documentElement;
+  const languageOptions = document.querySelectorAll('[data-language-choice]');
+  const translatedElements = document.querySelectorAll('[data-i18n]');
+  const translatedAttributes = document.querySelectorAll('[data-i18n-aria-label]');
+  const fadingElements = document.querySelectorAll('[data-i18n-fade]');
+  const counters = document.querySelectorAll('[data-count-value]');
+  let transitionTimeout;
+
+  const applyLanguage = language => {
+    if (!Object.prototype.hasOwnProperty.call(TRANSLATIONS, language)) return;
+    const isChanging = currentLanguage !== language;
+    currentLanguage = language;
+
+    if (isChanging && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.clearTimeout(transitionTimeout);
+      fadingElements.forEach(element => {
+        element.classList.add('is-language-fading', 'is-language-hidden');
+      });
+    }
+
+    root.dataset.lang = language;
+    root.lang = language;
+
+    translatedElements.forEach(element => {
+      const translation = getTranslation(language, element.dataset.i18n);
+      if (typeof translation === 'string') element.textContent = translation;
+    });
+
+    translatedAttributes.forEach(element => {
+      const translation = getTranslation(language, element.dataset.i18nAriaLabel);
+      if (typeof translation === 'string') element.setAttribute('aria-label', translation);
+    });
+
+    languageOptions.forEach(option => {
+      const isActive = option.dataset.languageChoice === language;
+      option.classList.toggle('is-active', isActive);
+      option.setAttribute('aria-pressed', String(isActive));
+    });
+
+    counters.forEach(counter => {
+      const progress = Number(counter.dataset.countProgress ?? 0);
+      const target = Number(counter.dataset.countValue);
+      counter.textContent = formatMetricCount(target * progress, counter.dataset.countFormat);
+    });
+
+    setPillar(currentPillarKey);
+
+    if (isChanging) {
+      try {
+        localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+      } catch (error) {
+        console.warn('Unable to save the language preference; the current page language remains active.', error);
+      }
+
+      if (fadingElements.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        transitionTimeout = window.setTimeout(() => {
+          window.requestAnimationFrame(() => {
+            fadingElements.forEach(element => element.classList.remove('is-language-hidden'));
+          });
+        }, 140);
+      }
+    }
+  };
+
+  languageOptions.forEach(option => {
+    option.addEventListener('click', () => applyLanguage(option.dataset.languageChoice));
+  });
+
+  applyLanguage(root.dataset.lang);
+}
+
 function initializeSmartNavigation() {
   const header = document.getElementById('siteHeader');
   const mobileNavToggle = document.getElementById('mobileNavToggle');
@@ -181,7 +389,7 @@ function initializeSmartNavigation() {
     const scrollDelta = currentScrollY - lastScrollY;
     const mobileMenuOpen = mobileNavToggle?.getAttribute('aria-expanded') === 'true';
 
-    if (mobileMenuOpen || currentScrollY < 40) {
+    if (mobileMenuOpen || currentScrollY <= 50) {
       header.classList.remove('is-nav-hidden');
       lastScrollY = currentScrollY;
     } else if (scrollDelta > 8) {
@@ -274,7 +482,8 @@ function renderIndustries(query = '') {
 
 // Pillar Switcher Logic in Hero
 function setPillar(pillarKey) {
-  const data = PILLAR_CONTENT[pillarKey] || PILLAR_CONTENT.all;
+  currentPillarKey = Object.prototype.hasOwnProperty.call(PILLAR_CONTENT.en, pillarKey) ? pillarKey : 'all';
+  const data = PILLAR_CONTENT[currentLanguage][currentPillarKey];
   const actionEl = document.getElementById('heroActionPhrase');
   const ctaEl = document.getElementById('heroCtaLabel');
   const descEl = document.getElementById('heroDescription');
@@ -283,36 +492,17 @@ function setPillar(pillarKey) {
   if (descEl) descEl.textContent = data.desc;
 
   document.querySelectorAll('.pillar-chip').forEach(chip => {
-    const isMatch = chip.getAttribute('data-pillar') === pillarKey;
+    const isMatch = chip.getAttribute('data-pillar') === currentPillarKey;
     chip.className = isMatch
-      ? 'pillar-chip active px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-[#2563EB] text-white transition'
-      : 'pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition';
-  });
-}
-
-// Tactical HUD and Grid Overdrive Toggle
-function setHudMode(enable) {
-  hudModeActive = enable;
-  const frame = document.getElementById('appFrame');
-
-  if (frame) frame.classList.toggle('hud-overdrive-active', hudModeActive);
-
-  // Update toggle button states
-  document.querySelectorAll('.hud-mode-btn').forEach(btn => {
-    const isBtnOn = btn.getAttribute('data-hud-mode') === 'on';
-    const active = (hudModeActive && isBtnOn) || (!hudModeActive && !isBtnOn);
-    btn.setAttribute('aria-pressed', String(active));
-    if (active) {
-      btn.className = 'hud-mode-btn h-[30px] px-3.5 rounded-full bg-[#2563EB] text-white font-medium text-[12px] transition';
-    } else {
-      btn.className = 'hud-mode-btn h-[30px] px-3.5 rounded-full border border-slate-700 text-slate-300 hover:text-white text-[12px] transition';
-    }
+      ? 'pillar-chip active px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-[#2563EB] text-white transition font-sinhala-heading'
+      : 'pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition font-sinhala-heading';
   });
 }
 
 // Initialize All Listeners on DOM Load
 window.addEventListener('DOMContentLoaded', () => {
   initializeThemeToggle();
+  initializeLanguage();
   initializeSmartNavigation();
   initializeHeroBackground();
   renderIndustries('');
@@ -421,13 +611,6 @@ window.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-open-service]').forEach(hotspot => {
     hotspot.addEventListener('click', () => {
       scrollToSection('section-services');
-    });
-  });
-
-  // Tactical HUD / Grid Overdrive Buttons
-  document.querySelectorAll('.hud-mode-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      setHudMode(btn.getAttribute('data-hud-mode') === 'on');
     });
   });
 
