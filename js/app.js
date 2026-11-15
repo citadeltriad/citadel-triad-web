@@ -3,176 +3,179 @@
 const THEME_STORAGE_KEY = 'citadel-theme';
 const LANGUAGE_STORAGE_KEY = 'citadel-lang';
 
-const TRANSLATIONS = {
-  en: {
-    nav: {
-      ariaLabel: 'Primary navigation',
-      solutions: 'Solutions',
-      industries: 'Industries',
-      methodology: 'Methodology',
-      company: 'Company',
-      contact: 'Contact us'
-    },
-    pillars: {
-      label: 'PILLAR:',
-      all: 'All Triad',
-      p1: '01 · CX & Support',
-      p2: '02 · Workforce & Finance',
-      p3: '03 · IT & Software'
-    },
-    hero: {
-      line1: 'Operations, IT,',
-      line2: '& Software',
-      line3: 'Engineered as One.',
-      cta: 'Explore The Triad',
-      subheadline: 'Citadel Triad builds dedicated 24/7 support teams, resilient IT infrastructure, and custom software from Sri Lanka for fast-moving global businesses.',
-      langLabel: 'Language:'
-    },
-    language: {
-      groupLabel: 'Language',
-      englishOption: 'English',
-      sinhalaOption: 'Sinhala'
-    },
-    metrics: {
-      m1Tag: 'METRIC',
-      m1TagAccessible: 'Metric 01',
-      m1Title: 'Continuous Operational Coverage',
-      m1Desc: 'Colombo delivery center (GMT+5:30) delivering zero-downtime voice, back-office, and SecOps coverage across US, UK/EU, and APAC shifts.',
-      m2TagAccessible: 'Metric 02',
-      m2ValueAccessible: '3 Pillars',
-      m2ValueSuffix: 'Pillars',
-      m2Title: 'Unified Under One SLA',
-      m2Desc: 'Customer Experience, Workforce & Finance, and Custom Software & IT infrastructure engineered as a single, coordinated growth engine.',
-      m3TagAccessible: 'Metric 03',
-      m3Title: 'Contractual SLA Adherence',
-      m3Desc: "Dedicated pods with named leads, weekly KPI reporting, and direct Slack/Teams integration into your organization's daily rhythm.",
-      m4TagAccessible: 'Metric 04',
-      m4ValueText: 'Zero-Trust',
-      m4Title: 'Security-First Delivery',
-      m4DescPrefix: 'ISO/IEC ',
-      m4DescSuffix: ' & GDPR aligned protocols, comprehensive employee background verification, and encrypted cloud workspaces.'
-    }
+const EXACT_SITE_TRANSLATIONS = window.EXACT_SITE_TRANSLATIONS;
+
+EXACT_SITE_TRANSLATIONS.en.runtime = {
+  pageTitle: 'Citadel Triad — Support Operations, Managed IT & Custom Software',
+  navLabel: 'Primary navigation',
+  languageGroupLabel: 'Language',
+  brandHomeLabel: 'Citadel Triad home',
+  mobileMenuOpen: 'Open navigation menu',
+  mobileMenuClose: 'Close navigation menu',
+  cyclePillarsTitle: 'Click to cycle Citadel Triad pillars',
+  trustStripLabel: 'Operational standards and capabilities',
+  industrySearchPlaceholder: 'Search 15 industries (e.g. FinTech, Healthcare, Retail)...',
+  noIndustryResults: 'No matching industry vertical found. Try searching "Finance", "Healthcare", or "Retail".',
+  inquiryMessage: 'Interested in Citadel Triad operational pods for the {sector} industry.',
+  formFeedback: 'Consultation brief ready for {company} ({country})',
+  previewHeading: 'Consultation Brief Generated',
+  copyBrief: 'Copy Brief',
+  copiedBrief: '✓ Copied',
+  openInWhatsApp: 'Open in WhatsApp',
+  solutionCapabilityLabels: [
+    'Customer experience capabilities',
+    'Workforce and finance capabilities',
+    'Managed IT capabilities',
+    'Software and automation capabilities'
+  ],
+  solutionDiscussLabels: [
+    'Discuss Customer Ops and 24/7 BPO',
+    'Discuss Workforce and Finance Ops',
+    'Discuss Managed IT and Cloud Infrastructure',
+    'Discuss Custom Software and Automation'
+  ],
+  metrics: {
+    m1BadgeAccessible: 'Metric 01',
+    m2BadgeAccessible: 'Metric 02',
+    m3BadgeAccessible: 'Metric 03',
+    m4BadgeAccessible: 'Metric 04',
+    m2ValueAccessible: '3 Pillars',
+    m3ValueAccessible: '99.8%',
+    m4ValueAccessible: 'Zero-Trust'
   },
-  si: {
-    nav: {
-      ariaLabel: 'ප්‍රධාන සංචාලනය',
-      solutions: 'විසඳුම්',
-      industries: 'ක්ෂේත්‍ර',
-      methodology: 'ක්‍රමවේදය',
-      company: 'ආයතනය',
-      contact: 'අපව අමතන්න'
-    },
-    pillars: {
-      label: 'අංශය:',
-      all: 'සියලුම සේවා',
-      p1: '01 · පාරිභෝගික සහාය',
-      p2: '02 · මානව සම්පත් හා මූල්‍ය',
-      p3: '03 · තොරතුරු තාක්ෂණ හා මෘදුකාංග'
-    },
-    hero: {
-      line1: 'මෙහෙයුම්, තොරතුරු තාක්ෂණ,',
-      line2: 'සහ මෘදුකාංග',
-      line3: 'එකම තැනකින්.',
-      cta: 'ත්‍රිත්ව සේවාවන් ගවේෂණය කරන්න',
-      subheadline: 'වේගයෙන් වර්ධනය වන ගෝලීය ව්‍යාපාර සඳහා 24/7 පාරිභෝගික සහාය කණ්ඩායම්, ශක්තිමත් තොරතුරු තාක්ෂණ යටිතල පහසුකම් සහ නවීන මෘදුකාංග විසඳුම් Citadel Triad විසින් ශ්‍රී ලංකාවේ සිට නිර්මාණය කරයි.',
-      langLabel: 'භාෂාව:'
-    },
-    language: {
-      groupLabel: 'භාෂාව',
-      englishOption: 'English',
-      sinhalaOption: 'සිංහල'
-    },
-    metrics: {
-      m1Tag: 'මිනුම',
-      m1TagAccessible: 'මිනුම 01',
-      m1Title: 'අඛණ්ඩ මෙහෙයුම් ආවරණය',
-      m1Desc: 'කොළඹ මෙහෙයුම් මධ්‍යස්ථානය (GMT+5:30) මගින් ඇමරිකානු, යුරෝපීය සහ ආසියා-පැසිෆික් කලාප සඳහා අඛණ්ඩ හඬ, කාර්යාලයීය සහ ආරක්ෂක මෙහෙයුම් සේවා සපයයි.',
-      m2TagAccessible: 'මිනුම 02',
-      m2ValueAccessible: '3 ප්‍රධාන අංශ',
-      m2ValueSuffix: 'ප්‍රධාන අංශ',
-      m2Title: 'එකම සේවා ගිවිසුමක් (SLA) යටතේ',
-      m2Desc: 'පාරිභෝගික අත්දැකීම්, මානව සම්පත් හා මූල්‍ය සහ නවීන මෘදුකාංග හා තොරතුරු තාක්ෂණ සේවාවන් එකම සම්බන්ධීකරණ පද්ධතියක් ලෙස ක්‍රියාත්මක වේ.',
-      m3TagAccessible: 'මිනුම 03',
-      m3Title: 'ගිවිසුම්ගත SLA ප්‍රමිති අනුකූලතාව',
-      m3Desc: 'විශේෂිත කණ්ඩායම්, සතිපතා කාර්යසාධන වාර්තා (KPI) සහ ඔබේ ආයතනයේ එදිනෙදා කටයුතු සමඟ සෘජු Slack/Teams සම්බන්ධතාවය.',
-      m4TagAccessible: 'මිනුම 04',
-      m4ValueText: 'පූර්ණ-ආරක්ෂිත',
-      m4Title: 'ආරක්ෂාවට මුල්තැන දුන් සේවා සැපයුම',
-      m4DescPrefix: 'ISO/IEC ',
-      m4DescSuffix: ' හා GDPR ප්‍රමිතීන්ට අනුකූල ආරක්ෂක ක්‍රමවේද, පූර්ණ සේවක පසුබිම් පරීක්ෂාව සහ සංකේතනය කළ (Encrypted) ආරක්ෂිත ක්ලවුඩ් පද්ධති.'
-    }
+  brief: {
+    greeting: 'Hello Citadel Triad,',
+    introduction: 'I am {name} from {company} ({country}).',
+    emailLabel: 'Email:',
+    requirementLabel: 'Requirement:',
+    scopeLabel: 'Scope Notes:',
+    closing: 'We would like to schedule an introductory consultation call.'
   }
 };
 
-const INDUSTRIES_LIST = [
-  { name: 'Finance & Accounting', focus: 'AP/AR processing, Xero/QuickBooks bookkeeping, and audit-ready back-office pods.' },
-  { name: 'Healthcare', focus: 'Patient scheduling, medical billing support, and HIPAA-aligned IT infrastructure.' },
-  { name: 'Retail & E-commerce', focus: '24/7 omnichannel order support, catalog ops, and custom AI-powered Cloud POS.' },
-  { name: 'Telecommunications', focus: 'High-volume Tier-1/Tier-2 technical support and subscriber retention outreach.' },
-  { name: 'Technology & IT', focus: 'Dedicated engineering pods, QA testing, DevOps, and SaaS customer success.' },
-  { name: 'Logistics & Supply Chain', focus: '24/7 dispatch tracking, freight documentation, and IoT fleet portals.' },
-  { name: 'Insurance', focus: 'Claims intake processing, policy verification, and structured risk screening.' },
-  { name: 'Real Estate', focus: 'Inbound lead qualification, tenant helpdesks, and custom property portals.' },
-  { name: 'Education & EdTech', focus: 'Student enrollment desks, LMS administration, and interactive web platforms.' },
-  { name: 'Travel & Tourism', focus: 'Multilingual 24/7 booking support, itinerary changes, and non-voice live chat.' },
-  { name: 'Banking', focus: 'KYC background verification, compliant document processing, and SecOps.' },
-  { name: 'Legal', focus: 'Case file indexing, client intake coordination, and encrypted IT setups.' },
-  { name: 'Automotive', focus: 'Dealer support lines, service booking automation, and CRM management.' },
-  { name: 'Energy & Utilities', focus: 'Outage response desks, billing inquiries, and field-service software.' },
-  { name: 'Media & Entertainment', focus: 'Subscription support, community moderation, and high-traffic web apps.' }
-];
-
-const PILLAR_CONTENT = {
-  en: {
-    all: {
-      verb: TRANSLATIONS.en.hero.line3,
-      cta: TRANSLATIONS.en.hero.cta,
-      desc: TRANSLATIONS.en.hero.subheadline
-    },
-    support: {
-      verb: 'to Support 24/7.',
-      cta: 'Build Your Support Pod',
-      desc: '24/7 Inbound, Outbound, and Non-Voice customer experience paired with structured Back-Office, HR, and Financial Accounting teams operating from Sri Lanka.'
-    },
-    workforce: {
-      verb: 'to Staff & Scale.',
-      cta: 'Scope Workforce Pod',
-      desc: 'Dedicated manpower outsourcing, certified payroll specialists, UK-accredited CIMA/ACCA bookkeepers, and employee background verification workflows.'
-    },
-    software: {
-      verb: 'to Engineer & Secure.',
-      cta: 'Scope Custom Software',
-      desc: 'Bespoke enterprise web and mobile applications, cloud migration (AWS/Azure/GCP), IoT hardware integration, AI-powered POS systems, and zero-trust SecOps.'
-    }
+EXACT_SITE_TRANSLATIONS.si.runtime = {
+  pageTitle: 'Citadel Triad — සහාය මෙහෙයුම්, කළමනාකරණය කළ IT සහ මෘදුකාංග',
+  navLabel: 'ප්‍රධාන සංචාලනය',
+  languageGroupLabel: 'භාෂාව',
+  brandHomeLabel: 'Citadel Triad මුල් පිටුව',
+  mobileMenuOpen: 'සංචාලන මෙනුව විවෘත කරන්න',
+  mobileMenuClose: 'සංචාලන මෙනුව වසන්න',
+  cyclePillarsTitle: 'Citadel Triad අංශ අතර මාරු වීමට ක්ලික් කරන්න',
+  trustStripLabel: 'මෙහෙයුම් ප්‍රමිති සහ හැකියාවන්',
+  industrySearchPlaceholder: 'ක්ෂේත්‍ර 15ක් සොයන්න (උදා: මූල්‍ය, සෞඛ්‍ය සේවා, සිල්ලර වෙළඳාම)...',
+  noIndustryResults: 'ගැළපෙන ක්ෂේත්‍රයක් හමු නොවීය. "මූල්‍ය", "සෞඛ්‍ය සේවා" හෝ "සිල්ලර වෙළඳාම" සොයන්න.',
+  inquiryMessage: 'මෙම ක්ෂේත්‍රය සඳහා Citadel Triad මෙහෙයුම් කණ්ඩායම් පිළිබඳ උනන්දුවක් ඇත: {sector}.',
+  formFeedback: '{company} ({country}) සඳහා උපදේශන සාරාංශය සූදානම්.',
+  previewHeading: 'උපදේශන සාරාංශය සකස් කර ඇත',
+  copyBrief: 'සාරාංශය පිටපත් කරන්න',
+  copiedBrief: '✓ පිටපත් කරන ලදී',
+  openInWhatsApp: 'WhatsApp තුළ විවෘත කරන්න',
+  solutionCapabilityLabels: [
+    'පාරිභෝගික අත්දැකීම් හැකියාවන්',
+    'කාර්ය මණ්ඩල සහ මූල්‍ය හැකියාවන්',
+    'කළමනාකරණය කළ IT හැකියාවන්',
+    'මෘදුකාංග සහ ස්වයංක්‍රීයකරණ හැකියාවන්'
+  ],
+  solutionDiscussLabels: [
+    'පාරිභෝගික මෙහෙයුම් සහ 24/7 BPO පිළිබඳ විමසන්න',
+    'කාර්ය මණ්ඩල සහ මූල්‍ය මෙහෙයුම් පිළිබඳ විමසන්න',
+    'කළමනාකරණය කළ IT සහ Cloud යටිතල පහසුකම් පිළිබඳ විමසන්න',
+    'අභිරුචි මෘදුකාංග සහ ස්වයංක්‍රීයකරණය පිළිබඳ විමසන්න'
+  ],
+  metrics: {
+    m1BadgeAccessible: 'මිනුම 01',
+    m2BadgeAccessible: 'මිනුම 02',
+    m3BadgeAccessible: 'මිනුම 03',
+    m4BadgeAccessible: 'මිනුම 04',
+    m2ValueAccessible: '3 ප්‍රධාන අංශ',
+    m3ValueAccessible: '99.8%',
+    m4ValueAccessible: 'පූර්ණ-ආරක්ෂිත'
   },
-  si: {
-    all: {
-      verb: TRANSLATIONS.si.hero.line3,
-      cta: TRANSLATIONS.si.hero.cta,
-      desc: TRANSLATIONS.si.hero.subheadline
-    },
-    support: {
-      verb: '24/7 සහාය සඳහා.',
-      cta: 'ඔබේ සහාය කණ්ඩායම ගොඩනඟන්න',
-      desc: 'ශ්‍රී ලංකාවේ සිට ක්‍රියාත්මක වන 24/7 පැමිණෙන සහ පිටතට යන පාරිභෝගික ඇමතුම්, ඩිජිටල් සහාය, පසු කාර්යාල, මානව සම්පත් සහ මූල්‍ය ගිණුම්කරණ සේවා.'
-    },
-    workforce: {
-      verb: 'කාර්ය මණ්ඩලය හා ව්‍යාප්තිය සඳහා.',
-      cta: 'ඔබේ කණ්ඩායම ව්‍යාප්ත කරන්න',
-      desc: 'විශේෂිත කාර්ය මණ්ඩල බඳවාගැනීම, සහතිකලත් වැටුප් ගෙවීම් විශේෂඥයන්, CIMA/ACCA ගණකාධිකාරීවරුන් සහ සේවක පසුබිම් පරීක්ෂණ සේවා.'
-    },
-    software: {
-      verb: 'ඉංජිනේරුකරණය සහ ආරක්ෂාව සඳහා.',
-      cta: 'අභිරුචි මෘදුකාංග සැලසුම් කරන්න',
-      desc: 'ව්‍යාපාරික වෙබ් හා ජංගම යෙදුම්, cloud migration, IoT ඒකාබද්ධ කිරීම, AI-සහාය POS පද්ධති සහ zero-trust ආරක්ෂක මෙහෙයුම්.'
-    }
+  brief: {
+    greeting: 'ආයුබෝවන් Citadel Triad,',
+    introduction: 'මම {name}, {company} ({country}) වෙතින්.',
+    emailLabel: 'විද්‍යුත් තැපෑල:',
+    requirementLabel: 'අවශ්‍යතාවය:',
+    scopeLabel: 'විෂය පථ සටහන්:',
+    closing: 'හඳුන්වාදීමේ උපදේශන ඇමතුමක් සැලසුම් කිරීමට අපි කැමැත්තෙමු.'
   }
 };
+
+EXACT_SITE_TRANSLATIONS.en.hero.pillarContent = {
+  all: {
+    verb: EXACT_SITE_TRANSLATIONS.en.hero.headlineLine3,
+    cta: EXACT_SITE_TRANSLATIONS.en.hero.exploreCta,
+    desc: EXACT_SITE_TRANSLATIONS.en.hero.subheadline
+  },
+  support: {
+    verb: 'to Support 24/7.',
+    cta: 'Build Your Support Pod',
+    desc: '24/7 Inbound, Outbound, and Non-Voice customer experience paired with structured Back-Office, HR, and Financial Accounting teams operating from Sri Lanka.'
+  },
+  workforce: {
+    verb: 'to Staff & Scale.',
+    cta: 'Scope Workforce Pod',
+    desc: 'Dedicated manpower outsourcing, certified payroll specialists, UK-accredited CIMA/ACCA bookkeepers, and employee background verification workflows.'
+  },
+  software: {
+    verb: 'to Engineer & Secure.',
+    cta: 'Scope Custom Software',
+    desc: 'Bespoke enterprise web and mobile applications, cloud migration (AWS/Azure/GCP), IoT hardware integration, AI-powered POS systems, and zero-trust SecOps.'
+  }
+};
+
+EXACT_SITE_TRANSLATIONS.si.hero.pillarContent = {
+  all: {
+    verb: EXACT_SITE_TRANSLATIONS.si.hero.headlineLine3,
+    cta: EXACT_SITE_TRANSLATIONS.si.hero.exploreCta,
+    desc: EXACT_SITE_TRANSLATIONS.si.hero.subheadline
+  },
+  support: {
+    verb: '24/7 සහාය සඳහා.',
+    cta: 'ඔබේ සහාය කණ්ඩායම ගොඩනඟන්න',
+    desc: 'ශ්‍රී ලංකාවේ සිට ක්‍රියාත්මක වන 24/7 පැමිණෙන සහ පිටතට යන පාරිභෝගික ඇමතුම්, ඩිජිටල් සහාය, පසු කාර්යාල, මානව සම්පත් සහ මූල්‍ය ගිණුම්කරණ සේවා.'
+  },
+  workforce: {
+    verb: 'කාර්ය මණ්ඩලය හා ව්‍යාප්තිය සඳහා.',
+    cta: 'ඔබේ කණ්ඩායම ව්‍යාප්ත කරන්න',
+    desc: 'විශේෂිත කාර්ය මණ්ඩල බඳවාගැනීම, සහතිකලත් වැටුප් ගෙවීම් විශේෂඥයන්, CIMA/ACCA ගණකාධිකාරීවරුන් සහ සේවක පසුබිම් පරීක්ෂණ සේවා.'
+  },
+  software: {
+    verb: 'ඉංජිනේරුකරණය සහ ආරක්ෂාව සඳහා.',
+    cta: 'අභිරුචි මෘදුකාංග සැලසුම් කරන්න',
+    desc: 'ව්‍යාපාරික වෙබ් හා ජංගම යෙදුම්, cloud migration, IoT ඒකාබද්ධ කිරීම, AI-සහාය POS පද්ධති සහ zero-trust ආරක්ෂක මෙහෙයුම්.'
+  }
+};
+
+const LANGUAGE_OPTIONS = ['en', 'si'];
+const ENGLISH_TO_SINHALA = new Map();
+let currentIndustryQuery = '';
+let currentConsultationData = null;
+let isBriefCopied = false;
+let copyResetTimeout;
 
 const pillarOrder = ['all', 'support', 'workforce', 'software'];
 let currentPillarIndex = 0;
 let currentPillarKey = 'all';
 let currentLanguage = 'en';
+
+function collectTranslationPairs(english, sinhala) {
+  if (typeof english === 'string' && typeof sinhala === 'string') {
+    if (english !== sinhala) ENGLISH_TO_SINHALA.set(english, sinhala);
+    return;
+  }
+
+  if (Array.isArray(english) && Array.isArray(sinhala)) {
+    english.forEach((value, index) => collectTranslationPairs(value, sinhala[index]));
+    return;
+  }
+
+  if (english && sinhala && typeof english === 'object' && typeof sinhala === 'object') {
+    Object.keys(english).forEach(key => collectTranslationPairs(english[key], sinhala[key]));
+  }
+}
+
+collectTranslationPairs(EXACT_SITE_TRANSLATIONS.en, EXACT_SITE_TRANSLATIONS.si);
 
 // Smooth Scrolling Helper
 function scrollToSection(sectionId) {
@@ -187,8 +190,11 @@ const easeOutExpo = progress => (progress === 1 ? 1 : 1 - Math.pow(2, -10 * prog
 function formatMetricCount(value, format) {
   if (format === 'decimal') return value.toFixed(1);
   if (format === 'metric-index') {
-    const prefix = currentLanguage === 'si' ? 'මිනුම' : 'METRIC';
-    return `${prefix} ${String(Math.round(value)).padStart(2, '0')}`;
+    const metricNumber = Math.round(value);
+    const metrics = EXACT_SITE_TRANSLATIONS[currentLanguage].metrics;
+    const badge = metrics[`m${metricNumber}Badge`];
+    const prefix = metrics.m1Badge.replace(/\s+01$/, '');
+    return badge || `${prefix} ${String(metricNumber).padStart(2, '0')}`;
   }
   return String(Math.floor(value));
 }
@@ -277,8 +283,8 @@ function initializeThemeToggle() {
       themeColorMeta.content = theme === 'light' ? '#EEF2F6' : '#05070A';
     }
 
-    const nextTheme = theme === 'light' ? 'dark' : 'light';
-    const label = `Switch to ${nextTheme} mode`;
+    const labelKey = theme === 'light' ? 'switchToDark' : 'switchToLight';
+    const label = EXACT_SITE_TRANSLATIONS[currentLanguage].nav[labelKey];
     toggles.forEach(toggle => {
       toggle.setAttribute('aria-label', label);
       toggle.setAttribute('aria-pressed', String(theme === 'light'));
@@ -303,42 +309,116 @@ function initializeThemeToggle() {
 }
 
 function getTranslation(language, key) {
-  return key.split('.').reduce((value, part) => value?.[part], TRANSLATIONS[language]);
+  return key.split('.').reduce((value, part) => value?.[part], EXACT_SITE_TRANSLATIONS[language]);
+}
+
+const originalTextNodeValues = new WeakMap();
+const originalAttributeValues = new WeakMap();
+const i18nDataKeys = {
+  'aria-label': 'i18nAriaLabel',
+  placeholder: 'i18nPlaceholder',
+  title: 'i18nTitle'
+};
+
+function translateDocumentText(language) {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+
+  while ((node = walker.nextNode())) {
+    const parent = node.parentElement;
+    if (!parent || parent.closest('script, style, svg, [data-count-value]')) continue;
+
+    if (!originalTextNodeValues.has(node)) {
+      originalTextNodeValues.set(node, node.nodeValue);
+    }
+
+    const original = originalTextNodeValues.get(node);
+    const match = original.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    const englishText = match[2];
+    if (!englishText) continue;
+
+    const translationKey = parent.closest('[data-i18n]')?.dataset.i18n;
+    const keyedTranslation = translationKey ? getTranslation(language, translationKey) : null;
+    const translatedText = language === 'en'
+      ? englishText
+      : (typeof keyedTranslation === 'string' ? keyedTranslation : ENGLISH_TO_SINHALA.get(englishText));
+
+    if (typeof translatedText === 'string') {
+      node.nodeValue = `${match[1]}${translatedText}${match[3]}`;
+    }
+  }
+}
+
+function translateDocumentAttributes(language) {
+  const translatableAttributes = ['aria-label', 'placeholder', 'title'];
+  const elements = document.querySelectorAll('[aria-label], [placeholder], [title]');
+
+  elements.forEach(element => {
+    const originalValues = originalAttributeValues.get(element) || {};
+
+    translatableAttributes.forEach(attribute => {
+      if (!element.hasAttribute(attribute)) return;
+      if (!(attribute in originalValues)) originalValues[attribute] = element.getAttribute(attribute);
+      const original = originalValues[attribute];
+      const dataKey = element.dataset[i18nDataKeys[attribute]];
+      const keyedTranslation = dataKey ? getTranslation(language, dataKey) : null;
+      const translated = language === 'en'
+        ? original
+        : (typeof keyedTranslation === 'string' ? keyedTranslation : ENGLISH_TO_SINHALA.get(original));
+
+      if (typeof translated === 'string') element.setAttribute(attribute, translated);
+    });
+
+    originalAttributeValues.set(element, originalValues);
+  });
 }
 
 function initializeLanguage() {
   const root = document.documentElement;
   const languageOptions = document.querySelectorAll('[data-language-choice]');
-  const translatedElements = document.querySelectorAll('[data-i18n]');
-  const translatedAttributes = document.querySelectorAll('[data-i18n-aria-label]');
-  const fadingElements = document.querySelectorAll('[data-i18n-fade]');
+  const fadingElement = document.body;
   const counters = document.querySelectorAll('[data-count-value]');
   let transitionTimeout;
 
-  const applyLanguage = language => {
-    if (!Object.prototype.hasOwnProperty.call(TRANSLATIONS, language)) return;
+  const applyLanguage = (language, { persist = false, animate = false } = {}) => {
+    if (!LANGUAGE_OPTIONS.includes(language)) language = 'en';
     const isChanging = currentLanguage !== language;
     currentLanguage = language;
 
-    if (isChanging && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const shouldAnimate = animate && isChanging && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (shouldAnimate) {
       window.clearTimeout(transitionTimeout);
-      fadingElements.forEach(element => {
-        element.classList.add('is-language-fading', 'is-language-hidden');
-      });
+      fadingElement.classList.add('is-language-fading', 'is-language-hidden');
     }
 
     root.dataset.lang = language;
     root.lang = language;
-
-    translatedElements.forEach(element => {
-      const translation = getTranslation(language, element.dataset.i18n);
-      if (typeof translation === 'string') element.textContent = translation;
+    document.title = EXACT_SITE_TRANSLATIONS[language].runtime.pageTitle;
+    translateDocumentText(language);
+    translateDocumentAttributes(language);
+    document.querySelectorAll('[data-i18n-aria-label], [data-i18n-placeholder]').forEach(element => {
+      ['aria-label', 'placeholder'].forEach(attribute => {
+        const key = element.dataset[i18nDataKeys[attribute]];
+        if (!key) return;
+        const translation = getTranslation(language, key);
+        if (typeof translation === 'string') element.setAttribute(attribute, translation);
+      });
     });
 
-    translatedAttributes.forEach(element => {
-      const translation = getTranslation(language, element.dataset.i18nAriaLabel);
-      if (typeof translation === 'string') element.setAttribute('aria-label', translation);
+    const themeLabelKey = root.dataset.theme === 'light' ? 'switchToDark' : 'switchToLight';
+    const themeLabel = EXACT_SITE_TRANSLATIONS[language].nav[themeLabelKey];
+    document.querySelectorAll('[data-theme-toggle]').forEach(toggle => {
+      toggle.setAttribute('aria-label', themeLabel);
+      toggle.title = themeLabel;
+      const screenReaderLabel = toggle.querySelector('.sr-only');
+      if (screenReaderLabel) screenReaderLabel.textContent = themeLabel;
     });
+
+    const mobileNavToggle = document.getElementById('mobileNavToggle');
+    if (mobileNavToggle) {
+      const isOpen = mobileNavToggle.getAttribute('aria-expanded') === 'true';
+      mobileNavToggle.setAttribute('aria-label', EXACT_SITE_TRANSLATIONS[language].runtime[isOpen ? 'mobileMenuClose' : 'mobileMenuOpen']);
+    }
 
     languageOptions.forEach(option => {
       const isActive = option.dataset.languageChoice === language;
@@ -353,29 +433,29 @@ function initializeLanguage() {
     });
 
     setPillar(currentPillarKey);
+    renderIndustries(currentIndustryQuery);
+    if (currentConsultationData) renderConsultationBrief(currentConsultationData);
 
-    if (isChanging) {
+    if (persist && isChanging) {
       try {
         localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
       } catch (error) {
         console.warn('Unable to save the language preference; the current page language remains active.', error);
       }
+    }
 
-      if (fadingElements.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        transitionTimeout = window.setTimeout(() => {
-          window.requestAnimationFrame(() => {
-            fadingElements.forEach(element => element.classList.remove('is-language-hidden'));
-          });
-        }, 140);
-      }
+    if (shouldAnimate) {
+      transitionTimeout = window.setTimeout(() => {
+        window.requestAnimationFrame(() => fadingElement.classList.remove('is-language-hidden'));
+      }, 120);
     }
   };
 
   languageOptions.forEach(option => {
-    option.addEventListener('click', () => applyLanguage(option.dataset.languageChoice));
+    option.addEventListener('click', () => applyLanguage(option.dataset.languageChoice, { persist: true, animate: true }));
   });
 
-  applyLanguage(root.dataset.lang);
+  applyLanguage(root.dataset.lang, { persist: false, animate: false });
 }
 
 function initializeSmartNavigation() {
@@ -447,34 +527,54 @@ function renderIndustries(query = '') {
   const grid = document.getElementById('industriesGrid');
   if (!grid) return;
 
+  currentIndustryQuery = query;
   const q = query.trim().toLowerCase();
-  const filtered = INDUSTRIES_LIST.filter(ind =>
-    ind.name.toLowerCase().includes(q) || ind.focus.toLowerCase().includes(q)
-  );
+  const industries = EXACT_SITE_TRANSLATIONS[currentLanguage].industriesSection.sectors;
+  const englishIndustries = EXACT_SITE_TRANSLATIONS.en.industriesSection.sectors;
+  const sinhalaIndustries = EXACT_SITE_TRANSLATIONS.si.industriesSection.sectors;
+  const filtered = industries
+    .map((industry, index) => ({
+      ...industry,
+      index,
+      english: englishIndustries[index],
+      sinhala: sinhalaIndustries[index]
+    }))
+    .filter(industry =>
+      !q ||
+      industry.title.toLowerCase().includes(q) ||
+      industry.desc.toLowerCase().includes(q) ||
+      industry.english.title.toLowerCase().includes(q) ||
+      industry.english.desc.toLowerCase().includes(q) ||
+      industry.sinhala.title.toLowerCase().includes(q) ||
+      industry.sinhala.desc.toLowerCase().includes(q)
+    );
 
   if (filtered.length === 0) {
-    grid.innerHTML = `<div class="col-span-full text-xs text-slate-500 py-6">No matching industry vertical found. Try searching "Finance", "Healthcare", or "Retail".</div>`;
+    grid.innerHTML = `<div class="col-span-full text-xs text-slate-500 py-6">${EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.noIndustryResults}</div>`;
     return;
   }
 
-  grid.innerHTML = filtered.map((ind, idx) => `
+  grid.innerHTML = filtered.map(ind => `
     <div class="bg-[#0F172A] p-4 sm:p-5 rounded-xl border border-slate-800 hover:border-[#2563EB]/60 transition flex flex-col justify-between group">
       <div>
-        <div class="font-mono-tech text-[10.5px] text-[#2563EB]">SECTOR ${String(idx + 1).padStart(2, '0')}</div>
-        <h4 class="font-display text-base font-medium text-white mt-1">${ind.name}</h4>
-        <p class="text-xs text-slate-400 mt-2 leading-relaxed">${ind.focus}</p>
+        <div class="font-mono-tech text-[10.5px] text-[#2563EB]">${ind.badge}</div>
+        <h4 class="font-display text-base font-medium text-white mt-1 font-sinhala-heading">${ind.title}</h4>
+        <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sinhala-body">${ind.desc}</p>
       </div>
-      <button type="button" data-industry="${ind.name}" class="industry-inquire-btn mt-4 pt-3 border-t border-slate-800 text-left text-[11px] font-mono-tech text-slate-400 hover:text-[#3B82F6] flex items-center justify-between transition">
-        <span>Request Pod →</span>
+      <button type="button" data-industry-index="${ind.index}" class="industry-inquire-btn mt-4 pt-3 border-t border-slate-800 text-left text-[11px] font-mono-tech text-slate-400 hover:text-[#3B82F6] flex items-center justify-between transition">
+        <span>${EXACT_SITE_TRANSLATIONS[currentLanguage].industriesSection.requestPodCta}</span>
       </button>
     </div>
   `).join('');
 
   document.querySelectorAll('.industry-inquire-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const sector = btn.getAttribute('data-industry');
+      const sectorIndex = Number(btn.getAttribute('data-industry-index'));
+      const sector = industries[sectorIndex]?.title;
       const msg = document.getElementById('formMessage');
-      if (msg) msg.value = `Interested in Citadel Triad operational pods for the ${sector} industry.`;
+      if (msg && sector) {
+        msg.value = EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.inquiryMessage.replace('{sector}', sector);
+      }
       scrollToSection('section-contact');
     });
   });
@@ -482,8 +582,8 @@ function renderIndustries(query = '') {
 
 // Pillar Switcher Logic in Hero
 function setPillar(pillarKey) {
-  currentPillarKey = Object.prototype.hasOwnProperty.call(PILLAR_CONTENT.en, pillarKey) ? pillarKey : 'all';
-  const data = PILLAR_CONTENT[currentLanguage][currentPillarKey];
+  currentPillarKey = Object.prototype.hasOwnProperty.call(EXACT_SITE_TRANSLATIONS.en.hero.pillarContent, pillarKey) ? pillarKey : 'all';
+  const data = EXACT_SITE_TRANSLATIONS[currentLanguage].hero.pillarContent[currentPillarKey];
   const actionEl = document.getElementById('heroActionPhrase');
   const ctaEl = document.getElementById('heroCtaLabel');
   const descEl = document.getElementById('heroDescription');
@@ -497,6 +597,44 @@ function setPillar(pillarKey) {
       ? 'pillar-chip active px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-[#2563EB] text-white transition font-sinhala-heading'
       : 'pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition font-sinhala-heading';
   });
+}
+
+function formatTemplate(template, values) {
+  return template.replace(/\{(\w+)\}/g, (_, key) => values[key] || '');
+}
+
+function renderConsultationBrief(data) {
+  const translation = EXACT_SITE_TRANSLATIONS[currentLanguage];
+  const fields = translation.connectSection;
+  const briefLabels = translation.runtime.brief;
+  const serviceSelect = document.getElementById('formService');
+  const selectedService = serviceSelect?.selectedOptions[0]?.textContent.trim() || '';
+  const message = data.message;
+  const briefText = [
+    briefLabels.greeting,
+    '',
+    formatTemplate(briefLabels.introduction, data),
+    `${briefLabels.emailLabel} ${data.email}`,
+    `${briefLabels.requirementLabel} ${selectedService}`,
+    ...(message ? [`${briefLabels.scopeLabel} ${message}`] : []),
+    '',
+    briefLabels.closing
+  ].join('\n');
+
+  const feedback = document.getElementById('formFeedback');
+  const preview = document.getElementById('whatsappBriefPreview');
+  const previewBox = document.getElementById('whatsappPreviewBox');
+  const whatsappLink = document.getElementById('openWhatsAppBtn');
+  const copyButton = document.getElementById('copyBriefBtn');
+
+  if (feedback) {
+    feedback.textContent = `✓ ${formatTemplate(translation.runtime.formFeedback, data)}`;
+    feedback.classList.remove('hidden');
+  }
+  if (preview) preview.textContent = briefText;
+  if (previewBox) previewBox.classList.remove('hidden');
+  if (whatsappLink) whatsappLink.href = `https://wa.me/94770000000?text=${encodeURIComponent(briefText)}`;
+  if (copyButton) copyButton.textContent = isBriefCopied ? translation.runtime.copiedBrief : translation.runtime.copyBrief;
 }
 
 // Initialize All Listeners on DOM Load
@@ -531,7 +669,7 @@ window.addEventListener('DOMContentLoaded', () => {
   function closeMobileNavigation() {
     if (!mobileNavToggle || !mobileNavPanel) return;
     mobileNavToggle.setAttribute('aria-expanded', 'false');
-    mobileNavToggle.setAttribute('aria-label', 'Open navigation menu');
+    mobileNavToggle.setAttribute('aria-label', EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.mobileMenuOpen);
     mobileNavPanel.hidden = true;
   }
 
@@ -540,7 +678,10 @@ window.addEventListener('DOMContentLoaded', () => {
       e.stopPropagation();
       const isOpen = mobileNavToggle.getAttribute('aria-expanded') === 'true';
       mobileNavToggle.setAttribute('aria-expanded', String(!isOpen));
-      mobileNavToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+      mobileNavToggle.setAttribute(
+        'aria-label',
+        EXACT_SITE_TRANSLATIONS[currentLanguage].runtime[isOpen ? 'mobileMenuOpen' : 'mobileMenuClose']
+      );
       mobileNavPanel.hidden = isOpen;
       if (!isOpen) document.getElementById('siteHeader')?.classList.remove('is-nav-hidden');
     });
@@ -721,42 +862,37 @@ window.addEventListener('DOMContentLoaded', () => {
       const name = document.getElementById('formName').value.trim();
       const company = document.getElementById('formCompany').value.trim();
       const email = document.getElementById('formEmail').value.trim();
-      const service = document.getElementById('formService').value;
       const country = document.getElementById('formCountry').value.trim();
       const message = document.getElementById('formMessage').value.trim();
-      const feedback = document.getElementById('formFeedback');
-      const waPreview = document.getElementById('whatsappBriefPreview');
-      const waLink = document.getElementById('openWhatsAppBtn');
-
-      if (feedback) {
-        feedback.textContent = `✓ Consultation brief ready for ${company} (${country})`;
-        feedback.classList.remove('hidden');
-      }
-
-      const briefText = `Hello Citadel Triad,\n\nI am ${name} from ${company} (${country}).\nEmail: ${email}\nRequirement: ${service}${message ? '\nScope Notes: ' + message : ''}\n\nWe would like to schedule an introductory consultation call.`;
-
-      if (waPreview) {
-        waPreview.textContent = briefText;
-        document.getElementById('whatsappPreviewBox').classList.remove('hidden');
-      }
-
-      if (waLink) {
-        waLink.href = `https://wa.me/94770000000?text=${encodeURIComponent(briefText)}`;
-      }
+      currentConsultationData = { name, company, email, country, message };
+      isBriefCopied = false;
+      renderConsultationBrief(currentConsultationData);
     });
   }
 
   // Copy Brief Button
   const copyBriefBtn = document.getElementById('copyBriefBtn');
   if (copyBriefBtn) {
-    copyBriefBtn.addEventListener('click', () => {
+    copyBriefBtn.addEventListener('click', async () => {
       const text = document.getElementById('whatsappBriefPreview').textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        console.warn('Clipboard access is unavailable in this browser context.');
+        return;
       }
-      copyBriefBtn.textContent = '✓ Copied';
-      setTimeout(() => {
-        copyBriefBtn.textContent = 'Copy Brief';
+
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (error) {
+        console.warn('Unable to copy the consultation brief.', error);
+        return;
+      }
+
+      isBriefCopied = true;
+      copyBriefBtn.textContent = EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.copiedBrief;
+      window.clearTimeout(copyResetTimeout);
+      copyResetTimeout = window.setTimeout(() => {
+        isBriefCopied = false;
+        copyBriefBtn.textContent = EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.copyBrief;
       }, 2000);
     });
   }

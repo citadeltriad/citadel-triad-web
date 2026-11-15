@@ -124,32 +124,40 @@ body {
   font-family: 'JetBrains Mono', monospace;
 }
 
-@font-face {
-  font-family: 'FM Gemunu';
-  src: local('FM Gemunu'), local('FMGemunu');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'A13 Yasarath';
-  src: local('A13 Yasarath'), local('A13Yasarath');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 html[data-lang="si"] .font-sinhala-heading {
-  font-family: 'FM Gemunu', 'Gemunu Libre', 'Noto Sans Sinhala', sans-serif;
+  /* Keep Unicode text on Unicode fonts; legacy FM encodings need conversion first. */
+  font-family: 'Gemunu Libre', 'Noto Sans Sinhala', sans-serif;
   font-weight: 700;
   letter-spacing: 0.01em;
 }
 
 html[data-lang="si"] .font-sinhala-body {
-  font-family: 'A13 Yasarath', 'Yaldevi', 'Noto Sans Sinhala', sans-serif;
+  font-family: 'Yaldevi', 'Noto Sans Sinhala', sans-serif;
   font-weight: 500;
   line-height: 1.75;
+}
+
+html[data-lang="si"] h1,
+html[data-lang="si"] h2,
+html[data-lang="si"] h3,
+html[data-lang="si"] h4,
+html[data-lang="si"] nav a,
+html[data-lang="si"] button,
+html[data-lang="si"] .font-heading {
+  font-family: 'Gemunu Libre', 'Noto Sans Sinhala', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+html[data-lang="si"] p,
+html[data-lang="si"] li,
+html[data-lang="si"] label,
+html[data-lang="si"] input,
+html[data-lang="si"] select,
+html[data-lang="si"] textarea,
+html[data-lang="si"] footer a {
+  font-family: 'Yaldevi', 'Noto Sans Sinhala', sans-serif;
+  line-height: 1.72;
 }
 
 .is-language-fading {
@@ -879,6 +887,8 @@ html[data-lang="si"] .hero-headline.font-sinhala-heading {
   letter-spacing: 0.01em;
 }
 
+html[data-lang="si"] .hero-headline-second-text { white-space: nowrap; }
+
 html[data-lang="si"] .metric-decode-text {
   font-size: clamp(1.35rem, 2.3vw, 2rem);
   line-height: 1.35;
@@ -916,7 +926,6 @@ html[data-lang="si"] .metric-decode-text {
     font-size: clamp(1.7rem, 8vw, 2.1rem);
   }
 
-  html[data-lang="si"] .hero-headline-second-text { white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,608 @@
+window.EXACT_SITE_TRANSLATIONS = {
+  en: {
+    // 1. NAVBAR
+    nav: {
+      brandName: 'CITADEL TRIAD',
+      solutions: 'Solutions',
+      industries: 'Industries',
+      methodology: 'Methodology',
+      company: 'Company',
+      contactUs: 'Contact us',
+      switchToLight: 'Switch to light mode',
+      switchToDark: 'Switch to dark mode',
+    },
+
+    // 2. HERO SECTION & HERO STATS STRIP
+    hero: {
+      pillarLabel: 'PILLAR:',
+      allTriad: 'All Triad',
+      p1Filter: '01 · CX & Support',
+      p2Filter: '02 · Workforce & Finance',
+      p3Filter: '03 · IT & Software',
+      headlineLine1: 'Operations, IT,',
+      headlineLine2: '& Software',
+      headlineLine3: 'Engineered as One.',
+      exploreCta: 'Explore The Triad',
+      subheadline:
+        'Citadel Triad builds dedicated 24/7 support teams, resilient IT infrastructure, and custom software from Sri Lanka for fast-moving global businesses.',
+      statsStrip: {
+        s1Num: '03',
+        s1Label: 'Integrated Pillars',
+        s2Num: '06',
+        s2Label: 'Capability Suites',
+        s3Num: '15',
+        s3Label: 'Global Industry Verticals',
+        s4Num: '04-Step',
+        s4Label: 'Build · Assist · Manage · Scale',
+      },
+      langLabel: 'Language:',
+    },
+
+    // 3. METRICS BENTO GRID (4 CARDS)
+    metrics: {
+      m1Badge: 'METRIC 01',
+      m1Value: '24/7/365',
+      m1Title: 'Continuous Operational Coverage',
+      m1Desc:
+        'Colombo delivery center (GMT+5:30) delivering zero-downtime voice, back-office, and SecOps coverage across US, UK/EU, and APAC shifts.',
+      m2Badge: 'METRIC 02',
+      m2Suffix: ' Pillars',
+      m2Title: 'Unified Under One SLA',
+      m2Desc:
+        'Customer Experience, Workforce & Finance, and Custom Software & IT infrastructure engineered as a single, coordinated growth engine.',
+      m3Badge: 'METRIC 03',
+      m3Suffix: '%',
+      m3Title: 'Contractual SLA Adherence',
+      m3Desc:
+        "Dedicated pods with named leads, weekly KPI reporting, and direct Slack/Teams integration into your organization's daily rhythm.",
+      m4Badge: 'METRIC 04',
+      m4Value: 'Zero-Trust',
+      m4Title: 'Security-First Delivery',
+      m4DescPrefix: 'ISO/IEC ',
+      m4DescSuffix:
+        ' & GDPR aligned protocols, comprehensive employee background verification, and encrypted cloud workspaces.',
+    },
+
+    // 4. TICKER BANNER & TRACK RECORD STATEMENT
+    tickerAndIntro: {
+      tickerItems: [
+        '24/7 SL DELIVERY HQ',
+        'ISO/IEC 27001 ALIGNED',
+        '99.8% SLA ADHERENCE',
+        'DEDICATED PODS',
+        'ZERO-TRUST OPS',
+        'FULL-STACK & CLOUD',
+      ],
+      statement:
+        'With a track record of resilient operations and zero-downtime delivery across industries, we turn complex workflows into dependable, high-performing systems.',
+      highlightSub: '24/7 coverage. 15+ industries. One unified partner.',
+    },
+
+    // 5. OUR SOLUTIONS (4 STRATEGIC PILLARS)
+    solutionsSection: {
+      heading: 'Our Solutions',
+      subheadline: 'Delivering impact through four strategic, high-value pillars.',
+      cards: [
+        {
+          badge: 'PILLAR 01',
+          bullets: [
+            'Inbound & Outbound',
+            'Live Chat & Non-Voice',
+            'Tier-1/2 Helpdesk',
+            'Back-Office & CRM',
+          ],
+          tagline: 'Scale 24/7 omnichannel support in days, not months.',
+          title: 'Customer Ops & 24/7 BPO',
+        },
+        {
+          badge: 'PILLAR 02',
+          bullets: [
+            'Dedicated Pods',
+            'Talent Acquisition',
+            'AP/AR & Bookkeeping',
+            'Background Checks',
+          ],
+          tagline: 'Deploy vetted domain pods and streamlined back-office ledgers.',
+          title: 'Workforce & Finance Ops',
+        },
+        {
+          badge: 'PILLAR 03',
+          bullets: [
+            'L1–L3 Service Desk',
+            'Endpoint & IAM Security',
+            '24/7 Uptime Monitoring',
+            'Cloud & DevOps',
+          ],
+          tagline: 'Resilient, zero-trust infrastructure and L1–L3 technical desks.',
+          title: 'Managed IT & Cloud Infra',
+        },
+        {
+          badge: 'PILLAR 04',
+          bullets: [
+            'SaaS & Web Apps',
+            'Workflow Automation',
+            'Legacy Refactoring',
+            'IoT & API Systems',
+          ],
+          tagline: 'Modernize legacy codebases and ship scalable web & cloud products.',
+          title: 'Custom Software & Automation',
+        },
+      ],
+    },
+
+    // 6. 04 // INDUSTRY SPECIALIZATION (15 SECTORS)
+    industriesSection: {
+      eyebrow: '04 // INDUSTRY SPECIALIZATION',
+      heading: 'Domain-Ready Across 15 Verticals.',
+      subheadline:
+        'Pre-built compliance frameworks, workflow templates, and trained specialist pods across global industries.',
+      requestPodCta: 'Request Pod →',
+      sectors: [
+        {
+          badge: 'SECTOR 01',
+          title: 'Finance & Accounting',
+          desc: 'AP/AR processing, Xero/QuickBooks bookkeeping, and audit-ready back-office pods.',
+        },
+        {
+          badge: 'SECTOR 02',
+          title: 'Healthcare',
+          desc: 'Patient scheduling, medical billing support, and HIPAA-aligned IT infrastructure.',
+        },
+        {
+          badge: 'SECTOR 03',
+          title: 'Retail & E-commerce',
+          desc: '24/7 omnichannel order support, catalog ops, and custom AI-powered Cloud POS.',
+        },
+        {
+          badge: 'SECTOR 04',
+          title: 'Telecommunications',
+          desc: 'High-volume Tier-1/Tier-2 technical support and subscriber retention outreach.',
+        },
+        {
+          badge: 'SECTOR 05',
+          title: 'Technology & IT',
+          desc: 'Dedicated engineering pods, QA testing, DevOps, and SaaS customer success.',
+        },
+        {
+          badge: 'SECTOR 06',
+          title: 'Logistics & Supply Chain',
+          desc: '24/7 dispatch tracking, freight documentation, and IoT fleet portals.',
+        },
+        {
+          badge: 'SECTOR 07',
+          title: 'Insurance',
+          desc: 'Claims intake processing, policy verification, and structured risk screening.',
+        },
+        {
+          badge: 'SECTOR 08',
+          title: 'Real Estate',
+          desc: 'Inbound lead qualification, tenant helpdesks, and custom property portals.',
+        },
+        {
+          badge: 'SECTOR 09',
+          title: 'Education & EdTech',
+          desc: 'Student enrollment desks, LMS administration, and interactive web platforms.',
+        },
+        {
+          badge: 'SECTOR 10',
+          title: 'Travel & Tourism',
+          desc: 'Multilingual 24/7 booking support, itinerary changes, and non-voice live chat.',
+        },
+        {
+          badge: 'SECTOR 11',
+          title: 'Banking',
+          desc: 'KYC background verification, compliant document processing, and SecOps.',
+        },
+        {
+          badge: 'SECTOR 12',
+          title: 'Legal',
+          desc: 'Case file indexing, client intake coordination, and encrypted IT setups.',
+        },
+        {
+          badge: 'SECTOR 13',
+          title: 'Automotive',
+          desc: 'Dealer support lines, service booking automation, and CRM management.',
+        },
+        {
+          badge: 'SECTOR 14',
+          title: 'Energy & Utilities',
+          desc: 'Outage response desks, billing inquiries, and field-service software.',
+        },
+        {
+          badge: 'SECTOR 15',
+          title: 'Media & Entertainment',
+          desc: 'Subscription support, community moderation, and high-traffic web apps.',
+        },
+      ],
+    },
+
+    // 7. 05 // LET'S CONNECT & CONSULTATION BRIEF GENERATOR
+    connectSection: {
+      eyebrow: "05 // LET'S CONNECT",
+      heading: 'Start Your Triad Partnership.',
+      subheadline:
+        'Whether you need a dedicated 24/7 customer support pod, financial accounting, background screening, or custom software engineering, our team is ready to scope your requirements.',
+      hqTitle: 'Head Office & Delivery Center',
+      hqValue: 'Colombo Commercial Hub & Regional Delivery Facility, Sri Lanka',
+      hotlineTitle: 'Hotline / WhatsApp Desk',
+      hotlineValue: '+94 77 000 0000',
+      emailTitle: 'Corporate Inquiries',
+      emailValue: 'hello@citadeltriad.com',
+      timezoneTitle: 'Global Time Zone Delivery',
+      timezoneValue: 'UK/EU (GMT/BST) · US Eastern (EST) · APAC (AEST) · Colombo (GMT+5:30)',
+      followTitle: 'Follow & Verify',
+      formHeading: 'Generate a Consultation Brief',
+      formSub:
+        'Fill in your specifications below to generate a structured brief for direct WhatsApp or email routing.',
+      nameLabel: 'Your Name *',
+      namePlaceholder: 'Enter your full name',
+      companyLabel: 'Company Name *',
+      companyPlaceholder: 'Enter your company name',
+      emailLabel: 'Corporate Email *',
+      emailPlaceholder: 'name@company.com',
+      countryLabel: 'Country / Region *',
+      countryPlaceholder: 'e.g., United States, UK, Sri Lanka',
+      serviceLabel: 'Core Service Requirement *',
+      serviceOptions: [
+        'Customer Experience (24/7 Inbound, Outbound & Non-Voice)',
+        'Back-Office Operations & Document Processing',
+        'Dedicated Workforce & HR Outsourcing',
+        'End-to-End Custom Software & Web/Mobile Engineering',
+        'Financial Accounting, Bookkeeping & Ledger Ops',
+        'Background Verification, Screening & Trust Ops',
+        'Managed IT Infrastructure, Cloud (AWS/Azure) & SecOps',
+        'AI Cloud POS, IoT Hardware & Workflow Automation',
+      ],
+      scopeLabel: 'Project Scope, Pod Size or System Needs',
+      scopePlaceholder: 'Describe your required team size, shift hours, or software specifications...',
+      submitButton: 'Generate Consultation Brief',
+    },
+
+    // 8. GLOBAL FOOTER
+    footer: {
+      brandSummary:
+        'Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.',
+      statusBadge: 'COLOMBO HUB // 24/7 ONLINE',
+      col1Title: 'Pillar 01 // CX & BPO',
+      col1Links: [
+        '24/7 Inbound Call Centers',
+        'Outbound Sales & Lead Desks',
+        'Live Chat & WhatsApp Support',
+        'Back-Office Data Processing',
+        'Document Verification Workflows',
+      ],
+      col2Title: 'Pillar 02 // Workforce & Fin',
+      col2Links: [
+        'Dedicated Manpower Staffing',
+        'End-to-End HR Lifecycle',
+        'Background Employee Screening',
+        'AP/AR Ledger Management',
+        'Daily Xero/QuickBooks Books',
+      ],
+      col3Title: 'Pillar 03 // IT & Software',
+      col3Links: [
+        'Custom Enterprise Web Portals',
+        'Native & React Native Mobile',
+        'AWS, Azure & GCP Cloud DevOps',
+        'Managed IT Helpdesk (L1–L3)',
+        'AI-Powered Cloud POS & IoT',
+      ],
+      col4Title: 'Company & Delivery',
+      col4Links: [
+        'About Citadel Triad',
+        'Four Strategic Pillars',
+        '15 Industry Verticals',
+        'Consultation & Brief Desk',
+        'Return to Top ↑',
+      ],
+      copyright:
+        '© 2026 Citadel Triad IT, Software & BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.',
+      complianceBadges: ['ISO/IEC 27001 Aligned', 'GDPR Compliant', 'Security First'],
+    },
+  },
+
+  // ============================================================================
+  // SINHALA ('si') — 100% ACCURATE, NATURAL & CLEAR TRANSLATION OF EVERY ELEMENT
+  // ============================================================================
+  si: {
+    // 1. NAVBAR
+    nav: {
+      brandName: 'CITADEL TRIAD',
+      solutions: 'විසඳුම්',
+      industries: 'ක්ෂේත්‍ර',
+      methodology: 'ක්‍රමවේදය',
+      company: 'ආයතනය',
+      contactUs: 'අපව අමතන්න',
+      switchToLight: 'දීප්තිමත් තේමාවට මාරු වන්න',
+      switchToDark: 'අඳුරු තේමාවට මාරු වන්න',
+    },
+
+    // 2. HERO SECTION & HERO STATS STRIP
+    hero: {
+      pillarLabel: 'අංශය:',
+      allTriad: 'සියලුම සේවා',
+      p1Filter: '01 · පාරිභෝගික සහාය',
+      p2Filter: '02 · මානව සම්පත් හා මූල්‍ය',
+      p3Filter: '03 · තොරතුරු තාක්ෂණ හා මෘදුකාංග',
+      headlineLine1: 'මෙහෙයුම්, තොරතුරු තාක්ෂණ,',
+      headlineLine2: 'සහ මෘදුකාංග',
+      headlineLine3: 'එකම තැනකින්.',
+      exploreCta: 'ත්‍රිත්ව සේවාවන් ගවේෂණය කරන්න',
+      subheadline:
+        'වේගයෙන් වර්ධනය වන ගෝලීය ව්‍යාපාර සඳහා 24/7 පාරිභෝගික සහාය කණ්ඩායම්, ශක්තිමත් තොරතුරු තාක්ෂණ යටිතල පහසුකම් සහ නවීන මෘදුකාංග විසඳුම් Citadel Triad විසින් ශ්‍රී ලංකාවේ සිට නිර්මාණය කරයි.',
+      statsStrip: {
+        s1Num: '03',
+        s1Label: 'ඒකාබද්ධ ප්‍රධාන අංශ',
+        s2Num: '06',
+        s2Label: 'පූර්ණ සේවා පද්ධති',
+        s3Num: '15',
+        s3Label: 'ගෝලීය ව්‍යාපාරික ක්ෂේත්‍ර',
+        s4Num: 'අදියර-04',
+        s4Label: 'ගොඩනැගීම · සහාය · කළමනාකරණය · පුළුල් කිරීම',
+      },
+      langLabel: 'භාෂාව:',
+    },
+
+    // 3. METRICS BENTO GRID (4 CARDS)
+    metrics: {
+      m1Badge: 'මිනුම 01',
+      m1Value: '24/7/365',
+      m1Title: 'අඛණ්ඩ මෙහෙයුම් ආවරණය',
+      m1Desc:
+        'කොළඹ මෙහෙයුම් මධ්‍යස්ථානය (GMT+5:30) මගින් ඇමරිකානු, යුරෝපීය (UK/EU) සහ ආසියා-පැසිෆික් (APAC) කලාප සඳහා බාධාවකින් තොරව හඬ, කාර්යාලයීය සහ ආරක්ෂක මෙහෙයුම් සේවා සපයයි.',
+      m2Badge: 'මිනුම 02',
+      m2Suffix: ' ප්‍රධාන අංශ',
+      m2Title: 'එකම සේවා ගිවිසුමක් (SLA) යටතේ',
+      m2Desc:
+        'පාරිභෝගික අත්දැකීම්, මානව සම්පත් හා මූල්‍ය, සහ නවීන මෘදුකාංග හා තොරතුරු තාක්ෂණ යටිතල පහසුකම් එකම සම්බන්ධීකරණ පද්ධතියක් ලෙස ක්‍රියාත්මක වේ.',
+      m3Badge: 'මිනුම 03',
+      m3Suffix: '%',
+      m3Title: 'ගිවිසුම්ගත SLA ප්‍රමිති අනුකූලතාව',
+      m3Desc:
+        'නම් කරන ලද නායකත්වයක් සහිත විශේෂිත කණ්ඩායම්, සතිපතා KPI වාර්තා සහ ඔබේ ආයතනයේ එදිනෙදා කටයුතු සමඟ සෘජු Slack/Teams සම්බන්ධතාවය.',
+      m4Badge: 'මිනුම 04',
+      m4Value: 'පූර්ණ-ආරක්ෂිත',
+      m4Title: 'ආරක්ෂාවට මුල්තැන දුන් සේවා සැපයුම',
+      m4DescPrefix: 'ISO/IEC ',
+      m4DescSuffix:
+        ' සහ GDPR ප්‍රමිතීන්ට අනුකූල ආරක්ෂක ක්‍රමවේද, පූර්ණ සේවක පසුබිම් පරීක්ෂාව සහ සංකේතනය කළ (Encrypted) ආරක්ෂිත ක්ලවුඩ් වැඩබිම්.',
+    },
+
+    // 4. TICKER BANNER & TRACK RECORD STATEMENT
+    tickerAndIntro: {
+      tickerItems: [
+        '24/7 ශ්‍රී ලංකා මෙහෙයුම් මූලස්ථානය',
+        'ISO/IEC 27001 ප්‍රමිතිගත',
+        '99.8% SLA අනුකූලතාව',
+        'විශේෂිත කණ්ඩායම් (PODS)',
+        'ZERO-TRUST ආරක්ෂාව',
+        'පූර්ණ මෘදුකාංග සහ ක්ලවුඩ්',
+      ],
+      statement:
+        'විවිධ ක්ෂේත්‍රයන්හි අඛණ්ඩ සහ ශක්තිමත් සේවා සැපයීමේ විශිෂ්ට පළපුරුද්ද සමඟින්, අපි සංකීර්ණ ව්‍යාපාරික ක්‍රියාවලීන් විශ්වාසදායක සහ ඉහළ කාර්යක්ෂමතාවයකින් යුත් පද්ධති බවට පත් කරමු.',
+      highlightSub: '24/7 අඛණ්ඩ සේවාව. ක්ෂේත්‍ර 15+ ක්. එකම විශ්වසනීය සහකරු.',
+    },
+
+    // 5. OUR SOLUTIONS (4 STRATEGIC PILLARS)
+    solutionsSection: {
+      heading: 'අපගේ විසඳුම්',
+      subheadline: 'ඉහළ වටිනාකමකින් යුත් උපායමාර්ගික ප්‍රධාන අංශ හතරක් ඔස්සේ විශිෂ්ට ප්‍රතිඵල ලබා දීම.',
+      cards: [
+        {
+          badge: 'අංශය 01',
+          bullets: [
+            'පැමිණෙන සහ පිටතට යන ඇමතුම් (Inbound & Outbound)',
+            'සජීවී චැට් සහ හඬ නොවන සේවා (Non-Voice)',
+            'Tier-1/2 තාක්ෂණික උපකාරක සේවා',
+            'කාර්යාලයීය මෙහෙයුම් සහ CRM කළමනාකරණය',
+          ],
+          tagline: 'මාස ගණනකින් නොව, දින කිහිපයකින් 24/7 පාරිභෝගික සහාය පුළුල් කරන්න.',
+          title: 'පාරිභෝගික මෙහෙයුම් සහ 24/7 BPO',
+        },
+        {
+          badge: 'අංශය 02',
+          bullets: [
+            'විශේෂිත කැපවූ කණ්ඩායම් (Dedicated Pods)',
+            'සුදුසුකම් ලත් වෘත්තිකයන් බඳවා ගැනීම',
+            'AP/AR ගිණුම් සහ පොත් තැබීම',
+            'සේවක පසුබිම් පරීක්ෂාවන්',
+          ],
+          tagline: 'පළපුරුදු විශේෂඥ කණ්ඩායම් සහ විධිමත් මූල්‍ය ගිණුම් කළමනාකරණය.',
+          title: 'මානව සම්පත් සහ මූල්‍ය මෙහෙයුම්',
+        },
+        {
+          badge: 'අංශය 03',
+          bullets: [
+            'L1–L3 තොරතුරු තාක්ෂණ සේවා කවුළුව',
+            'උපාංග සහ IAM ප්‍රවේශ ආරක්ෂාව',
+            '24/7 පද්ධති ක්‍රියාකාරීත්ව නිරීක්ෂණය',
+            'ක්ලවුඩ් සහ DevOps ඉංජිනේරුකරණය',
+          ],
+          tagline: 'ශක්තිමත් Zero-Trust ආරක්ෂිත යටිතල පහසුකම් සහ L1–L3 තාක්ෂණික සහාය.',
+          title: 'කළමනාකරණය කළ IT සහ Cloud පද්ධති',
+        },
+        {
+          badge: 'අංශය 04',
+          bullets: [
+            'SaaS සහ නවීන වෙබ් යෙදුම්',
+            'ව්‍යාපාර ක්‍රියාවලි ස්වයංක්‍රීයකරණය (Automation)',
+            'පැරණි මෘදුකාංග පද්ධති නවීකරණය',
+            'IoT සහ API පද්ධති ඒකාබද්ධකරණය',
+          ],
+          tagline: 'පැරණි පද්ධති නවීකරණය කර පුළුල් කළ හැකි වෙබ් සහ ක්ලවුඩ් මෘදුකාංග නිර්මාණය කරන්න.',
+          title: 'මෘදුකාංග නිර්මාණය සහ ස්වයංක්‍රීයකරණය',
+        },
+      ],
+    },
+
+    // 6. 04 // INDUSTRY SPECIALIZATION (15 SECTORS)
+    industriesSection: {
+      eyebrow: '04 // ක්ෂේත්‍ර විශේෂඥතාව',
+      heading: 'ප්‍රධාන ක්ෂේත්‍ර 15ක් සඳහා සූදානම් කළ විසඳුම්.',
+      subheadline:
+        'ගෝලීය කර්මාන්ත සඳහා විශේෂයෙන් සැකසූ නියාමන අනුකූලතා ව්‍යුහයන්, ක්‍රියාවලි ආකෘති සහ පුහුණු විශේෂඥ කණ්ඩායම්.',
+      requestPodCta: 'කණ්ඩායමක් ඉල්ලුම් කරන්න →',
+      sectors: [
+        {
+          badge: 'ක්ෂේත්‍රය 01',
+          title: 'මූල්‍ය සහ ගිණුම්කරණය',
+          desc: 'AP/AR ගිණුම් සැකසීම, Xero/QuickBooks පොත් තැබීම සහ විගණනයට සූදානම් කාර්යාලයීය කණ්ඩායම්.',
+        },
+        {
+          badge: 'ක්ෂේත්‍රය 02',
+          title: 'සෞඛ්‍ය සේවා (Healthcare)',
+          desc: 'රෝගීන්ගේ වේලාවන් වෙන් කිරීම, වෛද්‍ය බිල්පත් සහාය සහ HIPAA ප්‍රමිතීන්ට අනුකූල IT පද්ධති.',
+        },
+        {
+          badge: 'ක්ෂේත්‍රය 03',
+          title: 'සිල්ලර වෙළඳාම සහ ඊ-වාණිජ්‍යය',
+          desc: '24/7 ඇණවුම් සහාය, භාණ්ඩ නාමාවලි කළමනාකරණය සහ AI බලගැන්වූ Cloud POS පද්ධති.',
+        },
+        {
+          badge: 'ක්ෂේත්‍රය 04',
+          title: 'විදුලි සංදේශ (Telecommunications)',
+          desc: 'ඉහළ ධාරිතාවයකින් යුත් Tier-1/Tier-2 තාක්ෂණික සහාය සහ පාරිභෝගික රඳවා ගැනීමේ සේවා.',
+        },
+        {
+          badge: 'ක්ෂේත්‍රය 05',
+          title: 'තොරතුරු තාක්ෂණ සහ මෘදුකාංග',
+          desc: 'කැපවූ ඉංජිනේරු කණ්ඩායම්, QA තත්ත්ව පරීක්ෂාව, DevOps සහ SaaS පාරිභෝගික සහාය.',
+        },
+        {
+          badge: 'ක්ෂේත්‍රය 06',
+          title: 'ප්‍රවාහන සහ සැපයුම් ජාල (Logistics)',
+          desc: '24/7 බෙදාහැරීම් නිරීක්ෂණය, ප්‍රවාහන ලේඛන කටයුතු සහ IoT රථවාහන කළමනාකරණ පද්ධති.',
+        },
+        {
+          badge: 'ක්ෂේත්‍රය 07',
+          title: 'රක්ෂණ ක්ෂේත්‍රය (Insurance)',
+          desc: 'රක්ෂණ හිමිකම් ඉල්ලීම් සැකසීම, ඔප්පු තහවුරු කිරීම සහ විධිමත් අවදානම් පරීක්ෂාව.',
+        },
+        {
+          badge: 'ක්ෂේත්‍රය 08',
+          title: 'දේපළ වෙළඳාම් (Real Estate)',
+          desc: 'ගනුදෙනුකරුවන් හඳුනා ගැනීම, කුලී නිවැසියන්ගේ උපකාරක කවුළු සහ දේපළ කළමනාකරණ වෙබ් පද්ධති.',
+        },
+        {
+          badge: 'ක්ෂේත්‍රය 09',
+          title: 'අධ්‍යාපන සහ EdTech',
+          desc: 'සිසුන් ලියාපදිංචි කිරීමේ සහාය, LMS පද්ධති පරිපාලනය සහ නවීන අධ්‍යාපනික වෙබ් යෙදුම්.',
+        },
+        {
+          badge: 'ක්ෂේත්‍රය 10',
+          title: 'සංචාරක සහ ආගන්තුක සත්කාරය',
+          desc: 'බහු-භාෂා 24/7 වෙන්කිරීම් සහාය, සංචාරක සැලසුම් වෙනස් කිරීම් සහ සජීවී චැට් සේවා.',
+        },
+        {
+          badge: 'ක්ෂේත්‍රය 11',
+          title: 'බැංකු ක්ෂේත්‍රය (Banking)',
+          desc: 'KYC පසුබිම් තහවුරු කිරීම, නියාමන අනුකූල ලේඛන සැකසීම සහ ආරක්ෂක මෙහෙයුම් (SecOps).',
+        },
+        {
+          badge: 'ක්ෂේත්‍රය 12',
+          title: 'නීති ක්ෂේත්‍රය (Legal)',
+          desc: 'නඩු ගොනු සුචිගත කිරීම, සේවාදායක තොරතුරු සම්බන්ධීකරණය සහ සංකේතනය කළ ආරක්ෂිත IT පද්ධති.',
+        },
+        {
+          badge: 'ක්ෂේත්‍රය 13',
+          title: 'මෝටර් රථ ක්ෂේත්‍රය (Automotive)',
+          desc: 'අලෙවි නියෝජිත සහාය ඇමතුම්, සේවා වෙන්කිරීම් ස්වයංක්‍රීයකරණය සහ CRM කළමනාකරණය.',
+        },
+        {
+          badge: 'ක්ෂේත්‍රය 14',
+          title: 'බලශක්ති සහ උපයෝගිතා',
+          desc: 'බිඳවැටීම් ප්‍රතිචාර කවුළු, බිල්පත් විමසීම් සහ ක්ෂේත්‍ර සේවා කළමනාකරණ මෘදුකාංග.',
+        },
+        {
+          badge: 'ක්ෂේත්‍රය 15',
+          title: 'මාධ්‍ය සහ විනෝදාස්වාදය',
+          desc: 'ග්‍රාහකත්ව සහාය, පරිශීලක ප්‍රජා නියාමනය සහ ඉහළ ධාරිතාවයකින් යුත් වෙබ් යෙදුම්.',
+        },
+      ],
+    },
+
+    // 7. 05 // LET'S CONNECT & CONSULTATION BRIEF GENERATOR
+    connectSection: {
+      eyebrow: '05 // අප හා සම්බන්ධ වන්න',
+      heading: 'ඔබේ Triad හවුල්කාරිත්වය අදම අරඹන්න.',
+      subheadline:
+        'ඔබට 24/7 පාරිභෝගික සහාය කණ්ඩායමක්, මූල්‍ය ගිණුම්කරණය, සේවක පසුබිම් පරීක්ෂාව හෝ නවීන මෘදුකාංග ඉංජිනේරු විසඳුමක් අවශ්‍ය වුවද, ඔබේ අවශ්‍යතා සැලසුම් කිරීමට අපගේ කණ්ඩායම සූදානම්.',
+      hqTitle: 'ප්‍රධාන කාර්යාලය සහ මෙහෙයුම් මධ්‍යස්ථානය',
+      hqValue: 'කොළඹ වාණිජ මධ්‍යස්ථානය සහ ප්‍රාදේශීය මෙහෙයුම් ඒකකය, ශ්‍රී ලංකාව',
+      hotlineTitle: 'ක්ෂණික ඇමතුම් / WhatsApp කවුළුව',
+      hotlineValue: '+94 77 000 0000',
+      emailTitle: 'ආයතනික විමසීම්',
+      emailValue: 'hello@citadeltriad.com',
+      timezoneTitle: 'ගෝලීය වේලා කලාප ආවරණය',
+      timezoneValue: 'UK/EU (GMT/BST) · ඇමරිකානු (EST) · ආසියා-පැසිෆික් (AEST) · කොළඹ (GMT+5:30)',
+      followTitle: 'අපව අනුගමනය කරන්න',
+      formHeading: 'උපදේශන සාරාංශයක් (Consultation Brief) සකසන්න',
+      formSub:
+        'සෘජුවම WhatsApp හෝ විද්‍යුත් තැපෑල හරහා යොමු කිරීම සඳහා ඔබේ අවශ්‍යතා පහතින් ඇතුළත් කරන්න.',
+      nameLabel: 'ඔබේ නම *',
+      namePlaceholder: 'ඔබේ සම්පූර්ණ නම ඇතුළත් කරන්න',
+      companyLabel: 'ආයතනයේ නම *',
+      companyPlaceholder: 'ඔබේ ආයතනයේ නම ඇතුළත් කරන්න',
+      emailLabel: 'ආයතනික විද්‍යුත් තැපෑල *',
+      emailPlaceholder: 'name@company.com',
+      countryLabel: 'රට / කලාපය *',
+      countryPlaceholder: 'උදා: ශ්‍රී ලංකාව, ඇමරිකාව, එක්සත් රාජධානිය',
+      serviceLabel: 'ප්‍රධාන සේවා අවශ්‍යතාවය *',
+      serviceOptions: [
+        'පාරිභෝගික අත්දැකීම් සහ සහාය (24/7 Inbound, Outbound සහ Non-Voice)',
+        'කාර්යාලයීය මෙහෙයුම් සහ ලේඛන සැකසීම (Back-Office)',
+        'කැපවූ කාර්ය මණ්ඩල සහ මානව සම්පත් සේවා (HR Outsourcing)',
+        'පූර්ණ මෘදුකාංග සහ වෙබ්/ජංගම යෙදුම් ඉංජිනේරුකරණය',
+        'මූල්‍ය ගිණුම්කරණය, පොත් තැබීම සහ ලෙජර මෙහෙයුම්',
+        'සේවක පසුබිම් පරීක්ෂාව සහ විශ්වාසනීයත්ව තහවුරු කිරීම',
+        'කළමනාකරණය කළ IT යටිතල පහසුකම්, Cloud (AWS/Azure) සහ SecOps',
+        'AI Cloud POS, IoT දෘඪාංග සහ ක්‍රියාවලි ස්වයංක්‍රීයකරණය',
+      ],
+      scopeLabel: 'ව්‍යාපෘති විෂය පථය, කණ්ඩායම් ප්‍රමාණය හෝ පද්ධති අවශ්‍යතා',
+      scopePlaceholder: 'අවශ්‍ය කණ්ඩායම් ප්‍රමාණය, සේවා මුර හෝ මෘදුකාංග අවශ්‍යතා පිළිබඳව සඳහන් කරන්න...',
+      submitButton: 'උපදේශන සාරාංශය සකසන්න',
+    },
+
+    // 8. GLOBAL FOOTER
+    footer: {
+      brandSummary:
+        'ශ්‍රී ලංකාවේ සිට ක්‍රියාත්මක වන ඒකාබද්ධ පාරිභෝගික සහාය මෙහෙයුම්, කළමනාකරණය කළ තොරතුරු තාක්ෂණ යටිතල පහසුකම් සහ විශේෂිත මෘදුකාංග ඉංජිනේරු සේවාවන්.',
+      statusBadge: 'කොළඹ මධ්‍යස්ථානය // 24/7 සජීවී',
+      col1Title: 'අංශය 01 // CX සහ BPO',
+      col1Links: [
+        '24/7 පැමිණෙන ඇමතුම් මධ්‍යස්ථාන',
+        'විකුණුම් සහ ගනුදෙනුකරුවන් හඳුනාගැනීමේ අංශ',
+        'සජීවී චැට් සහ WhatsApp සහාය',
+        'කාර්යාලයීය දත්ත සැකසීම',
+        'ලේඛන තහවුරු කිරීමේ ක්‍රියාවලීන්',
+      ],
+      col2Title: 'අංශය 02 // මානව සම්පත් සහ මූල්‍ය',
+      col2Links: [
+        'කැපවූ කාර්ය මණ්ඩල සැපයුම',
+        'පූර්ණ මානව සම්පත් කළමනාකරණය',
+        'සේවක පසුබිම් පරීක්ෂාව',
+        'AP/AR ලෙජර කළමනාකරණය',
+        'දෛනික Xero/QuickBooks ගිණුම්කරණය',
+      ],
+      col3Title: 'අංශය 03 // IT සහ මෘදුකාංග',
+      col3Links: [
+        'ආයතනික වෙබ් පද්ධති නිර්මාණය',
+        'Native සහ React Native ජංගම යෙදුම්',
+        'AWS, Azure සහ GCP Cloud DevOps',
+        'කළමනාකරණය කළ IT උපකාරක සේවා (L1–L3)',
+        'AI බලගැන්වූ Cloud POS සහ IoT පද්ධති',
+      ],
+      col4Title: 'ආයතනය සහ සේවා',
+      col4Links: [
+        'Citadel Triad පිළිබඳව',
+        'උපායමාර්ගික ප්‍රධාන අංශ 4',
+        'ව්‍යාපාරික ක්ෂේත්‍ර 15',
+        'උපදේශන සහ විමසීම් කවුළුව',
+        'ඉහළට යන්න ↑',
+      ],
+      copyright:
+        '© 2026 Citadel Triad තොරතුරු තාක්ෂණ, මෘදුකාංග සහ BPO විසඳුම්. ශ්‍රී ලංකාවේ කොළඹ සිට 24/7 ක්‍රියාත්මක වේ.',
+      complianceBadges: ['ISO/IEC 27001 අනුකූල', 'GDPR ප්‍රමිතිගත', 'ආරක්ෂාවට මුල්තැන'],
+    },
+  },
+};

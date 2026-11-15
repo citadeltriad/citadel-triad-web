@@ -37,7 +37,7 @@
 
       <header class="site-header" id="siteHeader">
         <div class="nav-capsule">
-          <a href="#hero" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home">
+          <a href="#hero" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">
             <span class="brand-mark" aria-hidden="true">
               <svg viewBox="0 0 32 32" fill="none">
                 <path d="M16 2.5 28 9.2 16 15.8 4 9.2 16 2.5Z" fill="#F8FAFC"/>
@@ -48,13 +48,13 @@
             <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
           </a>
 
-          <nav class="primary-nav" aria-label="Primary Navigation" data-i18n-aria-label="nav.ariaLabel">
+          <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel">
             <div class="primary-nav-links">
               <button type="button" data-nav="services" data-target="section-services" data-i18n="nav.solutions" class="nav-trigger nav-pill-item font-sinhala-heading">Solutions</button>
               <button type="button" data-nav="industries" data-target="section-industries" data-i18n="nav.industries" class="nav-trigger nav-pill-item font-sinhala-heading">Industries</button>
               <button type="button" data-nav="methodology" data-target="section-methodology" data-i18n="nav.methodology" class="nav-trigger nav-pill-item font-sinhala-heading">Methodology</button>
               <button type="button" data-nav="about" data-target="section-about" data-i18n="nav.company" class="nav-trigger nav-pill-item font-sinhala-heading">Company</button>
-              <button type="button" data-nav="contact" data-target="section-contact" data-i18n="nav.contact" class="nav-trigger nav-pill-item font-sinhala-heading">Contact us</button>
+              <button type="button" data-nav="contact" data-target="section-contact" data-i18n="nav.contactUs" class="nav-trigger nav-pill-item font-sinhala-heading">Contact us</button>
             </div>
           </nav>
 
@@ -77,12 +77,12 @@
         </div>
       </header>
 
-      <nav id="mobileNavPanel" aria-label="Mobile Navigation" data-i18n-aria-label="nav.ariaLabel" class="mobile-nav-panel" hidden>
+      <nav id="mobileNavPanel" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel" class="mobile-nav-panel" hidden>
         <button type="button" data-nav="services" data-target="section-services" data-i18n="nav.solutions" class="nav-trigger mobile-nav-link font-sinhala-heading">Solutions</button>
         <button type="button" data-nav="industries" data-target="section-industries" data-i18n="nav.industries" class="nav-trigger mobile-nav-link font-sinhala-heading">Industries</button>
         <button type="button" data-nav="methodology" data-target="section-methodology" data-i18n="nav.methodology" class="nav-trigger mobile-nav-link font-sinhala-heading">Methodology</button>
         <button type="button" data-nav="about" data-target="section-about" data-i18n="nav.company" class="nav-trigger mobile-nav-link font-sinhala-heading">Company</button>
-        <button type="button" data-nav="contact" data-target="section-contact" data-i18n="nav.contact" class="nav-trigger mobile-nav-link font-sinhala-heading">Contact us</button>
+        <button type="button" data-nav="contact" data-target="section-contact" data-i18n="nav.contactUs" class="nav-trigger mobile-nav-link font-sinhala-heading">Contact us</button>
       </nav>
 
       <!-- MAIN HERO CANVAS (Full-Bleed Image and Hex Grid) -->
@@ -145,28 +145,28 @@
 
             <!-- Pillar Chips Selector -->
             <div class="inline-flex flex-wrap items-center gap-1.5 mb-6">
-              <span class="text-[11px] font-mono-tech uppercase tracking-wider text-slate-500 mr-1 font-sinhala-heading" data-i18n="pillars.label">PILLAR:</span>
-              <button type="button" data-pillar="all" class="pillar-chip active px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-[#2563EB] text-white transition font-sinhala-heading" data-i18n="pillars.all">
+              <span class="text-[11px] font-mono-tech uppercase tracking-wider text-slate-500 mr-1 font-sinhala-heading" data-i18n="hero.pillarLabel">PILLAR:</span>
+              <button type="button" data-pillar="all" class="pillar-chip active px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-[#2563EB] text-white transition font-sinhala-heading" data-i18n="hero.allTriad">
                 All Triad
               </button>
-              <button type="button" data-pillar="support" class="pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition font-sinhala-heading" data-i18n="pillars.p1">
+              <button type="button" data-pillar="support" class="pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition font-sinhala-heading" data-i18n="hero.p1Filter">
                 01 · CX &amp; Support
               </button>
-              <button type="button" data-pillar="workforce" class="pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition font-sinhala-heading" data-i18n="pillars.p2">
+              <button type="button" data-pillar="workforce" class="pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition font-sinhala-heading" data-i18n="hero.p2Filter">
                 02 · Workforce &amp; Finance
               </button>
-              <button type="button" data-pillar="software" class="pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition font-sinhala-heading" data-i18n="pillars.p3">
+              <button type="button" data-pillar="software" class="pillar-chip px-2.5 py-1 rounded-full text-[11.5px] font-medium bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 transition font-sinhala-heading" data-i18n="hero.p3Filter">
                 03 · IT &amp; Software
               </button>
             </div>
 
             <!-- 3-LINE DISPLAY HEADLINE (Exact geometry & inline isometric stack) -->
             <h1 class="hero-headline font-display text-[#F8FAFC] select-none font-sinhala-heading">
-              <span class="hero-headline-line hero-line-one block" data-i18n="hero.line1">Operations, IT,</span>
+              <span class="hero-headline-line hero-line-one block" data-i18n="hero.headlineLine1">Operations, IT,</span>
 
                 <span class="hero-headline-line hero-line-two flex items-center gap-2 sm:gap-3 my-1">
                 <!-- Inline Isometric 3-Layer Stack Icon with Electric Blue Highlight -->
-                <button type="button" id="triadIconBtn" title="Click to cycle Citadel Triad pillars" class="triad-badge-btn relative inline-flex items-center justify-center shrink-0 focus:outline-none group">
+                <button type="button" id="triadIconBtn" title="Click to cycle Citadel Triad pillars" data-i18n-title="runtime.cyclePillarsTitle" class="triad-badge-btn relative inline-flex items-center justify-center shrink-0 focus:outline-none group">
                   <svg class="triad-badge-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
                     <!-- Bottom Layer: Obsidian / Dark Slate -->
                     <g class="layer-bot">
@@ -189,7 +189,7 @@
                     </g>
                   </svg>
                 </button>
-                <span class="hero-headline-second-text" data-i18n="hero.line2">&amp; Software</span>
+                <span class="hero-headline-second-text" data-i18n="hero.headlineLine2">&amp; Software</span>
               </span>
 
               <span class="hero-headline-line hero-line-three block" id="heroActionPhrase" data-i18n-fade>Engineered as One.</span>
@@ -242,7 +242,7 @@
             </button>
           </div>
 
-          <div class="mobile-language-dock language-switch-dock" role="group" data-i18n-aria-label="language.groupLabel">
+          <div class="mobile-language-dock language-switch-dock" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
             <span class="language-label font-sinhala-body" data-i18n="hero.langLabel">Language:</span>
             <div class="language-switch-control">
               <button type="button" class="language-switch-option is-active" data-language-choice="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
@@ -253,7 +253,7 @@
 
       </main>
 
-      <div class="desktop-language-dock language-switch-dock" role="group" data-i18n-aria-label="language.groupLabel">
+      <div class="desktop-language-dock language-switch-dock" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
         <span class="language-label font-sinhala-body" data-i18n="hero.langLabel">Language:</span>
         <div class="language-switch-control">
           <button type="button" class="language-switch-option is-active" data-language-choice="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
@@ -274,7 +274,7 @@
           <div>
             <div class="flex items-center justify-between text-xs font-mono-tech text-[#2563EB] mb-2">
               <span class="metric-index" data-count-value="1" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
-              <span class="sr-only" data-i18n="metrics.m1TagAccessible">Metric 01</span>
+              <span class="sr-only" data-i18n="runtime.metrics.m1BadgeAccessible">Metric 01</span>
               <span class="metric-status-dot w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
             </div>
             <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
@@ -292,12 +292,12 @@
           <div>
             <div class="flex items-center justify-between text-xs font-mono-tech text-[#06B6D4] mb-2">
               <span class="metric-index" data-count-value="2" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
-              <span class="sr-only" data-i18n="metrics.m2TagAccessible">Metric 02</span>
+              <span class="sr-only" data-i18n="runtime.metrics.m2BadgeAccessible">Metric 02</span>
               <span class="metric-status-dot w-2 h-2 rounded-full bg-[#06B6D4]" aria-hidden="true"></span>
             </div>
             <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
-              <span class="sr-only" data-i18n="metrics.m2ValueAccessible">3 Pillars</span>
-              <span aria-hidden="true"><span data-count-value="3">0</span> <span class="font-sinhala-heading" data-i18n="metrics.m2ValueSuffix">Pillars</span></span>
+              <span class="sr-only" data-i18n="runtime.metrics.m2ValueAccessible">3 Pillars</span>
+              <span aria-hidden="true"><span data-count-value="3">0</span> <span class="font-sinhala-heading" data-i18n="metrics.m2Suffix">Pillars</span></span>
             </div>
             <div class="text-sm font-medium text-slate-200 mt-1 font-sinhala-heading" data-i18n="metrics.m2Title">Unified Under One SLA</div>
           </div>
@@ -310,11 +310,11 @@
           <div>
             <div class="flex items-center justify-between text-xs font-mono-tech text-[#3B82F6] mb-2">
               <span class="metric-index" data-count-value="3" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
-              <span class="sr-only" data-i18n="metrics.m3TagAccessible">Metric 03</span>
+              <span class="sr-only" data-i18n="runtime.metrics.m3BadgeAccessible">Metric 03</span>
               <span class="metric-status-dot w-2 h-2 rounded-full bg-[#3B82F6]" aria-hidden="true"></span>
             </div>
             <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
-              <span class="sr-only">99.8%</span>
+              <span class="sr-only" data-i18n="runtime.metrics.m3ValueAccessible">99.8%</span>
               <span aria-hidden="true"><span data-count-value="99.8" data-count-format="decimal">0.0</span>%</span>
             </div>
             <div class="text-sm font-medium text-slate-200 mt-1 font-sinhala-heading" data-i18n="metrics.m3Title">Contractual SLA Adherence</div>
@@ -328,12 +328,12 @@
           <div>
             <div class="flex items-center justify-between text-xs font-mono-tech text-emerald-400 mb-2">
               <span class="metric-index" data-count-value="4" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
-              <span class="sr-only" data-i18n="metrics.m4TagAccessible">Metric 04</span>
+              <span class="sr-only" data-i18n="runtime.metrics.m4BadgeAccessible">Metric 04</span>
               <span class="metric-status-dot w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
             </div>
             <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
-              <span class="sr-only" data-i18n="metrics.m4ValueText">Zero-Trust</span>
-              <span id="metricDecodedValue" class="metric-decode-text font-sinhala-heading" aria-hidden="true" data-i18n="metrics.m4ValueText">Zero-Trust</span>
+              <span class="sr-only" data-i18n="runtime.metrics.m4ValueAccessible">Zero-Trust</span>
+              <span id="metricDecodedValue" class="metric-decode-text font-sinhala-heading" aria-hidden="true" data-i18n="metrics.m4Value">Zero-Trust</span>
             </div>
             <div class="text-sm font-medium text-slate-200 mt-1 font-sinhala-heading" data-i18n="metrics.m4Title">Security-First Delivery</div>
           </div>
@@ -344,7 +344,7 @@
       </div>
 
       <div id="section-about" class="trust-statement-section">
-        <ul class="trust-strip" aria-label="Operational standards and capabilities">
+        <ul class="trust-strip" aria-label="Operational standards and capabilities" data-i18n-aria-label="runtime.trustStripLabel">
           <li><span class="trust-strip-mark" aria-hidden="true"></span>24/7 SL DELIVERY HQ</li>
           <li><span class="trust-strip-mark" aria-hidden="true"></span>ISO/IEC 27001 ALIGNED</li>
           <li><span class="trust-strip-mark" aria-hidden="true"></span>99.8% SLA ADHERENCE</li>
@@ -379,14 +379,14 @@
           <article class="solution-card">
             <div class="solution-card-header">
               <span class="solution-card-kicker">PILLAR 01</span>
-              <a class="solution-card-arrow" href="#section-contact" aria-label="Discuss Customer Ops and 24/7 BPO">
+              <a class="solution-card-arrow" href="#section-contact" aria-label="Discuss Customer Ops and 24/7 BPO" data-i18n-aria-label="runtime.solutionDiscussLabels.0">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </div>
             <div class="solution-card-main">
-              <ul class="solution-card-tags" aria-label="Customer experience capabilities">
+              <ul class="solution-card-tags" aria-label="Customer experience capabilities" data-i18n-aria-label="runtime.solutionCapabilityLabels.0">
                 <li>Inbound &amp; Outbound</li><li>Live Chat &amp; Non-Voice</li><li>Tier-1/2 Helpdesk</li><li>Back-Office &amp; CRM</li>
               </ul>
               <p class="solution-card-hook">Scale 24/7 omnichannel support in days, not months.</p>
@@ -400,14 +400,14 @@
           <article class="solution-card">
             <div class="solution-card-header">
               <span class="solution-card-kicker">PILLAR 02</span>
-              <a class="solution-card-arrow" href="#section-contact" aria-label="Discuss Workforce and Finance Ops">
+              <a class="solution-card-arrow" href="#section-contact" aria-label="Discuss Workforce and Finance Ops" data-i18n-aria-label="runtime.solutionDiscussLabels.1">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </div>
             <div class="solution-card-main">
-              <ul class="solution-card-tags" aria-label="Workforce and finance capabilities">
+              <ul class="solution-card-tags" aria-label="Workforce and finance capabilities" data-i18n-aria-label="runtime.solutionCapabilityLabels.1">
                 <li>Dedicated Pods</li><li>Talent Acquisition</li><li>AP/AR &amp; Bookkeeping</li><li>Background Checks</li>
               </ul>
               <p class="solution-card-hook">Deploy vetted domain pods and streamlined back-office ledgers.</p>
@@ -421,14 +421,14 @@
           <article class="solution-card">
             <div class="solution-card-header">
               <span class="solution-card-kicker">PILLAR 03</span>
-              <a class="solution-card-arrow" href="#section-contact" aria-label="Discuss Managed IT and Cloud Infrastructure">
+              <a class="solution-card-arrow" href="#section-contact" aria-label="Discuss Managed IT and Cloud Infrastructure" data-i18n-aria-label="runtime.solutionDiscussLabels.2">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </div>
             <div class="solution-card-main">
-              <ul class="solution-card-tags" aria-label="Managed IT capabilities">
+              <ul class="solution-card-tags" aria-label="Managed IT capabilities" data-i18n-aria-label="runtime.solutionCapabilityLabels.2">
                 <li>L1–L3 Service Desk</li><li>Endpoint &amp; IAM Security</li><li>24/7 Uptime Monitoring</li><li>Cloud &amp; DevOps</li>
               </ul>
               <p class="solution-card-hook">Resilient, zero-trust infrastructure and L1–L3 technical desks.</p>
@@ -442,14 +442,14 @@
           <article class="solution-card">
             <div class="solution-card-header">
               <span class="solution-card-kicker">PILLAR 04</span>
-              <a class="solution-card-arrow" href="#section-contact" aria-label="Discuss Custom Software and Automation">
+              <a class="solution-card-arrow" href="#section-contact" aria-label="Discuss Custom Software and Automation" data-i18n-aria-label="runtime.solutionDiscussLabels.3">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </div>
             <div class="solution-card-main">
-              <ul class="solution-card-tags" aria-label="Software and automation capabilities">
+              <ul class="solution-card-tags" aria-label="Software and automation capabilities" data-i18n-aria-label="runtime.solutionCapabilityLabels.3">
                 <li>SaaS &amp; Web Apps</li><li>Workflow Automation</li><li>Legacy Refactoring</li><li>IoT &amp; API Systems</li>
               </ul>
               <p class="solution-card-hook">Modernize legacy codebases and ship scalable web &amp; cloud products.</p>
@@ -480,6 +480,7 @@
             type="search"
             id="industrySearchInput"
             placeholder="Search 15 industries (e.g. FinTech, Healthcare, Retail)..."
+            data-i18n-placeholder="runtime.industrySearchPlaceholder"
             class="w-full px-4 py-2.5 rounded-full bg-[#0F172A] border border-slate-700/70 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#2563EB] transition"
           />
         </div>
@@ -545,22 +546,22 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Your Name *</label>
-                <input type="text" id="formName" required placeholder="e.g. Sarah Jenkins" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
+                <input type="text" id="formName" required placeholder="Enter your full name" data-i18n-placeholder="connectSection.namePlaceholder" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
               </div>
               <div>
                 <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Company Name *</label>
-                <input type="text" id="formCompany" required placeholder="e.g. Vanguard Logistics Ltd" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
+                <input type="text" id="formCompany" required placeholder="Enter your company name" data-i18n-placeholder="connectSection.companyPlaceholder" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Corporate Email *</label>
-                <input type="email" id="formEmail" required placeholder="sarah@vanguard.co.uk" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
+                <input type="email" id="formEmail" required placeholder="name@company.com" data-i18n-placeholder="connectSection.emailPlaceholder" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
               </div>
               <div>
                 <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Country / Region *</label>
-                <input type="text" id="formCountry" required placeholder="e.g. United Kingdom / United States" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
+                <input type="text" id="formCountry" required placeholder="e.g., United States, UK, Sri Lanka" data-i18n-placeholder="connectSection.countryPlaceholder" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
               </div>
             </div>
 
@@ -580,7 +581,7 @@
 
             <div>
               <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Project Scope, Pod Size or System Needs</label>
-              <textarea id="formMessage" rows="3" placeholder="Tell us about your team size, tech stack, SLA targets, or timeline..." class="w-full px-3.5 py-2 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition"></textarea>
+              <textarea id="formMessage" rows="3" placeholder="Describe your required team size, shift hours, or software specifications..." data-i18n-placeholder="connectSection.scopePlaceholder" class="w-full px-3.5 py-2 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition"></textarea>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
@@ -709,6 +710,7 @@
 
   </div>
 
+  <script src="js/translations.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
