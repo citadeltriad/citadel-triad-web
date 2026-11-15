@@ -266,13 +266,13 @@ html[data-theme="light"] .hud-overdrive-active .hero-background-image-light {
 }
 
 .hex-active-pattern {
-  opacity: 0.20;
+  opacity: 0.19;
 }
 
 .hud-overdrive-active .hex-base-layer {
-  --hex-base-stroke: rgba(59, 130, 246, 0.7);
+  --hex-base-stroke: rgba(0, 183, 255, 0.325);
   opacity: 0.28;
-  filter: drop-shadow(0 0 1px rgba(37, 99, 235, 0.2));
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.497));
 }
 
 .hud-overdrive-active .hex-active-layer {
