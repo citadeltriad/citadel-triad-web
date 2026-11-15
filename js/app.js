@@ -1,7 +1,4 @@
-// ============================================================================
-// CITADEL TRIAD — Complete Interactive Application Logic (js/app.js)
-// Obsidian Black & Electric Cobalt Blue Theme
-// ============================================================================
+
 
 const THEME_STORAGE_KEY = 'citadel-theme';
 
