@@ -170,6 +170,30 @@ function initializeThemeToggle() {
   });
 }
 
+function initializeSmartNavigation() {
+  const header = document.getElementById('siteHeader');
+  const mobileNavToggle = document.getElementById('mobileNavToggle');
+  if (!header) return;
+
+  let lastScrollY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const currentScrollY = window.scrollY;
+    const scrollDelta = currentScrollY - lastScrollY;
+    const mobileMenuOpen = mobileNavToggle?.getAttribute('aria-expanded') === 'true';
+
+    if (mobileMenuOpen || currentScrollY < 40) {
+      header.classList.remove('is-nav-hidden');
+      lastScrollY = currentScrollY;
+    } else if (scrollDelta > 8) {
+      header.classList.add('is-nav-hidden');
+      lastScrollY = currentScrollY;
+    } else if (scrollDelta < -8) {
+      header.classList.remove('is-nav-hidden');
+      lastScrollY = currentScrollY;
+    }
+  }, { passive: true });
+}
+
 function initializeHeroBackground() {
   const frame = document.getElementById('heroBackgroundFrame');
   const images = [
@@ -289,6 +313,7 @@ function setHudMode(enable) {
 // Initialize All Listeners on DOM Load
 window.addEventListener('DOMContentLoaded', () => {
   initializeThemeToggle();
+  initializeSmartNavigation();
   initializeHeroBackground();
   renderIndustries('');
   initializeMetricsAnimation();
@@ -327,6 +352,7 @@ window.addEventListener('DOMContentLoaded', () => {
       mobileNavToggle.setAttribute('aria-expanded', String(!isOpen));
       mobileNavToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
       mobileNavPanel.hidden = isOpen;
+      if (!isOpen) document.getElementById('siteHeader')?.classList.remove('is-nav-hidden');
     });
 
     document.addEventListener('click', (e) => {
@@ -360,10 +386,6 @@ window.addEventListener('DOMContentLoaded', () => {
       scrollToSection('hero');
     });
   }
-
-  // Top CTA button
-  const topCta = document.getElementById('letsConnectTopBtn');
-  if (topCta) topCta.addEventListener('click', () => scrollToSection('section-contact'));
 
   // Hero Explore Button
   const heroExplore = document.getElementById('heroExploreBtn');

@@ -29,41 +29,31 @@
 
     <div class="relative">
 
-      <header class="site-header">
-        <a href="#hero" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path d="M16 3 28 9.5 16 16 4 9.5 16 3Z" fill="#F8FAFC"/>
-              <path d="m4 13 12 6.5L28 13v6.5L16 26 4 19.5V13Z" fill="#3B82F6"/>
-            </svg>
-          </span>
-          <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
-        </a>
-
-        <nav class="primary-nav" aria-label="Primary Navigation">
-          <a class="nav-home-badge" href="#hero" aria-label="Citadel Triad home">
-            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <path d="M16 3 28 9.5 16 16 4 9.5 16 3Z" fill="currentColor"/>
-              <path d="m4 13 12 6.5L28 13v6.5L16 26 4 19.5V13Z" fill="#2563EB"/>
-            </svg>
-          </a>
-          <div class="primary-nav-links">
-            <button type="button" data-nav="services" data-target="section-services" class="nav-trigger nav-pill-item">Solutions</button>
-            <button type="button" data-nav="industries" data-target="section-industries" class="nav-trigger nav-pill-item">Industries</button>
-            <button type="button" data-nav="methodology" data-target="section-methodology" class="nav-trigger nav-pill-item">Methodology</button>
-            <button type="button" data-nav="about" data-target="section-about" class="nav-trigger nav-pill-item">Company</button>
-          </div>
-          <button type="button" data-nav="contact" data-target="section-contact" class="nav-trigger nav-contact-cta">Contact us</button>
-        </nav>
-
-        <div class="utility-dock">
-          <div class="header-action-capsule">
-            <button type="button" id="letsConnectTopBtn" class="top-cta" aria-label="Build Your Team">
-              <span class="top-cta-label">Build Your Team</span>
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <header class="site-header" id="siteHeader">
+        <div class="nav-capsule">
+          <a href="#hero" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M16 2.5 28 9.2 16 15.8 4 9.2 16 2.5Z" fill="#F8FAFC"/>
+                <path d="m4 12.5 12 6.7 12-6.7v10L16 29 4 22.5v-10Z" fill="#2563EB"/>
+                <path d="M11 16.4v-3.1l5-2.8 5 2.8v3.1l-5 2.8-5-2.8Z" fill="#0B111E" fill-opacity=".72"/>
               </svg>
-            </button>
+            </span>
+            <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
+          </a>
+
+          <nav class="primary-nav" aria-label="Primary Navigation">
+            <div class="primary-nav-links">
+              <button type="button" data-nav="services" data-target="section-services" class="nav-trigger nav-pill-item">Solutions</button>
+              <button type="button" data-nav="industries" data-target="section-industries" class="nav-trigger nav-pill-item">Industries</button>
+              <button type="button" data-nav="methodology" data-target="section-methodology" class="nav-trigger nav-pill-item">Methodology</button>
+              <button type="button" data-nav="about" data-target="section-about" class="nav-trigger nav-pill-item">Company</button>
+              <button type="button" data-nav="contact" data-target="section-contact" class="nav-trigger nav-pill-item">Contact us</button>
+            </div>
+          </nav>
+
+          <div class="utility-dock">
+            <span class="header-divider" aria-hidden="true"></span>
             <button type="button" class="theme-toggle theme-toggle-header" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
               <span class="sr-only">Switch to light mode</span>
               <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -87,20 +77,6 @@
         <button type="button" data-nav="methodology" data-target="section-methodology" class="nav-trigger mobile-nav-link">Methodology</button>
         <button type="button" data-nav="about" data-target="section-about" class="nav-trigger mobile-nav-link">Company</button>
         <button type="button" data-nav="contact" data-target="section-contact" class="nav-trigger mobile-nav-link">Contact us</button>
-        <div class="mobile-theme-row">
-          <span class="font-mono-tech text-xs text-slate-400">Appearance</span>
-          <button type="button" class="theme-toggle theme-toggle-mobile" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
-            <span class="sr-only">Switch to light mode</span>
-            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="m17.5 3 .55 1.45L19.5 5l-1.45.55L17.5 7l-.55-1.45L15.5 5l1.45-.55L17.5 3Z" fill="currentColor"/>
-            </svg>
-            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 3v2m6.36.64-1.42 1.42M21 12h-2M5 12H3m2.64-6.36 1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </div>
-        <button type="button" data-target="section-contact" class="nav-trigger mobile-nav-cta">Build Your Team</button>
       </nav>
 
       <!-- MAIN HERO CANVAS (Full-Bleed Image and Hex Grid) -->
