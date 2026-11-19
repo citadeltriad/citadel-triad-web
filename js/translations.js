@@ -1,5 +1,15 @@
 window.EXACT_SITE_TRANSLATIONS = {
   en: {
+    // 0. PAGE TITLES
+    pageTitles: {
+      home: 'Citadel Triad — Support Operations, Managed IT & Custom Software',
+      services: 'Solutions — Citadel Triad',
+      industries: 'Industries — Citadel Triad',
+      methodology: 'Methodology — Citadel Triad',
+      about: 'Company & About Us — Citadel Triad',
+      contact: 'Contact & Consultation Desk — Citadel Triad',
+    },
+
     // 1. NAVBAR
     nav: {
       brandName: 'CITADEL TRIAD',
@@ -258,6 +268,55 @@ window.EXACT_SITE_TRANSLATIONS = {
       submitButton: 'Generate Consultation Brief',
     },
 
+    // 7b. METHODOLOGY SECTION
+    methodologySection: {
+      eyebrow: '03 // OUR METHODOLOGY',
+      heading: 'The 4-Step Triad Delivery Framework.',
+      subheadline: 'A disciplined, engineering-first delivery model designed for zero downtime and rapid scaling.',
+      steps: [
+        {
+          num: '01',
+          name: 'Build',
+          title: 'Requirements Scoping & Pod Assembly',
+          desc: 'We map workflows, establish KPIs and SLA contracts, handpick domain-trained specialists, and configure encrypted, zero-trust cloud workspaces.',
+        },
+        {
+          num: '02',
+          name: 'Assist',
+          title: 'Shadow Sprints & Knowledge Transfer',
+          desc: 'Our pods run side-by-side with your internal stakeholders, calibrating standard operating procedures, embedding in Slack/Teams, and conducting dry runs.',
+        },
+        {
+          num: '03',
+          name: 'Manage',
+          title: '24/7 SLA Governance & Quality Audits',
+          desc: 'Around-the-clock shift coverage from our Colombo operations hub with named pod leads, weekly metric reporting, and continuous QA scoring.',
+        },
+        {
+          num: '04',
+          name: 'Scale',
+          title: 'Capacity Bursting & Continuous Automation',
+          desc: 'Seamlessly expand pod capacity, deploy AI-assisted workflow optimizations, cross-train teams, and expand across adjacent operations.',
+        },
+      ],
+      modelTitle: 'Dedicated Pod Operating Architecture',
+      modelDesc: 'Unlike shared call centers, Citadel Triad deploys dedicated pods exclusive to your business, functioning as a seamless extension of your core organization.',
+      ctaButton: 'Scope Your Pod Framework',
+    },
+
+    // 7c. ABOUT SECTION
+    aboutSection: {
+      eyebrow: '04 // ABOUT CITADEL TRIAD',
+      heading: 'Colombo Delivery Center, Global Enterprise Standards.',
+      subheadline: 'Bridging timezone gaps and delivering relentless operational resilience for businesses across the globe.',
+      storyTitle: 'Engineered as One Unified Partner',
+      storyText: 'Headquartered in Colombo, Sri Lanka, Citadel Triad was founded on a simple truth: scaling businesses should not have to juggle disparate vendors for customer service, staffing, accounting, and software development. We unite all three disciplines under one roof, one SLA, and one culture of engineering rigor.',
+      locationTitle: 'Strategic Colombo Delivery Hub (GMT+5:30)',
+      locationDesc: 'Sri Lanka offers an optimal geographic and cultural crossroads, delivering seamless timezone coverage across US Eastern, UK/EU BST/GMT, and APAC/AEST shifts with fluent English-speaking talent.',
+      talentTitle: 'Top-Tier Technical & Professional Talent',
+      talentDesc: 'Access Sri Lanka’s premier software engineers, CIMA/ACCA certified accountants, and dedicated customer experience teams trained to enterprise standards.',
+    },
+
     // 8. GLOBAL FOOTER
     footer: {
       brandSummary:
@@ -305,6 +364,16 @@ window.EXACT_SITE_TRANSLATIONS = {
   // SINHALA ('si') — 100% ACCURATE, NATURAL & CLEAR TRANSLATION OF EVERY ELEMENT
   // ============================================================================
   si: {
+    // 0. PAGE TITLES
+    pageTitles: {
+      home: 'Citadel Triad — සහාය මෙහෙයුම්, කළමනාකරණය කළ IT සහ මෘදුකාංග',
+      services: 'විසඳුම් — Citadel Triad',
+      industries: 'ක්ෂේත්‍ර — Citadel Triad',
+      methodology: 'ක්‍රමවේදය — Citadel Triad',
+      about: 'සමාගම සහ අප ගැන — Citadel Triad',
+      contact: 'සම්බන්ධ වන්න — Citadel Triad',
+    },
+
     // 1. NAVBAR
     nav: {
       brandName: 'CITADEL TRIAD',
@@ -561,6 +630,55 @@ window.EXACT_SITE_TRANSLATIONS = {
       scopeLabel: 'ව්‍යාපෘති විෂය පථය, කණ්ඩායම් ප්‍රමාණය හෝ පද්ධති අවශ්‍යතා',
       scopePlaceholder: 'අවශ්‍ය කණ්ඩායම් ප්‍රමාණය, සේවා මුර හෝ මෘදුකාංග අවශ්‍යතා පිළිබඳව සඳහන් කරන්න...',
       submitButton: 'උපදේශන සාරාංශය සකසන්න',
+    },
+
+    // 7b. METHODOLOGY SECTION
+    methodologySection: {
+      eyebrow: '03 // අපගේ ක්‍රමවේදය',
+      heading: 'පියවර 4ක Triad ක්‍රියාත්මක කිරීමේ රාමුව.',
+      subheadline: 'කිසිදු බාධාවකින් තොර මෙහෙයුම් සහ වේගවත් වර්ධනයක් සඳහා නිර්මාණය කරන ලද විධිමත් ක්‍රමවේදයකි.',
+      steps: [
+        {
+          num: '01',
+          name: 'ගොඩනැගීම (Build)',
+          title: 'අවශ්‍යතා හඳුනාගැනීම සහ කණ්ඩායම් සැකසීම',
+          desc: 'අපි කාර්ය ප්‍රවාහයන් විශ්ලේෂණය කර, KPI සහ SLA සකස් කර, සුදුසුකම්ලත් විශේෂඥයින් තෝරාගෙන, ආරක්ෂිත zero-trust පරිසරයක් ස්ථාපිත කරමු.',
+        },
+        {
+          num: '02',
+          name: 'සහය වීම (Assist)',
+          title: 'පුහුණුවීම් සහ දැනුම හුවමාරු කරගැනීම',
+          desc: 'අපගේ කණ්ඩායම් ඔබේ අභ්‍යන්තර කණ්ඩායම් සමඟ සමීපව කටයුතු කරමින් ක්‍රියා පටිපාටි ක්‍රමානුකූල කර, Slack/Teams හරහා සෘජුව සම්බන්ධ වේ.',
+        },
+        {
+          num: '03',
+          name: 'කළමනාකරණය (Manage)',
+          title: '24/7 SLA අධීක්ෂණය සහ තත්ත්ව පාලනය',
+          desc: 'කොළඹ මධ්‍යස්ථානයේ සිට නම් කරන ලද කණ්ඩායම් නායකයින්, සතිපතා ප්‍රගති වාර්තා සහ අඛණ්ඩ තත්ත්ව පරීක්ෂණ සමඟ පැය 24 පුරා ක්‍රියාත්මක වේ.',
+        },
+        {
+          num: '04',
+          name: 'ව්‍යාප්තිය (Scale)',
+          title: 'ධාරිතාව වර්ධනය සහ ස්වයංක්‍රීයකරණය',
+          desc: 'පහසුවෙන් කණ්ඩායම් ධාරිතාව පුළුල් කිරීම, AI-පාදක කාර්ය ප්‍රශස්තිකරණය සහ පුළුල් මෙහෙයුම් දක්වා ව්‍යාප්ත කිරීම සිදු කරමු.',
+        },
+      ],
+      modelTitle: 'කැපවූ කණ්ඩායම් මෙහෙයුම් සැලැස්ම',
+      modelDesc: 'සාමාන්‍ය ආයතන මෙන් නොව, Citadel Triad ඔබේ ව්‍යාපාරය වෙනුවෙන්ම වෙන්වූ විශේෂිත කණ්ඩායම් ලබාදෙමින් ඔබේ ආයතනයේම අභ්‍යන්තර කොටසක් ලෙස ක්‍රියා කරයි.',
+      ctaButton: 'ඔබේ කණ්ඩායම් රාමුව සකස් කරගන්න',
+    },
+
+    // 7c. ABOUT SECTION
+    aboutSection: {
+      eyebrow: '04 // CITADEL TRIAD පිළිබඳව',
+      heading: 'කොළඹ මධ්‍යස්ථානය, ගෝලීය ව්‍යාපාරික ප්‍රමිතීන්.',
+      subheadline: 'ලොව පුරා ව්‍යාපාර සඳහා කාල කලාප පරතරයන් අවම කරමින් විශ්වාසනීය මෙහෙයුම් විශිෂ්ටත්වයක් ලබාදෙයි.',
+      storyTitle: 'ඒකාබද්ධ තනි සහකරුවෙකු ලෙස ක්‍රියාත්මක වීම',
+      storyText: 'ශ්‍රී ලංකාවේ කොළඹ මූලස්ථානය පිහිටි Citadel Triad ආරම්භ කරන ලද්දේ සරල පදනමකිනි: වර්ධනය වන ව්‍යාපාර සඳහා පාරිභෝගික සේවා, කාර්ය මණ්ඩලය, ගිණුම්කරණය සහ මෘදුකාංග සඳහා විවිධ ආයතන පසුපස යාමට අවශ්‍ය නොවිය යුතුය. අපි මෙම ක්ෂේත්‍ර සියල්ල තනි වහලක් යටට ගෙන එමු.',
+      locationTitle: 'උපායමාර්ගික කොළඹ මෙහෙයුම් මධ්‍යස්ථානය (GMT+5:30)',
+      locationDesc: 'ශ්‍රී ලංකාව භූගෝලීයව ඉතා වැදගත් ස්ථානයක පිහිටා ඇති අතර ඇමරිකානු, බ්‍රිතාන්‍ය/යුරෝපීය සහ ආසියා පැසිෆික් කාල කලාප සඳහා චතුර ඉංග්‍රීසි භාෂා ප්‍රවීණතාවය ඇති වෘත්තිකයන් සමඟ සේවා සපයයි.',
+      talentTitle: 'විශිෂ්ට තාක්ෂණික සහ වෘත්තීය කුසලතා',
+      talentDesc: 'ශ්‍රී ලංකාවේ ප්‍රමුඛ පෙළේ මෘදුකාංග ඉංජිනේරුවන්, CIMA/ACCA වරලත් ගණකාධිකාරීවරුන් සහ ජාත්‍යන්තර ප්‍රමිතීන්ට අනුව පුහුණු වූ පාරිභෝගික සහායක කණ්ඩායම් ලබාගන්න.',
     },
 
     // 8. GLOBAL FOOTER

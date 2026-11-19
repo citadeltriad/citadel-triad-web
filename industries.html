@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="page-id" content="industries" />
+  <meta id="themeColorMeta" name="theme-color" content="#05070A" />
+  <title>Industries — Citadel Triad</title>
+  <script>
+    try {
+      if (localStorage.getItem('citadel-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+      const savedLanguage = localStorage.getItem('citadel-lang');
+      if (savedLanguage === 'en' || savedLanguage === 'si') {
+        document.documentElement.dataset.lang = savedLanguage;
+        document.documentElement.lang = savedLanguage;
+      }
+    } catch (error) {
+      console.warn('Unable to read saved preferences; using the default theme and language.', error);
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="p-4 md:p-6 min-h-screen overflow-x-hidden bg-[#05070A] text-[#F8FAFC]">
+
+  <div id="appFrame" class="obsidian-outer-frame space-y-6">
+
+    <div class="relative">
+
+      <header class="site-header" id="siteHeader">
+        <div class="nav-capsule">
+          <a href="index.html" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M16 2.5 28 9.2 16 15.8 4 9.2 16 2.5Z" fill="#F8FAFC"/>
+                <path d="m4 12.5 12 6.7 12-6.7v10L16 29 4 22.5v-10Z" fill="#2563EB"/>
+                <path d="M11 16.4v-3.1l5-2.8 5 2.8v3.1l-5 2.8-5-2.8Z" fill="#0B111E" fill-opacity=".72"/>
+              </svg>
+            </span>
+            <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
+          </a>
+
+          <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel">
+            <div class="primary-nav-links">
+              <a href="services.html" data-nav="services" data-i18n="nav.solutions" class="nav-pill-item font-sinhala-heading">Solutions</a>
+              <a href="industries.html" data-nav="industries" data-i18n="nav.industries" class="nav-pill-item font-sinhala-heading active" aria-current="page">Industries</a>
+              <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="nav-pill-item font-sinhala-heading">Methodology</a>
+              <a href="about.html" data-nav="about" data-i18n="nav.company" class="nav-pill-item font-sinhala-heading">Company</a>
+              <a href="contact.html" data-nav="contact" data-i18n="nav.contactUs" class="nav-pill-item font-sinhala-heading">Contact us</a>
+            </div>
+          </nav>
+
+          <div class="utility-dock">
+            <span class="header-divider" aria-hidden="true"></span>
+            <button type="button" class="theme-toggle theme-toggle-header" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
+              <span class="sr-only">Switch to light mode</span>
+              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="m17.5 3 .55 1.45L19.5 5l-1.45.55L17.5 7l-.55-1.45L15.5 5l1.45-.55L17.5 3Z" fill="currentColor"/>
+              </svg>
+              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 3v2m6.36.64-1.42 1.42M21 12h-2M5 12H3m2.64-6.36 1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-controls="mobileNavPanel" aria-expanded="false">
+              <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <nav id="mobileNavPanel" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel" class="mobile-nav-panel" hidden>
+        <a href="services.html" data-nav="services" data-i18n="nav.solutions" class="mobile-nav-link font-sinhala-heading">Solutions</a>
+        <a href="industries.html" data-nav="industries" data-i18n="nav.industries" class="mobile-nav-link font-sinhala-heading active" aria-current="page">Industries</a>
+        <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="mobile-nav-link font-sinhala-heading">Methodology</a>
+        <a href="about.html" data-nav="about" data-i18n="nav.company" class="mobile-nav-link font-sinhala-heading">Company</a>
+        <a href="contact.html" data-nav="contact" data-i18n="nav.contactUs" class="mobile-nav-link font-sinhala-heading">Contact us</a>
+      </nav>
+
+      <!-- PAGE INTRO BANNER -->
+      <section class="hero-canvas-body px-6 sm:px-12 lg:px-14 py-12 md:py-16 relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <span class="font-mono-tech text-xs uppercase tracking-wider text-[#2563EB]">02 // INDUSTRY SPECIALIZATION</span>
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-normal text-white mt-3 leading-tight font-sinhala-heading">
+            Domain-Ready Across 15 Verticals.
+          </h1>
+          <p class="text-sm sm:text-base text-slate-400 mt-4 leading-relaxed font-sinhala-body">
+            Pre-built compliance frameworks, workflow templates, and trained specialist pods across global industries. Filter below to explore domain capabilities and request dedicated pods.
+          </p>
+        </div>
+
+        <div class="desktop-language-dock language-switch-dock mt-8" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
+          <span class="language-label font-sinhala-body" data-i18n="hero.langLabel">Language:</span>
+          <div class="language-switch-control">
+            <button type="button" class="language-switch-option is-active" data-language-choice="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+            <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල" aria-pressed="false">සිං</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- INDUSTRIES SEARCH & INTERACTIVE GRID                                 -->
+    <!-- ==================================================================== -->
+    <section id="section-industries" class="dark-section-card p-6 sm:p-10 lg:p-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-slate-800">
+        <div>
+          <span class="font-mono-tech text-xs uppercase tracking-wider text-[#2563EB]">EXPLORE SPECIALIZATIONS</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-normal text-white mt-1.5 font-sinhala-heading">
+            Tailored Pods for Fast-Moving Sectors
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-xl leading-relaxed font-sinhala-body">
+            Search by vertical name, compliance standard, or service focus to find your matching pod.
+          </p>
+        </div>
+
+        <div class="w-full md:w-80">
+          <input
+            type="search"
+            id="industrySearchInput"
+            placeholder="Search 15 industries (e.g. FinTech, Healthcare, Retail)..."
+            data-i18n-placeholder="runtime.industrySearchPlaceholder"
+            class="w-full px-4 py-2.5 rounded-full bg-[#0F172A] border border-slate-700/70 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#2563EB] transition"
+          />
+        </div>
+      </div>
+
+      <div id="industriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 mt-8">
+        <!-- Dynamically rendered via js/app.js -->
+      </div>
+    </section>
+
+    <!-- COMPLIANCE & PROTOCOL BADGES -->
+    <section class="rounded-2xl bg-[#0B111E] border border-slate-800 p-6 sm:p-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+        <div class="p-5 rounded-xl bg-[#0F172A] border border-slate-800/80 space-y-2">
+          <div class="font-mono-tech text-[#2563EB] text-[11px] uppercase">Compliance Frameworks</div>
+          <div class="font-display text-base font-medium text-white">ISO/IEC 27001 &amp; GDPR</div>
+          <p class="text-slate-400 leading-relaxed">
+            Standardized data protection agreements, encrypted workstation environments, and zero-trust perimeter controls aligned with international data sovereignty rules.
+          </p>
+        </div>
+        <div class="p-5 rounded-xl bg-[#0F172A] border border-slate-800/80 space-y-2">
+          <div class="font-mono-tech text-[#06B6D4] text-[11px] uppercase">Domain Certification</div>
+          <div class="font-display text-base font-medium text-white">Accredited Specialists</div>
+          <p class="text-slate-400 leading-relaxed">
+            Pods staff verified talent including UK-accredited CIMA/ACCA bookkeepers, certified AWS/Azure cloud architects, and HIPAA-trained medical support coordinators.
+          </p>
+        </div>
+        <div class="p-5 rounded-xl bg-[#0F172A] border border-slate-800/80 space-y-2">
+          <div class="font-mono-tech text-[#3B82F6] text-[11px] uppercase">Seamless Handover</div>
+          <div class="font-display text-base font-medium text-white">Rapid Onboarding Sprints</div>
+          <p class="text-slate-400 leading-relaxed">
+            Pre-built playbooks and standard operating procedures (SOPs) enable domain pods to reach full speed in days rather than months.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer rounded-2xl border border-slate-800 p-8 sm:p-12 text-xs text-slate-400 relative overflow-hidden">
+      <!-- Footer Background Images Stack (Same as Hero: Dark & Light themes, No Hex Grid) -->
+      <div class="footer-background-stack" aria-hidden="true">
+        <div class="footer-background-frame">
+          <img class="footer-background-image footer-background-image-dark" src="assets/images/590915.jpg" alt="" decoding="async" />
+          <img class="footer-background-image footer-background-image-light" src="assets/images/599396.jpg" alt="" decoding="async" />
+        </div>
+        <div class="footer-background-grade">
+          <div class="footer-background-overlay"></div>
+          <div class="footer-background-atmosphere"></div>
+          <div class="footer-background-vignette"></div>
+        </div>
+      </div>
+
+      <div class="relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-slate-800">
+
+          <!-- Column 1: Brand & Mission -->
+          <div class="lg:col-span-1 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-[6px] border border-white/80 flex items-center justify-center bg-[#05070A]">
+                <svg width="10" height="10" viewBox="0 0 14 14" fill="none">
+                  <rect x="1" y="1" width="5" height="5" rx="1" fill="#2563EB"/>
+                  <rect x="8" y="1" width="5" height="5" rx="1" fill="#F8FAFC"/>
+                  <rect x="1" y="8" width="5" height="5" rx="1" fill="#F8FAFC"/>
+                  <rect x="8" y="8" width="5" height="5" rx="1" fill="#06B6D4"/>
+                </svg>
+              </span>
+              <span class="font-display text-white font-semibold tracking-wider uppercase text-sm">CITADEL TRIAD</span>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.
+            </p>
+            <div class="flex items-center gap-2 text-[11px] font-mono-tech text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>COLOMBO HUB // 24/7 ONLINE</span>
+            </div>
+          </div>
+
+          <!-- Column 2: Pillar 01 CX & BPO -->
+          <div class="space-y-3">
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Pillar 01 // CX &amp; BPO</div>
+            <ul class="space-y-2 text-slate-400 text-xs">
+              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition">24/7 Inbound Call Centers</a></li>
+              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition">Outbound Sales &amp; Lead Desks</a></li>
+              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition">Live Chat &amp; WhatsApp Support</a></li>
+              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition">Back-Office Data Processing</a></li>
+              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition">Document Verification Workflows</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Pillar 02 Workforce & Finance -->
+          <div class="space-y-3">
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Pillar 02 // Workforce &amp; Fin</div>
+            <ul class="space-y-2 text-slate-400 text-xs">
+              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition">Dedicated Manpower Staffing</a></li>
+              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition">End-to-End HR Lifecycle</a></li>
+              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition">Background Employee Screening</a></li>
+              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition">AP/AR Ledger Management</a></li>
+              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition">Daily Xero/QuickBooks Books</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Pillar 03 IT & Software -->
+          <div class="space-y-3">
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Pillar 03 // IT &amp; Software</div>
+            <ul class="space-y-2 text-slate-400 text-xs">
+              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition">Custom Enterprise Web Portals</a></li>
+              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition">Native &amp; React Native Mobile</a></li>
+              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition">AWS, Azure &amp; GCP Cloud DevOps</a></li>
+              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition">Managed IT Helpdesk (L1–L3)</a></li>
+              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition">AI-Powered Cloud POS &amp; IoT</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 5: Company & Legal -->
+          <div class="space-y-3">
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Company &amp; Delivery</div>
+            <ul class="space-y-2 text-slate-400 text-xs">
+              <li><a href="about.html" class="hover:text-[#3B82F6] transition">About Citadel Triad</a></li>
+              <li><a href="services.html" class="hover:text-[#3B82F6] transition">Four Strategic Pillars</a></li>
+              <li><a href="industries.html" class="hover:text-[#3B82F6] transition">15 Industry Verticals</a></li>
+              <li><a href="contact.html" class="hover:text-[#3B82F6] transition">Consultation &amp; Brief Desk</a></li>
+              <li><a href="#siteHeader" class="hover:text-[#3B82F6] transition">Return to Top ↑</a></li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-xs">
+          <div>
+            © 2026 Citadel Triad IT, Software &amp; BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.
+          </div>
+          <div class="flex items-center gap-6">
+            <span class="hover:text-slate-300 cursor-pointer">ISO/IEC 27001 Aligned</span>
+            <span>·</span>
+            <span class="hover:text-slate-300 cursor-pointer">GDPR Compliant</span>
+            <span>·</span>
+            <span class="hover:text-slate-300 cursor-pointer">Security First</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
