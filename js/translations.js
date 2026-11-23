@@ -36,6 +36,95 @@ window.EXACT_SITE_TRANSLATIONS = {
         "posDesc": "Next-Gen Cloud POS & Smart Terminal"
       }
     },
+    "home": {
+      "eyebrow": "COLOMBO HUB // 24/7 OPERATIONAL PODS",
+      "subheadline2": "Unified under single-SLA accountability, ISO/IEC 27001-aligned governance, and zero-trust SecOps.",
+      "consultCta": "Schedule Consultation",
+      "consultBand": {
+        "badge": "DIRECT WHATSAPP DESK",
+        "title": "Immediate Scoping & Architecture Review",
+        "desc": "Connect directly with our Colombo operations desk for rapid pod deployment, staffing estimates, or technical infrastructure audits.",
+        "whatsappCta": "Chat on WhatsApp",
+        "formCta": "Generate Scoping Brief"
+      },
+      "pillars": {
+        "viewBpo": "Explore CX & BPO Operations",
+        "viewWorkforce": "Explore Workforce & Finance",
+        "viewIt": "Explore Managed IT & SecOps",
+        "viewSoftware": "Explore Software Engineering",
+        "viewPos": "⚡ Citadel POS (AI Cloud POS)"
+      },
+      "marquee": {
+        "title": "TRUSTED TECHNOLOGIES & COMPLIANCE FRAMEWORKS"
+      },
+      "mockups": {
+        "bpo": {
+          "title": "BPO Live Queue Telemetry",
+          "status": "POD 01 ACTIVE",
+          "m1Label": "Active Agents",
+          "m1Val": "28 Online",
+          "m2Label": "Avg Response",
+          "m2Val": "18s",
+          "m3Label": "CSAT Rating",
+          "m3Val": "98.4%",
+          "m4Label": "Call SLA",
+          "m4Val": "99.8%",
+          "stream": "Colombo Delivery Center (GMT+5:30) · Zero Call Drops"
+        },
+        "workforce": {
+          "title": "Workforce & Ledger Terminal",
+          "status": "POD 02 ACTIVE",
+          "m1Label": "Weekly Volume",
+          "m1Val": "$1.4M",
+          "m2Label": "Ledger Cycles",
+          "m2Val": "D+0 Close",
+          "m3Label": "Vetting Pass",
+          "m3Val": "100%",
+          "m4Label": "Active Staff",
+          "m4Val": "42 Staff",
+          "stream": "Reconciled AP/AR & Background Checks Verified"
+        },
+        "it": {
+          "title": "Cloud Sentinel & SecOps Radar",
+          "status": "POD 03 ACTIVE",
+          "m1Label": "Uptime SLA",
+          "m1Val": "99.98%",
+          "m2Label": "MTTR",
+          "m2Val": "< 4.2m",
+          "m3Label": "Endpoints",
+          "m3Val": "1,240+",
+          "m4Label": "Zero-Trust",
+          "m4Val": "Enforced",
+          "stream": "24/7 Security Operations Center Active"
+        },
+        "software": {
+          "title": "Citadel POS & Cloud API Engine",
+          "status": "POD 04 ACTIVE",
+          "m1Label": "API Latency",
+          "m1Val": "38ms",
+          "m2Label": "Cloud Sync",
+          "m2Val": "< 100ms",
+          "m3Label": "Offline Cache",
+          "m3Val": "Ready",
+          "m4Label": "Terminal Nodes",
+          "m4Val": "320 Live",
+          "stream": "High-Concurrency Cloud POS & Microservices Live"
+        }
+      },
+      "methodology": {
+        "eyebrow": "05 // THE METHODOLOGY",
+        "heading": "Engineered Delivery in Four Continuous Steps",
+        "subheadline": "A disciplined, engineering-first delivery model designed for zero downtime and rapid scaling.",
+        "cta": "Explore Our Full 4-Step Methodology"
+      },
+      "finalCta": {
+        "eyebrow": "START YOUR PARTNERSHIP",
+        "heading": "Ready to scale your operational footprint?",
+        "subheadline": "Deploy dedicated 24/7 pods, resilient cloud infrastructure, and custom software tailored to your workflows.",
+        "whatsappBtn": "Connect on WhatsApp",
+        "briefBtn": "Generate Consultation Brief"
+      }
+    },
     "hero": {
       "pillarLabel": "PILLAR:",
       "allTriad": "All Triad",
@@ -1112,6 +1201,95 @@ window.EXACT_SITE_TRANSLATIONS = {
         "softwareDesc": "වෙබ්, SaaS සහ ජංගම යෙදුම් ඉංජිනේරුකරණය",
         "pos": "Citadel POS (AI Cloud POS)",
         "posDesc": "නවීන ක්ලවුඩ් POS සහ ස්මාර්ට් පද්ධති"
+      }
+    },
+    "home": {
+      "eyebrow": "කොළඹ මධ්‍යස්ථානය // 24/7 සක්‍රීය මෙහෙයුම් කණ්ඩායම්",
+      "subheadline2": "තනි SLA වගකීමක්, ISO/IEC 27001 ප්‍රමිතිගත පාලනය සහ zero-trust SecOps ආරක්ෂාව යටතේ ඒකාබද්ධ කර ඇත.",
+      "consultCta": "උපදේශනයක් වෙන්කරවා ගන්න",
+      "consultBand": {
+        "badge": "සෘජු WHATSAPP සේවාව",
+        "title": "ක්ෂණික අවශ්‍යතා විමසීම් සහ තාක්ෂණික සැලසුම්",
+        "desc": "කඩිනම් කණ්ඩායම් ස්ථාපනය, කාර්ය මණ්ඩල ඇස්තමේන්තු හෝ තාක්ෂණික යටිතල පහසුකම් විගණනය සඳහා අපගේ කොළඹ මෙහෙයුම් කවුළුව සමඟ සෘජුවම සම්බන්ධ වන්න.",
+        "whatsappCta": "WhatsApp හරහා සම්බන්ධ වන්න",
+        "formCta": "උපදේශන සාරාංශයක් සාදන්න"
+      },
+      "pillars": {
+        "viewBpo": "CX සහ BPO මෙහෙයුම් බලන්න",
+        "viewWorkforce": "මානව සම්පත් හා මූල්‍ය සේවා බලන්න",
+        "viewIt": "කළමනාකරණය කළ IT සේවා බලන්න",
+        "viewSoftware": "මෘදුකාංග ඉංජිනේරු සේවා බලන්න",
+        "viewPos": "⚡ Citadel POS පද්ධතිය"
+      },
+      "marquee": {
+        "title": "විශ්වාසනීය තාක්ෂණයන් සහ ප්‍රමිති රාමු"
+      },
+      "mockups": {
+        "bpo": {
+          "title": "BPO සජීවී පෝලිම් තොරතුරු",
+          "status": "කණ්ඩායම 01 සක්‍රියයි",
+          "m1Label": "ක්‍රියාකාරී නියෝජිතයින්",
+          "m1Val": "28 සක්‍රියයි",
+          "m2Label": "සාමාන්‍ය ප්‍රතිචාර කාලය",
+          "m2Val": "තත්පර 18",
+          "m3Label": "CSAT අගය",
+          "m3Val": "98.4%",
+          "m4Label": "ඇමතුම් SLA",
+          "m4Val": "99.8%",
+          "stream": "කොළඹ මෙහෙයුම් මධ්‍යස්ථානය (GMT+5:30) · කිසිදු ඇමතුමක් මඟ නොහැරේ"
+        },
+        "workforce": {
+          "title": "සේවක බලකාය සහ මූල්‍ය පර්යන්තය",
+          "status": "කණ්ඩායම 02 සක්‍රියයි",
+          "m1Label": "සතිපතා ගනුදෙනු",
+          "m1Val": "$1.4M",
+          "m2Label": "ගිණුම් වසාදැමීම",
+          "m2Val": "දිනපතා (D+0)",
+          "m3Label": "පසුබිම් පරීක්ෂාව",
+          "m3Val": "100%",
+          "m4Label": "විශේෂඥයින්",
+          "m4Val": "42 දෙනෙක්",
+          "stream": "ගිණුම්කරණය සහ පසුබිම් පරීක්ෂාව තහවුරු කර ඇත"
+        },
+        "it": {
+          "title": "Cloud Sentinel සහ SecOps පද්ධතිය",
+          "status": "කණ්ඩායම 03 සක්‍රියයි",
+          "m1Label": "Uptime SLA",
+          "m1Val": "99.98%",
+          "m2Label": "ප්‍රතිචාර කාලය",
+          "m2Val": "විනාඩි 4.2 ට අඩු",
+          "m3Label": "ආරක්ෂිත උපාංග",
+          "m3Val": "1,240+",
+          "m4Label": "Zero-Trust",
+          "m4Val": "සක්‍රිය කර ඇත",
+          "stream": "24/7 ආරක්ෂක මෙහෙයුම් මධ්‍යස්ථානය සක්‍රියයි"
+        },
+        "software": {
+          "title": "Citadel POS සහ Cloud API එන්ජිම",
+          "status": "කණ්ඩායම 04 සක්‍රියයි",
+          "m1Label": "API ප්‍රතිචාර වේගය",
+          "m1Val": "මිලි තත්පර 38",
+          "m2Label": "Cloud සමමුහුර්තකරණය",
+          "m2Val": "මිලි තත්පර 100 ට අඩු",
+          "m3Label": "නොබැඳි දත්ත ගබඩාව",
+          "m3Val": "සූදානම්",
+          "m4Label": "සක්‍රිය පර්යන්ත",
+          "m4Val": "320 ක් සජීවීව",
+          "stream": "ඉහළ කාර්යක්ෂමතාවයකින් යුතු Cloud POS පද්ධතිය සජීවීව"
+        }
+      },
+      "methodology": {
+        "eyebrow": "05 // ක්‍රමවේදය",
+        "heading": "පියවර 4ක අඛණ්ඩ ක්‍රියාත්මක කිරීමේ රාමුව",
+        "subheadline": "කිසිදු බාධාවකින් තොර මෙහෙයුම් සහ කඩිනම් ව්‍යාප්තිය සඳහා සැලසුම් කළ ඉංජිනේරු ක්‍රමවේදයකි.",
+        "cta": "අපගේ සම්පූර්ණ පියවර 4ක ක්‍රමවේදය බලන්න"
+      },
+      "finalCta": {
+        "eyebrow": "අප සමඟ එක්වන්න",
+        "heading": "ඔබේ ව්‍යාපාරික මෙහෙයුම් පුළුල් කිරීමට සූදානම්ද?",
+        "subheadline": "ඔබගේ අවශ්‍යතාවයන්ට ගැළපෙන 24/7 කැපවූ කණ්ඩායම්, ශක්තිමත් ක්ලවුඩ් පද්ධති සහ අභිරුචි මෘදුකාංග ස්ථාපිත කරගන්න.",
+        "whatsappBtn": "WhatsApp හරහා සම්බන්ධ වන්න",
+        "briefBtn": "උපදේශන සාරාංශයක් සාදන්න"
       }
     },
     "hero": {
