@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="page-id" content="it-solutions" />
+  <meta id="themeColorMeta" name="theme-color" content="#05070A" />
+  <title>Managed IT &amp; SecOps — Citadel Triad</title>
+  <script>
+    try {
+      if (localStorage.getItem('citadel-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+      const savedLanguage = localStorage.getItem('citadel-lang');
+      if (savedLanguage === 'en' || savedLanguage === 'si') {
+        document.documentElement.dataset.lang = savedLanguage;
+        document.documentElement.lang = savedLanguage;
+      }
+    } catch (error) {
+      console.warn('Unable to read saved preferences; using the default theme and language.', error);
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/it-solutions.css" />
+</head>
+<body class="p-4 md:p-6 min-h-screen overflow-x-hidden bg-[#05070A] text-[#F8FAFC]">
+
+  <div id="appFrame" class="obsidian-outer-frame space-y-6">
+
+    <!-- ====================================================================
+         1. DEDICATED DIVISION NAVBAR (.site-header + .nav-capsule)
+         ==================================================================== -->
+    <header class="site-header" id="siteHeader">
+      <div class="nav-capsule">
+        <!-- Left Brand Zone: Sub-brand mark + Back to Triad Hub -->
+        <div class="flex items-center gap-3">
+          <a href="it-solutions.html" class="brand-dock" aria-label="Citadel Infra &amp; SecOps">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="4" width="24" height="24" rx="6" fill="#2563EB" fill-opacity="0.25" stroke="#3B82F6" stroke-width="1.6" />
+                <path d="M7 11h18M7 16h18M7 21h18" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="21" cy="11" r="1.5" fill="#34D399" />
+                <circle cx="21" cy="16" r="1.5" fill="#38BDF8" />
+                <circle cx="21" cy="21" r="1.5" fill="#34D399" />
+              </svg>
+            </span>
+            <span class="brand-wordmark font-bold tracking-wider">CITADEL <span class="text-[#3B82F6] font-semibold">INFRA &amp; SECOPS</span></span>
+          </a>
+          <a href="index.html" class="subbrand-back-link hidden sm:inline-flex font-sinhala-heading" data-i18n="itSolutions.nav.backHub">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>← Triad Hub</span>
+          </a>
+        </div>
+
+        <!-- Center Product Links -->
+        <nav class="primary-nav hidden lg:flex" aria-label="IT Solutions navigation">
+          <div class="primary-nav-links">
+            <a href="#it-servicedesk" class="nav-pill-item font-sinhala-heading" data-i18n="itSolutions.nav.serviceDesk">Service Desk</a>
+            <a href="#it-cloud" class="nav-pill-item font-sinhala-heading" data-i18n="itSolutions.nav.cloudDevOps">Cloud &amp; DevOps</a>
+            <a href="#it-security" class="nav-pill-item font-sinhala-heading" data-i18n="itSolutions.nav.security">Zero-Trust Security</a>
+            <a href="#it-sla" class="nav-pill-item font-sinhala-heading" data-i18n="itSolutions.nav.slaTiers">SLA Tiers</a>
+            <a href="#it-audit" class="nav-pill-item font-sinhala-heading" data-i18n="itSolutions.nav.audit">Audit &amp; Brief</a>
+          </div>
+        </nav>
+
+        <!-- Far-Right Utility Dock -->
+        <div class="utility-dock">
+          <!-- Compact Language Toggle -->
+          <div class="header-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
+            <button type="button" class="language-switch-option is-active" data-language-choice="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+            <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල" aria-pressed="false">සිං</button>
+          </div>
+          <span class="header-divider" aria-hidden="true"></span>
+          <!-- Theme Toggle Button -->
+          <button type="button" class="theme-toggle theme-toggle-header" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
+            <span class="sr-only">Switch to light mode</span>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="m17.5 3 .55 1.45L19.5 5l-1.45.55L17.5 7l-.55-1.45L15.5 5l1.45-.55L17.5 3Z" fill="currentColor"/>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 3v2m6.36.64-1.42 1.42M21 12h-2M5 12H3m2.64-6.36 1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <!-- Primary CTA Button -->
+          <a href="#it-audit" class="hidden sm:inline-flex items-center justify-center bg-[#2563EB] hover:bg-[#3B82F6] text-white px-4 py-2 rounded-lg text-xs font-semibold transition shadow-[0_0_12px_rgba(37,99,235,0.3)] font-sinhala-heading" data-i18n="itSolutions.nav.requestAuditBtn">
+            Request IT Audit
+          </a>
+          <!-- Mobile Menu Toggle -->
+          <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-controls="mobileNavPanel" aria-expanded="false">
+            <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Nav Panel -->
+    <nav id="mobileNavPanel" aria-label="IT Solutions navigation" class="mobile-nav-panel" hidden>
+      <a href="index.html" class="mobile-nav-link font-sinhala-heading flex items-center gap-2 text-slate-400 mb-2 pb-2 border-b border-slate-800" data-i18n="itSolutions.nav.backHub">
+        <span>← Triad Hub</span>
+      </a>
+      <a href="#it-servicedesk" class="mobile-nav-link font-sinhala-heading" data-i18n="itSolutions.nav.serviceDesk">Service Desk</a>
+      <a href="#it-cloud" class="mobile-nav-link font-sinhala-heading" data-i18n="itSolutions.nav.cloudDevOps">Cloud &amp; DevOps</a>
+      <a href="#it-security" class="mobile-nav-link font-sinhala-heading" data-i18n="itSolutions.nav.security">Zero-Trust Security</a>
+      <a href="#it-sla" class="mobile-nav-link font-sinhala-heading" data-i18n="itSolutions.nav.slaTiers">SLA Tiers</a>
+      <a href="#it-audit" class="mobile-nav-link font-sinhala-heading" data-i18n="itSolutions.nav.audit">Audit &amp; Brief</a>
+      <div class="pt-3">
+        <a href="#it-audit" class="w-full inline-flex items-center justify-center bg-[#2563EB] hover:bg-[#3B82F6] text-white px-4 py-2.5 rounded-lg text-xs font-semibold font-sinhala-heading" data-i18n="itSolutions.nav.requestAuditBtn">
+          Request IT Audit
+        </a>
+      </div>
+    </nav>
+
+
+    <!-- ====================================================================
+         2. HIGH-CONTRAST DARK TELEMETRY HERO
+         ==================================================================== -->
+    <section id="it-hero" class="it-hero-canvas p-6 sm:p-10 lg:p-12 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+        <!-- Left Column: Copy & Dual CTAs -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Eyebrow Pill -->
+          <div>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-mono-tech text-[#3B82F6] bg-[#2563EB]/10 border border-[#2563EB]/25 font-sinhala-heading" data-i18n="itSolutions.hero.eyebrow">
+              24/7 L1–L3 NOC &amp; ZERO-TRUST SECOPS FROM COLOMBO
+            </span>
+          </div>
+
+          <!-- Bold Display Headline -->
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white leading-[1.12] font-sinhala-heading">
+            <span data-i18n="itSolutions.hero.headlinePrefix">Power Your IT Infrastructure in </span><span class="it-gradient-text" data-i18n="itSolutions.hero.headlineGradient">Real Time.</span>
+          </h1>
+
+          <!-- Punchy Sub-Lead -->
+          <div class="text-base sm:text-lg font-semibold text-slate-200 font-sinhala-heading" data-i18n="itSolutions.hero.subLead">
+            Built for enterprises where downtime isn't optional.
+          </div>
+
+          <!-- Body Copy -->
+          <p class="text-sm sm:text-base text-slate-400 max-w-xl leading-relaxed font-sinhala-body" data-i18n="itSolutions.hero.body">
+            Managed L1–L3 service desks, AWS/Azure/GCP cloud engineering, endpoint IAM hardening, and 24/7 SIEM threat monitoring—backed by strict contractual SLAs.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#it-sla" class="bg-[#2563EB] hover:bg-[#3B82F6] text-white rounded-xl px-6 py-3.5 text-sm font-semibold transition shadow-[0_0_20px_rgba(37,99,235,0.4)] inline-flex items-center gap-2 font-sinhala-heading" data-i18n="itSolutions.hero.viewSlaCta">
+              View SLA Tiers ↓
+            </a>
+            <a href="contact.html?service=it" class="border border-slate-700 hover:border-[#3B82F6] hover:bg-slate-800/40 text-slate-200 rounded-xl px-6 py-3.5 text-sm font-medium transition inline-flex items-center gap-2 font-sinhala-heading" data-i18n="itSolutions.hero.bookAuditCta">
+              Book Security Audit →
+            </a>
+          </div>
+
+          <!-- Metrics Badges Strip -->
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800/80 font-mono-tech text-xs">
+            <div class="flex items-center gap-2 bg-slate-900/60 border border-slate-800 px-3 py-1.5 rounded-lg text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span data-i18n="itSolutions.hero.badgeUptime">99.99% Uptime SLA</span>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-900/60 border border-slate-800 px-3 py-1.5 rounded-lg text-[#38BDF8]">
+              <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+              <span data-i18n="itSolutions.hero.badgeMttr">MTTR &lt; 15 Min</span>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-900/60 border border-slate-800 px-3 py-1.5 rounded-lg text-purple-400">
+              <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+              <span data-i18n="itSolutions.hero.badgeNoc">24/7 Active SOC / SIEM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Visual Telemetry Stage / NOC HUD -->
+        <div class="lg:col-span-5 relative">
+          <div class="it-telemetry-stage space-y-4">
+            <!-- Stage Header -->
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-xs font-mono-tech font-semibold text-white font-sinhala-heading" data-i18n="itSolutions.telemetry.title">
+                  Live Telemetry &amp; Global Node Health
+                </span>
+              </div>
+              <span class="text-[10px] font-mono-tech text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded font-semibold" data-i18n="itSolutions.telemetry.status">
+                ALL SYSTEMS OPERATIONAL
+              </span>
+            </div>
+
+            <!-- Ping Telemetry Rows -->
+            <div class="space-y-2">
+              <div class="it-telemetry-row">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span class="text-slate-200" data-i18n="itSolutions.telemetry.node1">Colombo L1–L3 NOC</span>
+                </div>
+                <span class="text-emerald-400" data-i18n="itSolutions.telemetry.node1Ping">0.8ms</span>
+              </div>
+
+              <div class="it-telemetry-row">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+                  <span class="text-slate-200" data-i18n="itSolutions.telemetry.node2">AWS US-East (Virginia)</span>
+                </div>
+                <span class="text-[#38BDF8]" data-i18n="itSolutions.telemetry.node2Ping">14ms</span>
+              </div>
+
+              <div class="it-telemetry-row">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                  <span class="text-slate-200" data-i18n="itSolutions.telemetry.node3">Azure SE-Asia (Singapore)</span>
+                </div>
+                <span class="text-blue-400" data-i18n="itSolutions.telemetry.node3Ping">22ms</span>
+              </div>
+
+              <div class="it-telemetry-row">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                  <span class="text-slate-200" data-i18n="itSolutions.telemetry.node4">GCP Europe (Frankfurt)</span>
+                </div>
+                <span class="text-purple-400" data-i18n="itSolutions.telemetry.node4Ping">38ms</span>
+              </div>
+            </div>
+
+            <!-- Telemetry Incident Footnote -->
+            <div class="pt-3 border-t border-slate-800/80 space-y-1 text-[11px] font-mono-tech">
+              <div class="flex items-center justify-between text-slate-400">
+                <span data-i18n="itSolutions.telemetry.activeTickets">Zero Unresolved P1 Incidents</span>
+                <span class="text-emerald-400 font-semibold">0 // ACTIVE</span>
+              </div>
+              <div class="text-slate-500 font-sinhala-body" data-i18n="itSolutions.telemetry.ticketMetrics">
+                Ticket Resolution Rate: 99.4% on first touch
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         3. 4-PILLAR TECHNICAL CAPABILITIES BENTO
+         ==================================================================== -->
+    <section id="it-servicedesk" class="dark-section-card p-6 sm:p-10 lg:p-12">
+      <!-- Section Header -->
+      <div class="max-w-3xl space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase font-semibold text-[#3B82F6] bg-[#2563EB]/10 border border-[#2563EB]/25 font-sinhala-heading" data-i18n="itSolutions.pillars.eyebrow">
+          01 // ENTERPRISE INFRASTRUCTURE PILLARS
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl text-white font-medium tracking-tight font-sinhala-heading" data-i18n="itSolutions.pillars.heading">
+          Engineered for High Availability &amp; Zero Compromise.
+        </h2>
+        <p class="text-sm text-slate-400 leading-relaxed font-sinhala-body" data-i18n="itSolutions.pillars.subheadline">
+          Four specialized technical pods deliver complete infrastructure coverage from end-user desktop support to multi-region cloud orchestrations.
+        </p>
+      </div>
+
+      <!-- 4 Bento Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+
+        <!-- Pillar 1: Service Desk -->
+        <div class="it-capability-card">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="it-spec-badge" data-i18n="itSolutions.pillars.p1Badge">L1–L3 PODS</span>
+              <span class="text-xs font-mono-tech text-emerald-400">24/7/365</span>
+            </div>
+            <h3 class="font-display text-xl text-white font-semibold font-sinhala-heading" data-i18n="itSolutions.pillars.p1Title">
+              Technical Service Desk
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed font-sinhala-body" data-i18n="itSolutions.pillars.p1Desc">
+              Around-the-clock omnichannel helpdesk (Email, Slack, Teams, Phone) resolving hardware, software, VPN, and directory issues under strict 15-minute response SLAs.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800">
+            <ul class="space-y-1.5 text-xs text-slate-300 font-sinhala-body">
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p1Specs.0">ITIL-Aligned Process Flows</span></li>
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p1Specs.1">Omnichannel Support Desk</span></li>
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p1Specs.2">Asset &amp; Patch Lifecycle</span></li>
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p1Specs.3">Executive VIP White-Glove Support</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Pillar 2: Endpoint & IAM Hardening -->
+        <div id="it-security" class="it-capability-card">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="it-spec-badge" data-i18n="itSolutions.pillars.p2Badge">ZERO-TRUST IAM</span>
+              <span class="text-xs font-mono-tech text-[#38BDF8]">FIDO2 / SSO</span>
+            </div>
+            <h3 class="font-display text-xl text-white font-semibold font-sinhala-heading" data-i18n="itSolutions.pillars.p2Title">
+              Endpoint &amp; IAM Hardening
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed font-sinhala-body" data-i18n="itSolutions.pillars.p2Desc">
+              Enforce least-privilege security across all corporate devices with centralized SSO, MFA enforcement, automated MDM provisioning, and conditional access policies.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800">
+            <ul class="space-y-1.5 text-xs text-slate-300 font-sinhala-body">
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p2Specs.0">Okta, Entra ID &amp; Google Workspace</span></li>
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p2Specs.1">Intune / Jamf MDM Provisioning</span></li>
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p2Specs.2">Hardware Token &amp; FIDO2 Enforcement</span></li>
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p2Specs.3">Privileged Access Management (PAM)</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Pillar 3: Cloud & DevOps -->
+        <div id="it-cloud" class="it-capability-card">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="it-spec-badge" data-i18n="itSolutions.pillars.p3Badge">MULTI-CLOUD</span>
+              <span class="text-xs font-mono-tech text-purple-400">AWS / AZURE / GCP</span>
+            </div>
+            <h3 class="font-display text-xl text-white font-semibold font-sinhala-heading" data-i18n="itSolutions.pillars.p3Title">
+              Cloud &amp; DevOps Engineering
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed font-sinhala-body" data-i18n="itSolutions.pillars.p3Desc">
+              Architect, deploy, and optimize scalable workloads across AWS, Azure, and Google Cloud with automated Terraform IaC pipelines, Kubernetes clusters, and cost optimization.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800">
+            <ul class="space-y-1.5 text-xs text-slate-300 font-sinhala-body">
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p3Specs.0">AWS, Azure &amp; GCP Well-Architected</span></li>
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p3Specs.1">Terraform &amp; Ansible IaC</span></li>
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p3Specs.2">Kubernetes / Docker Orchestration</span></li>
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p3Specs.3">FinOps Cloud Spend Optimization (-30%)</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Pillar 4: 24/7 SIEM & SOC -->
+        <div class="it-capability-card">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="it-spec-badge" data-i18n="itSolutions.pillars.p4Badge">24/7 SECOPS</span>
+              <span class="text-xs font-mono-tech text-emerald-400">ISO 27001</span>
+            </div>
+            <h3 class="font-display text-xl text-white font-semibold font-sinhala-heading" data-i18n="itSolutions.pillars.p4Title">
+              SIEM &amp; Proactive Monitoring
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed font-sinhala-body" data-i18n="itSolutions.pillars.p4Desc">
+              Real-time telemetry, automated vulnerability scans, and 24/7 SIEM log analysis detect anomalies, isolate ransomware threats, and remediate before business impact.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800">
+            <ul class="space-y-1.5 text-xs text-slate-300 font-sinhala-body">
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p4Specs.0">24/7 SOC Telemetry &amp; Log Ingestion</span></li>
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p4Specs.1">Wazuh, Splunk &amp; Datadog Stacks</span></li>
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p4Specs.2">Automated Threat Isolation Playbooks</span></li>
+              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.pillars.p4Specs.3">ISO 27001 &amp; SOC 2 Continuous Auditing</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         4. INTERACTIVE SLA TIER COMPARISON TABLE (3 Columns)
+         ==================================================================== -->
+    <section id="it-sla" class="dark-section-card p-6 sm:p-10 lg:p-12">
+      <!-- Section Header -->
+      <div class="max-w-3xl space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase font-semibold text-[#06B6D4] bg-[#06B6D4]/10 border border-[#06B6D4]/25 font-sinhala-heading" data-i18n="itSolutions.sla.eyebrow">
+          02 // CONTRACTUAL PERFORMANCE GUARANTEES
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl text-white font-medium tracking-tight font-sinhala-heading" data-i18n="itSolutions.sla.heading">
+          Transparent, Tiered SLAs Backed by Contract.
+        </h2>
+        <p class="text-sm text-slate-400 leading-relaxed font-sinhala-body" data-i18n="itSolutions.sla.subheadline">
+          Choose the level of coverage that matches your risk profile. Every tier includes dedicated escalation channels and guaranteed response windows.
+        </p>
+      </div>
+
+      <!-- 3-Column SLA Cards Grid -->
+      <div class="it-sla-grid mt-10">
+
+        <!-- Tier 1: Essential Desk -->
+        <div class="it-sla-card">
+          <div class="space-y-4">
+            <span class="text-[10.5px] font-mono-tech text-slate-400 bg-slate-800/80 px-2.5 py-0.5 rounded uppercase font-semibold" data-i18n="itSolutions.sla.tier1Badge">
+              BUSINESS HOURS
+            </span>
+            <div>
+              <h3 class="font-display text-xl text-white font-bold font-sinhala-heading" data-i18n="itSolutions.sla.tier1Name">
+                Essential Desk
+              </h3>
+              <div class="text-xs text-[#38BDF8] font-mono-tech mt-0.5" data-i18n="itSolutions.sla.tier1Subtitle">
+                For Growing Businesses
+              </div>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed font-sinhala-body" data-i18n="itSolutions.sla.tier1Desc">
+              Reliable business-hours support covering workstations, identity, and standard software troubleshooting.
+            </p>
+
+            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1 font-mono-tech text-xs">
+              <div class="text-[#38BDF8] font-semibold" data-i18n="itSolutions.sla.tier1Response">&lt; 30 Min Response</div>
+              <div class="text-[11px] text-slate-400" data-i18n="itSolutions.sla.tier1Coverage">9x5 Business Hours (Mon–Fri)</div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-4 space-y-2 text-xs text-slate-300 font-sinhala-body">
+              <div class="flex items-center gap-2"><span class="text-emerald-400">✓</span> <span data-i18n="itSolutions.sla.tier1F1">L1/L2 Omnichannel Service Desk</span></div>
+              <div class="flex items-center gap-2"><span class="text-emerald-400">✓</span> <span data-i18n="itSolutions.sla.tier1F2">User Onboarding &amp; Offboarding</span></div>
+              <div class="flex items-center gap-2"><span class="text-emerald-400">✓</span> <span data-i18n="itSolutions.sla.tier1F3">Standard Antivirus &amp; Patch Management</span></div>
+              <div class="flex items-center gap-2"><span class="text-emerald-400">✓</span> <span data-i18n="itSolutions.sla.tier1F4">Basic Cloud Identity (M365 / Google)</span></div>
+              <div class="flex items-center gap-2"><span class="text-emerald-400">✓</span> <span data-i18n="itSolutions.sla.tier1F5">Monthly Incident &amp; Health Reporting</span></div>
+            </div>
+          </div>
+
+          <div class="pt-6">
+            <button type="button" data-select-sla="Essential Desk" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition font-sinhala-heading" data-i18n="itSolutions.sla.tier1Cta">
+              Select Essential Plan
+            </button>
+          </div>
+        </div>
+
+        <!-- Tier 2: 24/7 Enterprise Pod (FEATURED) -->
+        <div class="it-sla-card is-featured">
+          <div class="it-sla-pill" data-i18n="itSolutions.sla.tier2Badge">MOST POPULAR</div>
+          <div class="space-y-4 pt-2">
+            <span class="text-[10.5px] font-mono-tech text-[#60A5FA] bg-[#2563EB]/20 px-2.5 py-0.5 rounded uppercase font-semibold">
+              24/7/365 MISSION CRITICAL
+            </span>
+            <div>
+              <h3 class="font-display text-2xl text-white font-bold font-sinhala-heading" data-i18n="itSolutions.sla.tier2Name">
+                24/7 Enterprise Pod
+              </h3>
+              <div class="text-xs text-[#38BDF8] font-mono-tech mt-0.5" data-i18n="itSolutions.sla.tier2Subtitle">
+                Mission-Critical Operations
+              </div>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed font-sinhala-body" data-i18n="itSolutions.sla.tier2Desc">
+              Continuous around-the-clock L1–L3 coverage with dedicated engineers, cloud DevOps, and aggressive 15-minute SLAs.
+            </p>
+
+            <div class="p-3 rounded-xl bg-[#2563EB]/15 border border-[#2563EB]/40 space-y-1 font-mono-tech text-xs">
+              <div class="text-emerald-400 font-semibold" data-i18n="itSolutions.sla.tier2Response">&lt; 15 Min Critical Response</div>
+              <div class="text-[11px] text-slate-300" data-i18n="itSolutions.sla.tier2Coverage">24/7/365 Continuous Pod</div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-4 space-y-2 text-xs text-slate-200 font-sinhala-body">
+              <div class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.sla.tier2F1">Complete L1–L3 Omnichannel Desk</span></div>
+              <div class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.sla.tier2F2">Cloud DevOps (AWS, Azure, GCP)</span></div>
+              <div class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.sla.tier2F3">Proactive Server &amp; Network Uptime Monitoring</span></div>
+              <div class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.sla.tier2F4">Dedicated Technical Account Manager</span></div>
+              <div class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.sla.tier2F5">Automated Disaster Recovery Backups</span></div>
+              <div class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="itSolutions.sla.tier2F6">Quarterly Architecture Strategy Reviews</span></div>
+            </div>
+          </div>
+
+          <div class="pt-6">
+            <button type="button" data-select-sla="24/7 Enterprise Pod" class="w-full py-3.5 px-4 rounded-xl bg-[#2563EB] hover:bg-[#3B82F6] text-white text-xs font-semibold transition shadow-[0_0_20px_rgba(37,99,235,0.4)] font-sinhala-heading" data-i18n="itSolutions.sla.tier2Cta">
+              Deploy Enterprise Pod
+            </button>
+          </div>
+        </div>
+
+        <!-- Tier 3: Zero-Trust Fortress -->
+        <div class="it-sla-card">
+          <div class="space-y-4">
+            <span class="text-[10.5px] font-mono-tech text-purple-400 bg-purple-500/15 border border-purple-500/30 px-2.5 py-0.5 rounded uppercase font-semibold" data-i18n="itSolutions.sla.tier3Badge">
+              MAXIMUM SECURITY
+            </span>
+            <div>
+              <h3 class="font-display text-xl text-white font-bold font-sinhala-heading" data-i18n="itSolutions.sla.tier3Name">
+                Zero-Trust Fortress
+              </h3>
+              <div class="text-xs text-purple-300 font-mono-tech mt-0.5" data-i18n="itSolutions.sla.tier3Subtitle">
+                Regulated &amp; High-Security Firms
+              </div>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed font-sinhala-body" data-i18n="itSolutions.sla.tier3Desc">
+              Full NOC + SOC integration with 24/7 SIEM monitoring, threat hunting, and compliance audit assurance.
+            </p>
+
+            <div class="p-3 rounded-xl bg-purple-500/10 border border-purple-500/25 space-y-1 font-mono-tech text-xs">
+              <div class="text-purple-300 font-semibold" data-i18n="itSolutions.sla.tier3Response">&lt; 5 Min Urgent Threat Triage</div>
+              <div class="text-[11px] text-slate-400" data-i18n="itSolutions.sla.tier3Coverage">24/7/365 NOC + Dedicated SOC</div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-4 space-y-2 text-xs text-slate-300 font-sinhala-body">
+              <div class="flex items-center gap-2"><span class="text-purple-400">✓</span> <span data-i18n="itSolutions.sla.tier3F1">Everything in 24/7 Enterprise Pod</span></div>
+              <div class="flex items-center gap-2"><span class="text-purple-400">✓</span> <span data-i18n="itSolutions.sla.tier3F2">24/7 Managed SIEM &amp; Threat Hunting</span></div>
+              <div class="flex items-center gap-2"><span class="text-purple-400">✓</span> <span data-i18n="itSolutions.sla.tier3F3">Zero-Trust Network Access (ZTNA / SASE)</span></div>
+              <div class="flex items-center gap-2"><span class="text-purple-400">✓</span> <span data-i18n="itSolutions.sla.tier3F4">Ransomware Containment &amp; Incident Response</span></div>
+              <div class="flex items-center gap-2"><span class="text-purple-400">✓</span> <span data-i18n="itSolutions.sla.tier3F5">ISO 27001, GDPR &amp; HIPAA Audit Logs</span></div>
+              <div class="flex items-center gap-2"><span class="text-purple-400">✓</span> <span data-i18n="itSolutions.sla.tier3F6">Bi-Annual Penetration Testing Assistance</span></div>
+            </div>
+          </div>
+
+          <div class="pt-6">
+            <button type="button" data-select-sla="Zero-Trust Fortress" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition font-sinhala-heading" data-i18n="itSolutions.sla.tier3Cta">
+              Request Fortress Defense
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         5. INTERACTIVE INFRASTRUCTURE READINESS CHECKLIST / AUDIT BRIEF
+         ==================================================================== -->
+    <section id="it-audit" class="dark-section-card p-6 sm:p-10 lg:p-12">
+      <!-- Section Header -->
+      <div class="max-w-3xl space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase font-semibold text-[#2563EB] bg-[#2563EB]/10 border border-[#2563EB]/25 font-sinhala-heading" data-i18n="itSolutions.audit.eyebrow">
+          03 // INFRASTRUCTURE READINESS CHECKLIST
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl text-white font-medium tracking-tight font-sinhala-heading" data-i18n="itSolutions.audit.heading">
+          Assess Your Stack &amp; Request an Audit Brief.
+        </h2>
+        <p class="text-sm text-slate-400 leading-relaxed font-sinhala-body" data-i18n="itSolutions.audit.subheadline">
+          Select your current infrastructure profile to receive a tailored SecOps &amp; IT readiness assessment from our senior architects.
+        </p>
+      </div>
+
+      <!-- Audit Form & Preview Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-start">
+
+        <!-- Form Column -->
+        <div class="lg:col-span-7 bg-[#0B111E] p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6">
+          <form id="itAuditForm" class="space-y-6" novalidate>
+            <input type="hidden" id="itFormSelectedSla" value="24/7 Enterprise Pod" />
+
+            <!-- Environment Selector -->
+            <div>
+              <label class="block text-xs font-mono-tech uppercase tracking-wider text-slate-300 mb-2 font-sinhala-heading" data-i18n="itSolutions.audit.envTitle">
+                Primary Infrastructure Environment
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label class="it-check-pill is-selected">
+                  <input type="radio" name="itEnv" value="Public Cloud (AWS, Azure, GCP)" checked />
+                  <span class="font-sinhala-body" data-i18n="itSolutions.audit.envCloud">Public Cloud (AWS, Azure, GCP)</span>
+                </label>
+                <label class="it-check-pill">
+                  <input type="radio" name="itEnv" value="Hybrid (Cloud + Data Center)" />
+                  <span class="font-sinhala-body" data-i18n="itSolutions.audit.envHybrid">Hybrid (Cloud + On-Premises Data Center)</span>
+                </label>
+                <label class="it-check-pill">
+                  <input type="radio" name="itEnv" value="Traditional On-Premises" />
+                  <span class="font-sinhala-body" data-i18n="itSolutions.audit.envOnPrem">Traditional On-Premises Servers</span>
+                </label>
+                <label class="it-check-pill">
+                  <input type="radio" name="itEnv" value="100% Cloud-Native SaaS" />
+                  <span class="font-sinhala-body" data-i18n="itSolutions.audit.envSaaS">100% Cloud-Native SaaS</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Organization Scale -->
+            <div>
+              <label class="block text-xs font-mono-tech uppercase tracking-wider text-slate-300 mb-2 font-sinhala-heading" data-i18n="itSolutions.audit.scaleTitle">
+                Organization Scale / Endpoints
+              </label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <label class="it-check-pill">
+                  <input type="radio" name="itScale" value="1 - 49 Endpoints" />
+                  <span class="text-xs font-mono-tech" data-i18n="itSolutions.audit.scale1">1 – 49</span>
+                </label>
+                <label class="it-check-pill is-selected">
+                  <input type="radio" name="itScale" value="50 - 249 Endpoints" checked />
+                  <span class="text-xs font-mono-tech" data-i18n="itSolutions.audit.scale2">50 – 249</span>
+                </label>
+                <label class="it-check-pill">
+                  <input type="radio" name="itScale" value="250 - 1,000 Endpoints" />
+                  <span class="text-xs font-mono-tech" data-i18n="itSolutions.audit.scale3">250 – 1k</span>
+                </label>
+                <label class="it-check-pill">
+                  <input type="radio" name="itScale" value="1,000+ Enterprise" />
+                  <span class="text-xs font-mono-tech" data-i18n="itSolutions.audit.scale4">1,000+</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Priority Pain Points Checkboxes -->
+            <div>
+              <label class="block text-xs font-mono-tech uppercase tracking-wider text-slate-300 mb-2 font-sinhala-heading" data-i18n="itSolutions.audit.painTitle">
+                Current Priorities &amp; Vulnerabilities (Select all that apply)
+              </label>
+              <div class="space-y-2">
+                <label class="it-check-pill is-selected">
+                  <input type="checkbox" name="itPain" value="Frequent Downtime & Network Instability" checked />
+                  <span class="font-sinhala-body" data-i18n="itSolutions.audit.pain1">Frequent Downtime &amp; Network Instability</span>
+                </label>
+                <label class="it-check-pill is-selected">
+                  <input type="checkbox" name="itPain" value="Slow Helpdesk / High Ticket Backlog" checked />
+                  <span class="font-sinhala-body" data-i18n="itSolutions.audit.pain2">Slow Helpdesk / High Ticket Backlog</span>
+                </label>
+                <label class="it-check-pill is-selected">
+                  <input type="checkbox" name="itPain" value="Ransomware, Phishing & Endpoint Risks" checked />
+                  <span class="font-sinhala-body" data-i18n="itSolutions.audit.pain3">Ransomware, Phishing &amp; Endpoint Security Risks</span>
+                </label>
+                <label class="it-check-pill">
+                  <input type="checkbox" name="itPain" value="Uncontrolled Cloud Spend" />
+                  <span class="font-sinhala-body" data-i18n="itSolutions.audit.pain4">Uncontrolled Cloud Spend &amp; Inefficiency</span>
+                </label>
+                <label class="it-check-pill">
+                  <input type="checkbox" name="itPain" value="Audit Gap (ISO 27001 / GDPR)" />
+                  <span class="font-sinhala-body" data-i18n="itSolutions.audit.pain5">Audit Gap (ISO 27001 / GDPR / Compliance)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Contact Inputs -->
+            <div class="border-t border-slate-800 pt-5 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <input type="text" id="itFormName" required placeholder="Full Name *" data-i18n-placeholder="itSolutions.audit.formName" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
+                </div>
+                <div>
+                  <input type="text" id="itFormCompany" required placeholder="Company Name *" data-i18n-placeholder="itSolutions.audit.formCompany" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <input type="email" id="itFormEmail" required placeholder="Work Email *" data-i18n-placeholder="itSolutions.audit.formEmail" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
+                </div>
+                <div>
+                  <input type="tel" id="itFormPhone" required placeholder="Mobile / WhatsApp *" data-i18n-placeholder="itSolutions.audit.formPhone" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div>
+              <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-[#2563EB] hover:bg-[#3B82F6] text-white font-semibold text-sm transition shadow-[0_0_20px_rgba(37,99,235,0.4)] font-sinhala-heading" data-i18n="itSolutions.audit.btnGenerate">
+                Generate IT Audit Brief &amp; Contact Team
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Preview Column -->
+        <div class="lg:col-span-5 space-y-6">
+
+          <!-- Hotline Callout -->
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-slate-400 font-sinhala-body" data-i18n="itSolutions.audit.hotlineLabel">Direct Engineering Desk Hotline:</div>
+              <div class="font-mono-tech text-sm font-semibold text-white mt-0.5">+94 11 234 5678 / +94 77 123 4567</div>
+            </div>
+            <a href="tel:+94112345678" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold hover:bg-emerald-500/30 transition">
+              Call NOC
+            </a>
+          </div>
+
+          <!-- Structured Brief Preview Box (Initially Hidden) -->
+          <div id="itWhatsappPreviewBox" class="hidden p-5 rounded-2xl bg-[#0B111E] border border-blue-500/40 space-y-3 shadow-[0_0_24px_rgba(37,99,235,0.25)]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono-tech font-semibold text-emerald-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Structured Audit Brief Ready
+              </span>
+              <button type="button" id="itCopyBriefBtn" class="text-xs text-[#38BDF8] hover:underline font-mono-tech" data-i18n="itSolutions.audit.copyBrief">
+                Copy Brief
+              </button>
+            </div>
+
+            <pre id="itWhatsappBriefPreview" class="text-[11px] text-slate-300 font-mono-tech bg-[#05070A] p-3 rounded-lg border border-slate-800 whitespace-pre-wrap max-h-56 overflow-y-auto leading-relaxed"></pre>
+
+            <div class="pt-1">
+              <a id="itOpenWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition shadow-[0_0_16px_rgba(16,185,129,0.35)] font-sinhala-heading" data-i18n="itSolutions.audit.openWhatsApp">
+                <span>💬 Send Audit Brief via WhatsApp</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         6. GLOBAL FOOTER (Citadel Bento Architecture)
+         ==================================================================== -->
+    <footer class="site-footer bg-[#070B14] rounded-2xl p-6 sm:p-10 lg:p-12 border border-slate-800/80">
+      <div class="max-w-7xl mx-auto space-y-10">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+
+          <!-- Column 1: Brand & Status -->
+          <div class="space-y-4 lg:col-span-1">
+            <a href="index.html" class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center font-bold text-white text-sm">CT</span>
+              <span class="font-display font-bold text-white tracking-wider text-sm">CITADEL<span class="text-[#3B82F6]">TRIAD</span></span>
+            </a>
+            <p class="text-xs text-slate-500 leading-relaxed font-sinhala-body" data-i18n="footer.brandSummary">
+              Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.
+            </p>
+            <div class="flex items-center gap-2 text-[11px] font-mono-tech text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span data-i18n="footer.statusBadge">COLOMBO HUB // 24/7 ONLINE</span>
+            </div>
+          </div>
+
+          <!-- Column 2: Pillar 01 CX & BPO -->
+          <div class="space-y-3">
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col1Title">Pillar 01 // CX &amp; BPO</div>
+            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
+              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.0">24/7 Inbound Call Centers</a></li>
+              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.1">Outbound Sales &amp; Lead Desks</a></li>
+              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.2">Live Chat &amp; WhatsApp Support</a></li>
+              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.3">Back-Office Data Processing</a></li>
+              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.4">Document Verification Workflows</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Pillar 02 Workforce & Finance -->
+          <div class="space-y-3">
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col2Title">Pillar 02 // Workforce &amp; Fin</div>
+            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
+              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.0">Dedicated Manpower Staffing</a></li>
+              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.1">End-to-End HR Lifecycle</a></li>
+              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.2">Background Employee Screening</a></li>
+              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.3">AP/AR Ledger Management</a></li>
+              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.4">Daily Xero/QuickBooks Books</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Pillar 03 IT & Software -->
+          <div class="space-y-3">
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col3Title">Pillar 03 // IT &amp; Software</div>
+            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
+              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.0">Custom Enterprise Web Portals</a></li>
+              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.1">Native &amp; React Native Mobile</a></li>
+              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.2">AWS, Azure &amp; GCP Cloud DevOps</a></li>
+              <li><a href="it-solutions.html" class="hover:text-[#3B82F6] transition text-[#38BDF8]" data-i18n="footer.col3Links.3">Managed IT Helpdesk (L1–L3)</a></li>
+              <li><a href="pos.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.4">AI-Powered Cloud POS &amp; IoT</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 5: Company & Legal -->
+          <div class="space-y-3">
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col4Title">Company &amp; Delivery</div>
+            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
+              <li><a href="about.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.0">About Citadel Triad</a></li>
+              <li><a href="services.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.1">Four Strategic Pillars</a></li>
+              <li><a href="industries.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.2">15 Industry Verticals</a></li>
+              <li><a href="contact.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.3">Consultation &amp; Brief Desk</a></li>
+              <li><a href="#siteHeader" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.4">Return to Top ↑</a></li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Footer Bottom Bar -->
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-xs border-t border-slate-800/80">
+          <div data-i18n="footer.copyright" class="font-sinhala-body">
+            © 2026 Citadel Triad IT, Software &amp; BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.
+          </div>
+          <div class="flex items-center gap-6 font-sinhala-body">
+            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.0">ISO/IEC 27001 Aligned</span>
+            <span>·</span>
+            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.1">GDPR Compliant</span>
+            <span>·</span>
+            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.2">Security First</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/it-solutions.js"></script>
+</body>
+</html>
