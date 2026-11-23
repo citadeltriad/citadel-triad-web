@@ -8,6 +8,10 @@ window.EXACT_SITE_TRANSLATIONS = {
       methodology: 'Methodology — Citadel Triad',
       about: 'Company & About Us — Citadel Triad',
       contact: 'Contact & Consultation Desk — Citadel Triad',
+      pos: 'Citadel POS — AI Cloud POS & Smart Terminal',
+      'it-solutions': 'Managed IT & SecOps — Citadel Triad',
+      software: 'Custom Software & Cloud — Citadel Triad',
+      bpo: 'Customer Ops & 24/7 BPO — Citadel Triad',
     },
 
     // 1. NAVBAR
@@ -20,6 +24,16 @@ window.EXACT_SITE_TRANSLATIONS = {
       contactUs: 'Contact us',
       switchToLight: 'Switch to light mode',
       switchToDark: 'Switch to dark mode',
+      divisions: {
+        bpo: 'Customer Ops & 24/7 BPO',
+        bpoDesc: 'Inbound, Outbound & Back-Office Ops',
+        it: 'Managed IT & SecOps',
+        itDesc: 'L1–L3 Desk, Cloud & Zero-Trust SecOps',
+        software: 'Custom Software & Cloud',
+        softwareDesc: 'Enterprise Web, SaaS & Mobile Apps',
+        pos: 'Citadel POS (AI Cloud POS)',
+        posDesc: 'Next-Gen Cloud POS & Smart Terminal',
+      },
     },
 
     // 2. HERO SECTION & HERO STATS STRIP
@@ -358,6 +372,55 @@ window.EXACT_SITE_TRANSLATIONS = {
         '© 2026 Citadel Triad IT, Software & BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.',
       complianceBadges: ['ISO/IEC 27001 Aligned', 'GDPR Compliant', 'Security First'],
     },
+
+    // 9. RUNTIME & ACCESSIBILITY STRINGS
+    runtime: {
+      pageTitle: 'Citadel Triad — Support Operations, Managed IT & Custom Software',
+      navLabel: 'Primary navigation',
+      languageGroupLabel: 'Language',
+      brandHomeLabel: 'Citadel Triad home',
+      mobileMenuOpen: 'Open navigation menu',
+      mobileMenuClose: 'Close navigation menu',
+      cyclePillarsTitle: 'Click to cycle Citadel Triad pillars',
+      trustStripLabel: 'Operational standards and capabilities',
+      industrySearchPlaceholder: 'Search 15 industries (e.g. FinTech, Healthcare, Retail)...',
+      noIndustryResults: 'No matching industry vertical found. Try searching "Finance", "Healthcare", or "Retail".',
+      inquiryMessage: 'Interested in Citadel Triad operational pods for the {sector} industry.',
+      formFeedback: 'Consultation brief ready for {company} ({country})',
+      previewHeading: 'Consultation Brief Generated',
+      copyBrief: 'Copy Brief',
+      copiedBrief: '✓ Copied',
+      openInWhatsApp: 'Open in WhatsApp',
+      solutionCapabilityLabels: [
+        'Customer experience capabilities',
+        'Workforce and finance capabilities',
+        'Managed IT capabilities',
+        'Software and automation capabilities'
+      ],
+      solutionDiscussLabels: [
+        'Discuss Customer Ops and 24/7 BPO',
+        'Discuss Workforce and Finance Ops',
+        'Discuss Managed IT and Cloud Infrastructure',
+        'Discuss Custom Software and Automation'
+      ],
+      metrics: {
+        m1BadgeAccessible: 'Metric 01',
+        m2BadgeAccessible: 'Metric 02',
+        m3BadgeAccessible: 'Metric 03',
+        m4BadgeAccessible: 'Metric 04',
+        m2ValueAccessible: '3 Pillars',
+        m3ValueAccessible: '99.8%',
+        m4ValueAccessible: 'Zero-Trust'
+      },
+      brief: {
+        greeting: 'Hello Citadel Triad,',
+        introduction: 'I am {name} from {company} ({country}).',
+        emailLabel: 'Email:',
+        requirementLabel: 'Requirement:',
+        scopeLabel: 'Scope Notes:',
+        closing: 'We would like to schedule an introductory consultation call.'
+      }
+    },
   },
 
   // ============================================================================
@@ -372,6 +435,10 @@ window.EXACT_SITE_TRANSLATIONS = {
       methodology: 'ක්‍රමවේදය — Citadel Triad',
       about: 'සමාගම සහ අප ගැන — Citadel Triad',
       contact: 'සම්බන්ධ වන්න — Citadel Triad',
+      pos: 'Citadel POS — AI Cloud POS සහ ස්මාර්ට් පද්ධති',
+      'it-solutions': 'කළමනාකරණය කළ IT සහ SecOps — Citadel Triad',
+      software: 'අභිරුචි මෘදුකාංග සහ Cloud — Citadel Triad',
+      bpo: 'පාරිභෝගික මෙහෙයුම් සහ 24/7 BPO — Citadel Triad',
     },
 
     // 1. NAVBAR
@@ -384,6 +451,16 @@ window.EXACT_SITE_TRANSLATIONS = {
       contactUs: 'අපව අමතන්න',
       switchToLight: 'දීප්තිමත් තේමාවට මාරු වන්න',
       switchToDark: 'අඳුරු තේමාවට මාරු වන්න',
+      divisions: {
+        bpo: 'පාරිභෝගික මෙහෙයුම් සහ 24/7 BPO',
+        bpoDesc: 'ඇමතුම් මධ්‍යස්ථාන සහ පසු කාර්යාල මෙහෙයුම්',
+        it: 'කළමනාකරණය කළ IT සහ SecOps',
+        itDesc: 'L1–L3 තාක්ෂණික සහාය සහ ක්ලවුඩ් පද්ධති',
+        software: 'අභිරුචි මෘදුකාංග සහ Cloud',
+        softwareDesc: 'වෙබ්, SaaS සහ ජංගම යෙදුම් ඉංජිනේරුකරණය',
+        pos: 'Citadel POS (AI Cloud POS)',
+        posDesc: 'නවීන ක්ලවුඩ් POS සහ ස්මාර්ට් පද්ධති',
+      },
     },
 
     // 2. HERO SECTION & HERO STATS STRIP
@@ -721,6 +798,55 @@ window.EXACT_SITE_TRANSLATIONS = {
       copyright:
         '© 2026 Citadel Triad තොරතුරු තාක්ෂණ, මෘදුකාංග සහ BPO විසඳුම්. ශ්‍රී ලංකාවේ කොළඹ සිට 24/7 ක්‍රියාත්මක වේ.',
       complianceBadges: ['ISO/IEC 27001 අනුකූල', 'GDPR ප්‍රමිතිගත', 'ආරක්ෂාවට මුල්තැන'],
+    },
+
+    // 9. RUNTIME & ACCESSIBILITY STRINGS
+    runtime: {
+      pageTitle: 'Citadel Triad — සහාය මෙහෙයුම්, කළමනාකරණය කළ IT සහ මෘදුකාංග',
+      navLabel: 'ප්‍රධාන සංචාලනය',
+      languageGroupLabel: 'භාෂාව',
+      brandHomeLabel: 'Citadel Triad මුල් පිටුව',
+      mobileMenuOpen: 'සංචාලන මෙනුව විවෘත කරන්න',
+      mobileMenuClose: 'සංචාලන මෙනුව වසන්න',
+      cyclePillarsTitle: 'Citadel Triad අංශ අතර මාරු වීමට ක්ලික් කරන්න',
+      trustStripLabel: 'මෙහෙයුම් ප්‍රමිති සහ හැකියාවන්',
+      industrySearchPlaceholder: 'ක්ෂේත්‍ර 15ක් සොයන්න (උදා: මූල්‍ය, සෞඛ්‍ය සේවා, සිල්ලර වෙළඳාම)...',
+      noIndustryResults: 'ගැළපෙන ක්ෂේත්‍රයක් හමු නොවීය. "මූල්‍ය", "සෞඛ්‍ය සේවා" හෝ "සිල්ලර වෙළඳාම" සොයන්න.',
+      inquiryMessage: 'මෙම ක්ෂේත්‍රය සඳහා Citadel Triad මෙහෙයුම් කණ්ඩායම් පිළිබඳ උනන්දුවක් ඇත: {sector}.',
+      formFeedback: '{company} ({country}) සඳහා උපදේශන සාරාංශය සූදානම්.',
+      previewHeading: 'උපදේශන සාරාංශය සකස් කර ඇත',
+      copyBrief: 'සාරාංශය පිටපත් කරන්න',
+      copiedBrief: '✓ පිටපත් කරන ලදී',
+      openInWhatsApp: 'WhatsApp තුළ විවෘත කරන්න',
+      solutionCapabilityLabels: [
+        'පාරිභෝගික අත්දැකීම් හැකියාවන්',
+        'කාර්ය මණ්ඩල සහ මූල්‍ය හැකියාවන්',
+        'කළමනාකරණය කළ IT හැකියාවන්',
+        'මෘදුකාංග සහ ස්වයංක්‍රීයකරණ හැකියාවන්'
+      ],
+      solutionDiscussLabels: [
+        'පාරිභෝගික මෙහෙයුම් සහ 24/7 BPO පිළිබඳ විමසන්න',
+        'කාර්ය මණ්ඩල සහ මූල්‍ය මෙහෙයුම් පිළිබඳ විමසන්න',
+        'කළමනාකරණය කළ IT සහ Cloud යටිතල පහසුකම් පිළිබඳ විමසන්න',
+        'අභිරුචි මෘදුකාංග සහ ස්වයංක්‍රීයකරණය පිළිබඳ විමසන්න'
+      ],
+      metrics: {
+        m1BadgeAccessible: 'මිනුම 01',
+        m2BadgeAccessible: 'මිනුම 02',
+        m3BadgeAccessible: 'මිනුම 03',
+        m4BadgeAccessible: 'මිනුම 04',
+        m2ValueAccessible: '3 ප්‍රධාන අංශ',
+        m3ValueAccessible: '99.8%',
+        m4ValueAccessible: 'පූර්ණ-ආරක්ෂිත'
+      },
+      brief: {
+        greeting: 'ආයුබෝවන් Citadel Triad,',
+        introduction: 'මම {name}, {company} ({country}) වෙතින්.',
+        emailLabel: 'විද්‍යුත් තැපෑල:',
+        requirementLabel: 'අවශ්‍යතාවය:',
+        scopeLabel: 'විෂය පථ සටහන්:',
+        closing: 'හඳුන්වාදීමේ උපදේශන ඇමතුමක් සැලසුම් කිරීමට අපි කැමැත්තෙමු.'
+      }
     },
   },
 };

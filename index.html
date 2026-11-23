@@ -51,7 +51,44 @@
 
           <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel">
             <div class="primary-nav-links">
-              <a href="services.html" data-nav="services" data-i18n="nav.solutions" class="nav-pill-item font-sinhala-heading">Solutions</a>
+              <div class="nav-dropdown">
+                <a href="services.html" data-nav="services" class="nav-pill-item nav-dropdown-trigger font-sinhala-heading">
+                  <span data-i18n="nav.solutions">Solutions</span>
+                  <svg class="nav-dropdown-caret" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+                    <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <div class="nav-dropdown-menu" role="menu" aria-label="Solutions Divisions">
+                  <a href="bpo.html" class="nav-dropdown-item" role="menuitem">
+                    <span class="nav-dropdown-item-num">01</span>
+                    <div class="nav-dropdown-item-body">
+                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</div>
+                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.bpoDesc">Inbound, Outbound &amp; Back-Office Ops</div>
+                    </div>
+                  </a>
+                  <a href="it-solutions.html" class="nav-dropdown-item" role="menuitem">
+                    <span class="nav-dropdown-item-num">02</span>
+                    <div class="nav-dropdown-item-body">
+                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</div>
+                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.itDesc">L1–L3 Desk, Cloud &amp; Zero-Trust SecOps</div>
+                    </div>
+                  </a>
+                  <a href="software.html" class="nav-dropdown-item" role="menuitem">
+                    <span class="nav-dropdown-item-num">03</span>
+                    <div class="nav-dropdown-item-body">
+                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.software">Custom Software &amp; Cloud</div>
+                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.softwareDesc">Enterprise Web, SaaS &amp; Mobile Apps</div>
+                    </div>
+                  </a>
+                  <a href="pos.html" class="nav-dropdown-item nav-dropdown-item-highlight" role="menuitem">
+                    <span class="nav-dropdown-item-num">04</span>
+                    <div class="nav-dropdown-item-body">
+                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</div>
+                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.posDesc">Next-Gen Cloud POS &amp; Smart Terminal</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
               <a href="industries.html" data-nav="industries" data-i18n="nav.industries" class="nav-pill-item font-sinhala-heading">Industries</a>
               <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="nav-pill-item font-sinhala-heading">Methodology</a>
               <a href="about.html" data-nav="about" data-i18n="nav.company" class="nav-pill-item font-sinhala-heading">Company</a>
@@ -60,6 +97,10 @@
           </nav>
 
           <div class="utility-dock">
+            <div class="header-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
+              <button type="button" class="language-switch-option is-active" data-language-choice="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+              <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල" aria-pressed="false">සිං</button>
+            </div>
             <span class="header-divider" aria-hidden="true"></span>
             <button type="button" class="theme-toggle theme-toggle-header" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
               <span class="sr-only">Switch to light mode</span>
@@ -79,7 +120,15 @@
       </header>
 
       <nav id="mobileNavPanel" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel" class="mobile-nav-panel" hidden>
-        <a href="services.html" data-nav="services" data-i18n="nav.solutions" class="mobile-nav-link font-sinhala-heading">Solutions</a>
+        <div class="mobile-nav-group">
+          <a href="services.html" data-nav="services" data-i18n="nav.solutions" class="mobile-nav-link font-sinhala-heading">Solutions</a>
+          <div class="mobile-nav-sublinks">
+            <a href="bpo.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</a>
+            <a href="it-solutions.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</a>
+            <a href="software.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.software">Custom Software &amp; Cloud</a>
+            <a href="pos.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</a>
+          </div>
+        </div>
         <a href="industries.html" data-nav="industries" data-i18n="nav.industries" class="mobile-nav-link font-sinhala-heading">Industries</a>
         <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="mobile-nav-link font-sinhala-heading">Methodology</a>
         <a href="about.html" data-nav="about" data-i18n="nav.company" class="mobile-nav-link font-sinhala-heading">Company</a>
@@ -223,23 +272,23 @@
         <div class="relative z-10 mt-8 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 lg:pr-64 text-[12px] text-slate-400">
           <div class="flex flex-wrap items-center gap-5 sm:gap-6">
             <a href="services.html" class="flex items-center gap-2 hover:text-white transition">
-              <span class="font-mono-tech font-medium text-white bg-[#0F172A] border border-slate-800 px-2 py-0.5 rounded">03</span>
-              <span>Integrated Pillars</span>
+              <span class="font-mono-tech font-medium text-white bg-[#0F172A] border border-slate-800 px-2 py-0.5 rounded" data-i18n="hero.statsStrip.s1Num">03</span>
+              <span data-i18n="hero.statsStrip.s1Label">Integrated Pillars</span>
             </a>
             <span class="text-slate-700">|</span>
             <a href="services.html" class="flex items-center gap-2 hover:text-white transition">
-              <span class="font-mono-tech font-medium text-white bg-[#0F172A] border border-slate-800 px-2 py-0.5 rounded">06</span>
-              <span>Capability Suites</span>
+              <span class="font-mono-tech font-medium text-white bg-[#0F172A] border border-slate-800 px-2 py-0.5 rounded" data-i18n="hero.statsStrip.s2Num">06</span>
+              <span data-i18n="hero.statsStrip.s2Label">Capability Suites</span>
             </a>
             <span class="text-slate-700 hidden sm:inline">|</span>
             <a href="industries.html" class="hidden sm:flex items-center gap-2 hover:text-white transition">
-              <span class="font-mono-tech font-medium text-white bg-[#0F172A] border border-slate-800 px-2 py-0.5 rounded">15</span>
-              <span>Global Industry Verticals</span>
+              <span class="font-mono-tech font-medium text-white bg-[#0F172A] border border-slate-800 px-2 py-0.5 rounded" data-i18n="hero.statsStrip.s3Num">15</span>
+              <span data-i18n="hero.statsStrip.s3Label">Global Industry Verticals</span>
             </a>
             <span class="text-slate-700 hidden md:inline">|</span>
             <a href="methodology.html" class="hidden md:flex items-center gap-2 hover:text-white transition">
-              <span class="font-mono-tech font-medium text-white bg-[#0F172A] border border-slate-800 px-2 py-0.5 rounded">04-Step</span>
-              <span>Build · Assist · Manage · Scale</span>
+              <span class="font-mono-tech font-medium text-white bg-[#0F172A] border border-slate-800 px-2 py-0.5 rounded" data-i18n="hero.statsStrip.s4Num">04-Step</span>
+              <span data-i18n="hero.statsStrip.s4Label">Build · Assist · Manage · Scale</span>
             </a>
           </div>
 
@@ -346,19 +395,19 @@
 
       <div id="section-about" class="trust-statement-section">
         <ul class="trust-strip" aria-label="Operational standards and capabilities" data-i18n-aria-label="runtime.trustStripLabel">
-          <li><span class="trust-strip-mark" aria-hidden="true"></span>24/7 SL DELIVERY HQ</li>
-          <li><span class="trust-strip-mark" aria-hidden="true"></span>ISO/IEC 27001 ALIGNED</li>
-          <li><span class="trust-strip-mark" aria-hidden="true"></span>99.8% SLA ADHERENCE</li>
-          <li><span class="trust-strip-mark" aria-hidden="true"></span>DEDICATED PODS</li>
-          <li><span class="trust-strip-mark" aria-hidden="true"></span>ZERO-TRUST OPS</li>
-          <li><span class="trust-strip-mark" aria-hidden="true"></span>FULL-STACK &amp; CLOUD</li>
+          <li><span class="trust-strip-mark" aria-hidden="true"></span><span data-i18n="tickerAndIntro.tickerItems.0">24/7 SL DELIVERY HQ</span></li>
+          <li><span class="trust-strip-mark" aria-hidden="true"></span><span data-i18n="tickerAndIntro.tickerItems.1">ISO/IEC 27001 ALIGNED</span></li>
+          <li><span class="trust-strip-mark" aria-hidden="true"></span><span data-i18n="tickerAndIntro.tickerItems.2">99.8% SLA ADHERENCE</span></li>
+          <li><span class="trust-strip-mark" aria-hidden="true"></span><span data-i18n="tickerAndIntro.tickerItems.3">DEDICATED PODS</span></li>
+          <li><span class="trust-strip-mark" aria-hidden="true"></span><span data-i18n="tickerAndIntro.tickerItems.4">ZERO-TRUST OPS</span></li>
+          <li><span class="trust-strip-mark" aria-hidden="true"></span><span data-i18n="tickerAndIntro.tickerItems.5">FULL-STACK &amp; CLOUD</span></li>
         </ul>
 
         <div class="statement-card">
-          <h2 class="statement-copy">
+          <h2 class="statement-copy font-sinhala-heading" data-i18n="tickerAndIntro.statement">
             With a track record of resilient operations and zero-downtime delivery across industries, we turn complex workflows into dependable, high-performing systems.
           </h2>
-          <p class="statement-punchline">24/7 coverage. 15+ industries. One unified partner.</p>
+          <p class="statement-punchline font-sinhala-body" data-i18n="tickerAndIntro.highlightSub">24/7 coverage. 15+ industries. One unified partner.</p>
         </div>
       </div>
     </section>
@@ -368,8 +417,8 @@
     <!-- ==================================================================== -->
     <section id="section-services" class="dark-section-card solution-showcase p-6 sm:p-10 lg:p-12">
       <div class="solution-heading">
-        <span class="font-mono-tech text-xs uppercase tracking-wider text-[#3B82F6]">Our Solutions</span>
-        <h2 id="section-methodology" class="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal text-white mt-3">
+        <span class="font-mono-tech text-xs uppercase tracking-wider text-[#3B82F6] font-sinhala-heading" data-i18n="solutionsSection.heading">Our Solutions</span>
+        <h2 id="section-methodology" class="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal text-white mt-3 font-sinhala-heading" data-i18n="solutionsSection.subheadline">
           Delivering impact through four strategic, high-value pillars.
         </h2>
       </div>
@@ -377,84 +426,102 @@
       <div class="solution-card-grid mt-10">
         <div class="solution-card-wrap">
           <span class="solution-card-number" aria-hidden="true">01</span>
-          <article class="solution-card">
+          <article class="solution-card" data-card-route="bpo.html">
             <div class="solution-card-header">
-              <span class="solution-card-kicker">PILLAR 01</span>
-              <a class="solution-card-arrow" href="services.html#pillar-01" aria-label="Discuss Customer Ops and 24/7 BPO" data-i18n-aria-label="runtime.solutionDiscussLabels.0">
+              <span class="solution-card-kicker font-sinhala-heading" data-i18n="solutionsSection.cards.0.badge">PILLAR 01</span>
+              <a class="solution-card-arrow" href="bpo.html" aria-label="Discuss Customer Ops and 24/7 BPO" data-i18n-aria-label="runtime.solutionDiscussLabels.0">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </div>
             <div class="solution-card-main">
-              <ul class="solution-card-tags" aria-label="Customer experience capabilities" data-i18n-aria-label="runtime.solutionCapabilityLabels.0">
-                <li>Inbound &amp; Outbound</li><li>Live Chat &amp; Non-Voice</li><li>Tier-1/2 Helpdesk</li><li>Back-Office &amp; CRM</li>
+              <ul class="solution-card-tags font-sinhala-body" aria-label="Customer experience capabilities" data-i18n-aria-label="runtime.solutionCapabilityLabels.0">
+                <li data-i18n="solutionsSection.cards.0.bullets.0">Inbound &amp; Outbound</li>
+                <li data-i18n="solutionsSection.cards.0.bullets.1">Live Chat &amp; Non-Voice</li>
+                <li data-i18n="solutionsSection.cards.0.bullets.2">Tier-1/2 Helpdesk</li>
+                <li data-i18n="solutionsSection.cards.0.bullets.3">Back-Office &amp; CRM</li>
               </ul>
-              <p class="solution-card-hook">Scale 24/7 omnichannel support in days, not months.</p>
-              <h3 class="solution-card-title">Customer Ops &amp; 24/7 BPO</h3>
+              <p class="solution-card-hook font-sinhala-body" data-i18n="solutionsSection.cards.0.tagline">Scale 24/7 omnichannel support in days, not months.</p>
+              <h3 class="solution-card-title font-sinhala-heading" data-i18n="solutionsSection.cards.0.title">Customer Ops &amp; 24/7 BPO</h3>
             </div>
           </article>
         </div>
 
         <div class="solution-card-wrap">
           <span class="solution-card-number" aria-hidden="true">02</span>
-          <article class="solution-card">
+          <article class="solution-card" data-card-route="bpo.html#workforce-finance">
             <div class="solution-card-header">
-              <span class="solution-card-kicker">PILLAR 02</span>
-              <a class="solution-card-arrow" href="services.html#pillar-02" aria-label="Discuss Workforce and Finance Ops" data-i18n-aria-label="runtime.solutionDiscussLabels.1">
+              <span class="solution-card-kicker font-sinhala-heading" data-i18n="solutionsSection.cards.1.badge">PILLAR 02</span>
+              <a class="solution-card-arrow" href="bpo.html#workforce-finance" aria-label="Discuss Workforce and Finance Ops" data-i18n-aria-label="runtime.solutionDiscussLabels.1">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </div>
             <div class="solution-card-main">
-              <ul class="solution-card-tags" aria-label="Workforce and finance capabilities" data-i18n-aria-label="runtime.solutionCapabilityLabels.1">
-                <li>Dedicated Pods</li><li>Talent Acquisition</li><li>AP/AR &amp; Bookkeeping</li><li>Background Checks</li>
+              <ul class="solution-card-tags font-sinhala-body" aria-label="Workforce and finance capabilities" data-i18n-aria-label="runtime.solutionCapabilityLabels.1">
+                <li data-i18n="solutionsSection.cards.1.bullets.0">Dedicated Pods</li>
+                <li data-i18n="solutionsSection.cards.1.bullets.1">Talent Acquisition</li>
+                <li data-i18n="solutionsSection.cards.1.bullets.2">AP/AR &amp; Bookkeeping</li>
+                <li data-i18n="solutionsSection.cards.1.bullets.3">Background Checks</li>
               </ul>
-              <p class="solution-card-hook">Deploy vetted domain pods and streamlined back-office ledgers.</p>
-              <h3 class="solution-card-title">Workforce &amp; Finance Ops</h3>
+              <p class="solution-card-hook font-sinhala-body" data-i18n="solutionsSection.cards.1.tagline">Deploy vetted domain pods and streamlined back-office ledgers.</p>
+              <h3 class="solution-card-title font-sinhala-heading" data-i18n="solutionsSection.cards.1.title">Workforce &amp; Finance Ops</h3>
             </div>
           </article>
         </div>
 
         <div class="solution-card-wrap">
           <span class="solution-card-number" aria-hidden="true">03</span>
-          <article class="solution-card">
+          <article class="solution-card" data-card-route="it-solutions.html">
             <div class="solution-card-header">
-              <span class="solution-card-kicker">PILLAR 03</span>
-              <a class="solution-card-arrow" href="services.html#pillar-03" aria-label="Discuss Managed IT and Cloud Infrastructure" data-i18n-aria-label="runtime.solutionDiscussLabels.2">
+              <span class="solution-card-kicker font-sinhala-heading" data-i18n="solutionsSection.cards.2.badge">PILLAR 03</span>
+              <a class="solution-card-arrow" href="it-solutions.html" aria-label="Discuss Managed IT and Cloud Infrastructure" data-i18n-aria-label="runtime.solutionDiscussLabels.2">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </div>
             <div class="solution-card-main">
-              <ul class="solution-card-tags" aria-label="Managed IT capabilities" data-i18n-aria-label="runtime.solutionCapabilityLabels.2">
-                <li>L1–L3 Service Desk</li><li>Endpoint &amp; IAM Security</li><li>24/7 Uptime Monitoring</li><li>Cloud &amp; DevOps</li>
+              <ul class="solution-card-tags font-sinhala-body" aria-label="Managed IT capabilities" data-i18n-aria-label="runtime.solutionCapabilityLabels.2">
+                <li data-i18n="solutionsSection.cards.2.bullets.0">L1–L3 Service Desk</li>
+                <li data-i18n="solutionsSection.cards.2.bullets.1">Endpoint &amp; IAM Security</li>
+                <li data-i18n="solutionsSection.cards.2.bullets.2">24/7 Uptime Monitoring</li>
+                <li data-i18n="solutionsSection.cards.2.bullets.3">Cloud &amp; DevOps</li>
               </ul>
-              <p class="solution-card-hook">Resilient, zero-trust infrastructure and L1–L3 technical desks.</p>
-              <h3 class="solution-card-title">Managed IT &amp; Cloud Infra</h3>
+              <p class="solution-card-hook font-sinhala-body" data-i18n="solutionsSection.cards.2.tagline">Resilient, zero-trust infrastructure and L1–L3 technical desks.</p>
+              <h3 class="solution-card-title font-sinhala-heading" data-i18n="solutionsSection.cards.2.title">Managed IT &amp; Cloud Infra</h3>
             </div>
           </article>
         </div>
 
         <div class="solution-card-wrap">
           <span class="solution-card-number" aria-hidden="true">04</span>
-          <article class="solution-card">
+          <article class="solution-card" data-card-route="software.html">
             <div class="solution-card-header">
-              <span class="solution-card-kicker">PILLAR 04</span>
-              <a class="solution-card-arrow" href="services.html#pillar-04" aria-label="Discuss Custom Software and Automation" data-i18n-aria-label="runtime.solutionDiscussLabels.3">
+              <span class="solution-card-kicker font-sinhala-heading" data-i18n="solutionsSection.cards.3.badge">PILLAR 04</span>
+              <a class="solution-card-arrow" href="software.html" aria-label="Discuss Custom Software and Automation" data-i18n-aria-label="runtime.solutionDiscussLabels.3">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </div>
             <div class="solution-card-main">
-              <ul class="solution-card-tags" aria-label="Software and automation capabilities" data-i18n-aria-label="runtime.solutionCapabilityLabels.3">
-                <li>SaaS &amp; Web Apps</li><li>Workflow Automation</li><li>Legacy Refactoring</li><li>IoT &amp; API Systems</li>
+              <ul class="solution-card-tags font-sinhala-body" aria-label="Software and automation capabilities" data-i18n-aria-label="runtime.solutionCapabilityLabels.3">
+                <li data-i18n="solutionsSection.cards.3.bullets.0">SaaS &amp; Web Apps</li>
+                <li data-i18n="solutionsSection.cards.3.bullets.1">Workflow Automation</li>
+                <li data-i18n="solutionsSection.cards.3.bullets.2">Legacy Refactoring</li>
+                <li data-i18n="solutionsSection.cards.3.bullets.3">IoT &amp; API Systems</li>
               </ul>
-              <p class="solution-card-hook">Modernize legacy codebases and ship scalable web &amp; cloud products.</p>
-              <h3 class="solution-card-title">Custom Software &amp; Automation</h3>
+              <p class="solution-card-hook font-sinhala-body" data-i18n="solutionsSection.cards.3.tagline">Modernize legacy codebases and ship scalable web &amp; cloud products.</p>
+              <h3 class="solution-card-title font-sinhala-heading" data-i18n="solutionsSection.cards.3.title">Custom Software &amp; Automation</h3>
+              <div class="solution-card-pos-pill mt-3">
+                <a href="pos.html" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono-tech text-[#06B6D4] bg-[#06B6D4]/10 hover:bg-[#06B6D4]/25 border border-[#06B6D4]/30 transition" title="Explore Citadel POS">
+                  <span>⚡ Citadel POS (AI Cloud POS)</span>
+                  <span>→</span>
+                </a>
+              </div>
             </div>
           </article>
         </div>
@@ -467,11 +534,11 @@
     <section id="section-industries" class="dark-section-card p-6 sm:p-10 lg:p-12">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-slate-800">
         <div>
-          <span class="font-mono-tech text-xs uppercase tracking-wider text-[#2563EB]">04 // INDUSTRY SPECIALIZATION</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-normal text-white mt-2">
+          <span class="font-mono-tech text-xs uppercase tracking-wider text-[#2563EB] font-sinhala-heading" data-i18n="industriesSection.eyebrow">04 // INDUSTRY SPECIALIZATION</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-normal text-white mt-2 font-sinhala-heading" data-i18n="industriesSection.heading">
             Domain-Ready Across 15 Verticals.
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl leading-relaxed">
+          <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl leading-relaxed font-sinhala-body" data-i18n="industriesSection.subheadline">
             Pre-built compliance frameworks, workflow templates, and trained specialist pods across global industries.
           </p>
         </div>
@@ -482,7 +549,7 @@
             id="industrySearchInput"
             placeholder="Search 15 industries (e.g. FinTech, Healthcare, Retail)..."
             data-i18n-placeholder="runtime.industrySearchPlaceholder"
-            class="w-full px-4 py-2.5 rounded-full bg-[#0F172A] border border-slate-700/70 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#2563EB] transition"
+            class="w-full px-4 py-2.5 rounded-full bg-[#0F172A] border border-slate-700/70 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#2563EB] transition font-sinhala-body"
           />
         </div>
       </div>
@@ -501,32 +568,32 @@
         <!-- Left Column: Direct Contact & Channels -->
         <div class="lg:col-span-5 bg-[#0B111E] p-7 sm:p-8 rounded-2xl border border-blue-500/20 space-y-6">
           <div>
-            <span class="text-[11px] font-mono-tech uppercase tracking-wider text-[#2563EB]">05 // LET'S CONNECT</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-normal text-white mt-1.5">Start Your Triad Partnership.</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+            <span class="text-[11px] font-mono-tech uppercase tracking-wider text-[#2563EB] font-sinhala-heading" data-i18n="connectSection.eyebrow">05 // LET'S CONNECT</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-normal text-white mt-1.5 font-sinhala-heading" data-i18n="connectSection.heading">Start Your Triad Partnership.</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed font-sinhala-body" data-i18n="connectSection.subheadline">
               Whether you need a dedicated 24/7 customer support pod, financial accounting, background screening, or custom software engineering, our team is ready to scope your requirements.
             </p>
           </div>
 
           <div class="space-y-4 text-xs border-t border-slate-800 pt-5">
             <div>
-              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase">Head Office &amp; Delivery Center</div>
-              <div class="text-slate-200 mt-1">Colombo Commercial Hub &amp; Regional Delivery Facility, Sri Lanka</div>
+              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase font-sinhala-heading" data-i18n="connectSection.hqTitle">Head Office &amp; Delivery Center</div>
+              <div class="text-slate-200 mt-1 font-sinhala-body" data-i18n="connectSection.hqValue">Colombo Commercial Hub &amp; Regional Delivery Facility, Sri Lanka</div>
             </div>
             <div>
-              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase">Hotline / WhatsApp Desk</div>
+              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase font-sinhala-heading" data-i18n="connectSection.hotlineTitle">Hotline / WhatsApp Desk</div>
               <div class="text-slate-200 mt-1 font-mono-tech">+94 77 000 0000</div>
             </div>
             <div>
-              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase">Corporate Inquiries</div>
+              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase font-sinhala-heading" data-i18n="connectSection.emailTitle">Corporate Inquiries</div>
               <div class="text-slate-200 mt-1 font-mono-tech">hello@citadeltriad.com</div>
             </div>
             <div>
-              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase">Global Time Zone Delivery</div>
-              <div class="text-slate-300 mt-1">UK/EU (GMT/BST) · US Eastern (EST) · APAC (AEST) · Colombo (GMT+5:30)</div>
+              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase font-sinhala-heading" data-i18n="connectSection.timezoneTitle">Global Time Zone Delivery</div>
+              <div class="text-slate-300 mt-1 font-sinhala-body" data-i18n="connectSection.timezoneValue">UK/EU (GMT/BST) · US Eastern (EST) · APAC (AEST) · Colombo (GMT+5:30)</div>
             </div>
             <div>
-              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase">Follow &amp; Verify</div>
+              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase font-sinhala-heading" data-i18n="connectSection.followTitle">Follow &amp; Verify</div>
               <div class="flex items-center gap-3 mt-1.5 text-slate-400 font-mono-tech text-[11px]">
                 <span class="hover:text-white cursor-pointer transition">LinkedIn</span>
                 <span>·</span>
@@ -540,49 +607,49 @@
 
         <!-- Right Column: Interactive Consultation & WhatsApp Brief Form -->
         <div class="lg:col-span-7 bg-[#0F172A] p-7 sm:p-8 rounded-2xl border border-slate-800">
-          <h3 class="font-display text-xl font-medium text-white mb-1">Generate a Consultation Brief</h3>
-          <p class="text-xs text-slate-400 mb-6">Fill in your specifications below to generate a structured brief for direct WhatsApp or email routing.</p>
+          <h3 class="font-display text-xl font-medium text-white mb-1 font-sinhala-heading" data-i18n="connectSection.formHeading">Generate a Consultation Brief</h3>
+          <p class="text-xs text-slate-400 mb-6 font-sinhala-body" data-i18n="connectSection.formSub">Fill in your specifications below to generate a structured brief for direct WhatsApp or email routing.</p>
 
           <form id="contactForm" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Your Name *</label>
-                <input type="text" id="formName" required placeholder="Enter your full name" data-i18n-placeholder="connectSection.namePlaceholder" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
+                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1 font-sinhala-heading" data-i18n="connectSection.nameLabel">Your Name *</label>
+                <input type="text" id="formName" required placeholder="Enter your full name" data-i18n-placeholder="connectSection.namePlaceholder" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition font-sinhala-body" />
               </div>
               <div>
-                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Company Name *</label>
-                <input type="text" id="formCompany" required placeholder="Enter your company name" data-i18n-placeholder="connectSection.companyPlaceholder" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
+                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1 font-sinhala-heading" data-i18n="connectSection.companyLabel">Company Name *</label>
+                <input type="text" id="formCompany" required placeholder="Enter your company name" data-i18n-placeholder="connectSection.companyPlaceholder" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition font-sinhala-body" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Corporate Email *</label>
+                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1 font-sinhala-heading" data-i18n="connectSection.emailLabel">Corporate Email *</label>
                 <input type="email" id="formEmail" required placeholder="name@company.com" data-i18n-placeholder="connectSection.emailPlaceholder" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
               </div>
               <div>
-                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Country / Region *</label>
-                <input type="text" id="formCountry" required placeholder="e.g., United States, UK, Sri Lanka" data-i18n-placeholder="connectSection.countryPlaceholder" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
+                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1 font-sinhala-heading" data-i18n="connectSection.countryLabel">Country / Region *</label>
+                <input type="text" id="formCountry" required placeholder="e.g., United States, UK, Sri Lanka" data-i18n-placeholder="connectSection.countryPlaceholder" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition font-sinhala-body" />
               </div>
             </div>
 
             <div>
-              <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Core Service Requirement *</label>
-              <select id="formService" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 focus:outline-none focus:border-[#2563EB] transition">
-                <option value="Customer Experience (24/7 Inbound, Outbound & Non-Voice)">Customer Experience (24/7 Inbound, Outbound &amp; Non-Voice)</option>
-                <option value="Back-Office Operations & Document Processing">Back-Office Operations &amp; Document Processing</option>
-                <option value="Dedicated Workforce & HR Outsourcing">Dedicated Workforce &amp; HR Outsourcing</option>
-                <option value="End-to-End Custom Software & Web/Mobile Engineering">End-to-End Custom Software &amp; Web/Mobile Engineering</option>
-                <option value="Financial Accounting, Bookkeeping & Ledger Ops">Financial Accounting, Bookkeeping &amp; Ledger Ops</option>
-                <option value="Background Verification, Screening & Trust Ops">Background Verification, Screening &amp; Trust Ops</option>
-                <option value="Managed IT Infrastructure, Cloud (AWS/Azure) & SecOps">Managed IT Infrastructure, Cloud (AWS/Azure) &amp; SecOps</option>
-                <option value="AI Cloud POS, IoT Hardware & Workflow Automation">AI Cloud POS, IoT Hardware &amp; Workflow Automation</option>
+              <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1 font-sinhala-heading" data-i18n="connectSection.serviceLabel">Core Service Requirement *</label>
+              <select id="formService" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 focus:outline-none focus:border-[#2563EB] transition font-sinhala-body">
+                <option value="Customer Experience (24/7 Inbound, Outbound &amp; Non-Voice)" data-i18n="connectSection.serviceOptions.0">Customer Experience (24/7 Inbound, Outbound &amp; Non-Voice)</option>
+                <option value="Back-Office Operations &amp; Document Processing" data-i18n="connectSection.serviceOptions.1">Back-Office Operations &amp; Document Processing</option>
+                <option value="Dedicated Workforce &amp; HR Outsourcing" data-i18n="connectSection.serviceOptions.2">Dedicated Workforce &amp; HR Outsourcing</option>
+                <option value="End-to-End Custom Software &amp; Web/Mobile Engineering" data-i18n="connectSection.serviceOptions.3">End-to-End Custom Software &amp; Web/Mobile Engineering</option>
+                <option value="Financial Accounting, Bookkeeping &amp; Ledger Ops" data-i18n="connectSection.serviceOptions.4">Financial Accounting, Bookkeeping &amp; Ledger Ops</option>
+                <option value="Background Verification, Screening &amp; Trust Ops" data-i18n="connectSection.serviceOptions.5">Background Verification, Screening &amp; Trust Ops</option>
+                <option value="Managed IT Infrastructure, Cloud (AWS/Azure) &amp; SecOps" data-i18n="connectSection.serviceOptions.6">Managed IT Infrastructure, Cloud (AWS/Azure) &amp; SecOps</option>
+                <option value="AI Cloud POS, IoT Hardware &amp; Workflow Automation" data-i18n="connectSection.serviceOptions.7">AI Cloud POS, IoT Hardware &amp; Workflow Automation</option>
               </select>
             </div>
 
             <div>
-              <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Project Scope, Pod Size or System Needs</label>
-              <textarea id="formMessage" rows="3" placeholder="Describe your required team size, shift hours, or software specifications..." data-i18n-placeholder="connectSection.scopePlaceholder" class="w-full px-3.5 py-2 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition"></textarea>
+              <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1 font-sinhala-heading" data-i18n="connectSection.scopeLabel">Project Scope, Pod Size or System Needs</label>
+              <textarea id="formMessage" rows="3" placeholder="Describe your required team size, shift hours, or software specifications..." data-i18n-placeholder="connectSection.scopePlaceholder" class="w-full px-3.5 py-2 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition font-sinhala-body"></textarea>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
@@ -592,7 +659,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
                   </svg>
                 </span>
-                <span>Generate Consultation Brief</span>
+                <span class="font-sinhala-heading" data-i18n="connectSection.submitButton">Generate Consultation Brief</span>
               </button>
               <span id="formFeedback" class="text-xs font-mono-tech text-[#06B6D4] hidden"></span>
             </div>
@@ -650,75 +717,75 @@
               </span>
               <span class="font-display text-white font-semibold tracking-wider uppercase text-sm">CITADEL TRIAD</span>
             </div>
-            <p class="text-xs text-slate-500 leading-relaxed">
+            <p class="text-xs text-slate-500 leading-relaxed font-sinhala-body" data-i18n="footer.brandSummary">
               Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.
             </p>
             <div class="flex items-center gap-2 text-[11px] font-mono-tech text-emerald-400">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>COLOMBO HUB // 24/7 ONLINE</span>
+              <span data-i18n="footer.statusBadge">COLOMBO HUB // 24/7 ONLINE</span>
             </div>
           </div>
 
           <!-- Column 2: Pillar 01 CX & BPO -->
           <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Pillar 01 // CX &amp; BPO</div>
-            <ul class="space-y-2 text-slate-400 text-xs">
-              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition">24/7 Inbound Call Centers</a></li>
-              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition">Outbound Sales &amp; Lead Desks</a></li>
-              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition">Live Chat &amp; WhatsApp Support</a></li>
-              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition">Back-Office Data Processing</a></li>
-              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition">Document Verification Workflows</a></li>
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col1Title">Pillar 01 // CX &amp; BPO</div>
+            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
+              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.0">24/7 Inbound Call Centers</a></li>
+              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.1">Outbound Sales &amp; Lead Desks</a></li>
+              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.2">Live Chat &amp; WhatsApp Support</a></li>
+              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.3">Back-Office Data Processing</a></li>
+              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.4">Document Verification Workflows</a></li>
             </ul>
           </div>
 
           <!-- Column 3: Pillar 02 Workforce & Finance -->
           <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Pillar 02 // Workforce &amp; Fin</div>
-            <ul class="space-y-2 text-slate-400 text-xs">
-              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition">Dedicated Manpower Staffing</a></li>
-              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition">End-to-End HR Lifecycle</a></li>
-              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition">Background Employee Screening</a></li>
-              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition">AP/AR Ledger Management</a></li>
-              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition">Daily Xero/QuickBooks Books</a></li>
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col2Title">Pillar 02 // Workforce &amp; Fin</div>
+            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
+              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.0">Dedicated Manpower Staffing</a></li>
+              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.1">End-to-End HR Lifecycle</a></li>
+              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.2">Background Employee Screening</a></li>
+              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.3">AP/AR Ledger Management</a></li>
+              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.4">Daily Xero/QuickBooks Books</a></li>
             </ul>
           </div>
 
           <!-- Column 4: Pillar 03 IT & Software -->
           <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Pillar 03 // IT &amp; Software</div>
-            <ul class="space-y-2 text-slate-400 text-xs">
-              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition">Custom Enterprise Web Portals</a></li>
-              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition">Native &amp; React Native Mobile</a></li>
-              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition">AWS, Azure &amp; GCP Cloud DevOps</a></li>
-              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition">Managed IT Helpdesk (L1–L3)</a></li>
-              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition">AI-Powered Cloud POS &amp; IoT</a></li>
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col3Title">Pillar 03 // IT &amp; Software</div>
+            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
+              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.0">Custom Enterprise Web Portals</a></li>
+              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.1">Native &amp; React Native Mobile</a></li>
+              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.2">AWS, Azure &amp; GCP Cloud DevOps</a></li>
+              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.3">Managed IT Helpdesk (L1–L3)</a></li>
+              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.4">AI-Powered Cloud POS &amp; IoT</a></li>
             </ul>
           </div>
 
           <!-- Column 5: Company & Legal -->
           <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Company &amp; Delivery</div>
-            <ul class="space-y-2 text-slate-400 text-xs">
-              <li><a href="about.html" class="hover:text-[#3B82F6] transition">About Citadel Triad</a></li>
-              <li><a href="services.html" class="hover:text-[#3B82F6] transition">Four Strategic Pillars</a></li>
-              <li><a href="industries.html" class="hover:text-[#3B82F6] transition">15 Industry Verticals</a></li>
-              <li><a href="contact.html" class="hover:text-[#3B82F6] transition">Consultation &amp; Brief Desk</a></li>
-              <li><a href="#siteHeader" class="hover:text-[#3B82F6] transition">Return to Top ↑</a></li>
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col4Title">Company &amp; Delivery</div>
+            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
+              <li><a href="about.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.0">About Citadel Triad</a></li>
+              <li><a href="services.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.1">Four Strategic Pillars</a></li>
+              <li><a href="industries.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.2">15 Industry Verticals</a></li>
+              <li><a href="contact.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.3">Consultation &amp; Brief Desk</a></li>
+              <li><a href="#siteHeader" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.4">Return to Top ↑</a></li>
             </ul>
           </div>
 
         </div>
 
         <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-xs">
-          <div>
+          <div data-i18n="footer.copyright" class="font-sinhala-body">
             © 2026 Citadel Triad IT, Software &amp; BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.
           </div>
-          <div class="flex items-center gap-6">
-            <span class="hover:text-slate-300 cursor-pointer">ISO/IEC 27001 Aligned</span>
+          <div class="flex items-center gap-6 font-sinhala-body">
+            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.0">ISO/IEC 27001 Aligned</span>
             <span>·</span>
-            <span class="hover:text-slate-300 cursor-pointer">GDPR Compliant</span>
+            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.1">GDPR Compliant</span>
             <span>·</span>
-            <span class="hover:text-slate-300 cursor-pointer">Security First</span>
+            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.2">Security First</span>
           </div>
         </div>
       </div>

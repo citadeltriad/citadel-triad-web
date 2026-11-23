@@ -1,5 +1,6 @@
 const THEME_STORAGE_KEY = 'citadel-theme';
 const LANGUAGE_STORAGE_KEY = 'citadel-lang';
+const pageId = document.querySelector('meta[name="page-id"]')?.content || 'home';
 
 const EXACT_SITE_TRANSLATIONS = window.EXACT_SITE_TRANSLATIONS;
 
@@ -176,15 +177,19 @@ function collectTranslationPairs(english, sinhala) {
 collectTranslationPairs(EXACT_SITE_TRANSLATIONS.en, EXACT_SITE_TRANSLATIONS.si);
 
 function getResolvedPageKey() {
-  const metaKey = document.querySelector('meta[name="page-id"]')?.getAttribute('content');
-  if (metaKey) return metaKey;
+  const pageId = document.querySelector('meta[name="page-id"]')?.content || 'home';
+  if (pageId && pageId !== 'home') return pageId;
   const path = (window.location.pathname || '').toLowerCase();
+  if (path.includes('pos.html')) return 'pos';
+  if (path.includes('it-solutions.html')) return 'it-solutions';
+  if (path.includes('software.html')) return 'software';
+  if (path.includes('bpo.html')) return 'bpo';
   if (path.includes('services.html')) return 'services';
   if (path.includes('industries.html')) return 'industries';
   if (path.includes('methodology.html')) return 'methodology';
   if (path.includes('about.html')) return 'about';
   if (path.includes('contact.html')) return 'contact';
-  return 'home';
+  return pageId || 'home';
 }
 
 // Smooth Scrolling Helper
@@ -350,13 +355,22 @@ function translateDocumentText(language) {
     const translationKey = parent.closest('[data-i18n]')?.dataset.i18n;
     const keyedTranslation = translationKey ? getTranslation(language, translationKey) : null;
     const translatedText = language === 'en'
-      ? englishText
+      ? (typeof keyedTranslation === 'string' ? keyedTranslation : englishText)
       : (typeof keyedTranslation === 'string' ? keyedTranslation : ENGLISH_TO_SINHALA.get(englishText));
 
     if (typeof translatedText === 'string') {
       node.nodeValue = `${match[1]}${translatedText}${match[3]}`;
     }
   }
+
+  // Explicitly hydrate all select options with data-i18n
+  document.querySelectorAll('option[data-i18n]').forEach(opt => {
+    const key = opt.dataset.i18n;
+    const translation = getTranslation(language, key);
+    if (typeof translation === 'string') {
+      opt.textContent = translation;
+    }
+  });
 }
 
 function translateDocumentAttributes(language) {
@@ -543,17 +557,83 @@ function initializeSmartNavigation() {
 
 function highlightCurrentNav() {
   const pageKey = getResolvedPageKey();
+  const solutionSubpages = ['services', 'bpo', 'it-solutions', 'software', 'pos'];
   const navItems = document.querySelectorAll('.primary-nav .nav-pill-item, .mobile-nav-panel .mobile-nav-link');
+
   navItems.forEach(item => {
     const navKey = item.getAttribute('data-nav');
     const href = item.getAttribute('href') || '';
-    const isCurrent = (navKey === pageKey) || (pageKey !== 'home' && href.includes(`${pageKey}.html`));
+    let isCurrent = false;
+
+    if (navKey === pageKey) {
+      isCurrent = true;
+    } else if (navKey === 'services' && solutionSubpages.includes(pageKey)) {
+      isCurrent = true;
+    } else if (pageKey !== 'home' && href.includes(`${pageKey}.html`)) {
+      isCurrent = true;
+    }
+
     item.classList.toggle('active', isCurrent);
     if (isCurrent) {
       item.setAttribute('aria-current', 'page');
     } else {
       item.removeAttribute('aria-current');
     }
+  });
+
+  // Also highlight any matching dropdown items or mobile sublinks
+  document.querySelectorAll('.nav-dropdown-item, .mobile-nav-sublink').forEach(item => {
+    const href = item.getAttribute('href') || '';
+    const isCurrent = href.includes(`${pageKey}.html`);
+    item.classList.toggle('active', isCurrent);
+    if (isCurrent) {
+      item.setAttribute('aria-current', 'page');
+    } else {
+      item.removeAttribute('aria-current');
+    }
+  });
+}
+
+function initializeSolutionsDropdown() {
+  const dropdown = document.querySelector('.nav-dropdown');
+  if (!dropdown) return;
+
+  const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+  const caret = dropdown.querySelector('.nav-dropdown-caret');
+
+  if (caret) {
+    caret.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dropdown.classList.toggle('is-open');
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!dropdown.contains(e.target)) {
+      dropdown.classList.remove('is-open');
+    }
+  });
+
+  dropdown.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      dropdown.classList.remove('is-open');
+      trigger?.focus();
+    }
+  });
+}
+
+function initializeSolutionCards() {
+  document.querySelectorAll('.solution-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      // Allow internal links (e.g. quick pill or arrow link) to handle their own navigation
+      if (e.target.closest('a')) return;
+      const arrow = card.querySelector('.solution-card-arrow');
+      const route = card.dataset.cardRoute || arrow?.getAttribute('href');
+      if (route) {
+        window.location.href = route;
+      }
+    });
   });
 }
 
@@ -875,29 +955,66 @@ function initializeContactForm() {
   const contactForm = document.getElementById('contactForm');
   if (!contactForm) return;
 
-  // Handle URL query parameters (e.g. ?service=... or ?sector=...)
+  // Handle URL query parameters (e.g. ?service=pos&sector=Retail)
   try {
     const urlParams = new URLSearchParams(window.location.search);
     const serviceParam = urlParams.get('service');
     const sectorParam = urlParams.get('sector');
 
+    const serviceAliasMap = {
+      pos: ['ai cloud pos', 'pos', 'point of sale', 'iot'],
+      bpo: ['customer experience', 'inbound', 'outbound', 'bpo', 'call center'],
+      cx: ['customer experience', 'inbound', 'outbound'],
+      workforce: ['dedicated workforce', 'hr outsourcing', 'staffing', 'manpower'],
+      hr: ['dedicated workforce', 'hr outsourcing'],
+      software: ['custom software', 'web/mobile', 'engineering', 'saas'],
+      finance: ['financial accounting', 'bookkeeping', 'ledger'],
+      accounting: ['financial accounting', 'bookkeeping', 'ledger'],
+      it: ['managed it', 'cloud (aws/azure)', 'secops'],
+      'it-solutions': ['managed it', 'cloud (aws/azure)', 'secops'],
+      secops: ['managed it', 'secops'],
+      verification: ['background verification', 'screening']
+    };
+
+    let matchedServiceText = '';
+
     if (serviceParam) {
       const serviceSelect = document.getElementById('formService');
       if (serviceSelect) {
-        const lowerParam = serviceParam.toLowerCase();
-        for (let i = 0; i < serviceSelect.options.length; i++) {
-          if (serviceSelect.options[i].value.toLowerCase().includes(lowerParam)) {
-            serviceSelect.selectedIndex = i;
-            break;
+        const lowerParam = serviceParam.toLowerCase().trim();
+        const keywords = serviceAliasMap[lowerParam] || [lowerParam];
+        let found = false;
+
+        for (const kw of keywords) {
+          for (let i = 0; i < serviceSelect.options.length; i++) {
+            const optVal = serviceSelect.options[i].value.toLowerCase();
+            const optText = serviceSelect.options[i].text.toLowerCase();
+            if (optVal.includes(kw) || optText.includes(kw)) {
+              serviceSelect.selectedIndex = i;
+              matchedServiceText = serviceSelect.options[i].text;
+              found = true;
+              break;
+            }
           }
+          if (found) break;
         }
       }
     }
 
-    if (sectorParam) {
-      const messageInput = document.getElementById('formMessage');
-      if (messageInput && !messageInput.value) {
+    const messageInput = document.getElementById('formMessage');
+    if (messageInput && !messageInput.value) {
+      if (serviceParam && sectorParam) {
+        const serviceName = matchedServiceText || serviceParam.toUpperCase();
+        messageInput.value = currentLanguage === 'si'
+          ? `${sectorParam} ක්ෂේත්‍රය සඳහා ${serviceName} පිළිබඳ උපදේශනයක් ලබා ගැනීමට කැමැත්තෙමු.`
+          : `Interested in Citadel Triad ${serviceName} solutions for the ${sectorParam} sector.`;
+      } else if (sectorParam) {
         messageInput.value = EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.inquiryMessage.replace('{sector}', sectorParam);
+      } else if (serviceParam) {
+        const serviceName = matchedServiceText || serviceParam.toUpperCase();
+        messageInput.value = currentLanguage === 'si'
+          ? `${serviceName} පිළිබඳ විශේෂඥ උපදේශනයක් සහ කණ්ඩායම් සැලසුමක් ලබා ගැනීමට කැමැත්තෙමු.`
+          : `Interested in scoping requirements and dedicated pods for ${serviceName}.`;
       }
     }
   } catch (err) {
@@ -948,6 +1065,8 @@ window.addEventListener('DOMContentLoaded', () => {
   initializeThemeToggle();
   initializeLanguage();
   initializeSmartNavigation();
+  initializeSolutionsDropdown();
+  initializeSolutionCards();
   highlightCurrentNav();
   initializeSmoothScroll();
   initializeHeroBackground();
