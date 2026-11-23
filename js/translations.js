@@ -889,6 +889,181 @@ window.EXACT_SITE_TRANSLATIONS = {
         "openWhatsApp": "💬 Send Project Brief via WhatsApp",
         "hotlineLabel": "Direct Engineering Consultation Desk:"
       }
+    },
+    "bpo": {
+      "nav": {
+        "backHub": "← Triad Hub",
+        "cxSupport": "24/7 Support",
+        "backOffice": "Back-Office",
+        "workforceHr": "Workforce & HR",
+        "financeAccounting": "Finance & Accounting",
+        "podCalculator": "Pod Calculator",
+        "buildPodBtn": "Build Your Pod"
+      },
+      "hero": {
+        "eyebrow": "24/7 OMNICHANNEL BPO, MANPOWER & FINANCE HUBS",
+        "headlinePrefix": "Dedicated 24/7 Support & Finance Pods ",
+        "headlineGradient": "Engineered in Colombo.",
+        "subLead": "Scale your front, back, and finance operations with pre-vetted specialist squads at 60% lower overhead.",
+        "body": "Inbound customer care, technical L1 desks, back-office data pipelines, dedicated staffing, and daily Xero/QuickBooks accounting—operating around the clock from Sri Lanka.",
+        "buildPodCta": "Build Your Pod →",
+        "exploreCxCta": "Explore CX Capabilities ↓",
+        "badgeSavings": "Up to 60% Overhead Reduction",
+        "badgeSla": "99.2% First-Contact Resolution SLA",
+        "badgeTalent": "CIMA, ACCA & ITIL Certified Pods"
+      },
+      "shifts": {
+        "title": "Follow-the-Sun Global Coverage Window",
+        "status": "ACTIVE TIME-ZONE COVERAGE",
+        "hubColTitle": "Colombo Operating Hub",
+        "hubColTime": "GMT+5:30 · 24/7 Core Operations",
+        "zoneUsTitle": "US Eastern & Pacific",
+        "zoneUsTime": "EST / PST (08:00 – 20:00 Coverage)",
+        "zoneUkTitle": "UK & Western Europe",
+        "zoneUkTime": "GMT / BST (08:00 – 18:00 Coverage)",
+        "zoneApacTitle": "Australia & APAC",
+        "zoneApacTime": "AEST / SGT (08:00 – 19:00 Coverage)",
+        "handoffTag": "ZERO-GAP SHIFT HANDOFF"
+      },
+      "cxSection": {
+        "eyebrow": "01 // CUSTOMER EXPERIENCE & 24/7 OMNICHANNEL DESKS",
+        "heading": "High-Touch, SLA-Driven Frontline Customer Operations.",
+        "subheadline": "Trained in native neutral English, brand tone, and conflict resolution across voice, chat, email, and social messaging.",
+        "c1Badge": "OMNICHANNEL DESK",
+        "c1Title": "24/7 Inbound & Helpdesk Support",
+        "c1Desc": "Tier-1 customer service, order status lookups, troubleshooting, returns, and dispute mediation via Phone, Live Chat, WhatsApp, and Zendesk.",
+        "c1Specs": [
+          "Zendesk, Freshdesk & Intercom Native",
+          "Strict 30-Second Chat First-Response SLA",
+          "Bilingual & Neutral Accent English",
+          "CSAT & NPS Telemetry Dashboards"
+        ],
+        "c2Badge": "GROWTH ENGINE",
+        "c2Title": "Outbound Sales & Lead Qualification",
+        "c2Desc": "SDR and appointment setting pods executing warm follow-ups, B2B lead enrichment, demo scheduling, and CRM pipeline hygiene.",
+        "c2Specs": [
+          "Salesforce & HubSpot CRM Hygiene",
+          "Cold & Warm Lead Outreach Sequences",
+          "Multi-Touch Email & LinkedIn Sequences",
+          "KPI-Tied Meeting Quotas"
+        ],
+        "c3Badge": "BACK-OFFICE DATA",
+        "c3Title": "Document & Back-Office Processing",
+        "c3Desc": "Data scrubbing, digital transcription, invoice validation, merchant onboarding, and catalog data entry with 99.8% data accuracy.",
+        "c3Specs": [
+          "OCR & Manual Dual-Key Verification",
+          "KYC & Merchant Identity Screening",
+          "E-commerce SKU & Product Cataloging",
+          "Secure Virtual Workstation Enclaves"
+        ],
+        "c4Badge": "SAFETY & TRUST",
+        "c4Title": "Trust & Content Moderation",
+        "c4Desc": "24/7 real-time user-generated content review, policy enforcement, anti-fraud screening, and community moderation across global time zones.",
+        "c4Specs": [
+          "24/7 Shift Moderation Queues",
+          "Strict Brand Safety Guidelines",
+          "Zero Data Leakage Protocols",
+          "Escalation Workflows for High-Risk Flags"
+        ]
+      },
+      "wfSection": {
+        "eyebrow": "02 // WORKFORCE STAFFING & FINANCE OPERATIONS",
+        "heading": "Turnkey Dedicated Staffing & Finance Ledgers.",
+        "subheadline": "Eliminate local hiring bottlenecks. Access certified accountants, HR specialists, and dedicated remote staff managed under ISO 27001 security.",
+        "w1Badge": "TALENT ON DEMAND",
+        "w1Title": "Dedicated Remote Manpower",
+        "w1Desc": "Pre-vetted professionals assigned exclusively to your company—from executive virtual assistants to QA engineers and technical researchers.",
+        "w1Specs": [
+          "48-Hour Talent Matching Sprints",
+          "Time Tracking & Productivity Telemetry",
+          "Zero Payroll Burden on Client Entity",
+          "Dedicated Colombo Office Infrastructure"
+        ],
+        "w2Badge": "HR LIFECYCLE",
+        "w2Title": "End-to-End HR Operations",
+        "w2Desc": "Comprehensive recruitment, background screening, onboarding kits, payroll processing, and statutory compliance handled transparently.",
+        "w2Specs": [
+          "Multi-Tier Criminal & Credit Screening",
+          "Offer Letter & Employment Agreements",
+          "Performance Management Frameworks",
+          "Retention & Welfare Program Pods"
+        ],
+        "w3Badge": "FINANCIAL LEDGERS",
+        "w3Title": "AP / AR & General Bookkeeping",
+        "w3Desc": "Daily accounts payable/receivable reconciliation, bank feeds, vendor invoice matching, and aged debtor collections by accredited bookkeepers.",
+        "w3Specs": [
+          "Xero, QuickBooks & NetSuite Certified",
+          "Daily Multi-Currency Bank Recs",
+          "Aged Debtors Collection Workflows",
+          "Vendor Payment Batch Preparation"
+        ],
+        "w4Badge": "ADVISORY & AUDIT",
+        "w4Title": "Financial Reporting & Payroll Pods",
+        "w4Desc": "Month-end ledger close, profit & loss statements, balance sheet prep, cash flow forecasting, and statutory payroll filings by CIMA/ACCA accountants.",
+        "w4Specs": [
+          "Monthly Management Accounts",
+          "Cash Burn & Runway Forecasting",
+          "Payroll Slips & Direct Bank Transfers",
+          "Audit Preparation Support Packs"
+        ]
+      },
+      "calculator": {
+        "eyebrow": "03 // POD CONFIGURATOR & INSTANT QUOTE",
+        "heading": "Build Your Dedicated Pod & Request a Brief.",
+        "subheadline": "Customize your team size, coverage window, and operational domain below to generate an immediate consultation brief.",
+        "roleLabel": "Select Operational Pod Focus",
+        "roleCX": "Customer Support & Helpdesk Pod",
+        "roleBO": "Back-Office & Document Processing Pod",
+        "roleFinance": "Finance, AP/AR & Bookkeeping Pod",
+        "roleHybrid": "Hybrid Frontline & Finance Squad",
+        "sizeLabel": "Number of Dedicated Pod Specialists:",
+        "coverageLabel": "Operating Hours / Coverage Window",
+        "cov8": "8/5 Business Hours (Standard)",
+        "cov16": "16/5 Extended Multi-Shift",
+        "cov24": "24/7/365 Follow-the-Sun Continuous",
+        "summaryHeading": "Pod Summary & Economics",
+        "summaryRole": "Pod Specialty",
+        "summarySize": "Dedicated Headcount",
+        "summaryCoverage": "Operating Coverage",
+        "summarySavings": "Estimated Cost Savings",
+        "summarySavingsVal": "~55% – 65% vs. Onshore Hiring",
+        "summaryLeadTime": "Deployment Lead Time",
+        "summaryLeadTimeVal": "5 – 7 Business Days",
+        "formName": "Your Full Name *",
+        "formCompany": "Company / Organization *",
+        "formEmail": "Work Email *",
+        "formPhone": "WhatsApp / Mobile *",
+        "formNotes": "Specific requirements or software stack (e.g. Zendesk, Xero)...",
+        "btnGenerate": "Generate Pod Brief & Contact Specialist",
+        "copyBrief": "Copy Brief",
+        "copiedBrief": "✓ Copied",
+        "openWhatsApp": "💬 Send Pod Brief via WhatsApp",
+        "hotlineLabel": "Direct BPO & Workforce Hotline:"
+      }
+    },
+    "industriesPage": {
+      "hero": {
+        "eyebrow": "04 // INDUSTRY SPECIALIZATION",
+        "headlinePrefix": "Domain-Ready Execution Across ",
+        "headlineGradient": "15 Global Verticals.",
+        "subheadline": "Pre-built compliance frameworks, workflow templates, and trained specialist pods across global industries. Filter below or search by keyword to explore specialized capabilities.",
+        "searchPlaceholder": "Search 15 industries (e.g. FinTech, Healthcare, Retail, Banking)..."
+      },
+      "filters": {
+        "all": "All 15 Sectors",
+        "financeLegal": "Finance, Banking & Legal",
+        "retailConsumer": "Retail, Travel & Auto",
+        "techMedia": "Tech, Telecom & Media",
+        "opsHealth": "Healthcare, Logistics & Energy"
+      },
+      "complianceHeading": "Enterprise Compliance Frameworks & Protocols",
+      "complianceSub": "All Citadel Triad domain pods operate within verified regulatory guardrails.",
+      "c1Title": "Data Protection & Security",
+      "c1Desc": "Standardized DPAs, encrypted virtual desktop enclaves, and strict zero-trust access controls aligned with ISO/IEC 27001 and GDPR standards.",
+      "c2Title": "Domain Credentials",
+      "c2Desc": "Pods staff verified specialists including UK-accredited CIMA/ACCA bookkeepers, certified cloud architects, and HIPAA-trained coordinators.",
+      "c3Title": "Rapid Pod Onboarding",
+      "c3Desc": "Pre-built standard operating procedures (SOPs) and sector workflow playbooks enable domain pods to achieve full velocity in days."
     }
   },
   "si": {
@@ -1781,6 +1956,181 @@ window.EXACT_SITE_TRANSLATIONS = {
         "openWhatsApp": "💬 WhatsApp මඟින් වාර්තාව යවන්න",
         "hotlineLabel": "ඉංජිනේරු උපදේශන අංශයේ සෘජු අංකය:"
       }
+    },
+    "bpo": {
+      "nav": {
+        "backHub": "← ප්‍රධාන මධ්‍යස්ථානය",
+        "cxSupport": "24/7 පාරිභෝගික සහාය",
+        "backOffice": "පසුබිම් මෙහෙයුම් (Back-Office)",
+        "workforceHr": "මානව සම්පත් සහ බඳවාගැනීම්",
+        "financeAccounting": "මූල්‍ය සහ ගිණුම්කරණය",
+        "podCalculator": "කණ්ඩායම් ගණනය කිරීම",
+        "buildPodBtn": "ඔබේ කණ්ඩායම සකසන්න"
+      },
+      "hero": {
+        "eyebrow": "කොළඹ සිට ක්‍රියාත්මක වන 24/7 බහු-නාලිකා BPO, මානව සම්පත් සහ මූල්‍ය මධ්‍යස්ථාන",
+        "headlinePrefix": "කැපවූ 24/7 සහාය සහ මූල්‍ය කණ්ඩායම් ",
+        "headlineGradient": "කොළඹින් මෙහෙයවනු ලැබේ.",
+        "subLead": "ඔබේ පාරිභෝගික සහාය, පසුබිම් දත්ත සහ මූල්‍ය මෙහෙයුම් 60% අඩු පිරිවැයකින් පුළුල් කරන්න.",
+        "body": "පාරිභෝගික ඇමතුම් මධ්‍යස්ථාන, L1 තාක්ෂණික සහාය, පසුබිම් දත්ත සැකසුම්, කැපවූ දුරස්ථ සේවකයින් සහ දෛනික Xero/QuickBooks ගිණුම්කරණය—ශ්‍රී ලංකාවේ සිට පැය 24 පුරා ක්‍රියාත්මක වේ.",
+        "buildPodCta": "ඔබේ කණ්ඩායම සකසන්න →",
+        "exploreCxCta": "CX සේවාවන් බලන්න ↓",
+        "badgeSavings": "60% දක්වා පිරිවැය ඉතිරියක්",
+        "badgeSla": "99.2% පළමු ඇමතුමේදීම ගැටලු විසඳීමේ SLA",
+        "badgeTalent": "CIMA, ACCA සහ ITIL සුදුසුකම්ලත් කණ්ඩායම්"
+      },
+      "shifts": {
+        "title": "Follow-the-Sun ගෝලීය සේවා කාල කවුළුව",
+        "status": "ක්‍රියාකාරී වේලා කලාප ආවරණය",
+        "hubColTitle": "කොළඹ ප්‍රධාන මෙහෙයුම් මධ්‍යස්ථානය",
+        "hubColTime": "GMT+5:30 · 24/7 මූලික මෙහෙයුම්",
+        "zoneUsTitle": "ඇමරිකානු (US) නැගෙනහිර සහ පැසිෆික්",
+        "zoneUsTime": "EST / PST (08:00 – 20:00 ආවරණය)",
+        "zoneUkTitle": "එක්සත් රාජධානිය සහ බටහිර යුරෝපය",
+        "zoneUkTime": "GMT / BST (08:00 – 18:00 ආවරණය)",
+        "zoneApacTitle": "ඕස්ට්‍රේලියාව සහ ආසියා-පැසිෆික්",
+        "zoneApacTime": "AEST / SGT (08:00 – 19:00 ආවරණය)",
+        "handoffTag": "හිඩැස් රහිත මුර මාරුවීම්"
+      },
+      "cxSection": {
+        "eyebrow": "01 // පාරිභෝගික අත්දැකීම් සහ 24/7 බහු-නාලිකා සේවා මේස",
+        "heading": "ඉහළ ප්‍රමිතියකින් යුතු, SLA මත පදනම් වූ පාරිභෝගික මෙහෙයුම්.",
+        "subheadline": "ස්වදේශීය මට්ටමේ ඉංග්‍රීසි භාෂාවෙන් ඇමතුම්, චැට්, ඊමේල් සහ සමාජ මාධ්‍ය ඔස්සේ ගුණාත්මක සේවාවක් සැපයීමට පුහුණු කරන ලද කණ්ඩායම්.",
+        "c1Badge": "බහු-නාලිකා සේවා මේසය",
+        "c1Title": "24/7 ඇමතුම් සහ සේවා මේස සහාය",
+        "c1Desc": "දුරකථන, Live Chat, WhatsApp සහ Zendesk හරහා පළමු මට්ටමේ පාරිභෝගික සේවය, ඇණවුම් සොයාබැලීම, ගැටලු විසඳීම සහ භාණ්ඩ ආපසු ලබාගැනීම.",
+        "c1Specs": [
+          "Zendesk, Freshdesk සහ Intercom පළපුරුද්ද",
+          "තත්පර 30ක ක්ෂණික චැට් ප්‍රතිචාර SLA",
+          "ද්විභාෂා සහ පැහැදිලි උච්චාරණය සහිත ඉංග්‍රීසි",
+          "CSAT සහ NPS සජීවී කාර්යසාධන පුවරු"
+        ],
+        "c2Badge": "ව්‍යාපාරික වර්ධනය",
+        "c2Title": "අලෙවිකරණ ඇමතුම් සහ ගනුදෙනුකරුවන් සොයාගැනීම",
+        "c2Desc": "උණුසුම් පසු විපරම්, B2B ගනුදෙනුකරුවන් හඳුනාගැනීම, ආදර්ශන වෙන්කිරීම් සහ CRM දත්ත යාවත්කාලීන කිරීමේ SDR කණ්ඩායම්.",
+        "c2Specs": [
+          "Salesforce සහ HubSpot CRM කළමනාකරණය",
+          "විද්‍යුත් තැපැල් සහ LinkedIn සන්නිවේදන ප්‍රවාහ",
+          "උසස් ගුණාත්මක විකුණුම් හමුවීම් වෙන්කිරීම",
+          "KPI මත පදනම් වූ ඉලක්ක සපුරාලීම"
+        ],
+        "c3Badge": "පසුබිම් දත්ත සැකසුම්",
+        "c3Title": "ලේඛන සහ කාර්යාලීය පසුබිම් මෙහෙයුම්",
+        "c3Desc": "දත්ත පිරිසිදු කිරීම, ඩිජිටල් පිටපත් කිරීම, ඉන්වොයිස් පරීක්ෂාව, වෙළඳුන් ලියාපදිංචිය සහ 99.8% නිරවද්‍යතාවයකින් යුතු භාණ්ඩ නාමාවලි ඇතුළත් කිරීම.",
+        "c3Specs": [
+          "OCR සහ ද්විත්ව අතින් සත්‍යාපනය",
+          "KYC සහ වෙළඳ අනන්‍යතා තහවුරු කිරීම",
+          "E-commerce SKU සහ භාණ්ඩ නාමාවලි සකස් කිරීම",
+          "ආරක්ෂිත අථත්‍ය පරිගණක පද්ධති"
+        ],
+        "c4Badge": "ආරක්ෂාව සහ විශ්වාසය",
+        "c4Title": "විශ්වාසය සහ අන්තර්ගත පාලනය (Moderation)",
+        "c4Desc": "පරිශීලක අන්තර්ගතයන් සජීවීව පරීක්ෂා කිරීම, ප්‍රතිපත්ති ක්‍රියාත්මක කිරීම, වංචා වැළැක්වීම සහ ප්‍රජා නීති සුරැකීම.",
+        "c4Specs": [
+          "පැය 24 පුරා ක්‍රියාත්මක සමාලෝචන මුර",
+          "දැඩි සන්නාම ආරක්ෂණ මාර්ගෝපදේශ",
+          "දත්ත කාන්දු වීම වැළැක්වීමේ දැඩි නීති",
+          "අධි අවදානම් තත්ත්වයන් සඳහා කඩිනම් දැනුම්දීම්"
+        ]
+      },
+      "wfSection": {
+        "eyebrow": "02 // මානව සම්පත් බඳවාගැනීම් සහ මූල්‍ය මෙහෙයුම්",
+        "heading": "කැපවූ දුරස්ථ කාර්ය මණ්ඩලය සහ මූල්‍ය කළමනාකරණය.",
+        "subheadline": "දේශීය බඳවාගැනීම් අපහසුතා මඟහරවා ගන්න. ISO 27001 ආරක්ෂාව යටතේ ක්‍රියාත්මක වන සහතිකලත් ගණකාධිකාරීවරුන් සහ HR විශේෂඥයින් ලබාගන්න.",
+        "w1Badge": "අවශ්‍යතාව අනුව දක්ෂතා",
+        "w1Title": "කැපවූ දුරස්ථ මානව සම්පත්",
+        "w1Desc": "ඔබේ සමාගම වෙනුවෙන්ම පමණක් සේවය කරන පූර්ව-පරීක්ෂා කළ විශේෂඥයින්—විධායක සහායකයින්ගේ සිට QA ඉංජිනේරුවන් දක්වා.",
+        "w1Specs": [
+          "පැය 48ක් තුළ දක්ෂයින් ගැලපීම",
+          "කාලය නිරීක්ෂණය සහ ඵලදායිතා වාර්තා",
+          "සේවාදායකයාට අමතර වැටුප් බදු බරක් නොමැත",
+          "කොළඹ නවීන කාර්යාල යටිතල පහසුකම්"
+        ],
+        "w2Badge": "HR ජීවන චක්‍රය",
+        "w2Title": "සම්පූර්ණ මානව සම්පත් මෙහෙයුම්",
+        "w2Desc": "බඳවාගැනීම්, පසුබිම් පරීක්ෂා, ප්‍රවේශ කට්ටල, වැටුප් සැකසුම් සහ ව්‍යවස්ථාපිත අනුකූලතාව විනිවිදභාවයෙන් යුතුව සිදුකිරීම.",
+        "w2Specs": [
+          "අපරාධ සහ මූල්‍ය පසුබිම් පරීක්ෂාවන්",
+          "සේවා ගිවිසුම් සහ නීතිමය ලියකියවිලි",
+          "සේවක කාර්යසාධන කළමනාකරණ ක්‍රමවේද",
+          "සේවක සුබසාධන සහ රඳවාගැනීමේ වැඩසටහන්"
+        ],
+        "w3Badge": "මූල්‍ය ලෙජර්",
+        "w3Title": "AP / AR සහ පොදු පොත් තැබීම",
+        "w3Desc": "සුදුසුකම්ලත් පොත් තබන්නන් විසින් සිදුකරන දෛනික ගෙවිය යුතු/ලැබිය යුතු මුදල් සැසඳීම, බැංකු ගිණුම් වාර්තා සහ ඉන්වොයිස් කළමනාකරණය.",
+        "w3Specs": [
+          "Xero, QuickBooks සහ NetSuite සහතිකලත්",
+          "දෛනික බහු-මුදල් බැංකු ගිණුම් සැසඳීම්",
+          "හිඟ මුදල් අයකර ගැනීමේ ක්‍රමවේද",
+          "වෙළඳ ගෙවීම් කණ්ඩායම් සකස් කිරීම"
+        ],
+        "w4Badge": "උපදේශන සහ විගණන",
+        "w4Title": "මූල්‍ය වාර්තාකරණය සහ වැටුප් පාලනය",
+        "w4Desc": "CIMA/ACCA ගණකාධිකාරීවරුන් විසින් මාසාන්ත ගිණුම් පියවීම, ලාභ අලාභ වාර්තා, ශේෂ පත්‍ර, මුදල් ප්‍රවාහ පුරෝකථන සහ වැටුප් වාර්තා සකස් කිරීම.",
+        "w4Specs": [
+          "මාසික කළමනාකරණ මූල්‍ය වාර්තා",
+          "මුදල් ප්‍රවාහ සහ වියදම් පුරෝකථන",
+          "වැටුප් පත්‍රිකා සහ සෘජු බැංකු හුවමාරු",
+          "විගණන සූදානම්තා සහාය පැකේජ"
+        ]
+      },
+      "calculator": {
+        "eyebrow": "03 // කණ්ඩායම් සැකසුම සහ ක්ෂණික මිල ඇස්තමේන්තුව",
+        "heading": "ඔබේ කැපවූ කණ්ඩායම සකසා වාර්තාවක් ලබාගන්න.",
+        "subheadline": "කණ්ඩායම් ප්‍රමාණය, සේවා වේලාවන් සහ අවශ්‍ය ක්ෂේත්‍රය තෝරා ක්ෂණික සාකච්ඡා වාර්තාවක් සකස් කරගන්න.",
+        "roleLabel": "කණ්ඩායමේ මෙහෙයුම් ක්ෂේත්‍රය තෝරන්න",
+        "roleCX": "පාරිභෝගික සහාය සහ Helpdesk කණ්ඩායම",
+        "roleBO": "පසුබිම් දත්ත සහ ලේඛන සැකසුම් කණ්ඩායම",
+        "roleFinance": "මූල්‍ය, AP/AR සහ පොත් තැබීමේ කණ්ඩායම",
+        "roleHybrid": "පාරිභෝගික සේවා සහ මූල්‍ය ඒකාබද්ධ කණ්ඩායම",
+        "sizeLabel": "කැපවූ විශේෂඥයින් සංඛ්‍යාව:",
+        "coverageLabel": "සේවා වේලාවන් / ආවරණ කාලසීමාව",
+        "cov8": "පැය 8x5 කාර්යාල වේලාවන් (සම්මත)",
+        "cov16": "පැය 16x5 දීර්ඝ කරන ලද මුර",
+        "cov24": "24/7/365 අඛණ්ඩ Follow-the-Sun ආවරණය",
+        "summaryHeading": "කණ්ඩායම් සාරාංශය සහ ආර්ථික වාසි",
+        "summaryRole": "කණ්ඩායමේ විශේෂඥතාව",
+        "summarySize": "කැපවූ සේවක සංඛ්‍යාව",
+        "summaryCoverage": "සේවා ආවරණය",
+        "summarySavings": "ඇස්තමේන්තුගත පිරිවැය ඉතිරිය",
+        "summarySavingsVal": "දේශීය බඳවාගැනීමට වඩා ~55% – 65% ඉතිරියක්",
+        "summaryLeadTime": "සේවයට යෙදවීමේ කාලය",
+        "summaryLeadTimeVal": "වැඩකරන දින 5 – 7 ක් තුළ",
+        "formName": "ඔබගේ සම්පූර්ණ නම *",
+        "formCompany": "සමාගම / ආයතනය *",
+        "formEmail": "කාර්යාලීය විද්‍යුත් තැපෑල *",
+        "formPhone": "WhatsApp / දුරකථන අංකය *",
+        "formNotes": "විශේෂ අවශ්‍යතා හෝ මෘදුකාංග (උදා. Zendesk, Xero)...",
+        "btnGenerate": "කණ්ඩායම් වාර්තාව සකසා විශේෂඥයින් අමතන්න",
+        "copyBrief": "වාර්තාව පිටපත් කරන්න",
+        "copiedBrief": "✓ පිටපත් කෙරිණි",
+        "openWhatsApp": "💬 WhatsApp මඟින් වාර්තාව යවන්න",
+        "hotlineLabel": "BPO සහ මානව සම්පත් සෘජු දුරකථන අංකය:"
+      }
+    },
+    "industriesPage": {
+      "hero": {
+        "eyebrow": "04 // ක්ෂේත්‍ර විශේෂීකරණය",
+        "headlinePrefix": "ගෝලීය ක්ෂේත්‍ර 15ක් සඳහා ",
+        "headlineGradient": "පූර්ණ සූදානමින් යුතු ක්‍රියාකාරිත්වය.",
+        "subheadline": "පෙර-සකස් කළ අනුකූලතා රාමු, කාර්ය ප්‍රවාහ සැකිලි සහ පුහුණු විශේෂඥ කණ්ඩායම්. විශේෂිත හැකියාවන් ගවේෂණය කිරීමට පෙරහන් කරන්න හෝ සොයන්න.",
+        "searchPlaceholder": "ක්ෂේත්‍ර 15 අතර සොයන්න (උදා. FinTech, Healthcare, Retail, Banking)..."
+      },
+      "filters": {
+        "all": "සියලුම ක්ෂේත්‍ර 15",
+        "financeLegal": "මූල්‍ය, බැංකු සහ නීතිමය",
+        "retailConsumer": "සිල්ලර, සංචාරක සහ මෝටර් රථ",
+        "techMedia": "තාක්ෂණික, විදුලි සංදේශ සහ මාධ්‍ය",
+        "opsHealth": "සෞඛ්‍ය, සැපයුම් සහ බලශක්ති"
+      },
+      "complianceHeading": "ව්‍යවසාය අනුකූලතා රාමු සහ ආරක්ෂණ ක්‍රමවේද",
+      "complianceSub": "Citadel Triad හි සියලුම කණ්ඩායම් ජාත්‍යන්තර නීතිමය හා නියාමන රාමුවක් තුළ ක්‍රියාත්මක වේ.",
+      "c1Title": "දත්ත ආරක්ෂණය සහ රහස්‍යභාවය",
+      "c1Desc": "ISO/IEC 27001 සහ GDPR ප්‍රමිතීන්ට අනුකූල සම්මත DPA ගිවිසුම්, සංකේතනය කළ අථත්‍ය පරිගණක සහ Zero-Trust ආරක්ෂණ පද්ධති.",
+      "c2Title": "ක්ෂේත්‍ර සහතික සහ සුදුසුකම්",
+      "c2Desc": "UK-අනුමත CIMA/ACCA ගණකාධිකාරීවරුන්, සහතිකලත් Cloud ඉංජිනේරුවන් සහ HIPAA පුහුණුව ලත් වෛද්‍ය සහායකයින්ගෙන් සමන්විත කාර්ය මණ්ඩලය.",
+      "c3Title": "කඩිනම් කාර්ය ආරම්භය",
+      "c3Desc": "පෙර-සකස් කළ සම්මත මෙහෙයුම් ක්‍රියා පටිපාටි (SOPs) මඟින් ක්ෂේත්‍ර කණ්ඩායම් දින කිහිපයක් තුළ උපරිම කාර්යක්ෂමතාවයට ළඟා වේ."
     }
   }
 };

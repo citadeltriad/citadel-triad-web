@@ -1,0 +1,240 @@
+/* ==========================================================================
+   CITADEL TRIAD — SHARED SUBPAGES STYLESHEET (css/subpages.css)
+   Powers bpo.html (CX & Finance Pods) and industries.html (15 Verticals)
+   Fully integrated with styles.css Dark/Light tokens & typography
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. FOLLOW-THE-SUN TIME-ZONE VISUALIZER (bpo.html)
+   -------------------------------------------------------------------------- */
+.bpo-shifts-stage {
+  position: relative;
+  border-radius: 20px;
+  background: rgba(11, 17, 30, 0.85);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 24px rgba(37, 99, 235, 0.12);
+}
+
+html[data-theme="light"] .bpo-shifts-stage {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #CBD5E1;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+}
+
+.bpo-zone-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(51, 65, 85, 0.4);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  transition: all 180ms ease;
+}
+
+.bpo-zone-row:hover {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(59, 130, 246, 0.35);
+  transform: translateX(2px);
+}
+
+html[data-theme="light"] .bpo-zone-row {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+  color: #0F172A;
+}
+
+.bpo-colombo-badge {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(6, 182, 212, 0.15));
+  border: 1px solid rgba(59, 130, 246, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   2. BPO POD CALCULATOR & SLIDERS (bpo.html)
+   -------------------------------------------------------------------------- */
+.bpo-calc-card {
+  border-radius: 20px;
+  background: #0B111E;
+  border: 1px solid var(--border-subtle);
+  padding: 24px sm:30px;
+  transition: border-color 200ms ease;
+}
+
+html[data-theme="light"] .bpo-calc-card {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.bpo-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: #1E293B;
+  outline: none;
+  transition: background 200ms;
+}
+
+html[data-theme="light"] .bpo-range-slider {
+  background: #CBD5E1;
+}
+
+.bpo-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2563EB;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.6);
+  transition: transform 150ms ease;
+}
+
+.bpo-range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* --------------------------------------------------------------------------
+   3. INDUSTRIES 15-SECTOR EXPANDED MATRIX (industries.html)
+   -------------------------------------------------------------------------- */
+.ind-filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 9999px;
+  background: #0B111E;
+  border: 1px solid var(--border-subtle);
+}
+
+html[data-theme="light"] .ind-filter-bar {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
+}
+
+.ind-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 180ms ease;
+  white-space: nowrap;
+}
+
+.ind-filter-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+html[data-theme="light"] .ind-filter-btn:hover {
+  background: #FFFFFF;
+}
+
+.ind-filter-btn.active {
+  color: #FFFFFF;
+  background: #2563EB;
+  border-color: #3B82F6;
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.4);
+  font-weight: 600;
+}
+
+/* 15-Sector Grid Cards */
+.ind-sector-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  border-radius: 18px;
+  background: #0B111E;
+  border: 1px solid var(--border-subtle);
+  transition: all 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ind-sector-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #2563EB, #06B6D4, transparent);
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.ind-sector-card:hover {
+  border-color: rgba(59, 130, 246, 0.45);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), 0 0 20px rgba(37, 99, 235, 0.1);
+}
+
+.ind-sector-card:hover::before {
+  opacity: 1;
+}
+
+html[data-theme="light"] .ind-sector-card {
+  background: #FFFFFF;
+  border-color: #E2E8F0;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+html[data-theme="light"] .ind-sector-card:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+}
+
+.ind-compliance-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  color: #94A3B8;
+}
+
+html[data-theme="light"] .ind-compliance-tag {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
+  color: #475569;
+}
+
+.ind-pos-crosslink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  font-size: 11px;
+  font-weight: 500;
+  color: #60A5FA;
+  text-decoration: none;
+  transition: all 180ms ease;
+}
+
+.ind-pos-crosslink:hover {
+  background: #2563EB;
+  color: #FFFFFF;
+  transform: translateX(2px);
+}

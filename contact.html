@@ -33,7 +33,7 @@
 
     <div class="relative">
 
-      <header class="site-header" id="siteHeader">
+            <header class="site-header" id="siteHeader">
         <div class="nav-capsule">
           <a href="index.html" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">
             <span class="brand-mark" aria-hidden="true">
@@ -48,7 +48,44 @@
 
           <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel">
             <div class="primary-nav-links">
-              <a href="services.html" data-nav="services" data-i18n="nav.solutions" class="nav-pill-item font-sinhala-heading">Solutions</a>
+              <div class="nav-dropdown">
+                <a href="services.html" data-nav="services" class="nav-pill-item nav-dropdown-trigger font-sinhala-heading">
+                  <span data-i18n="nav.solutions">Solutions</span>
+                  <svg class="nav-dropdown-caret" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+                    <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <div class="nav-dropdown-menu" role="menu" aria-label="Solutions Divisions">
+                  <a href="bpo.html" class="nav-dropdown-item" role="menuitem">
+                    <span class="nav-dropdown-item-num">01</span>
+                    <div class="nav-dropdown-item-body">
+                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</div>
+                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.bpoDesc">Inbound, Outbound &amp; Back-Office Ops</div>
+                    </div>
+                  </a>
+                  <a href="it-solutions.html" class="nav-dropdown-item" role="menuitem">
+                    <span class="nav-dropdown-item-num">02</span>
+                    <div class="nav-dropdown-item-body">
+                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</div>
+                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.itDesc">L1–L3 Desk, Cloud &amp; Zero-Trust SecOps</div>
+                    </div>
+                  </a>
+                  <a href="software.html" class="nav-dropdown-item" role="menuitem">
+                    <span class="nav-dropdown-item-num">03</span>
+                    <div class="nav-dropdown-item-body">
+                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.software">Custom Software &amp; Cloud</div>
+                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.softwareDesc">Enterprise Web, SaaS &amp; Mobile Apps</div>
+                    </div>
+                  </a>
+                  <a href="pos.html" class="nav-dropdown-item nav-dropdown-item-highlight" role="menuitem">
+                    <span class="nav-dropdown-item-num">04</span>
+                    <div class="nav-dropdown-item-body">
+                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</div>
+                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.posDesc">Next-Gen Cloud POS &amp; Smart Terminal</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
               <a href="industries.html" data-nav="industries" data-i18n="nav.industries" class="nav-pill-item font-sinhala-heading">Industries</a>
               <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="nav-pill-item font-sinhala-heading">Methodology</a>
               <a href="about.html" data-nav="about" data-i18n="nav.company" class="nav-pill-item font-sinhala-heading">Company</a>
@@ -57,6 +94,10 @@
           </nav>
 
           <div class="utility-dock">
+            <div class="header-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
+              <button type="button" class="language-switch-option is-active" data-language-choice="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+              <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල" aria-pressed="false">සිං</button>
+            </div>
             <span class="header-divider" aria-hidden="true"></span>
             <button type="button" class="theme-toggle theme-toggle-header" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
               <span class="sr-only">Switch to light mode</span>
@@ -76,7 +117,15 @@
       </header>
 
       <nav id="mobileNavPanel" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel" class="mobile-nav-panel" hidden>
-        <a href="services.html" data-nav="services" data-i18n="nav.solutions" class="mobile-nav-link font-sinhala-heading">Solutions</a>
+        <div class="mobile-nav-group">
+          <a href="services.html" data-nav="services" data-i18n="nav.solutions" class="mobile-nav-link font-sinhala-heading">Solutions</a>
+          <div class="mobile-nav-sublinks">
+            <a href="bpo.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</a>
+            <a href="it-solutions.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</a>
+            <a href="software.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.software">Custom Software &amp; Cloud</a>
+            <a href="pos.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</a>
+          </div>
+        </div>
         <a href="industries.html" data-nav="industries" data-i18n="nav.industries" class="mobile-nav-link font-sinhala-heading">Industries</a>
         <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="mobile-nav-link font-sinhala-heading">Methodology</a>
         <a href="about.html" data-nav="about" data-i18n="nav.company" class="mobile-nav-link font-sinhala-heading">Company</a>
@@ -232,105 +281,87 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="site-footer rounded-2xl border border-slate-800 p-8 sm:p-12 text-xs text-slate-400 relative overflow-hidden">
-      <!-- Footer Background Images Stack (Same as Hero: Dark & Light themes, No Hex Grid) -->
-      <div class="footer-background-stack" aria-hidden="true">
-        <div class="footer-background-frame">
-          <img class="footer-background-image footer-background-image-dark" src="assets/images/590915.jpg" alt="" decoding="async" />
-          <img class="footer-background-image footer-background-image-light" src="assets/images/599396.jpg" alt="" decoding="async" />
-        </div>
-        <div class="footer-background-grade">
-          <div class="footer-background-overlay"></div>
-          <div class="footer-background-atmosphere"></div>
-          <div class="footer-background-vignette"></div>
-        </div>
-      </div>
+        <footer class="site-footer bg-[#070B14] rounded-2xl p-6 sm:p-10 lg:p-12 border border-slate-800/80">
+      <div class="max-w-7xl mx-auto space-y-10">
 
-      <div class="relative z-10">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-slate-800">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
 
-          <!-- Column 1: Brand & Mission -->
-          <div class="lg:col-span-1 space-y-4">
-            <div class="flex items-center gap-2.5">
-              <span class="w-6 h-6 rounded-[6px] border border-white/80 flex items-center justify-center bg-[#05070A]">
-                <svg width="10" height="10" viewBox="0 0 14 14" fill="none">
-                  <rect x="1" y="1" width="5" height="5" rx="1" fill="#2563EB"/>
-                  <rect x="8" y="1" width="5" height="5" rx="1" fill="#F8FAFC"/>
-                  <rect x="1" y="8" width="5" height="5" rx="1" fill="#F8FAFC"/>
-                  <rect x="8" y="8" width="5" height="5" rx="1" fill="#06B6D4"/>
-                </svg>
-              </span>
-              <span class="font-display text-white font-semibold tracking-wider uppercase text-sm">CITADEL TRIAD</span>
-            </div>
-            <p class="text-xs text-slate-500 leading-relaxed">
+          <!-- Column 1: Brand & Status -->
+          <div class="space-y-4 lg:col-span-1">
+            <a href="index.html" class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center font-bold text-white text-sm">CT</span>
+              <span class="font-display font-bold text-white tracking-wider text-sm">CITADEL<span class="text-[#3B82F6]">TRIAD</span></span>
+            </a>
+            <p class="text-xs text-slate-500 leading-relaxed font-sinhala-body" data-i18n="footer.brandSummary">
               Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.
             </p>
             <div class="flex items-center gap-2 text-[11px] font-mono-tech text-emerald-400">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>COLOMBO HUB // 24/7 ONLINE</span>
+              <span data-i18n="footer.statusBadge">COLOMBO HUB // 24/7 ONLINE</span>
             </div>
           </div>
 
           <!-- Column 2: Pillar 01 CX & BPO -->
           <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Pillar 01 // CX &amp; BPO</div>
-            <ul class="space-y-2 text-slate-400 text-xs">
-              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition">24/7 Inbound Call Centers</a></li>
-              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition">Outbound Sales &amp; Lead Desks</a></li>
-              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition">Live Chat &amp; WhatsApp Support</a></li>
-              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition">Back-Office Data Processing</a></li>
-              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition">Document Verification Workflows</a></li>
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col1Title">Pillar 01 // CX &amp; BPO</div>
+            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
+              <li><a href="bpo.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.0">24/7 Inbound Call Centers</a></li>
+              <li><a href="bpo.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.1">Outbound Sales &amp; Lead Desks</a></li>
+              <li><a href="bpo.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.2">Live Chat &amp; WhatsApp Support</a></li>
+              <li><a href="bpo.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.3">Back-Office Data Processing</a></li>
+              <li><a href="bpo.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.4">Document Verification Workflows</a></li>
             </ul>
           </div>
 
           <!-- Column 3: Pillar 02 Workforce & Finance -->
           <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Pillar 02 // Workforce &amp; Fin</div>
-            <ul class="space-y-2 text-slate-400 text-xs">
-              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition">Dedicated Manpower Staffing</a></li>
-              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition">End-to-End HR Lifecycle</a></li>
-              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition">Background Employee Screening</a></li>
-              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition">AP/AR Ledger Management</a></li>
-              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition">Daily Xero/QuickBooks Books</a></li>
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col2Title">Pillar 02 // Workforce &amp; Fin</div>
+            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
+              <li><a href="bpo.html#workforce-finance" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.0">Dedicated Manpower Staffing</a></li>
+              <li><a href="bpo.html#workforce-finance" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.1">End-to-End HR Lifecycle</a></li>
+              <li><a href="bpo.html#workforce-finance" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.2">Background Employee Screening</a></li>
+              <li><a href="bpo.html#workforce-finance" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.3">AP/AR Ledger Management</a></li>
+              <li><a href="bpo.html#workforce-finance" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.4">Daily Xero/QuickBooks Books</a></li>
             </ul>
           </div>
 
           <!-- Column 4: Pillar 03 IT & Software -->
           <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Pillar 03 // IT &amp; Software</div>
-            <ul class="space-y-2 text-slate-400 text-xs">
-              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition">Custom Enterprise Web Portals</a></li>
-              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition">Native &amp; React Native Mobile</a></li>
-              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition">AWS, Azure &amp; GCP Cloud DevOps</a></li>
-              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition">Managed IT Helpdesk (L1–L3)</a></li>
-              <li><a href="services.html#pillar-03" class="hover:text-[#3B82F6] transition">AI-Powered Cloud POS &amp; IoT</a></li>
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col3Title">Pillar 03 // IT &amp; Software</div>
+            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
+              <li><a href="software.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.0">Custom Enterprise Web Portals</a></li>
+              <li><a href="software.html#soft-mobile" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.1">Native &amp; React Native Mobile</a></li>
+              <li><a href="it-solutions.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.2">AWS, Azure &amp; GCP Cloud DevOps</a></li>
+              <li><a href="it-solutions.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.3">Managed IT Helpdesk (L1–L3)</a></li>
+              <li><a href="pos.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.4">AI-Powered Cloud POS &amp; IoT</a></li>
             </ul>
           </div>
 
           <!-- Column 5: Company & Legal -->
           <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium">Company &amp; Delivery</div>
-            <ul class="space-y-2 text-slate-400 text-xs">
-              <li><a href="about.html" class="hover:text-[#3B82F6] transition">About Citadel Triad</a></li>
-              <li><a href="services.html" class="hover:text-[#3B82F6] transition">Four Strategic Pillars</a></li>
-              <li><a href="industries.html" class="hover:text-[#3B82F6] transition">15 Industry Verticals</a></li>
-              <li><a href="contact.html" class="hover:text-[#3B82F6] transition">Consultation &amp; Brief Desk</a></li>
-              <li><a href="#siteHeader" class="hover:text-[#3B82F6] transition">Return to Top ↑</a></li>
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col4Title">Company &amp; Delivery</div>
+            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
+              <li><a href="about.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.0">About Citadel Triad</a></li>
+              <li><a href="services.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.1">Four Strategic Pillars</a></li>
+              <li><a href="industries.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.2">15 Industry Verticals</a></li>
+              <li><a href="contact.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.3">Consultation &amp; Brief Desk</a></li>
+              <li><a href="#siteHeader" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.4">Return to Top ↑</a></li>
             </ul>
           </div>
 
         </div>
 
-        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-xs">
-          <div>
+        <!-- Footer Bottom Bar -->
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-xs border-t border-slate-800/80">
+          <div data-i18n="footer.copyright" class="font-sinhala-body">
             © 2026 Citadel Triad IT, Software &amp; BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.
           </div>
-          <div class="flex items-center gap-6">
-            <span class="hover:text-slate-300 cursor-pointer">ISO/IEC 27001 Aligned</span>
+          <div class="flex items-center gap-6 font-sinhala-body">
+            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.0">ISO/IEC 27001 Aligned</span>
             <span>·</span>
-            <span class="hover:text-slate-300 cursor-pointer">GDPR Compliant</span>
+            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.1">GDPR Compliant</span>
             <span>·</span>
-            <span class="hover:text-slate-300 cursor-pointer">Security First</span>
+            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.2">Security First</span>
           </div>
         </div>
       </div>
