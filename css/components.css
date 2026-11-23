@@ -1424,6 +1424,92 @@ html[data-theme="light"] .footer-bg-image {
 }
 
 /* --------------------------------------------------------------------------
+   13. FORM VALIDATION, BUDGET CHIPS & WHATSAPP DESK
+   -------------------------------------------------------------------------- */
+.form-input-invalid {
+  border-color: #EF4444 !important;
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.4) !important;
+}
+
+.form-error-msg {
+  display: block;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.7rem;
+  color: #F87171;
+  margin-top: 0.35rem;
+}
+
+.form-banner-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-inner, 14px);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #FCA5A5;
+  font-size: 0.8125rem;
+}
+
+.form-banner-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-inner, 14px);
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6EE7B7;
+  font-size: 0.8125rem;
+}
+
+.chip-budget {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.75rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill, 9999px);
+  cursor: pointer;
+  transition: all var(--duration-fast, 0.35s) var(--ease-agency, cubic-bezier(0.65, 0, 0.35, 1));
+}
+
+.whatsapp-desk-card {
+  position: relative;
+  border-radius: var(--radius-inner, 16px);
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.08) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 1.5rem;
+  box-shadow: 0 12px 32px -8px rgba(16, 185, 129, 0.15);
+  overflow: hidden;
+}
+
+[data-theme="light"] .whatsapp-desk-card {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.1) 0%, #FFFFFF 100%);
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: 0 8px 24px -4px rgba(16, 185, 129, 0.12);
+}
+
+.whatsapp-desk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34D399;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-theme="light"] .whatsapp-desk-badge {
+  background: rgba(16, 185, 129, 0.15);
+  color: #059669;
+}
+
+/* --------------------------------------------------------------------------
    11. PREFERS-REDUCED-MOTION
    Strictly honors user accessibility preferences.
    -------------------------------------------------------------------------- */

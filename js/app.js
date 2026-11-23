@@ -809,12 +809,15 @@ function renderConsultationBrief(data) {
   const serviceSelect = document.getElementById('formService');
   const selectedService = serviceSelect?.selectedOptions[0]?.textContent.trim() || '';
   const message = data.message;
+  const budget = data.budget;
+  const budgetLabel = currentLanguage === 'si' ? 'අයවැය පරාසය:' : 'Indicative Budget:';
   const briefText = [
     briefLabels.greeting,
     '',
     formatTemplate(briefLabels.introduction, data),
     `${briefLabels.emailLabel} ${data.email}`,
     `${briefLabels.requirementLabel} ${selectedService}`,
+    ...(budget ? [`${budgetLabel} ${budget}`] : []),
     ...(message ? [`${briefLabels.scopeLabel} ${message}`] : []),
     '',
     briefLabels.closing
@@ -825,6 +828,7 @@ function renderConsultationBrief(data) {
   const previewBox = document.getElementById('whatsappPreviewBox');
   const whatsappLink = document.getElementById('openWhatsAppBtn');
   const copyButton = document.getElementById('copyBriefBtn');
+  const emailButton = document.getElementById('emailBriefBtn');
 
   if (feedback) {
     feedback.textContent = `✓ ${formatTemplate(translation.runtime.formFeedback, data)}`;
@@ -833,6 +837,10 @@ function renderConsultationBrief(data) {
   if (preview) preview.textContent = briefText;
   if (previewBox) previewBox.classList.remove('hidden');
   if (whatsappLink) whatsappLink.href = `https://wa.me/94770000000?text=${encodeURIComponent(briefText)}`;
+  if (emailButton) {
+    const subject = encodeURIComponent(`Consultation Brief: ${data.company || 'New Inquiry'} (${selectedService})`);
+    emailButton.href = `mailto:hello@citadeltriad.com?subject=${subject}&body=${encodeURIComponent(briefText)}`;
+  }
   if (copyButton) copyButton.textContent = isBriefCopied ? translation.runtime.copiedBrief : translation.runtime.copyBrief;
 }
 
@@ -969,6 +977,29 @@ function initializeContactForm() {
   const contactForm = document.getElementById('contactForm');
   if (!contactForm) return;
 
+  // Handle Budget Chips (if present)
+  const budgetChips = document.querySelectorAll('.chip-budget');
+  const budgetInput = document.getElementById('formBudget');
+
+  budgetChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      budgetChips.forEach(c => {
+        c.classList.remove('is-active');
+        c.setAttribute('aria-pressed', 'false');
+      });
+      chip.classList.add('is-active');
+      chip.setAttribute('aria-pressed', 'true');
+      const val = chip.dataset.budget || chip.textContent.trim();
+      if (budgetInput) {
+        budgetInput.value = val;
+      }
+      if (currentConsultationData) {
+        currentConsultationData.budget = val;
+        renderConsultationBrief(currentConsultationData);
+      }
+    });
+  });
+
   // Handle URL query parameters (e.g. ?service=pos&sector=Retail)
   try {
     const urlParams = new URLSearchParams(window.location.search);
@@ -1035,16 +1066,83 @@ function initializeContactForm() {
     console.warn('Unable to parse URL parameters for consultation form.', err);
   }
 
+  // Clear validation error on field input
+  const formInputs = contactForm.querySelectorAll('input, textarea, select');
+  formInputs.forEach(input => {
+    const clearError = () => {
+      input.classList.remove('form-input-invalid');
+      input.removeAttribute('aria-invalid');
+      const errorMsg = document.getElementById(`${input.id}Error`);
+      if (errorMsg) errorMsg.classList.add('hidden');
+      const errorBanner = document.getElementById('formErrorBanner');
+      if (errorBanner) errorBanner.classList.add('hidden');
+    };
+    input.addEventListener('input', clearError);
+    input.addEventListener('change', clearError);
+  });
+
   contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = document.getElementById('formName').value.trim();
-    const company = document.getElementById('formCompany').value.trim();
-    const email = document.getElementById('formEmail').value.trim();
-    const country = document.getElementById('formCountry').value.trim();
-    const message = document.getElementById('formMessage').value.trim();
-    currentConsultationData = { name, company, email, country, message };
+    const nameInput = document.getElementById('formName');
+    const companyInput = document.getElementById('formCompany');
+    const emailInput = document.getElementById('formEmail');
+    const countryInput = document.getElementById('formCountry');
+    const messageInput = document.getElementById('formMessage');
+    const budgetInput = document.getElementById('formBudget');
+    const errorBanner = document.getElementById('formErrorBanner');
+    const successBanner = document.getElementById('formSuccessBanner');
+
+    const name = nameInput ? nameInput.value.trim() : '';
+    const company = companyInput ? companyInput.value.trim() : '';
+    const email = emailInput ? emailInput.value.trim() : '';
+    const country = countryInput ? countryInput.value.trim() : '';
+    const message = messageInput ? messageInput.value.trim() : '';
+    const budget = budgetInput ? budgetInput.value.trim() : '';
+
+    let hasErrors = false;
+    let firstInvalidInput = null;
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setFieldError(input, errorElementId, isError) {
+      if (!input) return;
+      const errorSpan = document.getElementById(errorElementId);
+      if (isError) {
+        input.classList.add('form-input-invalid');
+        input.setAttribute('aria-invalid', 'true');
+        if (errorSpan) errorSpan.classList.remove('hidden');
+        if (!firstInvalidInput) firstInvalidInput = input;
+        hasErrors = true;
+      } else {
+        input.classList.remove('form-input-invalid');
+        input.removeAttribute('aria-invalid');
+        if (errorSpan) errorSpan.classList.add('hidden');
+      }
+    }
+
+    setFieldError(nameInput, 'formNameError', name.length < 2);
+    setFieldError(companyInput, 'formCompanyError', company.length < 2);
+    setFieldError(emailInput, 'formEmailError', !emailRegex.test(email));
+    setFieldError(countryInput, 'formCountryError', country.length < 2);
+
+    if (hasErrors) {
+      if (errorBanner) errorBanner.classList.remove('hidden');
+      if (successBanner) successBanner.classList.add('hidden');
+      if (firstInvalidInput) firstInvalidInput.focus();
+      return;
+    }
+
+    if (errorBanner) errorBanner.classList.add('hidden');
+    if (successBanner) successBanner.classList.remove('hidden');
+
+    currentConsultationData = { name, company, email, country, message, budget };
     isBriefCopied = false;
     renderConsultationBrief(currentConsultationData);
+
+    const previewBox = document.getElementById('whatsappPreviewBox');
+    if (previewBox) {
+      previewBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   });
 
   const copyBriefBtn = document.getElementById('copyBriefBtn');
