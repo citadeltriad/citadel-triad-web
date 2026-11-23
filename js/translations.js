@@ -1,12 +1,12 @@
 window.EXACT_SITE_TRANSLATIONS = {
   "en": {
     "pageTitles": {
-      "home": "Citadel Triad — Support Operations, Managed IT & Custom Software",
-      "services": "Solutions — Citadel Triad",
+      "home": "Citadel Triad — Operations, IT & Software",
+      "services": "Services — Citadel Triad",
       "industries": "Industries — Citadel Triad",
       "methodology": "Methodology — Citadel Triad",
-      "about": "Company & About Us — Citadel Triad",
-      "contact": "Contact & Consultation Desk — Citadel Triad",
+      "about": "About — Citadel Triad",
+      "contact": "Contact Us — Citadel Triad",
       "pos": "Citadel POS — AI Cloud POS & Smart Terminal",
       "it-solutions": "Managed IT & SecOps — Citadel Triad",
       "software": "Custom Software & Cloud — Citadel Triad",
@@ -14,11 +14,11 @@ window.EXACT_SITE_TRANSLATIONS = {
     },
     "nav": {
       "brandName": "CITADEL TRIAD",
-      "solutions": "Solutions",
+      "solutions": "Services",
       "industries": "Industries",
       "methodology": "Methodology",
-      "company": "Company",
-      "contactUs": "Contact us",
+      "company": "About",
+      "contactUs": "Contact Us",
       "switchToLight": "Switch to light mode",
       "switchToDark": "Switch to dark mode",
       "featuredBadge": "FEATURED",
@@ -59,7 +59,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       },
       "mockups": {
         "bpo": {
-          "title": "BPO Live Queue Telemetry",
+          "title": "BPO Live Queue",
           "status": "POD 01 ACTIVE",
           "m1Label": "Active Agents",
           "m1Val": "28 Online",
@@ -67,47 +67,39 @@ window.EXACT_SITE_TRANSLATIONS = {
           "m2Val": "18s",
           "m3Label": "CSAT Rating",
           "m3Val": "98.4%",
-          "m4Label": "Call SLA",
-          "m4Val": "99.8%",
           "stream": "Colombo Delivery Center (GMT+5:30) · Zero Call Drops"
         },
         "workforce": {
-          "title": "Workforce & Ledger Terminal",
+          "title": "Workforce & Ledger",
           "status": "POD 02 ACTIVE",
           "m1Label": "Weekly Volume",
-          "m1Val": "$1.4M",
-          "m2Label": "Ledger Cycles",
+          "m1Val": ".4M",
+          "m2Label": "Ledger Close",
           "m2Val": "D+0 Close",
           "m3Label": "Vetting Pass",
           "m3Val": "100%",
-          "m4Label": "Active Staff",
-          "m4Val": "42 Staff",
           "stream": "Reconciled AP/AR & Background Checks Verified"
         },
         "it": {
-          "title": "Cloud Sentinel & SecOps Radar",
+          "title": "Cloud Sentinel",
           "status": "POD 03 ACTIVE",
           "m1Label": "Uptime SLA",
           "m1Val": "99.98%",
-          "m2Label": "MTTR",
+          "m2Label": "MTTR Speed",
           "m2Val": "< 4.2m",
           "m3Label": "Endpoints",
           "m3Val": "1,240+",
-          "m4Label": "Zero-Trust",
-          "m4Val": "Enforced",
           "stream": "24/7 Security Operations Center Active"
         },
         "software": {
-          "title": "Citadel POS & Cloud API Engine",
+          "title": "Citadel API Engine",
           "status": "POD 04 ACTIVE",
           "m1Label": "API Latency",
           "m1Val": "38ms",
           "m2Label": "Cloud Sync",
           "m2Val": "< 100ms",
-          "m3Label": "Offline Cache",
-          "m3Val": "Ready",
-          "m4Label": "Terminal Nodes",
-          "m4Val": "320 Live",
+          "m3Label": "Terminal Nodes",
+          "m3Val": "320 Live",
           "stream": "High-Concurrency Cloud POS & Microservices Live"
         }
       },
@@ -126,46 +118,49 @@ window.EXACT_SITE_TRANSLATIONS = {
       }
     },
     "hero": {
-      "pillarLabel": "PILLAR:",
-      "allTriad": "All Triad",
-      "p1Filter": "01 · CX & Support",
-      "p2Filter": "02 · Workforce & Finance",
-      "p3Filter": "03 · IT & Software",
-      "headlineLine1": "Operations, IT,",
-      "headlineLine2": "& Software",
-      "headlineLine3": "Engineered as One.",
-      "exploreCta": "Explore The Triad",
-      "subheadline": "Citadel Triad builds dedicated 24/7 support teams, resilient IT infrastructure, and custom software from Sri Lanka for fast-moving global businesses.",
-      "statsStrip": {
-        "s1Num": "03",
-        "s1Label": "Integrated Pillars",
-        "s2Num": "06",
-        "s2Label": "Capability Suites",
-        "s3Num": "15",
-        "s3Label": "Global Industry Verticals",
-        "s4Num": "04-Step",
-        "s4Label": "Build · Assist · Manage · Scale"
-      },
-      "langLabel": "Language:"
+      "eyebrow": "COLOMBO HUB // 24/7 OPERATIONS",
+      "headlineLine1": "Operations, IT & Software.",
+      "headlineLine2": "Built as One.",
+      "subcopy": "Dedicated 24/7 teams, resilient IT, and custom software from Colombo.",
+      "exploreCta": "Explore Triad →",
+      "bookCallCta": "Book a Call",
+      "tagBpo": "24/7 BPO",
+      "tagIt": "Managed IT",
+      "tagSoftware": "Custom Software",
+      "tagPos": "Cloud POS",
+      "tagIso": "ISO 27001",
+      "pillarContent": {
+        "all": {
+          "verb": "Built as One.",
+          "cta": "Explore Triad",
+          "desc": "Dedicated 24/7 teams, resilient IT, and custom software from Colombo."
+        },
+        "support": {
+          "verb": "Customer Ops & BPO.",
+          "cta": "Explore CX",
+          "desc": "24/7 omnichannel customer experience and dedicated back-office pods."
+        },
+        "workforce": {
+          "verb": "Workforce & Finance.",
+          "cta": "Explore Workforce",
+          "desc": "Vetted talent acquisition, payroll, and zero-backlog financial ledgers."
+        },
+        "software": {
+          "verb": "Software & Cloud POS.",
+          "cta": "Explore Software",
+          "desc": "Scalable enterprise web applications, cloud DevOps, and AI POS."
+        }
+      }
     },
     "metrics": {
-      "m1Badge": "METRIC 01",
-      "m1Value": "24/7/365",
-      "m1Title": "Continuous Operational Coverage",
-      "m1Desc": "Colombo delivery center (GMT+5:30) delivering zero-downtime voice, back-office, and SecOps coverage across US, UK/EU, and APAC shifts.",
-      "m2Badge": "METRIC 02",
-      "m2Suffix": " Pillars",
-      "m2Title": "Unified Under One SLA",
-      "m2Desc": "Customer Experience, Workforce & Finance, and Custom Software & IT infrastructure engineered as a single, coordinated growth engine.",
-      "m3Badge": "METRIC 03",
-      "m3Suffix": "%",
-      "m3Title": "Contractual SLA Adherence",
-      "m3Desc": "Dedicated pods with named leads, weekly KPI reporting, and direct Slack/Teams integration into your organization's daily rhythm.",
-      "m4Badge": "METRIC 04",
-      "m4Value": "Zero-Trust",
-      "m4Title": "Security-First Delivery",
-      "m4DescPrefix": "ISO/IEC ",
-      "m4DescSuffix": " & GDPR aligned protocols, comprehensive employee background verification, and encrypted cloud workspaces."
+      "m1Num": "24/7",
+      "m1Label": "Global Coverage",
+      "m2Num": "04",
+      "m2Label": "Core Pillars",
+      "m3Num": "99.8%",
+      "m3Label": "SLA Adherence",
+      "m4Num": "15",
+      "m4Label": "Industries Served"
     },
     "tickerAndIntro": {
       "tickerItems": [
@@ -180,59 +175,59 @@ window.EXACT_SITE_TRANSLATIONS = {
       "highlightSub": "24/7 coverage. 15+ industries. One unified partner."
     },
     "solutionsSection": {
-      "heading": "Our Solutions",
-      "subheadline": "Delivering impact through four strategic, high-value pillars.",
+      "heading": "Four Pillars",
+      "subheadline": "Engineered as one accountable system.",
       "cards": [
         {
           "badge": "PILLAR 01",
+          "title": "Customer Ops & 24/7 BPO",
+          "tagline": "24/7 omnichannel support and back-office pods.",
+          "cta": "Explore CX →",
           "bullets": [
-            "Inbound & Outbound",
-            "Live Chat & Non-Voice",
+            "Inbound/Outbound",
             "Tier-1/2 Helpdesk",
-            "Back-Office & CRM"
-          ],
-          "tagline": "Scale 24/7 omnichannel support in days, not months.",
-          "title": "Customer Ops & 24/7 BPO"
+            "Back-Office"
+          ]
         },
         {
           "badge": "PILLAR 02",
+          "title": "Workforce & Finance Ops",
+          "tagline": "Dedicated talent pods and financial ledgers.",
+          "cta": "Explore Workforce →",
           "bullets": [
-            "Dedicated Pods",
-            "Talent Acquisition",
-            "AP/AR & Bookkeeping",
-            "Background Checks"
-          ],
-          "tagline": "Deploy vetted domain pods and streamlined back-office ledgers.",
-          "title": "Workforce & Finance Ops"
+            "Vetted Talent",
+            "AP/AR Ledgers",
+            "Zero Backlog"
+          ]
         },
         {
           "badge": "PILLAR 03",
+          "title": "Managed IT & Cloud Infra",
+          "tagline": "Resilient infrastructure and 24/7 SecOps monitoring.",
+          "cta": "Explore IT →",
           "bullets": [
-            "L1–L3 Service Desk",
-            "Endpoint & IAM Security",
-            "24/7 Uptime Monitoring",
-            "Cloud & DevOps"
-          ],
-          "tagline": "Resilient, zero-trust infrastructure and L1–L3 technical desks.",
-          "title": "Managed IT & Cloud Infra"
+            "Cloud DevOps",
+            "Endpoint Security",
+            "Zero-Trust"
+          ]
         },
         {
           "badge": "PILLAR 04",
+          "title": "Custom Software & Cloud POS",
+          "tagline": "Scalable cloud software and smart POS.",
+          "cta": "Explore Software →",
           "bullets": [
-            "SaaS & Web Apps",
-            "Workflow Automation",
-            "Legacy Refactoring",
-            "IoT & API Systems"
-          ],
-          "tagline": "Modernize legacy codebases and ship scalable web & cloud products.",
-          "title": "Custom Software & Automation"
+            "Custom SaaS",
+            "AI Cloud POS",
+            "API Systems"
+          ]
         }
       ]
     },
     "industriesSection": {
-      "eyebrow": "04 // INDUSTRY SPECIALIZATION",
-      "heading": "Domain-Ready Across 15 Verticals.",
-      "subheadline": "Pre-built compliance frameworks, workflow templates, and trained specialist pods across global industries.",
+      "eyebrow": "15 INDUSTRIES",
+      "heading": "15 Industries.",
+      "subheadline": "Domain-ready operational pods and architectures.",
       "requestPodCta": "Request Pod →",
       "sectors": [
         {
@@ -313,219 +308,47 @@ window.EXACT_SITE_TRANSLATIONS = {
       ]
     },
     "connectSection": {
-      "eyebrow": "05 // LET'S CONNECT",
-      "heading": "Start Your Triad Partnership.",
-      "subheadline": "Whether you need a dedicated 24/7 customer support pod, financial accounting, background screening, or custom software engineering, our team is ready to scope your requirements.",
-      "hqTitle": "Head Office & Delivery Center",
-      "hqValue": "Colombo Commercial Hub & Regional Delivery Facility, Sri Lanka",
-      "hotlineTitle": "Hotline / WhatsApp Desk",
-      "hotlineValue": "+94 77 000 0000",
-      "emailTitle": "Corporate Inquiries",
-      "emailValue": "hello@citadeltriad.com",
-      "timezoneTitle": "Global Time Zone Delivery",
-      "timezoneValue": "UK/EU (GMT/BST) · US Eastern (EST) · APAC (AEST) · Colombo (GMT+5:30)",
-      "followTitle": "Follow & Verify",
-      "formHeading": "Generate a Consultation Brief",
-      "formSub": "Fill in your specifications below to generate a structured brief for direct WhatsApp or email routing.",
-      "nameLabel": "Your Name *",
-      "namePlaceholder": "Enter your full name",
-      "companyLabel": "Company Name *",
-      "companyPlaceholder": "Enter your company name",
-      "emailLabel": "Corporate Email *",
-      "emailPlaceholder": "name@company.com",
-      "countryLabel": "Country / Region *",
-      "countryPlaceholder": "e.g., United States, UK, Sri Lanka",
-      "serviceLabel": "Core Service Requirement *",
-      "serviceOptions": [
-        "Customer Experience (24/7 Inbound, Outbound & Non-Voice)",
-        "Back-Office Operations & Document Processing",
-        "Dedicated Workforce & HR Outsourcing",
-        "End-to-End Custom Software & Web/Mobile Engineering",
-        "Financial Accounting, Bookkeeping & Ledger Ops",
-        "Background Verification, Screening & Trust Ops",
-        "Managed IT Infrastructure, Cloud (AWS/Azure) & SecOps",
-        "AI Cloud POS, IoT Hardware & Workflow Automation"
-      ],
-      "scopeLabel": "Project Scope, Pod Size or System Needs",
-      "scopePlaceholder": "Describe your required team size, shift hours, or software specifications...",
-      "submitButton": "Generate Consultation Brief",
-      "budgetLabel": "Estimated Monthly or Project Budget *",
-      "budgetSub": "Select an indicative budget range to accelerate pod sizing and onboarding.",
-      "budgetOptions": {
-        "b1": "< $2,500 / mo",
-        "b2": "$2,500 – $5,000 / mo",
-        "b3": "$5,000 – $10,000 / mo",
-        "b4": "$10,000+ / mo",
-        "b5": "Custom / Project-Based"
-      },
-      "whatsappDeskTitle": "Colombo WhatsApp Desk",
-      "whatsappDeskBadge": "DIRECT ROUTING // 24/7 ONLINE",
-      "whatsappDeskSub": "Chat directly with our Colombo operations management leads on WhatsApp for immediate pod scoping.",
-      "whatsappHotline": "+94 77 000 0000",
-      "whatsappSla": "< 15 min response time during operational hours",
-      "whatsappDirectCta": "Chat on WhatsApp Desk",
-      "whatsappCallCta": "Call Operations Desk",
-      "whatsappDeskNote": "Generate a consultation brief below to auto-populate your WhatsApp message with your exact scope and budget!",
-      "emailBrief": "Send via Email",
-      "validation": {
-        "errorBanner": "Please review and complete the highlighted required fields below.",
-        "nameRequired": "Please enter your full name.",
-        "companyRequired": "Please enter your company name.",
-        "emailRequired": "Please enter a valid corporate email address.",
-        "countryRequired": "Please enter your country or region.",
-        "successBanner": "Consultation Brief Generated Successfully! Ready to send via WhatsApp or email."
-      }
+      "formHeading": "Contact Us",
+      "namePlaceholder": "Your name*",
+      "emailPlaceholder": "Your email*",
+      "companyPlaceholder": "Company / Phone*",
+      "serviceLabel": "Service",
+      "scopePlaceholder": "Describe your project details so we can scope your pod",
+      "submitButton": "Send a message",
+      "hqTitle": "Colombo Delivery Desk",
+      "hqSub": "24/7 Operations HQ",
+      "meetingCta": "Book a meeting"
     },
     "methodologySection": {
-      "eyebrow": "03 // OUR METHODOLOGY",
-      "heading": "The 4-Step Triad Delivery Framework.",
-      "subheadline": "A disciplined, engineering-first delivery model designed for zero downtime and rapid scaling.",
+      "eyebrow": "05 // THE METHODOLOGY",
+      "heading": "How We Deliver.",
+      "subheadline": "Disciplined execution in four continuous steps.",
       "steps": [
         {
           "num": "01",
           "name": "Build",
           "title": "Requirements Scoping & Pod Assembly",
-          "desc": "We map workflows, establish KPIs and SLA contracts, handpick domain-trained specialists, and configure encrypted, zero-trust cloud workspaces."
+          "desc": "Scoping and dedicated pod assembly."
         },
         {
           "num": "02",
           "name": "Assist",
           "title": "Shadow Sprints & Knowledge Transfer",
-          "desc": "Our pods run side-by-side with your internal stakeholders, calibrating standard operating procedures, embedding in Slack/Teams, and conducting dry runs."
+          "desc": "Shadow sprints and knowledge transfer."
         },
         {
           "num": "03",
           "name": "Manage",
-          "title": "24/7 SLA Governance & Quality Audits",
-          "desc": "Around-the-clock shift coverage from our Colombo operations hub with named pod leads, weekly metric reporting, and continuous QA scoring."
+          "title": "24/7 SLA Governance & Audits",
+          "desc": "24/7 SLA governance and QA."
         },
         {
           "num": "04",
           "name": "Scale",
-          "title": "Capacity Bursting & Continuous Automation",
-          "desc": "Seamlessly expand pod capacity, deploy AI-assisted workflow optimizations, cross-train teams, and expand across adjacent operations."
+          "title": "Capacity Expansion & Automation",
+          "desc": "Capacity expansion and continuous automation."
         }
-      ],
-      "modelTitle": "Dedicated Pod Operating Architecture",
-      "modelDesc": "Unlike shared call centers, Citadel Triad deploys dedicated pods exclusive to your business, functioning as a seamless extension of your core organization.",
-      "ctaButton": "Scope Your Pod Framework",
-      "stackTitle": "THE DELIVERY ENGINE",
-      "stackSub": "How We Assemble, Embed, Govern, and Scale Your Pods",
-      "step1": {
-        "kicker": "STEP 01 // REQUIREMENTS SCOPING & BLUEPRINT",
-        "title": "01. Build",
-        "tagline": "Requirements Scoping, KPI Contract & Pod Assembly",
-        "desc": "We map your existing processes, define contractual KPIs and SLAs, assemble vetted domain specialists, and provision encrypted zero-trust cloud workspaces.",
-        "duration": "Phase duration: 3–7 Days",
-        "tag1": "Process Mapping",
-        "tag2": "Contractual SLAs",
-        "tag3": "Pod Assembly",
-        "tag4": "Zero-Trust Workspaces",
-        "mockupTitle": "Pod Scoping & Blueprint Engine",
-        "mockupStatus": "CONFIGURING",
-        "p1Label": "Target SLA",
-        "p1Val": "99.8% Uptime",
-        "p2Label": "Pod Roster",
-        "p2Val": "Named Leads",
-        "p3Label": "IAM Security",
-        "p3Val": "Zero-Trust / Okta",
-        "p4Label": "Delivery Center",
-        "p4Val": "Colombo (GMT+5:30)",
-        "mockupFooter": "Colombo Hub (GMT+5:30) · Provisioning Workstation IAM"
-      },
-      "step2": {
-        "kicker": "STEP 02 // EMBEDDED SHADOW SPRINTS & SOP CALIBRATION",
-        "title": "02. Assist",
-        "tagline": "Shadow Sprints, Knowledge Transfer & SOP Codification",
-        "desc": "Our pod works alongside your core stakeholders, shadowing daily workflows, codifying standard operating procedures, embedding directly into Slack/Teams, and conducting dry runs.",
-        "duration": "Phase duration: 1–2 Weeks",
-        "tag1": "SOP Codification",
-        "tag2": "Shadow Sprints",
-        "tag3": "Slack/Teams Integration",
-        "tag4": "Dry Run Testing",
-        "mockupTitle": "Knowledge Transfer & SOP Calibration",
-        "mockupStatus": "SHADOW SPRINTS",
-        "p1Label": "SOP Adherence",
-        "p1Val": "100% Codified",
-        "p2Label": "Shadow Sprint",
-        "p2Val": "Sprint 02 Active",
-        "p3Label": "Team Comms",
-        "p3Val": "Slack / Teams Sync",
-        "p4Label": "QA Benchmark",
-        "p4Val": "Passed QA Audit",
-        "mockupFooter": "Dry Run Telemetry · Sub-60s Initial Calibration"
-      },
-      "step3": {
-        "kicker": "STEP 03 // 24/7 AUTONOMOUS SHIFT GOVERNANCE",
-        "title": "03. Manage",
-        "tagline": "24/7 SLA Governance, Real-Time Dashboards & Quality Audits",
-        "desc": "Continuous shift execution from our Colombo operations hub with dedicated named leads, daily KPI dashboards, weekly executive scorecards, and continuous QA scoring.",
-        "duration": "Contractual SLA: 99.8% Adherence",
-        "tag1": "24/7 Shift Coverage",
-        "tag2": "Sub-60s FRT",
-        "tag3": "Daily CSAT Audits",
-        "tag4": "Executive Scorecards",
-        "mockupTitle": "24/7 Operations Hub Telemetry",
-        "mockupStatus": "POD ONLINE",
-        "p1Label": "Shift Coverage",
-        "p1Val": "24/7/365 Live",
-        "p2Label": "SLA Attainment",
-        "p2Val": "99.8% Verified",
-        "p3Label": "Incident MTTR",
-        "p3Val": "< 15m P1",
-        "p4Label": "QA Rating",
-        "p4Val": "98.8% CSAT",
-        "mockupFooter": "Colombo Hub Operations · Live Multi-Timezone Handover"
-      },
-      "step4": {
-        "kicker": "STEP 04 // ELASTIC CAPACITY & WORKFLOW AUTOMATION",
-        "title": "04. Scale",
-        "tagline": "Capacity Bursting, API Automation & Multi-Pod Expansion",
-        "desc": "Burst capacity on demand for seasonal surges, inject automated AI workflows into recurring bottlenecks, and seamlessly expand pods across adjacent operations without disruption.",
-        "duration": "Zero Disruption Scaling",
-        "tag1": "On-Demand Bursting",
-        "tag2": "API Automation",
-        "tag3": "AI POS & Bot Pipelines",
-        "tag4": "Multi-Pod Clusters",
-        "mockupTitle": "Elastic Auto-Scaling Pipeline",
-        "mockupStatus": "BURST READY",
-        "p1Label": "Burst Capacity",
-        "p1Val": "+250% Scale",
-        "p2Label": "Automation API",
-        "p2Val": "Live Webhooks",
-        "p3Label": "Deployment",
-        "p3Val": "Zero Downtime",
-        "p4Label": "Adjacent Pods",
-        "p4Val": "CX + IT + Soft",
-        "mockupFooter": "Autonomous Capacity Bursting · Automated Failover Active"
-      },
-      "comparison": {
-        "kicker": "OPERATING ARCHITECTURE",
-        "title": "Dedicated Pods vs Generic Outsourcing",
-        "desc": "Unlike fragmented, multi-tenant BPO call centers where agents juggle dozens of unrelated clients, Citadel Triad deploys dedicated pods exclusive to your organization. They use your software, learn your tone, and attend your standups.",
-        "triadTitle": "Citadel Triad Pods",
-        "triadPoint1": "100% Dedicated to your brand & workflows",
-        "triadPoint2": "Named leads & Slack/Teams channel integration",
-        "triadPoint3": "Audit-grade KPI reporting & daily dashboards",
-        "triadPoint4": "ISO/IEC 27001 zero-trust workstations & MDM",
-        "triadPoint5": "Continuous cross-skilling & QA audit reviews",
-        "genericTitle": "Generic Outsourcing",
-        "genericPoint1": "Shared pool with multiple unrelated clients",
-        "genericPoint2": "High turnover & ticket fragmentation",
-        "genericPoint3": "Black-box metrics without visibility",
-        "genericPoint4": "Lax workstation security protocols",
-        "genericPoint5": "Disjointed, siloed communication"
-      },
-      "governance": {
-        "kicker": "SECURITY & CONTINUITY",
-        "title": "Built for High-Assurance Operations",
-        "card1Title": "Zero-Trust Workstations",
-        "card1Desc": "Role-based IAM, MDM controls, encrypted laptops, and zero local data storage.",
-        "card2Title": "Redundant Colombo Infrastructure",
-        "card2Desc": "Multi-ISP fiber connectivity, backup generators, and automatic failover routing.",
-        "card3Title": "Contractual SLA Backing",
-        "card3Desc": "Financial penalty-backed commitments guaranteeing uptime, response times, and throughput."
-      }
+      ]
     },
     "aboutSection": {
       "eyebrow": "04 // ABOUT CITADEL TRIAD",
@@ -1440,12 +1263,12 @@ window.EXACT_SITE_TRANSLATIONS = {
   },
   "si": {
     "pageTitles": {
-      "home": "Citadel Triad — සහාය මෙහෙයුම්, කළමනාකරණය කළ IT සහ මෘදුකාංග",
-      "services": "විසඳුම් — Citadel Triad",
+      "home": "Citadel Triad — මෙහෙයුම්, තොරතුරු තාක්ෂණය සහ මෘදුකාංග",
+      "services": "සේවා — Citadel Triad",
       "industries": "ක්ෂේත්‍ර — Citadel Triad",
       "methodology": "ක්‍රමවේදය — Citadel Triad",
-      "about": "සමාගම සහ අප ගැන — Citadel Triad",
-      "contact": "සම්බන්ධ වන්න — Citadel Triad",
+      "about": "අප ගැන — Citadel Triad",
+      "contact": "අප හා සම්බන්ධ වන්න — Citadel Triad",
       "pos": "Citadel POS — AI Cloud POS සහ ස්මාර්ට් පද්ධති",
       "it-solutions": "කළමනාකරණය කළ IT සහ SecOps — Citadel Triad",
       "software": "අභිරුචි මෘදුකාංග සහ Cloud — Citadel Triad",
@@ -1453,11 +1276,11 @@ window.EXACT_SITE_TRANSLATIONS = {
     },
     "nav": {
       "brandName": "CITADEL TRIAD",
-      "solutions": "විසඳුම්",
+      "solutions": "සේවා",
       "industries": "ක්ෂේත්‍ර",
       "methodology": "ක්‍රමවේදය",
-      "company": "ආයතනය",
-      "contactUs": "අපව අමතන්න",
+      "company": "අප ගැන",
+      "contactUs": "අප හා සම්බන්ධ වන්න",
       "switchToLight": "දීප්තිමත් තේමාවට මාරු වන්න",
       "switchToDark": "අඳුරු තේමාවට මාරු වන්න",
       "featuredBadge": "විශේෂිත",
@@ -1498,56 +1321,48 @@ window.EXACT_SITE_TRANSLATIONS = {
       },
       "mockups": {
         "bpo": {
-          "title": "BPO සජීවී පෝලිම් තොරතුරු",
-          "status": "කණ්ඩායම 01 සක්‍රියයි",
-          "m1Label": "ක්‍රියාකාරී නියෝජිතයින්",
-          "m1Val": "28 සක්‍රියයි",
-          "m2Label": "සාමාන්‍ය ප්‍රතිචාර කාලය",
+          "title": "BPO සජීවී පෝලිම",
+          "status": "කණ්ඩායම 01 සක්‍රීයයි",
+          "m1Label": "සක්‍රීය නියෝජිතයින්",
+          "m1Val": "28 ඔන්ලයින්",
+          "m2Label": "ප්‍රතිචාර කාලය",
           "m2Val": "තත්පර 18",
-          "m3Label": "CSAT අගය",
+          "m3Label": "තෘප්තිමත්භාවය",
           "m3Val": "98.4%",
-          "m4Label": "ඇමතුම් SLA",
-          "m4Val": "99.8%",
-          "stream": "කොළඹ මෙහෙයුම් මධ්‍යස්ථානය (GMT+5:30) · කිසිදු ඇමතුමක් මඟ නොහැරේ"
+          "stream": "කොළඹ බෙදාහැරීමේ මධ්‍යස්ථානය · ශුන්‍ය ඇමතුම් බිඳවැටීම්"
         },
         "workforce": {
-          "title": "සේවක බලකාය සහ මූල්‍ය පර්යන්තය",
-          "status": "කණ්ඩායම 02 සක්‍රියයි",
-          "m1Label": "සතිපතා ගනුදෙනු",
-          "m1Val": "$1.4M",
-          "m2Label": "ගිණුම් වසාදැමීම",
-          "m2Val": "දිනපතා (D+0)",
-          "m3Label": "පසුබිම් පරීක්ෂාව",
+          "title": "වැඩබලකා සහ ලෙජර පද්ධතිය",
+          "status": "කණ්ඩායම 02 සක්‍රීයයි",
+          "m1Label": "සතිපතා පරිමාව",
+          "m1Val": ".4M",
+          "m2Label": "ලෙජර අවසානය",
+          "m2Val": "D+0 අවසානය",
+          "m3Label": "තහවුරු කිරීම",
           "m3Val": "100%",
-          "m4Label": "විශේෂඥයින්",
-          "m4Val": "42 දෙනෙක්",
-          "stream": "ගිණුම්කරණය සහ පසුබිම් පරීක්ෂාව තහවුරු කර ඇත"
+          "stream": "සම්පූර්ණ කළ AP/AR සහ පසුබිම් තහවුරු කිරීම්"
         },
         "it": {
-          "title": "Cloud Sentinel සහ SecOps පද්ධතිය",
-          "status": "කණ්ඩායම 03 සක්‍රියයි",
-          "m1Label": "Uptime SLA",
+          "title": "ක්ලවුඩ් ආරක්ෂණ රේඩාර්",
+          "status": "කණ්ඩායම 03 සක්‍රීයයි",
+          "m1Label": "ක්‍රියාකාරී කාලය",
           "m1Val": "99.98%",
-          "m2Label": "ප්‍රතිචාර කාලය",
-          "m2Val": "විනාඩි 4.2 ට අඩු",
-          "m3Label": "ආරක්ෂිත උපාංග",
+          "m2Label": "MTTR කාලය",
+          "m2Val": "< මිනිත්තු 4.2",
+          "m3Label": "පර්යන්ත",
           "m3Val": "1,240+",
-          "m4Label": "Zero-Trust",
-          "m4Val": "සක්‍රිය කර ඇත",
-          "stream": "24/7 ආරක්ෂක මෙහෙයුම් මධ්‍යස්ථානය සක්‍රියයි"
+          "stream": "24/7 ආරක්ෂක මෙහෙයුම් මධ්‍යස්ථානය සක්‍රීයයි"
         },
         "software": {
-          "title": "Citadel POS සහ Cloud API එන්ජිම",
-          "status": "කණ්ඩායම 04 සක්‍රියයි",
-          "m1Label": "API ප්‍රතිචාර වේගය",
+          "title": "Citadel API එන්ජිම",
+          "status": "කණ්ඩායම 04 සක්‍රීයයි",
+          "m1Label": "ප්‍රතිචාර ප්‍රමාදය",
           "m1Val": "මිලි තත්පර 38",
-          "m2Label": "Cloud සමමුහුර්තකරණය",
-          "m2Val": "මිලි තත්පර 100 ට අඩු",
-          "m3Label": "නොබැඳි දත්ත ගබඩාව",
-          "m3Val": "සූදානම්",
-          "m4Label": "සක්‍රිය පර්යන්ත",
-          "m4Val": "320 ක් සජීවීව",
-          "stream": "ඉහළ කාර්යක්ෂමතාවයකින් යුතු Cloud POS පද්ධතිය සජීවීව"
+          "m2Label": "සමමුහුර්තකරණය",
+          "m2Val": "< 100ms",
+          "m3Label": "පර්යන්ත නෝඩ්",
+          "m3Val": "320 සක්‍රීයයි",
+          "stream": "ඉහළ කාර්යක්ෂම ක්ලවුඩ් POS සහ මයික්‍රෝ සර්විස්"
         }
       },
       "methodology": {
@@ -1565,46 +1380,49 @@ window.EXACT_SITE_TRANSLATIONS = {
       }
     },
     "hero": {
-      "pillarLabel": "අංශය:",
-      "allTriad": "සියලුම සේවා",
-      "p1Filter": "01 · පාරිභෝගික සහාය",
-      "p2Filter": "02 · මානව සම්පත් හා මූල්‍ය",
-      "p3Filter": "03 · තොරතුරු තාක්ෂණ හා මෘදුකාංග",
-      "headlineLine1": "මෙහෙයුම්, තොරතුරු තාක්ෂණ,",
-      "headlineLine2": "සහ මෘදුකාංග",
-      "headlineLine3": "එකම තැනකින්.",
-      "exploreCta": "ත්‍රිත්ව සේවාවන් ගවේෂණය කරන්න",
-      "subheadline": "වේගයෙන් වර්ධනය වන ගෝලීය ව්‍යාපාර සඳහා 24/7 පාරිභෝගික සහාය කණ්ඩායම්, ශක්තිමත් තොරතුරු තාක්ෂණ යටිතල පහසුකම් සහ නවීන මෘදුකාංග විසඳුම් Citadel Triad විසින් ශ්‍රී ලංකාවේ සිට නිර්මාණය කරයි.",
-      "statsStrip": {
-        "s1Num": "03",
-        "s1Label": "ඒකාබද්ධ ප්‍රධාන අංශ",
-        "s2Num": "06",
-        "s2Label": "පූර්ණ සේවා පද්ධති",
-        "s3Num": "15",
-        "s3Label": "ගෝලීය ව්‍යාපාරික ක්ෂේත්‍ර",
-        "s4Num": "අදියර-04",
-        "s4Label": "ගොඩනැගීම · සහාය · කළමනාකරණය · පුළුල් කිරීම"
-      },
-      "langLabel": "භාෂාව:"
+      "eyebrow": "කොළඹ මධ්‍යස්ථානය // 24/7 මෙහෙයුම්",
+      "headlineLine1": "මෙහෙයුම්, තාක්ෂණය සහ මෘදුකාංග.",
+      "headlineLine2": "එකමුතුව ගොඩනැඟූ.",
+      "subcopy": "කොළඹ සිට ක්‍රියාත්මක වන 24/7 කැපවූ කණ්ඩායම්, තොරතුරු තාක්ෂණය සහ මෘදුකාංග.",
+      "exploreCta": "ට්‍රයෑඩ් ගවේෂණය →",
+      "bookCallCta": "ඇමතුමක් වෙන්කරන්න",
+      "tagBpo": "24/7 BPO",
+      "tagIt": "කළමනාකරිත IT",
+      "tagSoftware": "අභිරුචි මෘදුකාංග",
+      "tagPos": "ක්ලවුඩ් POS",
+      "tagIso": "ISO 27001",
+      "pillarContent": {
+        "all": {
+          "verb": "එකමුතුව ගොඩනැඟූ.",
+          "cta": "ට්‍රයෑඩ් ගවේෂණය",
+          "desc": "කොළඹ සිට ක්‍රියාත්මක වන 24/7 කැපවූ කණ්ඩායම්, තොරතුරු තාක්ෂණය සහ මෘදුකාංග."
+        },
+        "support": {
+          "verb": "පාරිභෝගික සහාය සහ BPO.",
+          "cta": "CX ගවේෂණය",
+          "desc": "24/7 සර්ව නාලිකා පාරිභෝගික සහාය සහ පසු කාර්යාල කණ්ඩායම්."
+        },
+        "workforce": {
+          "verb": "මානව සම්පත් සහ මූල්‍ය.",
+          "cta": "වැඩබලකාය ගවේෂණය",
+          "desc": "තහවුරු කළ කාර්යමණ්ඩලය, වැටුප් කළමනාකරණය සහ මූල්‍ය ලෙජර."
+        },
+        "software": {
+          "verb": "මෘදුකාංග සහ ක්ලවුඩ් POS.",
+          "cta": "මෘදුකාංග ගවේෂණය",
+          "desc": "ව්‍යවසාය මෘදුකාංග, ක්ලවුඩ් DevOps සහ AI POS පද්ධති."
+        }
+      }
     },
     "metrics": {
-      "m1Badge": "මිනුම 01",
-      "m1Value": "24/7/365",
-      "m1Title": "අඛණ්ඩ මෙහෙයුම් ආවරණය",
-      "m1Desc": "කොළඹ මෙහෙයුම් මධ්‍යස්ථානය (GMT+5:30) මගින් ඇමරිකානු, යුරෝපීය (UK/EU) සහ ආසියා-පැසිෆික් (APAC) කලාප සඳහා බාධාවකින් තොරව හඬ, කාර්යාලයීය සහ ආරක්ෂක මෙහෙයුම් සේවා සපයයි.",
-      "m2Badge": "මිනුම 02",
-      "m2Suffix": " ප්‍රධාන අංශ",
-      "m2Title": "එකම සේවා ගිවිසුමක් (SLA) යටතේ",
-      "m2Desc": "පාරිභෝගික අත්දැකීම්, මානව සම්පත් හා මූල්‍ය, සහ නවීන මෘදුකාංග හා තොරතුරු තාක්ෂණ යටිතල පහසුකම් එකම සම්බන්ධීකරණ පද්ධතියක් ලෙස ක්‍රියාත්මක වේ.",
-      "m3Badge": "මිනුම 03",
-      "m3Suffix": "%",
-      "m3Title": "ගිවිසුම්ගත SLA ප්‍රමිති අනුකූලතාව",
-      "m3Desc": "නම් කරන ලද නායකත්වයක් සහිත විශේෂිත කණ්ඩායම්, සතිපතා KPI වාර්තා සහ ඔබේ ආයතනයේ එදිනෙදා කටයුතු සමඟ සෘජු Slack/Teams සම්බන්ධතාවය.",
-      "m4Badge": "මිනුම 04",
-      "m4Value": "පූර්ණ-ආරක්ෂිත",
-      "m4Title": "ආරක්ෂාවට මුල්තැන දුන් සේවා සැපයුම",
-      "m4DescPrefix": "ISO/IEC ",
-      "m4DescSuffix": " සහ GDPR ප්‍රමිතීන්ට අනුකූල ආරක්ෂක ක්‍රමවේද, පූර්ණ සේවක පසුබිම් පරීක්ෂාව සහ සංකේතනය කළ (Encrypted) ආරක්ෂිත ක්ලවුඩ් වැඩබිම්."
+      "m1Num": "24/7",
+      "m1Label": "ගෝලීය ආවරණය",
+      "m2Num": "04",
+      "m2Label": "ප්‍රධාන කුළුණු",
+      "m3Num": "99.8%",
+      "m3Label": "SLA ප්‍රතිඥාව",
+      "m4Num": "15",
+      "m4Label": "සේවා සපයන ක්ෂේත්‍ර"
     },
     "tickerAndIntro": {
       "tickerItems": [
@@ -1619,59 +1437,59 @@ window.EXACT_SITE_TRANSLATIONS = {
       "highlightSub": "24/7 අඛණ්ඩ සේවාව. ක්ෂේත්‍ර 15+ ක්. එකම විශ්වසනීය සහකරු."
     },
     "solutionsSection": {
-      "heading": "අපගේ විසඳුම්",
-      "subheadline": "ඉහළ වටිනාකමකින් යුත් උපායමාර්ගික ප්‍රධාන අංශ හතරක් ඔස්සේ විශිෂ්ට ප්‍රතිඵල ලබා දීම.",
+      "heading": "ප්‍රධාන කුළුණු හතර",
+      "subheadline": "එක් වගකිවයුතු පද්ධතියක් ලෙස ගොඩනැඟූ.",
       "cards": [
         {
-          "badge": "අංශය 01",
+          "badge": "කුළුණ 01",
+          "title": "පාරිභෝගික සහාය සහ 24/7 BPO",
+          "tagline": "24/7 පාරිභෝගික සහාය සහ පසු කාර්යාල කණ්ඩායම්.",
+          "cta": "CX ගවේෂණය →",
           "bullets": [
-            "පැමිණෙන සහ පිටතට යන ඇමතුම් (Inbound & Outbound)",
-            "සජීවී චැට් සහ හඬ නොවන සේවා (Non-Voice)",
-            "Tier-1/2 තාක්ෂණික උපකාරක සේවා",
-            "කාර්යාලයීය මෙහෙයුම් සහ CRM කළමනාකරණය"
-          ],
-          "tagline": "මාස ගණනකින් නොව, දින කිහිපයකින් 24/7 පාරිභෝගික සහාය පුළුල් කරන්න.",
-          "title": "පාරිභෝගික මෙහෙයුම් සහ 24/7 BPO"
+            "ඇමතුම් මධ්‍යස්ථාන",
+            "තාක්ෂණික සහාය",
+            "පසු කාර්යාලය"
+          ]
         },
         {
-          "badge": "අංශය 02",
+          "badge": "කුළුණ 02",
+          "title": "මානව සම්පත් සහ මූල්‍ය මෙහෙයුම්",
+          "tagline": "කැපවූ දක්ෂතා කණ්ඩායම් සහ මූල්‍ය ලෙජර.",
+          "cta": "වැඩබලකාය ගවේෂණය →",
           "bullets": [
-            "විශේෂිත කැපවූ කණ්ඩායම් (Dedicated Pods)",
-            "සුදුසුකම් ලත් වෘත්තිකයන් බඳවා ගැනීම",
-            "AP/AR ගිණුම් සහ පොත් තැබීම",
-            "සේවක පසුබිම් පරීක්ෂාවන්"
-          ],
-          "tagline": "පළපුරුදු විශේෂඥ කණ්ඩායම් සහ විධිමත් මූල්‍ය ගිණුම් කළමනාකරණය.",
-          "title": "මානව සම්පත් සහ මූල්‍ය මෙහෙයුම්"
+            "තහවුරු කළ කාර්යමණ්ඩලය",
+            "මූල්‍ය ලෙජර",
+            "ශුන්‍ය පසුබෑම"
+          ]
         },
         {
-          "badge": "අංශය 03",
+          "badge": "කුළුණ 03",
+          "title": "තොරතුරු තාක්ෂණය සහ ක්ලවුඩ් යටිතල පහසුකම්",
+          "tagline": "ස්ථාවර යටිතල පහසුකම් සහ 24/7 SecOps අධීක්ෂණය.",
+          "cta": "IT ගවේෂණය →",
           "bullets": [
-            "L1–L3 තොරතුරු තාක්ෂණ සේවා කවුළුව",
-            "උපාංග සහ IAM ප්‍රවේශ ආරක්ෂාව",
-            "24/7 පද්ධති ක්‍රියාකාරීත්ව නිරීක්ෂණය",
-            "ක්ලවුඩ් සහ DevOps ඉංජිනේරුකරණය"
-          ],
-          "tagline": "ශක්තිමත් Zero-Trust ආරක්ෂිත යටිතල පහසුකම් සහ L1–L3 තාක්ෂණික සහාය.",
-          "title": "කළමනාකරණය කළ IT සහ Cloud පද්ධති"
+            "ක්ලවුඩ් DevOps",
+            "ආරක්ෂාව",
+            "Zero-Trust"
+          ]
         },
         {
-          "badge": "අංශය 04",
+          "badge": "කුළුණ 04",
+          "title": "මෘදුකාංග සහ ක්ලවුඩ් POS",
+          "tagline": "ප්‍රමාණය කළ හැකි ක්ලවුඩ් මෘදුකාංග සහ ස්මාර්ට් POS.",
+          "cta": "මෘදුකාංග ගවේෂණය →",
           "bullets": [
-            "SaaS සහ නවීන වෙබ් යෙදුම්",
-            "ව්‍යාපාර ක්‍රියාවලි ස්වයංක්‍රීයකරණය (Automation)",
-            "පැරණි මෘදුකාංග පද්ධති නවීකරණය",
-            "IoT සහ API පද්ධති ඒකාබද්ධකරණය"
-          ],
-          "tagline": "පැරණි පද්ධති නවීකරණය කර පුළුල් කළ හැකි වෙබ් සහ ක්ලවුඩ් මෘදුකාංග නිර්මාණය කරන්න.",
-          "title": "මෘදුකාංග නිර්මාණය සහ ස්වයංක්‍රීයකරණය"
+            "Custom SaaS",
+            "AI ක්ලවුඩ් POS",
+            "API පද්ධති"
+          ]
         }
       ]
     },
     "industriesSection": {
-      "eyebrow": "04 // ක්ෂේත්‍ර විශේෂඥතාව",
-      "heading": "ප්‍රධාන ක්ෂේත්‍ර 15ක් සඳහා සූදානම් කළ විසඳුම්.",
-      "subheadline": "ගෝලීය කර්මාන්ත සඳහා විශේෂයෙන් සැකසූ නියාමන අනුකූලතා ව්‍යුහයන්, ක්‍රියාවලි ආකෘති සහ පුහුණු විශේෂඥ කණ්ඩායම්.",
+      "eyebrow": "ක්ෂේත්‍ර 15",
+      "heading": "ක්ෂේත්‍ර 15.",
+      "subheadline": "ක්ෂේත්‍ර සඳහා සූදානම් කළ මෙහෙයුම් කණ්ඩායම්.",
       "requestPodCta": "කණ්ඩායමක් ඉල්ලුම් කරන්න →",
       "sectors": [
         {
@@ -1752,219 +1570,47 @@ window.EXACT_SITE_TRANSLATIONS = {
       ]
     },
     "connectSection": {
-      "eyebrow": "05 // අප හා සම්බන්ධ වන්න",
-      "heading": "ඔබේ Triad හවුල්කාරිත්වය අදම අරඹන්න.",
-      "subheadline": "ඔබට 24/7 පාරිභෝගික සහාය කණ්ඩායමක්, මූල්‍ය ගිණුම්කරණය, සේවක පසුබිම් පරීක්ෂාව හෝ නවීන මෘදුකාංග ඉංජිනේරු විසඳුමක් අවශ්‍ය වුවද, ඔබේ අවශ්‍යතා සැලසුම් කිරීමට අපගේ කණ්ඩායම සූදානම්.",
-      "hqTitle": "ප්‍රධාන කාර්යාලය සහ මෙහෙයුම් මධ්‍යස්ථානය",
-      "hqValue": "කොළඹ වාණිජ මධ්‍යස්ථානය සහ ප්‍රාදේශීය මෙහෙයුම් ඒකකය, ශ්‍රී ලංකාව",
-      "hotlineTitle": "ක්ෂණික ඇමතුම් / WhatsApp කවුළුව",
-      "hotlineValue": "+94 77 000 0000",
-      "emailTitle": "ආයතනික විමසීම්",
-      "emailValue": "hello@citadeltriad.com",
-      "timezoneTitle": "ගෝලීය වේලා කලාප ආවරණය",
-      "timezoneValue": "UK/EU (GMT/BST) · ඇමරිකානු (EST) · ආසියා-පැසිෆික් (AEST) · කොළඹ (GMT+5:30)",
-      "followTitle": "අපව අනුගමනය කරන්න",
-      "formHeading": "උපදේශන සාරාංශයක් (Consultation Brief) සකසන්න",
-      "formSub": "සෘජුවම WhatsApp හෝ විද්‍යුත් තැපෑල හරහා යොමු කිරීම සඳහා ඔබේ අවශ්‍යතා පහතින් ඇතුළත් කරන්න.",
-      "nameLabel": "ඔබේ නම *",
-      "namePlaceholder": "ඔබේ සම්පූර්ණ නම ඇතුළත් කරන්න",
-      "companyLabel": "ආයතනයේ නම *",
-      "companyPlaceholder": "ඔබේ ආයතනයේ නම ඇතුළත් කරන්න",
-      "emailLabel": "ආයතනික විද්‍යුත් තැපෑල *",
-      "emailPlaceholder": "name@company.com",
-      "countryLabel": "රට / කලාපය *",
-      "countryPlaceholder": "උදා: ශ්‍රී ලංකාව, ඇමරිකාව, එක්සත් රාජධානිය",
-      "serviceLabel": "ප්‍රධාන සේවා අවශ්‍යතාවය *",
-      "serviceOptions": [
-        "පාරිභෝගික අත්දැකීම් සහ සහාය (24/7 Inbound, Outbound සහ Non-Voice)",
-        "කාර්යාලයීය මෙහෙයුම් සහ ලේඛන සැකසීම (Back-Office)",
-        "කැපවූ කාර්ය මණ්ඩල සහ මානව සම්පත් සේවා (HR Outsourcing)",
-        "පූර්ණ මෘදුකාංග සහ වෙබ්/ජංගම යෙදුම් ඉංජිනේරුකරණය",
-        "මූල්‍ය ගිණුම්කරණය, පොත් තැබීම සහ ලෙජර මෙහෙයුම්",
-        "සේවක පසුබිම් පරීක්ෂාව සහ විශ්වාසනීයත්ව තහවුරු කිරීම",
-        "කළමනාකරණය කළ IT යටිතල පහසුකම්, Cloud (AWS/Azure) සහ SecOps",
-        "AI Cloud POS, IoT දෘඪාංග සහ ක්‍රියාවලි ස්වයංක්‍රීයකරණය"
-      ],
-      "scopeLabel": "ව්‍යාපෘති විෂය පථය, කණ්ඩායම් ප්‍රමාණය හෝ පද්ධති අවශ්‍යතා",
-      "scopePlaceholder": "අවශ්‍ය කණ්ඩායම් ප්‍රමාණය, සේවා මුර හෝ මෘදුකාංග අවශ්‍යතා පිළිබඳව සඳහන් කරන්න...",
-      "submitButton": "උපදේශන සාරාංශය සකසන්න",
-      "budgetLabel": "ඇස්තමේන්තුගත මාසික හෝ ව්‍යාපෘති අයවැය *",
-      "budgetSub": "කණ්ඩායම් ප්‍රමාණය නිවැරදිව තීරණය කිරීමට ඔබේ ආසන්න අයවැය පරාසය තෝරන්න.",
-      "budgetOptions": {
-        "b1": "මසකට ඩොලර් 2,500 ට අඩු",
-        "b2": "මසකට ඩොලර් 2,500 – 5,000",
-        "b3": "මසකට ඩොලර් 5,000 – 10,000",
-        "b4": "මසකට ඩොලර් 10,000 ට වැඩි",
-        "b5": "අභිරුචි / ව්‍යාපෘති පාදක"
-      },
-      "whatsappDeskTitle": "කොළඹ WhatsApp මෙහෙයුම් කවුළුව",
-      "whatsappDeskBadge": "සෘජු සම්බන්ධතාවය // 24/7 සක්‍රියයි",
-      "whatsappDeskSub": "කඩිනමින් කණ්ඩායම් සැලසුම් සාකච්ඡා කිරීම සඳහා WhatsApp හරහා අපගේ කොළඹ මෙහෙයුම් ප්‍රධානීන් හා සම්බන්ධ වන්න.",
-      "whatsappHotline": "+94 77 000 0000",
-      "whatsappSla": "මෙහෙයුම් වේලාවන් තුළ විනාඩි 15කට අඩු ප්‍රතිචාර කාලයක්",
-      "whatsappDirectCta": "WhatsApp හරහා විමසන්න",
-      "whatsappCallCta": "සෘජුවම අමතන්න",
-      "whatsappDeskNote": "ඔබේ විෂය පථය සහ අයවැය සහිත සාරාංශයක් ස්වයංක්‍රීයව WhatsApp වෙත යැවීමට පහත පෝරමය පුරවන්න!",
-      "emailBrief": "විද්‍යුත් තැපෑලෙන් යවන්න",
-      "validation": {
-        "errorBanner": "කරුණාකර පහත රතු පැහැයෙන් සලකුණු කර ඇති අනිවාර්ය තොරතුරු සම්පූර්ණ කරන්න.",
-        "nameRequired": "කරුණාකර ඔබේ සම්පූර්ණ නම ඇතුළත් කරන්න.",
-        "companyRequired": "කරුණාකර ඔබේ ආයතනයේ නම ඇතුළත් කරන්න.",
-        "emailRequired": "කරුණාකර වලංගු ආයතනික විද්‍යුත් තැපැල් ලිපිනයක් ඇතුළත් කරන්න.",
-        "countryRequired": "කරුණාකර ඔබේ රට හෝ කලාපය ඇතුළත් කරන්න.",
-        "successBanner": "උපදේශන සාරාංශය සාර්ථකව සකසන ලදී! දැන් එය WhatsApp හෝ විද්‍යුත් තැපෑලෙන් යැවිය හැක."
-      }
+      "formHeading": "අප හා සම්බන්ධ වන්න",
+      "namePlaceholder": "ඔබගේ නම*",
+      "emailPlaceholder": "ඔබගේ ඊමේල් ලිපිනය*",
+      "companyPlaceholder": "සමාගම / දුරකථන අංකය*",
+      "serviceLabel": "සේවාව",
+      "scopePlaceholder": "ඔබගේ අවශ්‍යතාවය කෙටියෙන් විස්තර කරන්න",
+      "submitButton": "පණිවිඩයක් එවන්න",
+      "hqTitle": "කොළඹ මෙහෙයුම් කවුළුව",
+      "hqSub": "24/7 ප්‍රධාන මෙහෙයුම් මධ්‍යස්ථානය",
+      "meetingCta": "හමුවක් වෙන්කරන්න"
     },
     "methodologySection": {
-      "eyebrow": "03 // අපගේ ක්‍රමවේදය",
-      "heading": "පියවර 4ක Triad ක්‍රියාත්මක කිරීමේ රාමුව.",
-      "subheadline": "කිසිදු බාධාවකින් තොර මෙහෙයුම් සහ වේගවත් වර්ධනයක් සඳහා නිර්මාණය කරන ලද විධිමත් ක්‍රමවේදයකි.",
+      "eyebrow": "05 // ක්‍රමවේදය",
+      "heading": "අප බෙදාහරින ආකාරය.",
+      "subheadline": "අඛණ්ඩ පියවර හතරකින් යුතු ක්‍රමවේදය.",
       "steps": [
         {
           "num": "01",
-          "name": "ගොඩනැගීම (Build)",
-          "title": "අවශ්‍යතා හඳුනාගැනීම සහ කණ්ඩායම් සැකසීම",
-          "desc": "අපි කාර්ය ප්‍රවාහයන් විශ්ලේෂණය කර, KPI සහ SLA සකස් කර, සුදුසුකම්ලත් විශේෂඥයින් තෝරාගෙන, ආරක්ෂිත zero-trust පරිසරයක් ස්ථාපිත කරමු."
+          "name": "Build",
+          "title": "අවශ්‍යතා සහ කණ්ඩායම් සැකසීම",
+          "desc": "අවශ්‍යතා හඳුනාගැනීම සහ කණ්ඩායම සැකසීම."
         },
         {
           "num": "02",
-          "name": "සහය වීම (Assist)",
-          "title": "පුහුණුවීම් සහ දැනුම හුවමාරු කරගැනීම",
-          "desc": "අපගේ කණ්ඩායම් ඔබේ අභ්‍යන්තර කණ්ඩායම් සමඟ සමීපව කටයුතු කරමින් ක්‍රියා පටිපාටි ක්‍රමානුකූල කර, Slack/Teams හරහා සෘජුව සම්බන්ධ වේ."
+          "name": "Assist",
+          "title": "ඒකාබද්ධ පුහුණුව සහ දැනුම",
+          "desc": "ඒකාබද්ධ පුහුණුව සහ දැනුම හුවමාරුව."
         },
         {
           "num": "03",
-          "name": "කළමනාකරණය (Manage)",
-          "title": "24/7 SLA අධීක්ෂණය සහ තත්ත්ව පාලනය",
-          "desc": "කොළඹ මධ්‍යස්ථානයේ සිට නම් කරන ලද කණ්ඩායම් නායකයින්, සතිපතා ප්‍රගති වාර්තා සහ අඛණ්ඩ තත්ත්ව පරීක්ෂණ සමඟ පැය 24 පුරා ක්‍රියාත්මක වේ."
+          "name": "Manage",
+          "title": "24/7 SLA පාලනය",
+          "desc": "24/7 SLA පාලනය සහ තත්ත්ව පරීක්ෂාව."
         },
         {
           "num": "04",
-          "name": "ව්‍යාප්තිය (Scale)",
-          "title": "ධාරිතාව වර්ධනය සහ ස්වයංක්‍රීයකරණය",
-          "desc": "පහසුවෙන් කණ්ඩායම් ධාරිතාව පුළුල් කිරීම, AI-පාදක කාර්ය ප්‍රශස්තිකරණය සහ පුළුල් මෙහෙයුම් දක්වා ව්‍යාප්ත කිරීම සිදු කරමු."
+          "name": "Scale",
+          "title": "ධාරිතාව පුළුල් කිරීම",
+          "desc": "ධාරිතාව පුළුල් කිරීම සහ ස්වයංක්‍රීයකරණය."
         }
-      ],
-      "modelTitle": "කැපවූ කණ්ඩායම් මෙහෙයුම් සැලැස්ම",
-      "modelDesc": "සාමාන්‍ය ආයතන මෙන් නොව, Citadel Triad ඔබේ ව්‍යාපාරය වෙනුවෙන්ම වෙන්වූ විශේෂිත කණ්ඩායම් ලබාදෙමින් ඔබේ ආයතනයේම අභ්‍යන්තර කොටසක් ලෙස ක්‍රියා කරයි.",
-      "ctaButton": "ඔබේ කණ්ඩායම් රාමුව සකස් කරගන්න",
-      "stackTitle": "ක්‍රියාත්මක කිරීමේ යාන්ත්‍රණය",
-      "stackSub": "අප ඔබේ කණ්ඩායම් ගොඩනඟන, ඒකාබද්ධ කරන, පාලනය කරන සහ ව්‍යාප්ත කරන ආකාරය",
-      "step1": {
-        "kicker": "පියවර 01 // අවශ්‍යතා හඳුනාගැනීම සහ සැලසුම්කරණය",
-        "title": "01. ගොඩනැගීම (Build)",
-        "tagline": "අවශ්‍යතා විග්‍රහය, KPI ගිවිසුම සහ කණ්ඩායම් සැකසීම",
-        "desc": "අපි ඔබේ පවතින කාර්ය ප්‍රවාහයන් අධ්‍යයනය කර, ගිවිසුම්ගත KPI සහ SLA නිර්වචනය කර, සුදුසුකම්ලත් විශේෂඥයින් එක්රැස් කර, සංකේතනය කළ Zero-Trust සේවා පරිසරයක් සකසමු.",
-        "duration": "කාලසීමාව: දින 3–7",
-        "tag1": "ක්‍රියාවලි සිතියම්ගත කිරීම",
-        "tag2": "ගිවිසුම්ගත SLA",
-        "tag3": "කණ්ඩායම් සැකසීම",
-        "tag4": "Zero-Trust සේවා පරිසරය",
-        "mockupTitle": "කණ්ඩායම් සැකසුම් සැලසුම් පුවරුව",
-        "mockupStatus": "සකසමින් පවතී",
-        "p1Label": "ඉලක්කගත SLA",
-        "p1Val": "99.8% Uptime",
-        "p2Label": "කණ්ඩායම් නාමාවලිය",
-        "p2Val": "නම් කළ නායකයින්",
-        "p3Label": "IAM ආරක්ෂාව",
-        "p3Val": "Zero-Trust / Okta",
-        "p4Label": "මෙහෙයුම් මධ්‍යස්ථානය",
-        "p4Val": "කොළඹ (GMT+5:30)",
-        "mockupFooter": "කොළඹ මධ්‍යස්ථානය (GMT+5:30) · සේවා ස්ථාන IAM සැකසීම"
-      },
-      "step2": {
-        "kicker": "පියවර 02 // සමීප පුහුණුව සහ SOP සම්මතකරණය",
-        "title": "02. සහය වීම (Assist)",
-        "tagline": "සමීප පුහුණුවීම්, දැනුම හුවමාරුව සහ කාර්ය පටිපාටි ක්‍රමානුකූල කිරීම",
-        "desc": "අපගේ කණ්ඩායම ඔබේ ප්‍රධාන නිලධාරීන් සමඟ සමීපව කටයුතු කරමින්, දෛනික කාර්යයන් අධ්‍යයනය කර, සම්මත මෙහෙයුම් ක්‍රියා පටිපාටි (SOP) ලේඛනගත කර, Slack/Teams හරහා සෘජුව සම්බන්ධ වේ.",
-        "duration": "කාලසීමාව: සති 1–2",
-        "tag1": "SOP ලේඛනගත කිරීම",
-        "tag2": "සමීප පුහුණු මුර",
-        "tag3": "Slack/Teams ඒකාබද්ධතාවය",
-        "tag4": "අත්හදා බැලීමේ පරීක්ෂණ",
-        "mockupTitle": "දැනුම හුවමාරුව සහ SOP සම්මතකරණය",
-        "mockupStatus": "පුහුණු මුර ක්‍රියාත්මකයි",
-        "p1Label": "SOP අනුකූලතාව",
-        "p1Val": "100% සම්මතයි",
-        "p2Label": "පුහුණු අදියර",
-        "p2Val": "02 වන අදියර සක්‍රියයි",
-        "p3Label": "සන්නිවේදනය",
-        "p3Val": "Slack / Teams සමමුහුර්ත",
-        "p4Label": "QA ප්‍රමිතිය",
-        "p4Val": "QA විගණනය සමත්",
-        "mockupFooter": "අත්හදා බැලීම් දත්ත · තත්පර 60ට අඩු ආරම්භක ක්‍රමාංකනය"
-      },
-      "step3": {
-        "kicker": "පියවර 03 // 24/7 ස්වාධීන මෙහෙයුම් පාලනය",
-        "title": "03. කළමනාකරණය (Manage)",
-        "tagline": "24/7 SLA අධීක්ෂණය, තත්‍ය කාලීන උපකරණ පුවරු සහ තත්ත්ව විගණන",
-        "desc": "කොළඹ මෙහෙයුම් මධ්‍යස්ථානයේ සිට නම් කරන ලද කණ්ඩායම් නායකයින්, දෛනික KPI උපකරණ පුවරු, සතිපතා ප්‍රගති වාර්තා සහ අඛණ්ඩ තත්ත්ව පරීක්ෂණ සමඟ පූර්ණ ස්වාධීනව ක්‍රියාත්මක වේ.",
-        "duration": "ගිවිසුම්ගත SLA: 99.8% අනුකූලතාව",
-        "tag1": "24/7 සේවා මුර ආවරණය",
-        "tag2": "ක්ෂණික FRT ප්‍රතිචාරය",
-        "tag3": "දෛනික CSAT විගණන",
-        "tag4": "විධායක ප්‍රගති වාර්තා",
-        "mockupTitle": "24/7 මෙහෙයුම් මධ්‍යස්ථාන දත්ත පුවරුව",
-        "mockupStatus": "කණ්ඩායම සක්‍රියයි",
-        "p1Label": "සේවා ආවරණය",
-        "p1Val": "24/7/365 සජීවී",
-        "p2Label": "SLA සාධනය",
-        "p2Val": "99.8% තහවුරුයි",
-        "p3Label": "ගැටලු නිරාකරණ කාලය",
-        "p3Val": "< විනාඩි 15 P1",
-        "p4Label": "QA ඇගයීම",
-        "p4Val": "98.8% CSAT",
-        "mockupFooter": "කොළඹ මෙහෙයුම් · සජීවී බහු-කාල කලාප සේවා මාරු කිරීම"
-      },
-      "step4": {
-        "kicker": "පියවර 04 // ධාරිතාව පුළුල් කිරීම සහ ස්වයංක්‍රීයකරණය",
-        "title": "04. ව්‍යාප්තිය (Scale)",
-        "tagline": "කඩිනම් ධාරිතාව වර්ධනය, API ස්වයංක්‍රීයකරණය සහ බහු-කණ්ඩායම් ව්‍යාප්තිය",
-        "desc": "උත්සව හෝ කාර්යබහුල කාලයන් සඳහා අවශ්‍ය පරිදි කණ්ඩායම් ධාරිතාව ඉහළ දැමීම, පුනරාවර්තන කාර්යයන් සඳහා AI ස්වයංක්‍රීය ක්‍රමවේද ඇතුළත් කිරීම සහ කිසිදු බාධාවකින් තොරව අනෙකුත් අංශ දක්වා ව්‍යාප්ත කිරීම සිදු කරමු.",
-        "duration": "කිසිදු බාධාවකින් තොර ව්‍යාප්තිය",
-        "tag1": "ඉල්ලුම මත ධාරිතාව වැඩිකිරීම",
-        "tag2": "API ස්වයංක්‍රීයකරණය",
-        "tag3": "AI POS & Bot පද්ධති",
-        "tag4": "බහු-කණ්ඩායම් ජාලය",
-        "mockupTitle": "ස්වයංක්‍රීය ධාරිතා වර්ධන නල මාර්ගය",
-        "mockupStatus": "ව්‍යාප්තියට සූදානම්",
-        "p1Label": "ධාරිතා වර්ධනය",
-        "p1Val": "+250% පරිමාණය",
-        "p2Label": "ස්වයංක්‍රීය API",
-        "p2Val": "සජීවී Webhooks",
-        "p3Label": "ක්‍රියාත්මක කිරීම",
-        "p3Val": "බාධාවකින් තොරයි",
-        "p4Label": "අනුබද්ධ කණ්ඩායම්",
-        "p4Val": "CX + IT + මෘදුකාංග",
-        "mockupFooter": "ස්වයංක්‍රීය ධාරිතා වර්ධනය · ආරක්ෂිත Failover සක්‍රියයි"
-      },
-      "comparison": {
-        "kicker": "මෙහෙයුම් ආකෘතිය",
-        "title": "Citadel Triad කණ්ඩායම් සහ සාමාන්‍ය බාහිරකරණය අතර වෙනස",
-        "desc": "සේවකයින් එකවර නොගැළපෙන සේවාදායකයින් දුසිම් ගණනකගේ කාර්යයන් සිදුකරන සාමාන්‍ය ආයතන මෙන් නොව, Citadel Triad ඔබේ ආයතනය වෙනුවෙන්ම 100% වෙන්වූ කැපවූ කණ්ඩායම් සපයයි.",
-        "triadTitle": "Citadel Triad කණ්ඩායම්",
-        "triadPoint1": "ඔබේ සන්නාමය සහ ක්‍රියාවලි සඳහා 100% කැපවූ කණ්ඩායම්",
-        "triadPoint2": "නම් කළ නායකයින් සහ Slack/Teams සෘජු සම්බන්ධතාවය",
-        "triadPoint3": "විගණනය කළ හැකි දෛනික KPI උපකරණ පුවරු සහ වාර්තා",
-        "triadPoint4": "ISO/IEC 27001 ප්‍රමිතියෙන් යුතු Zero-Trust පරිගණක පද්ධති",
-        "triadPoint5": "අඛණ්ඩ කුසලතා වර්ධනය සහ තත්ත්ව පරීක්ෂණ සමාලෝචන",
-        "genericTitle": "සාමාන්‍ය බාහිරකරණ ආයතන (Generic Outsourcing)",
-        "genericPoint1": "විවිධ සේවාදායකයින් අතර බෙදී ගිය කාර්ය මණ්ඩලය",
-        "genericPoint2": "ඉහළ සේවක ඉවත්වීම් සහ කාර්යයන් විසිරී යාම",
-        "genericPoint3": "පැහැදිලි දෘශ්‍යතාවක් නොමැති අපැහැදිලි වාර්තා",
-        "genericPoint4": "දුර්වල සේවා ස්ථාන ආරක්ෂණ ප්‍රොටෝකෝල",
-        "genericPoint5": "විසන්ධි වූ, මන්දගාමී සන්නිවේදනය"
-      },
-      "governance": {
-        "kicker": "ආරක්ෂාව සහ අඛණ්ඩතාව",
-        "title": "ඉහළ විශ්වසනීයත්වයකින් යුතු මෙහෙයුම් සඳහා නිර්මාණය කර ඇත",
-        "card1Title": "Zero-Trust සේවා ස්ථාන",
-        "card1Desc": "භූමිකාව මත පදනම් වූ IAM, MDM පාලනය, සංකේතනය කළ ලැප්ටොප් සහ දේශීයව දත්ත ගබඩා නොකිරීමේ ප්‍රතිපත්තිය.",
-        "card2Title": "අතිරික්ත කොළඹ යටිතල පහසුකම්",
-        "card2Desc": "බහු-සම්බන්ධතා ෆයිබර් අන්තර්ජාලය, අමතර විදුලි ජනක යන්ත්‍ර සහ ස්වයංක්‍රීය Failover ජාල පද්ධති.",
-        "card3Title": "ගිවිසුම්ගත SLA සහතිකය",
-        "card3Desc": "Uptime, ප්‍රතිචාර කාලය සහ කාර්යසාධනය සහතික කරන මූල්‍ය වගකීම් සහිත නිල ගිවිසුම්."
-      }
+      ]
     },
     "aboutSection": {
       "eyebrow": "04 // CITADEL TRIAD පිළිබඳව",

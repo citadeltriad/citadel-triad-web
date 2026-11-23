@@ -2,11 +2,11 @@
  * ==========================================================================
  * CITADEL TRIAD — MOTION CONTROLLER
  * js/motion.js
- * 
+ *
  * Powered by Lenis 1.1.18, GSAP 3.12.5, ScrollTrigger 3.12.5, and Native IO.
  * Strictly respects prefers-reduced-motion, animates ONLY transform & opacity,
- * supports Sinhala Unicode typography (words-only split), and coordinates with
- * app.js via the "langchange" CustomEvent.
+ * supports Sinhala Unicode typography (words-only split), provides progressive
+ * enhancement failsafes, and coordinates with app.js via "langchange".
  * ==========================================================================
  */
 
@@ -26,8 +26,6 @@ const Motion = (function () {
 
   /**
    * 1. Initialize Lenis Smooth Scroll
-   * Syncs with GSAP ScrollTrigger via gsap.ticker.
-   * Disabled under prefers-reduced-motion: reduce.
    */
   function initLenis() {
     if (prefersReducedMotion()) {
@@ -39,7 +37,6 @@ const Motion = (function () {
       return;
     }
 
-    // Override native smooth scroll behavior
     document.documentElement.style.scrollBehavior = 'auto';
 
     try {
@@ -53,7 +50,6 @@ const Motion = (function () {
         touchMultiplier: 1.5
       });
 
-      // Synchronize Lenis with ScrollTrigger if GSAP is available
       if (window.gsap && window.ScrollTrigger) {
         window.gsap.registerPlugin(window.ScrollTrigger);
         lenis.on('scroll', window.ScrollTrigger.update);
@@ -71,14 +67,14 @@ const Motion = (function () {
         requestAnimationFrame(raf);
       }
     } catch (err) {
-      console.warn('[Motion] Lenis failed to initialize; falling back to native scrolling.', err);
+      console.warn('[Motion] Lenis fallback to native scroll.', err);
     }
   }
 
   /**
    * 2. Split Text Headlines ([data-split])
    * Splits exclusively by WORDS (never by characters).
-   * Ensures Sinhala combining marks, diacritics, and ligatures never break.
+   * Ensures Sinhala combining marks, diacritics, and ligatures remain pristine.
    */
   function splitAndAnimateHeading(el) {
     if (!el) return;
@@ -86,7 +82,6 @@ const Motion = (function () {
     const rawText = el.textContent.trim();
     if (!rawText) return;
 
-    // Accessibility: preserve full text in aria-label
     el.setAttribute('aria-label', rawText);
     el.innerHTML = '';
     el.classList.add('is-split-ready');
@@ -130,7 +125,7 @@ const Motion = (function () {
           stagger: 0.04,
           scrollTrigger: {
             trigger: el,
-            start: 'top 88%',
+            start: 'top 90%',
             once: true
           }
         }
@@ -140,7 +135,6 @@ const Motion = (function () {
         splitTriggers.push(tween.scrollTrigger);
       }
     } else {
-      // IntersectionObserver fallback
       const observer = new IntersectionObserver(
         (entries, obs) => {
           entries.forEach((entry) => {
@@ -165,15 +159,16 @@ const Motion = (function () {
   function initSplitHeadings() {
     const splitElements = document.querySelectorAll('[data-split]');
     splitElements.forEach((el) => {
-      // Do not split if the element contains non-text children like buttons or SVGs
-      if (el.querySelector('svg, button, a, img, input')) return;
+      if (el.querySelector('svg, button, a, img, input, select, textarea')) return;
       splitAndAnimateHeading(el);
     });
   }
 
   /**
    * 3. Element Reveals ([data-reveal])
-   * IntersectionObserver reveals with transform & opacity only.
+   * Progressive Enhancement:
+   * Sets js-motion-ready class, observes with IntersectionObserver,
+   * and enforces 1200ms failsafe so no section can ever remain hidden.
    */
   function initReveals() {
     const revealElements = document.querySelectorAll('[data-reveal]');
@@ -194,19 +189,28 @@ const Motion = (function () {
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px'
+        threshold: 0.08,
+        rootMargin: '0px 0px -30px 0px'
       }
     );
 
     revealElements.forEach((el) => observer.observe(el));
+
+    // 1200ms Failsafe: Ensure zero invisible sections even if IO or ScrollTrigger fails
+    setTimeout(() => {
+      revealElements.forEach((el) => {
+        if (!el.classList.contains('is-revealed')) {
+          el.classList.add('is-revealed');
+        }
+      });
+    }, 1200);
   }
 
   /**
    * 4. Count-Up Stats ([data-count])
-   * Respects prefers-reduced-motion and tabular digits.
    */
   function animateCounter(el) {
+    if (!el) return;
     const target = parseFloat(el.dataset.count || el.textContent);
     if (isNaN(target)) return;
 
@@ -219,13 +223,12 @@ const Motion = (function () {
       return;
     }
 
-    const duration = 2000;
+    const duration = 1800;
     const startTime = performance.now();
 
     function update(now) {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      // Ease-out exponential
       const easedProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
       const current = target * easedProgress;
 
@@ -254,7 +257,7 @@ const Motion = (function () {
           }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
 
     countElements.forEach((el) => countObserver.observe(el));
@@ -262,7 +265,6 @@ const Motion = (function () {
 
   /**
    * 5. Hero Parallax & Subtle Zoom
-   * Smooth vertical parallax scrub using GSAP ScrollTrigger.
    */
   function initHeroParallax() {
     if (prefersReducedMotion()) return;
@@ -272,7 +274,7 @@ const Motion = (function () {
 
     if (heroImage && heroSection && window.gsap && window.ScrollTrigger) {
       window.gsap.to(heroImage, {
-        yPercent: 15,
+        yPercent: 12,
         ease: 'none',
         scrollTrigger: {
           trigger: heroSection,
@@ -286,12 +288,9 @@ const Motion = (function () {
 
   /**
    * 6. Bind Global Lifecycle Listeners
-   * - "langchange" CustomEvent: reverts previous ScrollTriggers, re-splits text, refreshes layout.
-   * - document.fonts.ready: refreshes ScrollTrigger once fonts (including Sinhala) finish loading.
    */
   function bindGlobalListeners() {
     window.addEventListener('langchange', () => {
-      // 1. Kill and revert prior split triggers
       splitTriggers.forEach((trigger) => {
         try {
           if (trigger && typeof trigger.kill === 'function') trigger.kill();
@@ -301,14 +300,12 @@ const Motion = (function () {
       });
       splitTriggers = [];
 
-      // 2. Re-split all heading pure-text nodes
       const splitElements = document.querySelectorAll('[data-split]');
       splitElements.forEach((el) => {
-        if (el.querySelector('svg, button, a, img, input')) return;
+        if (el.querySelector('svg, button, a, img, input, select, textarea')) return;
         splitAndAnimateHeading(el);
       });
 
-      // 3. Refresh ScrollTrigger to recalculate layout and offsets
       if (window.ScrollTrigger) {
         window.ScrollTrigger.refresh();
       }
@@ -335,6 +332,13 @@ const Motion = (function () {
       return;
     }
     isInitialized = true;
+
+    // Progressive enhancement marker
+    if (prefersReducedMotion()) {
+      document.documentElement.classList.add('reduced-motion');
+    } else {
+      document.documentElement.classList.add('js-motion-ready');
+    }
 
     initLenis();
     initSplitHeadings();

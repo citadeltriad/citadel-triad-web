@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="page-id" content="methodology" />
-  <meta id="themeColorMeta" name="theme-color" content="#05070A" />
+  <meta id="themeColorMeta" name="theme-color" content="#FFFFFF" />
   <title data-i18n="pageTitles.methodology">Methodology — Citadel Triad</title>
 
   <!-- Preload high-priority imagery -->
@@ -13,7 +13,9 @@
 
   <script>
     try {
-      if (localStorage.getItem('citadel-theme') === 'light') {
+      if (localStorage.getItem('citadel-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      } else {
         document.documentElement.dataset.theme = 'light';
       }
       const savedLanguage = localStorage.getItem('citadel-lang');
@@ -31,8 +33,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
 </head>
 <body class="min-h-screen bg-[var(--outer-bg,#05070A)] text-[var(--text-primary,#F8FAFC)] overflow-x-clip selection:bg-blue-600 selection:text-white p-3 sm:p-5 md:p-6">
 
