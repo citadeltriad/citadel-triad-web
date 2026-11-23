@@ -481,6 +481,11 @@ function initializeLanguage() {
       }
     }
 
+    // Dispatch "langchange" CustomEvent after updating DOM text so Motion re-splits headings and recalculates ScrollTrigger
+    window.dispatchEvent(new CustomEvent('langchange', {
+      detail: { language: currentLanguage, previousLanguage: isChanging ? (language === 'en' ? 'si' : 'en') : language }
+    }));
+
     if (shouldAnimate && fadingElement) {
       transitionTimeout = window.setTimeout(() => {
         window.requestAnimationFrame(() => fadingElement.classList.remove('is-language-hidden'));
@@ -1060,10 +1065,36 @@ function initializeContactForm() {
   }
 }
 
-// Initialize All Listeners on DOM Load
+/**
+ * Shared Chrome Mount Controller (Stub for Phase 1, extended in Phase 2)
+ * Renders or registers #siteHeaderMount and #siteFooterMount
+ */
+function renderChrome(pageId) {
+  const headerMount = document.getElementById('siteHeaderMount');
+  const footerMount = document.getElementById('siteFooterMount');
+
+  if (headerMount) {
+    headerMount.classList.add('chrome-header-mount');
+  }
+  if (footerMount) {
+    footerMount.classList.add('chrome-footer-mount');
+  }
+}
+
+// Initialize All Listeners on DOM Load with Strict Boot Sequence
 window.addEventListener('DOMContentLoaded', () => {
+  const resolvedPageId = document.querySelector('meta[name="page-id"]')?.content || getResolvedPageKey() || 'home';
+
+  // 1. Strict boot order step 1: renderChrome(pageId)
+  renderChrome(resolvedPageId);
+
+  // Initialize theme state
   initializeThemeToggle();
+
+  // 2. Strict boot order step 2: applyLanguage() (invoked via initializeLanguage)
   initializeLanguage();
+
+  // Initialize page-specific features and listeners
   initializeSmartNavigation();
   initializeSolutionsDropdown();
   initializeSolutionCards();
@@ -1074,4 +1105,9 @@ window.addEventListener('DOMContentLoaded', () => {
   initializeIndustries();
   initializeMetricsAnimation();
   initializeContactForm();
+
+  // 3. Strict boot order step 3: Motion.init(pageId)
+  if (typeof Motion !== 'undefined' && typeof Motion.init === 'function') {
+    Motion.init(resolvedPageId);
+  }
 });

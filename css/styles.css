@@ -1,3 +1,5 @@
+@import "./components.css";
+
 :root {
   --outer-bg: #05070A;
   --canvas-bg: #0B111E;
@@ -45,6 +47,35 @@
   --triad-top-outline: #F8FAFC;
   --triad-node-face: #0B111E;
   --motion-ui: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Flexy-Citadel Design System Tokens */
+  --font-heading: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sinhala-heading: 'Gemunu Libre', 'Noto Sans Sinhala', sans-serif;
+  --font-sinhala-body: 'Yaldevi', 'Noto Sans Sinhala', sans-serif;
+
+  /* Editorial Type Scale */
+  --type-h1: clamp(2.5rem, 7vw, 6.5rem);
+  --type-h2: clamp(2rem, 4.5vw, 4rem);
+  --type-body: clamp(1rem, 1.15vw, 1.125rem);
+
+  /* Spacing, Radius & Chrome Layout */
+  --radius-btn: 999px;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --container-max: 1280px;
+  --section-padding: clamp(4rem, 10vw, 9rem);
+  --header-min-height: 80px;
+
+  /* Motion & Easing */
+  --ease-agency: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-base: 0.8s;
+  --duration-fast: 0.35s;
+
+  /* Grain Texture */
+  --grain-opacity: 0.035;
+
   color-scheme: dark;
 }
 
@@ -91,6 +122,10 @@ html[data-theme="light"] {
   --triad-top-face: #F8FAFC;
   --triad-top-outline: #334155;
   --triad-node-face: #F8FAFC;
+
+  /* Light Theme Grain Adjustment */
+  --grain-opacity: 0.02;
+
   color-scheme: light;
 }
 
@@ -103,40 +138,70 @@ html[data-theme="light"] {
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+/* Lenis smooth scrolling helper rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
 }
 
 body {
   margin: 0;
   padding: 0;
   background-color: var(--outer-bg);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body, 'Inter', sans-serif);
   color: var(--text-primary);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 500ms cubic-bezier(0.22, 1, 0.36, 1), color 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Sticky safety override: never allow overflow-x: hidden to break position: sticky */
+body,
+.overflow-x-hidden {
+  overflow-x: clip !important;
+}
+
 .font-display {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', 'Inter', sans-serif);
   letter-spacing: -0.03em;
 }
 
 .font-mono-tech {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
 }
 
 html[data-lang="si"] .font-sinhala-heading {
   /* Keep Unicode text on Unicode fonts; legacy FM encodings need conversion first. */
-  font-family: 'Gemunu Libre', 'Noto Sans Sinhala', sans-serif;
+  font-family: var(--font-sinhala-heading, 'Gemunu Libre', 'Noto Sans Sinhala', sans-serif);
   font-weight: 700;
-  letter-spacing: 0.01em;
+  letter-spacing: 0 !important;
+  line-height: 1.45 !important;
 }
 
 html[data-lang="si"] .font-sinhala-body {
-  font-family: 'Yaldevi', 'Noto Sans Sinhala', sans-serif;
+  font-family: var(--font-sinhala-body, 'Yaldevi', 'Noto Sans Sinhala', sans-serif);
   font-weight: 500;
-  line-height: 1.75;
+  line-height: 1.72 !important;
 }
 
 html[data-lang="si"] h1,
@@ -145,10 +210,13 @@ html[data-lang="si"] h3,
 html[data-lang="si"] h4,
 html[data-lang="si"] nav a,
 html[data-lang="si"] button,
-html[data-lang="si"] .font-heading {
-  font-family: 'Gemunu Libre', 'Noto Sans Sinhala', sans-serif;
+html[data-lang="si"] .font-heading,
+html[data-lang="si"] .font-display,
+html[data-lang="si"] [data-split] {
+  font-family: var(--font-sinhala-heading, 'Gemunu Libre', 'Noto Sans Sinhala', sans-serif);
   font-weight: 700;
-  letter-spacing: 0.01em;
+  letter-spacing: 0 !important;
+  line-height: 1.45 !important;
 }
 
 html[data-lang="si"] p,
@@ -158,8 +226,8 @@ html[data-lang="si"] input,
 html[data-lang="si"] select,
 html[data-lang="si"] textarea,
 html[data-lang="si"] footer a {
-  font-family: 'Yaldevi', 'Noto Sans Sinhala', sans-serif;
-  line-height: 1.72;
+  font-family: var(--font-sinhala-body, 'Yaldevi', 'Noto Sans Sinhala', sans-serif);
+  line-height: 1.72 !important;
 }
 
 .is-language-fading {
