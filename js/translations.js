@@ -21,6 +21,10 @@ window.EXACT_SITE_TRANSLATIONS = {
       "contactUs": "Contact us",
       "switchToLight": "Switch to light mode",
       "switchToDark": "Switch to dark mode",
+      "featuredBadge": "FEATURED",
+      "featuredTitle": "24/7 Dedicated Pods",
+      "featuredDesc": "Engineered SLA delivery, zero-trust cloud security, and bilingual technical teams.",
+      "featuredCta": "Scope Your Pod",
       "divisions": {
         "bpo": "Customer Ops & 24/7 BPO",
         "bpoDesc": "Inbound, Outbound & Back-Office Ops",
@@ -303,6 +307,13 @@ window.EXACT_SITE_TRANSLATIONS = {
       "talentDesc": "Access Sri Lanka’s premier software engineers, CIMA/ACCA certified accountants, and dedicated customer experience teams trained to enterprise standards."
     },
     "footer": {
+      "marquee": {
+        "build": "LET'S BUILD TOGETHER",
+        "scale": "SCALE YOUR OPERATIONS",
+        "pods": "24/7 DEDICATED PODS",
+        "security": "ZERO-TRUST ARCHITECTURE",
+        "tech": "MANAGED IT & SOFTWARE"
+      },
       "brandSummary": "Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.",
       "statusBadge": "COLOMBO HUB // 24/7 ONLINE",
       "col1Title": "Pillar 01 // CX & BPO",
@@ -1088,6 +1099,10 @@ window.EXACT_SITE_TRANSLATIONS = {
       "contactUs": "අපව අමතන්න",
       "switchToLight": "දීප්තිමත් තේමාවට මාරු වන්න",
       "switchToDark": "අඳුරු තේමාවට මාරු වන්න",
+      "featuredBadge": "විශේෂිත",
+      "featuredTitle": "24/7 කැපවූ මෙහෙයුම් කණ්ඩායම්",
+      "featuredDesc": "විශේෂිත SLA ප්‍රමිති, zero-trust cloud ආරක්ෂාව සහ ද්විභාෂා තාක්ෂණික කණ්ඩායම්.",
+      "featuredCta": "ඔබේ කණ්ඩායම සැලසුම් කරන්න",
       "divisions": {
         "bpo": "පාරිභෝගික මෙහෙයුම් සහ 24/7 BPO",
         "bpoDesc": "ඇමතුම් මධ්‍යස්ථාන සහ පසු කාර්යාල මෙහෙයුම්",
@@ -1370,6 +1385,13 @@ window.EXACT_SITE_TRANSLATIONS = {
       "talentDesc": "ශ්‍රී ලංකාවේ ප්‍රමුඛ පෙළේ මෘදුකාංග ඉංජිනේරුවන්, CIMA/ACCA වරලත් ගණකාධිකාරීවරුන් සහ ජාත්‍යන්තර ප්‍රමිතීන්ට අනුව පුහුණු වූ පාරිභෝගික සහායක කණ්ඩායම් ලබාගන්න."
     },
     "footer": {
+      "marquee": {
+        "build": "එක්ව ගොඩනඟමු",
+        "scale": "ඔබේ මෙහෙයුම් ව්‍යාප්ත කරන්න",
+        "pods": "24/7 කැපවූ මෙහෙයුම් කණ්ඩායම්",
+        "security": "ZERO-TRUST තාක්ෂණික පද්ධති",
+        "tech": "කළමනාකරණය කළ IT සහ මෘදුකාංග"
+      },
       "brandSummary": "ශ්‍රී ලංකාවේ සිට ක්‍රියාත්මක වන ඒකාබද්ධ පාරිභෝගික සහාය මෙහෙයුම්, කළමනාකරණය කළ තොරතුරු තාක්ෂණ යටිතල පහසුකම් සහ විශේෂිත මෘදුකාංග ඉංජිනේරු සේවාවන්.",
       "statusBadge": "කොළඹ මධ්‍යස්ථානය // 24/7 සජීවී",
       "col1Title": "අංශය 01 // CX සහ BPO",

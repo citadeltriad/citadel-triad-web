@@ -531,7 +531,7 @@ function initializeSmartNavigation() {
     mobileNavPanel.hidden = true;
   }
 
-  if (mobileNavToggle && mobileNavPanel) {
+    if (mobileNavToggle && mobileNavPanel) {
     mobileNavToggle.addEventListener('click', (e) => {
       e.stopPropagation();
       const isOpen = mobileNavToggle.getAttribute('aria-expanded') === 'true';
@@ -542,6 +542,15 @@ function initializeSmartNavigation() {
       );
       mobileNavPanel.hidden = isOpen;
       if (!isOpen) header.classList.remove('is-nav-hidden');
+    });
+
+    const mobileNavCloseBtn = document.getElementById('mobileNavCloseBtn');
+    if (mobileNavCloseBtn) {
+      mobileNavCloseBtn.addEventListener('click', closeMobileNavigation);
+    }
+
+    mobileNavPanel.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMobileNavigation);
     });
 
     document.addEventListener('click', (e) => {
@@ -1066,18 +1075,355 @@ function initializeContactForm() {
 }
 
 /**
- * Shared Chrome Mount Controller (Stub for Phase 1, extended in Phase 2)
- * Renders or registers #siteHeaderMount and #siteFooterMount
+ * Shared Chrome Mount Controller (Phase 2)
+ * Renders the shared modern header (with mega-menu, roll CTA, mobile overlay)
+ * and footer (with Citadel scaleX(-1) background, "Let's build" marquee, links)
+ * into #siteHeaderMount and #siteFooterMount.
  */
 function renderChrome(pageId) {
-  const headerMount = document.getElementById('siteHeaderMount');
-  const footerMount = document.getElementById('siteFooterMount');
+  let headerMount = document.getElementById('siteHeaderMount');
+  let footerMount = document.getElementById('siteFooterMount');
+
+  // Progressive enhancement: if a page still contains static header or footer,
+  // replace them with mount points so all 10 pages get consistent chrome immediately.
+  if (!headerMount) {
+    const existingHeader = document.getElementById('siteHeader');
+    if (existingHeader) {
+      headerMount = document.createElement('div');
+      headerMount.id = 'siteHeaderMount';
+      existingHeader.parentNode.insertBefore(headerMount, existingHeader);
+      existingHeader.remove();
+      document.getElementById('mobileNavPanel')?.remove();
+    }
+  }
+
+  if (!footerMount) {
+    const existingFooter = document.getElementById('siteFooter') || document.querySelector('footer');
+    if (existingFooter) {
+      footerMount = document.createElement('div');
+      footerMount.id = 'siteFooterMount';
+      existingFooter.parentNode.insertBefore(footerMount, existingFooter);
+      existingFooter.remove();
+    }
+  }
 
   if (headerMount) {
     headerMount.classList.add('chrome-header-mount');
+    headerMount.innerHTML = `
+      <header class="site-header" id="siteHeader">
+        <div class="nav-capsule">
+          <!-- Brand Link -->
+          <a href="index.html" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M16 2.5 28 9.2 16 15.8 4 9.2 16 2.5Z" fill="#F8FAFC"/>
+                <path d="m4 12.5 12 6.7 12-6.7v10L16 29 4 22.5v-10Z" fill="#2563EB"/>
+                <path d="M11 16.4v-3.1l5-2.8 5 2.8v3.1l-5 2.8-5-2.8Z" fill="#0B111E" fill-opacity=".72"/>
+              </svg>
+            </span>
+            <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
+          </a>
+
+          <!-- Primary Desktop Nav with Mega Menu -->
+          <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel">
+            <div class="primary-nav-links">
+              <!-- Solutions Mega Dropdown -->
+              <div class="nav-dropdown">
+                <a href="services.html" data-nav="services" class="nav-pill-item nav-dropdown-trigger font-sinhala-heading">
+                  <span data-i18n="nav.solutions">Solutions</span>
+                  <svg class="nav-dropdown-caret" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+                    <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <!-- Mega Menu Dropdown -->
+                <div class="nav-mega-menu" role="menu" aria-label="Solutions Divisions">
+                  <!-- 4 Divisions Grid -->
+                  <div class="mega-grid">
+                    <a href="bpo.html" class="mega-item" role="menuitem">
+                      <span class="mega-item-num">01</span>
+                      <div>
+                        <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</div>
+                        <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.bpoDesc">Inbound, Outbound &amp; Back-Office Ops</div>
+                      </div>
+                    </a>
+                    <a href="it-solutions.html" class="mega-item" role="menuitem">
+                      <span class="mega-item-num">02</span>
+                      <div>
+                        <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</div>
+                        <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.itDesc">L1–L3 Desk, Cloud &amp; Zero-Trust SecOps</div>
+                      </div>
+                    </a>
+                    <a href="software.html" class="mega-item" role="menuitem">
+                      <span class="mega-item-num">03</span>
+                      <div>
+                        <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.software">Custom Software &amp; Cloud</div>
+                        <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.softwareDesc">Enterprise Web, SaaS &amp; Mobile Apps</div>
+                      </div>
+                    </a>
+                    <a href="pos.html" class="mega-item" role="menuitem">
+                      <span class="mega-item-num">04</span>
+                      <div>
+                        <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</div>
+                        <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.posDesc">Next-Gen Cloud POS &amp; Smart Terminal</div>
+                      </div>
+                    </a>
+                  </div>
+
+                  <!-- Featured Card -->
+                  <div class="mega-featured">
+                    <div>
+                      <span class="mega-featured-badge">
+                        <span class="live-dot live-dot-cyan"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span>
+                        <span data-i18n="nav.featuredBadge">FEATURED</span>
+                      </span>
+                      <div class="mega-featured-title font-sinhala-heading mt-2" data-i18n="nav.featuredTitle">24/7 Dedicated Pods</div>
+                      <p class="mega-featured-desc font-sinhala-body mt-1" data-i18n="nav.featuredDesc">Engineered SLA delivery, zero-trust cloud security, and bilingual technical teams.</p>
+                    </div>
+                    <a href="contact.html" class="roll-btn roll-btn-primary roll-btn-sm w-full">
+                      <span class="roll-btn-inner">
+                        <span class="roll-btn-label" data-i18n="nav.featuredCta">Scope Your Pod</span>
+                        <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="nav.featuredCta">Scope Your Pod</span>
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <a href="industries.html" data-nav="industries" data-i18n="nav.industries" class="nav-pill-item font-sinhala-heading">Industries</a>
+              <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="nav-pill-item font-sinhala-heading">Methodology</a>
+              <a href="about.html" data-nav="about" data-i18n="nav.company" class="nav-pill-item font-sinhala-heading">Company</a>
+            </div>
+          </nav>
+
+          <!-- Utility & Action Dock -->
+          <div class="utility-dock">
+            <!-- Roll Button Contact CTA -->
+            <a href="contact.html" data-nav="contact" class="roll-btn roll-btn-primary roll-btn-sm nav-roll-cta hidden sm:inline-flex">
+              <span class="roll-btn-inner">
+                <span class="roll-btn-label" data-i18n="nav.contactUs">Contact us</span>
+                <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="nav.contactUs">Contact us</span>
+              </span>
+              <svg class="roll-btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.333 8h9.334M8 3.333 12.667 8 8 12.667" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <!-- Language Switch -->
+            <div class="header-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
+              <button type="button" class="language-switch-option" data-language-choice="en" lang="en" aria-label="English">EN</button>
+              <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල">සිං</button>
+            </div>
+
+            <span class="header-divider" aria-hidden="true"></span>
+
+            <!-- Theme Toggle -->
+            <button type="button" class="theme-toggle-header" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
+              <span class="sr-only">Switch to light mode</span>
+              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="m17.5 3 .55 1.45L19.5 5l-1.45.55L17.5 7l-.55-1.45L15.5 5l1.45-.55L17.5 3Z" fill="currentColor"/>
+              </svg>
+              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 3v2m6.36.64-1.42 1.42M21 12h-2M5 12H3m2.64-6.36 1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <!-- Mobile Nav Toggle -->
+            <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-controls="mobileNavPanel" aria-expanded="false">
+              <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Full-Screen Mobile Navigation Overlay -->
+      <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Mobile Navigation" data-i18n-aria-label="runtime.navLabel" hidden>
+        <div class="mobile-nav-header">
+          <a href="index.html" class="brand-dock">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M16 2.5 28 9.2 16 15.8 4 9.2 16 2.5Z" fill="#F8FAFC"/>
+                <path d="m4 12.5 12 6.7 12-6.7v10L16 29 4 22.5v-10Z" fill="#2563EB"/>
+                <path d="M11 16.4v-3.1l5-2.8 5 2.8v3.1l-5 2.8-5-2.8Z" fill="#0B111E" fill-opacity=".72"/>
+              </svg>
+            </span>
+            <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
+          </a>
+          <button type="button" id="mobileNavCloseBtn" class="mobile-nav-close-btn" aria-label="Close navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="mobile-nav-links-wrap">
+          <div>
+            <a href="services.html" data-nav="services" data-i18n="nav.solutions" class="mobile-nav-link font-sinhala-heading">Solutions</a>
+            <div class="mobile-nav-sublinks">
+              <a href="bpo.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</a>
+              <a href="it-solutions.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</a>
+              <a href="software.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.software">Custom Software &amp; Cloud</a>
+              <a href="pos.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</a>
+            </div>
+          </div>
+          <a href="industries.html" data-nav="industries" data-i18n="nav.industries" class="mobile-nav-link font-sinhala-heading">Industries</a>
+          <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="mobile-nav-link font-sinhala-heading">Methodology</a>
+          <a href="about.html" data-nav="about" data-i18n="nav.company" class="mobile-nav-link font-sinhala-heading">Company</a>
+          <a href="contact.html" data-nav="contact" data-i18n="nav.contactUs" class="mobile-nav-link font-sinhala-heading">Contact us</a>
+        </div>
+
+        <div class="mobile-nav-footer-dock">
+          <a href="contact.html" class="roll-btn roll-btn-primary w-full text-center">
+            <span class="roll-btn-inner">
+              <span class="roll-btn-label" data-i18n="nav.contactUs">Contact us</span>
+              <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="nav.contactUs">Contact us</span>
+            </span>
+          </a>
+        </div>
+      </nav>
+    `;
   }
+
   if (footerMount) {
     footerMount.classList.add('chrome-footer-mount');
+    footerMount.innerHTML = `
+      <footer class="site-footer" id="siteFooter">
+        <!-- Citadel Background Stack with scaleX(-1) -->
+        <div class="footer-bg-stack" aria-hidden="true">
+          <picture class="footer-bg-picture footer-bg-picture-dark">
+            <source srcset="assets/images/590915.webp" type="image/webp">
+            <img src="assets/images/590915.jpg" alt="" width="2048" height="1365" loading="lazy" class="footer-bg-image" />
+          </picture>
+          <picture class="footer-bg-picture footer-bg-picture-light">
+            <source srcset="assets/images/599396.webp" type="image/webp">
+            <img src="assets/images/599396.jpg" alt="" width="2048" height="1365" loading="lazy" class="footer-bg-image" />
+          </picture>
+          <div class="footer-bg-overlay"></div>
+        </div>
+
+        <!-- Giant "Let's build" Marquee Banner across top of footer -->
+        <div class="footer-marquee-band" role="region" aria-label="Citadel Marquee">
+          <div class="marquee">
+            <div class="marquee-track">
+              <div class="marquee-content">
+                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.build">LET'S BUILD TOGETHER</span>
+                <span class="footer-marquee-dot" aria-hidden="true">•</span>
+                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.scale">SCALE YOUR OPERATIONS</span>
+                <span class="footer-marquee-dot" aria-hidden="true">•</span>
+                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.pods">24/7 DEDICATED PODS</span>
+                <span class="footer-marquee-dot" aria-hidden="true">•</span>
+                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.security">ZERO-TRUST ARCHITECTURE</span>
+                <span class="footer-marquee-dot" aria-hidden="true">•</span>
+                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.tech">MANAGED IT &amp; SOFTWARE</span>
+                <span class="footer-marquee-dot" aria-hidden="true">•</span>
+              </div>
+              <div class="marquee-content" aria-hidden="true">
+                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.build">LET'S BUILD TOGETHER</span>
+                <span class="footer-marquee-dot">•</span>
+                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.scale">SCALE YOUR OPERATIONS</span>
+                <span class="footer-marquee-dot">•</span>
+                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.pods">24/7 DEDICATED PODS</span>
+                <span class="footer-marquee-dot">•</span>
+                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.security">ZERO-TRUST ARCHITECTURE</span>
+                <span class="footer-marquee-dot">•</span>
+                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.tech">MANAGED IT &amp; SOFTWARE</span>
+                <span class="footer-marquee-dot">•</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Main Content 5 Columns -->
+        <div class="footer-main-container">
+          <div class="footer-grid">
+            <!-- Column 1: Brand & Mission -->
+            <div class="space-y-4">
+              <a href="index.html" class="flex items-center gap-2.5 text-decoration-none">
+                <span class="w-7 h-7 rounded-[8px] border border-white/20 flex items-center justify-center bg-[#05070A]">
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                    <rect x="1" y="1" width="5" height="5" rx="1" fill="#2563EB"/>
+                    <rect x="8" y="1" width="5" height="5" rx="1" fill="#F8FAFC"/>
+                    <rect x="1" y="8" width="5" height="5" rx="1" fill="#F8FAFC"/>
+                    <rect x="8" y="8" width="5" height="5" rx="1" fill="#06B6D4"/>
+                  </svg>
+                </span>
+                <span class="font-display text-white font-semibold tracking-wider uppercase text-sm">CITADEL TRIAD</span>
+              </a>
+              <p class="text-xs text-slate-400 leading-relaxed font-sinhala-body" data-i18n="footer.brandSummary">
+                Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.
+              </p>
+              <div class="flex items-center gap-2 text-[11px] font-mono-tech text-emerald-400">
+                <span class="live-dot"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span>
+                <span data-i18n="footer.statusBadge">COLOMBO HUB // 24/7 ONLINE</span>
+              </div>
+            </div>
+
+            <!-- Column 2: Pillar 01 CX & BPO -->
+            <div class="space-y-3">
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col1Title">Pillar 01 // CX &amp; BPO</div>
+              <ul class="footer-links-list font-sinhala-body">
+                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.0">24/7 Inbound Call Centers</a></li>
+                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.1">Outbound Sales &amp; Lead Desks</a></li>
+                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.2">Live Chat &amp; WhatsApp Support</a></li>
+                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.3">Back-Office Data Processing</a></li>
+                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.4">Document Verification Workflows</a></li>
+              </ul>
+            </div>
+
+            <!-- Column 3: Pillar 02 Workforce & Finance -->
+            <div class="space-y-3">
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col2Title">Pillar 02 // Workforce &amp; Fin</div>
+              <ul class="footer-links-list font-sinhala-body">
+                <li><a href="services.html#pillar-02" data-i18n="footer.col2Links.0">Dedicated Manpower Staffing</a></li>
+                <li><a href="services.html#pillar-02" data-i18n="footer.col2Links.1">End-to-End HR Lifecycle</a></li>
+                <li><a href="services.html#pillar-02" data-i18n="footer.col2Links.2">Background Employee Screening</a></li>
+                <li><a href="services.html#pillar-02" data-i18n="footer.col2Links.3">AP/AR Ledger Management</a></li>
+                <li><a href="services.html#pillar-02" data-i18n="footer.col2Links.4">Daily Xero/QuickBooks Books</a></li>
+              </ul>
+            </div>
+
+            <!-- Column 4: Pillar 03 IT & Software -->
+            <div class="space-y-3">
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col3Title">Pillar 03 // IT &amp; Software</div>
+              <ul class="footer-links-list font-sinhala-body">
+                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.0">Custom Enterprise Web Portals</a></li>
+                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.1">Native &amp; React Native Mobile</a></li>
+                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.2">AWS, Azure &amp; GCP Cloud DevOps</a></li>
+                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.3">Managed IT Helpdesk (L1–L3)</a></li>
+                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.4">AI-Powered Cloud POS &amp; IoT</a></li>
+              </ul>
+            </div>
+
+            <!-- Column 5: Company & Delivery -->
+            <div class="space-y-3">
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col4Title">Company &amp; Delivery</div>
+              <ul class="footer-links-list font-sinhala-body">
+                <li><a href="about.html" data-i18n="footer.col4Links.0">About Citadel Triad</a></li>
+                <li><a href="services.html" data-i18n="footer.col4Links.1">Four Strategic Pillars</a></li>
+                <li><a href="industries.html" data-i18n="footer.col4Links.2">15 Industry Verticals</a></li>
+                <li><a href="contact.html" data-i18n="footer.col4Links.3">Consultation &amp; Brief Desk</a></li>
+                <li><a href="#siteHeader" data-i18n="footer.col4Links.4">Return to Top ↑</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Bottom Bar -->
+          <div class="footer-bottom-bar">
+            <div data-i18n="footer.copyright" class="font-sinhala-body text-slate-400">
+              © 2026 Citadel Triad IT, Software &amp; BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.
+            </div>
+            <div class="footer-badges font-sinhala-body text-slate-400">
+              <span class="hover:text-slate-200 cursor-pointer" data-i18n="footer.complianceBadges.0">ISO/IEC 27001 Aligned</span>
+              <span>·</span>
+              <span class="hover:text-slate-200 cursor-pointer" data-i18n="footer.complianceBadges.1">GDPR Compliant</span>
+              <span>·</span>
+              <span class="hover:text-slate-200 cursor-pointer" data-i18n="footer.complianceBadges.2">Security First</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    `;
   }
 }
 
