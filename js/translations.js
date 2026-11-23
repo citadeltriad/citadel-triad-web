@@ -864,7 +864,10 @@ window.EXACT_SITE_TRANSLATIONS = {
         "formPhone": "WhatsApp / Mobile Number *",
         "formCity": "City / District *",
         "btnGenerate": "Generate POS Brief & Contact Specialist",
-        "callNow": "Or call our POS solutions desk directly:"
+        "callNow": "Or call our POS solutions desk directly:",
+        "testimonialQuote": "Switching our 12-branch retail network to Citadel POS eliminated daily inventory discrepancy by 98% and reduced register queue times to under 15 seconds per transaction.",
+        "testimonialAuthor": "Duminda Alwis",
+        "testimonialRole": "Operations Director, Ceylon Retail Holdings"
       },
       "demoModal": {
         "title": "Citadel POS Interactive Demo Tour",
@@ -2300,7 +2303,10 @@ window.EXACT_SITE_TRANSLATIONS = {
         "formPhone": "WhatsApp / දුරකථන අංකය *",
         "formCity": "නගරය / දිස්ත්‍රික්කය *",
         "btnGenerate": "POS මිල ගණන් සාරාංශය සකස් කර WhatsApp යවන්න",
-        "callNow": "නැතහොත් අපගේ POS උපදේශන අංශයට සෘජුවම අමතන්න:"
+        "callNow": "නැතහොත් අපගේ POS උපදේශන අංශයට සෘජුවම අමතන්න:",
+        "testimonialQuote": "අපගේ ශාඛා 12ක සිල්ලර වෙළඳ ජාලය Citadel POS වෙත මාරු කිරීමෙන් දෛනික තොග විෂමතා 98%කින් ඉවත් වූ අතර ගනුදෙනුවකට ගතවන පෝලිම් කාලය තත්පර 15කට වඩා අඩු විය.",
+        "testimonialAuthor": "දුමින්ද අල්විස්",
+        "testimonialRole": "මෙහෙයුම් අධ්‍යක්ෂ, Ceylon Retail Holdings"
       },
       "demoModal": {
         "title": "Citadel POS සජීවී ආදර්ශන චාරිකාව",
