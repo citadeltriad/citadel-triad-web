@@ -524,47 +524,64 @@ function initializeSmartNavigation() {
     }
   }, { passive: true });
 
-  function closeMobileNavigation() {
+  function closeMobileNavigation(restoreFocus = true) {
     if (!mobileNavToggle || !mobileNavPanel) return;
     mobileNavToggle.setAttribute('aria-expanded', 'false');
     mobileNavToggle.setAttribute('aria-label', EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.mobileMenuOpen);
     mobileNavPanel.hidden = true;
+    document.body.style.overflow = '';
+    if (restoreFocus) {
+      mobileNavToggle.focus();
+    }
   }
 
-    if (mobileNavToggle && mobileNavPanel) {
+  if (mobileNavToggle && mobileNavPanel) {
     mobileNavToggle.addEventListener('click', (e) => {
       e.stopPropagation();
       const isOpen = mobileNavToggle.getAttribute('aria-expanded') === 'true';
-      mobileNavToggle.setAttribute('aria-expanded', String(!isOpen));
+      const willOpen = !isOpen;
+      mobileNavToggle.setAttribute('aria-expanded', String(willOpen));
       mobileNavToggle.setAttribute(
         'aria-label',
-        EXACT_SITE_TRANSLATIONS[currentLanguage].runtime[isOpen ? 'mobileMenuOpen' : 'mobileMenuClose']
+        EXACT_SITE_TRANSLATIONS[currentLanguage].runtime[willOpen ? 'mobileMenuClose' : 'mobileMenuOpen']
       );
-      mobileNavPanel.hidden = isOpen;
-      if (!isOpen) header.classList.remove('is-nav-hidden');
+      mobileNavPanel.hidden = !willOpen;
+      if (willOpen) {
+        header.classList.remove('is-nav-hidden');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => {
+          (document.getElementById('mobileNavCloseBtn') || mobileNavPanel.querySelector('a'))?.focus();
+        }, 50);
+      } else {
+        document.body.style.overflow = '';
+      }
     });
 
     const mobileNavCloseBtn = document.getElementById('mobileNavCloseBtn');
     if (mobileNavCloseBtn) {
-      mobileNavCloseBtn.addEventListener('click', closeMobileNavigation);
+      mobileNavCloseBtn.addEventListener('click', () => closeMobileNavigation(true));
     }
 
     mobileNavPanel.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMobileNavigation);
+      link.addEventListener('click', () => closeMobileNavigation(false));
     });
 
     document.addEventListener('click', (e) => {
       if (!mobileNavPanel.contains(e.target) && !mobileNavToggle.contains(e.target)) {
-        closeMobileNavigation();
+        closeMobileNavigation(false);
       }
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMobileNavigation();
+      if (e.key === 'Escape' && !mobileNavPanel.hidden) {
+        closeMobileNavigation(true);
+      }
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth >= 1024) closeMobileNavigation();
+      if (window.innerWidth >= 1024 && !mobileNavPanel.hidden) {
+        closeMobileNavigation(false);
+      }
     });
   }
 }
@@ -614,25 +631,49 @@ function initializeSolutionsDropdown() {
 
   const trigger = dropdown.querySelector('.nav-dropdown-trigger');
   const caret = dropdown.querySelector('.nav-dropdown-caret');
+  const menu = dropdown.querySelector('.nav-mega-menu');
+
+  const updateState = (isOpen) => {
+    dropdown.classList.toggle('is-open', isOpen);
+    if (trigger) trigger.setAttribute('aria-expanded', String(isOpen));
+    if (menu) menu.setAttribute('aria-hidden', String(!isOpen));
+  };
 
   if (caret) {
     caret.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      dropdown.classList.toggle('is-open');
+      const nextOpen = !dropdown.classList.contains('is-open');
+      updateState(nextOpen);
+    });
+  }
+
+  if (trigger) {
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        updateState(true);
+        menu?.querySelector('a')?.focus();
+      }
     });
   }
 
   document.addEventListener('click', (e) => {
     if (!dropdown.contains(e.target)) {
-      dropdown.classList.remove('is-open');
+      updateState(false);
     }
   });
 
   dropdown.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      dropdown.classList.remove('is-open');
+      updateState(false);
       trigger?.focus();
+    }
+  });
+
+  dropdown.addEventListener('focusout', (e) => {
+    if (!dropdown.contains(e.relatedTarget)) {
+      updateState(false);
     }
   });
 }
@@ -1227,14 +1268,14 @@ function renderChrome(pageId) {
             <div class="primary-nav-links">
               <!-- Solutions Mega Dropdown -->
               <div class="nav-dropdown">
-                <a href="services.html" data-nav="services" class="nav-pill-item nav-dropdown-trigger font-sinhala-heading">
+                <a href="services.html" data-nav="services" id="navSolutionsTrigger" class="nav-pill-item nav-dropdown-trigger font-sinhala-heading" aria-haspopup="true" aria-expanded="false" aria-controls="solutionsMegaMenu">
                   <span data-i18n="nav.solutions">Solutions</span>
                   <svg class="nav-dropdown-caret" viewBox="0 0 10 6" fill="none" aria-hidden="true">
                     <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </a>
                 <!-- Mega Menu Dropdown -->
-                <div class="nav-mega-menu" role="menu" aria-label="Solutions Divisions">
+                <div class="nav-mega-menu" id="solutionsMegaMenu" role="menu" aria-label="Solutions Divisions" aria-hidden="true">
                   <!-- 4 Divisions Grid -->
                   <div class="mega-grid">
                     <a href="bpo.html" class="mega-item" role="menuitem">

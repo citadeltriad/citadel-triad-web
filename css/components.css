@@ -462,14 +462,17 @@ html[data-lang="si"] .split-word {
   position: sticky;
   top: 0;
   z-index: 100;
+  pointer-events: none;
 }
 
 #siteFooterMount,
 .chrome-footer-mount {
-  min-height: 340px;
+  min-height: 480px;
   width: 100%;
   position: relative;
   z-index: 10;
+  content-visibility: auto;
+  contain-intrinsic-size: 480px;
 }
 
 /* --- HEADER CONTAINER & CAPSULE --- */
@@ -479,6 +482,7 @@ html[data-lang="si"] .split-word {
   width: 100%;
   z-index: 100;
   padding: 0.875rem 1rem;
+  pointer-events: none;
   transition: transform 0.4s var(--ease-agency, cubic-bezier(0.65, 0, 0.35, 1)),
               background-color 0.3s var(--ease-agency, cubic-bezier(0.65, 0, 0.35, 1));
 }
@@ -501,6 +505,7 @@ html[data-lang="si"] .split-word {
   box-shadow: var(--nav-capsule-shadow);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  pointer-events: auto;
   transition: all 0.3s var(--ease-agency, cubic-bezier(0.65, 0, 0.35, 1));
 }
 
@@ -638,7 +643,8 @@ html[data-lang="si"] .split-word {
 }
 
 .nav-dropdown:hover .nav-mega-menu,
-.nav-dropdown:focus-within .nav-mega-menu {
+.nav-dropdown:focus-within .nav-mega-menu,
+.nav-dropdown.is-open .nav-mega-menu {
   opacity: 1;
   pointer-events: auto;
   transform: translateX(-50%) translateY(0);

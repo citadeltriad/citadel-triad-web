@@ -324,16 +324,25 @@
 
     const openButtons = document.querySelectorAll('[data-open-demo]');
     const closeButtons = modal.querySelectorAll('[data-close-demo]');
+    const closeBtn = document.getElementById('demoCloseBtn');
+    let lastActiveElement = null;
 
-    const openModal = () => {
+    const openModal = (e) => {
+      lastActiveElement = e?.currentTarget || document.activeElement;
       modal.classList.add('is-active');
       document.body.style.overflow = 'hidden';
       renderDemoCart();
+      setTimeout(() => {
+        closeBtn?.focus();
+      }, 50);
     };
 
     const closeModal = () => {
       modal.classList.remove('is-active');
       document.body.style.overflow = '';
+      if (lastActiveElement && typeof lastActiveElement.focus === 'function') {
+        lastActiveElement.focus();
+      }
     };
 
     openButtons.forEach(btn => btn.addEventListener('click', openModal));

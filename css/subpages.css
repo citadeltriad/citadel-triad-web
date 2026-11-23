@@ -584,6 +584,25 @@ html[data-theme="light"] .bpo-range-slider {
   border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
 }
 
+@media (max-width: 640px) {
+  .ind-filter-bar {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    border-radius: 14px;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .ind-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .ind-filter-btn {
+    flex-shrink: 0;
+  }
+}
+
 html[data-theme="light"] .ind-filter-bar {
   background: #F1F5F9;
   border-color: #CBD5E1;
@@ -620,6 +639,16 @@ html[data-theme="light"] .ind-filter-btn:hover {
   border-color: #3B82F6;
   box-shadow: 0 0 16px rgba(37, 99, 235, 0.4);
   font-weight: 600;
+}
+
+html[data-theme="light"] #industrySearchInput {
+  background-color: #FFFFFF;
+  border-color: #CBD5E1;
+  color: #0F172A;
+}
+
+html[data-theme="light"] #industrySearchInput::placeholder {
+  color: #94A3B8;
 }
 
 .ind-sector-card {

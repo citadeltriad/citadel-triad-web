@@ -190,6 +190,11 @@ body,
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
 }
 
+html[data-lang="si"] {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
 html[data-lang="si"] .font-sinhala-heading {
   /* Keep Unicode text on Unicode fonts; legacy FM encodings need conversion first. */
   font-family: var(--font-sinhala-heading, 'Gemunu Libre', 'Noto Sans Sinhala', sans-serif);
@@ -202,6 +207,11 @@ html[data-lang="si"] .font-sinhala-body {
   font-family: var(--font-sinhala-body, 'Yaldevi', 'Noto Sans Sinhala', sans-serif);
   font-weight: 500;
   line-height: 1.72 !important;
+}
+
+html[data-lang="si"] .roll-btn-inner {
+  height: 1.55em;
+  line-height: 1.55em;
 }
 
 html[data-lang="si"] h1,
@@ -1556,6 +1566,14 @@ html[data-theme="light"] .pillar-chip:not(.active) {
 
 html[data-theme="light"] .pillar-chip:not(.active):hover {
   background-color: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] #appFrame input,
+html[data-theme="light"] #appFrame select,
+html[data-theme="light"] #appFrame textarea {
+  background-color: #FFFFFF;
+  border-color: #CBD5E1;
+  color: #0F172A;
 }
 
 html[data-theme="light"] #appFrame input::placeholder,
