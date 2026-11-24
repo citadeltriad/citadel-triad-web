@@ -429,7 +429,7 @@ html[data-theme="dark"] .site-header.is-scrolled .nav-capsule {
 .brand-logo-hrz {
   display: block;
   width: auto;
-  height: 30px;              /* ≈141px wide; capsule is 64px tall */
+  height: 35px;
   max-width: none;
   object-fit: contain;
 }
@@ -439,18 +439,21 @@ html[data-theme="dark"] .brand-logo-white { display: block; }
 
 .site-header .brand-logo,
 .site-header .brand-logo-hrz {
-  height: 30px;
+  height: 35px;
+  transition: height 0.45s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .site-header.is-scrolled .brand-logo,
 .site-header.is-scrolled .brand-logo-hrz {
-  height: 28px;
+  height: 30px;
 }
 
-/* Mobile & Tablet (<1024px): 26px so the triangle base sits comfortably inside the pill */
+/* Mobile & Tablet (<1024px): 28px unscrolled / 26px scrolled for optimal readability and breathing room */
 @media (max-width: 1023px) {
   .site-header .brand-logo,
-  .site-header .brand-logo-hrz,
+  .site-header .brand-logo-hrz {
+    height: 28px;
+  }
   .site-header.is-scrolled .brand-logo,
   .site-header.is-scrolled .brand-logo-hrz {
     height: 26px;
