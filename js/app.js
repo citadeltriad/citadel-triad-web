@@ -1,24 +1,10 @@
-/**
- * ==========================================================================
- * CITADEL TRIAD — CORE APPLICATION RUNTIME
- * js/app.js
- *
- * Strict Boot Sequence:
- * 1. renderChrome(pageId)
- * 2. initializeLanguage() / applyLanguage()
- * 3. Motion.init(pageId)
- *
- * Defensive DOM guards on all page-specific elements to ensure ZERO console errors.
- * Synchronized light/dark theme state with #themeColorMeta and aria-pressed.
- * ==========================================================================
- */
-
-'use strict';
-
 const THEME_STORAGE_KEY = 'citadel-theme';
 const LANGUAGE_STORAGE_KEY = 'citadel-lang';
-const LANGUAGE_OPTIONS = ['en', 'si'];
+const pageId = document.querySelector('meta[name="page-id"]')?.content || 'home';
 
+const EXACT_SITE_TRANSLATIONS = window.EXACT_SITE_TRANSLATIONS || { en: {}, si: {} };
+
+const LANGUAGE_OPTIONS = ['en', 'si'];
 const ENGLISH_TO_SINHALA = new Map();
 let currentIndustryQuery = '';
 let currentConsultationData = null;
@@ -30,28 +16,27 @@ let currentPillarIndex = 0;
 let currentPillarKey = 'all';
 let currentLanguage = 'en';
 
-// Map english strings to sinhala for fallback text-node translation
 function collectTranslationPairs(english, sinhala) {
   if (typeof english === 'string' && typeof sinhala === 'string') {
     if (english !== sinhala) ENGLISH_TO_SINHALA.set(english, sinhala);
     return;
   }
+
   if (Array.isArray(english) && Array.isArray(sinhala)) {
-    english.forEach((val, idx) => collectTranslationPairs(val, sinhala[idx]));
+    english.forEach((value, index) => collectTranslationPairs(value, sinhala[index]));
     return;
   }
+
   if (english && sinhala && typeof english === 'object' && typeof sinhala === 'object') {
     Object.keys(english).forEach(key => collectTranslationPairs(english[key], sinhala[key]));
   }
 }
 
-if (typeof window.EXACT_SITE_TRANSLATIONS !== 'undefined' && window.EXACT_SITE_TRANSLATIONS.en && window.EXACT_SITE_TRANSLATIONS.si) {
-  collectTranslationPairs(window.EXACT_SITE_TRANSLATIONS.en, window.EXACT_SITE_TRANSLATIONS.si);
-}
+collectTranslationPairs(EXACT_SITE_TRANSLATIONS.en, EXACT_SITE_TRANSLATIONS.si);
 
 function getResolvedPageKey() {
-  const metaPage = document.querySelector('meta[name="page-id"]')?.content;
-  if (metaPage && metaPage !== 'home') return metaPage;
+  const pageId = document.querySelector('meta[name="page-id"]')?.content || 'home';
+  if (pageId && pageId !== 'home') return pageId;
   const path = (window.location.pathname || '').toLowerCase();
   if (path.includes('pos.html')) return 'pos';
   if (path.includes('it-solutions.html')) return 'it-solutions';
@@ -62,169 +47,291 @@ function getResolvedPageKey() {
   if (path.includes('methodology.html')) return 'methodology';
   if (path.includes('about.html')) return 'about';
   if (path.includes('contact.html')) return 'contact';
-  return metaPage || 'home';
+  return pageId || 'home';
 }
 
+// Smooth scrolling helper (Lenis-aware through Motion, native fallback)
 function scrollToSection(sectionId) {
   const el = document.getElementById(sectionId);
-  if (el) {
+  if (!el) return;
+  if (window.Motion && typeof window.Motion.scrollTo === 'function') {
+    window.Motion.scrollTo(el, { offset: -96 });
+  } else {
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
 
-/**
- * Theme Controller
- * Light Mode is the foundation default (:root).
- * Dark Mode is opt-in via html[data-theme="dark"].
- */
+const easeOutExpo = progress => (progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress));
+
+function formatMetricCount(value, format) {
+  if (format === 'decimal') return value.toFixed(1);
+  if (format === 'metric-index') {
+    const metricNumber = Math.round(value);
+    const metrics = EXACT_SITE_TRANSLATIONS[currentLanguage].metrics;
+    const badge = metrics[`m${metricNumber}Badge`];
+    const prefix = metrics.m1Badge.replace(/\s+01$/, '');
+    return badge || `${prefix} ${String(metricNumber).padStart(2, '0')}`;
+  }
+  return String(Math.floor(value));
+}
+
+function setMetricsToFinalState(cards) {
+  cards.forEach(card => {
+    card.querySelectorAll('[data-count-value]').forEach(counter => {
+      const target = Number(counter.dataset.countValue);
+      counter.dataset.countProgress = '1';
+      counter.textContent = formatMetricCount(target, counter.dataset.countFormat);
+    });
+    card.querySelector('.metric-status-dot')?.classList.add('is-complete');
+  });
+}
+
+function animateMetricCards(grid) {
+  const cards = Array.from(grid.querySelectorAll('.metric-card'));
+  const duration = 2000;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setMetricsToFinalState(cards);
+    return;
+  }
+
+  let animationStart = null;
+  const animate = timestamp => {
+    if (animationStart === null) animationStart = timestamp;
+    let hasUnfinishedCard = false;
+
+    cards.forEach(card => {
+      const elapsed = timestamp - animationStart - Number(card.dataset.startDelay || 0);
+      if (elapsed < 0) {
+        hasUnfinishedCard = true;
+        return;
+      }
+
+      card.classList.add('is-started');
+      const progress = Math.min(elapsed / duration, 1);
+      const easedProgress = easeOutExpo(progress);
+
+      card.querySelectorAll('[data-count-value]').forEach(counter => {
+        const target = Number(counter.dataset.countValue);
+        counter.dataset.countProgress = String(easedProgress);
+        counter.textContent = formatMetricCount(target * easedProgress, counter.dataset.countFormat);
+      });
+
+      if (progress === 1) {
+        card.querySelector('.metric-status-dot')?.classList.add('is-complete');
+      } else {
+        hasUnfinishedCard = true;
+      }
+    });
+
+    if (hasUnfinishedCard) requestAnimationFrame(animate);
+  };
+
+  requestAnimationFrame(animate);
+}
+
+function initializeMetricsAnimation() {
+  const grid = document.getElementById('metricsGrid');
+  if (!grid) return;
+
+  if (!('IntersectionObserver' in window)) {
+    animateMetricCards(grid);
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      observer.disconnect();
+      animateMetricCards(grid);
+    }
+  }, { threshold: 0.15 });
+
+  observer.observe(grid);
+}
+
 function initializeThemeToggle() {
   const toggles = document.querySelectorAll('[data-theme-toggle]');
   const themeColorMeta = document.getElementById('themeColorMeta');
   const root = document.documentElement;
-
-  const applyTheme = (theme) => {
-    const isDark = theme === 'dark';
-    if (isDark) {
-      root.dataset.theme = 'dark';
-    } else {
-      delete root.dataset.theme;
-      root.dataset.theme = 'light';
-    }
-
+  const applyTheme = theme => {
+    root.dataset.theme = theme;
     if (themeColorMeta) {
-      themeColorMeta.content = isDark ? '#0A0B0D' : '#FFFFFF';
+      themeColorMeta.content = theme === 'light' ? '#FAFAFA' : '#05070A';
     }
 
-    const labelKey = isDark ? 'switchToLight' : 'switchToDark';
-    const label = window.EXACT_SITE_TRANSLATIONS?.[currentLanguage]?.nav?.[labelKey] ||
-                  (isDark ? 'Switch to light mode' : 'Switch to dark mode');
-
+    const labelKey = theme === 'light' ? 'switchToDark' : 'switchToLight';
+    const label = EXACT_SITE_TRANSLATIONS[currentLanguage].nav[labelKey];
     toggles.forEach(toggle => {
       toggle.setAttribute('aria-label', label);
-      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.setAttribute('aria-pressed', String(theme === 'light'));
       toggle.title = label;
-      const sr = toggle.querySelector('.sr-only');
-      if (sr) sr.textContent = label;
+      const screenReaderLabel = toggle.querySelector('.sr-only');
+      if (screenReaderLabel) screenReaderLabel.textContent = label;
     });
   };
 
-  const initialTheme = root.dataset.theme === 'dark' ? 'dark' : 'light';
-  applyTheme(initialTheme);
-
+  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
   toggles.forEach(toggle => {
-    if (toggle.dataset.themeBound) return;
-    toggle.dataset.themeBound = 'true';
     toggle.addEventListener('click', () => {
-      const currentTheme = root.dataset.theme === 'dark' ? 'dark' : 'light';
-      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
       applyTheme(nextTheme);
       try {
         localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-      } catch (err) {
-        console.warn('Unable to save theme preference', err);
+      } catch (error) {
+        console.warn('Unable to save the theme preference; the current page theme remains active.', error);
       }
     });
   });
 }
 
-/**
- * Translation & Internationalization
- */
 function getTranslation(language, key) {
-  if (!window.EXACT_SITE_TRANSLATIONS || !window.EXACT_SITE_TRANSLATIONS[language]) return null;
-  return key.split('.').reduce((val, part) => val?.[part], window.EXACT_SITE_TRANSLATIONS[language]);
+  return key.split('.').reduce((value, part) => value?.[part], EXACT_SITE_TRANSLATIONS[language]);
 }
 
-const originalTextNodes = new WeakMap();
-const originalAttrs = new WeakMap();
+const originalTextNodeValues = new WeakMap();
+const originalAttributeValues = new WeakMap();
+const i18nDataKeys = {
+  'aria-label': 'i18nAriaLabel',
+  placeholder: 'i18nPlaceholder',
+  title: 'i18nTitle'
+};
 
 function translateDocumentText(language) {
-  if (!document.body) return;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let node;
 
   while ((node = walker.nextNode())) {
     const parent = node.parentElement;
-    if (!parent || parent.closest('script, style, svg, [data-count-value], pre, code')) continue;
+    if (!parent || parent.closest('script, style, svg, [data-count-value]')) continue;
 
-    if (!originalTextNodes.has(node)) {
-      originalTextNodes.set(node, node.nodeValue);
+    if (!originalTextNodeValues.has(node)) {
+      originalTextNodeValues.set(node, node.nodeValue);
     }
 
-    const original = originalTextNodes.get(node);
+    const original = originalTextNodeValues.get(node);
     const match = original.match(/^(\s*)([\s\S]*?)(\s*)$/);
-    if (!match) continue;
-    const text = match[2];
-    if (!text) continue;
+    const englishText = match[2];
+    if (!englishText) continue;
 
-    const dataKey = parent.closest('[data-i18n]')?.dataset?.i18n;
-    const keyed = dataKey ? getTranslation(language, dataKey) : null;
-    const translated = language === 'en'
-      ? (typeof keyed === 'string' ? keyed : text)
-      : (typeof keyed === 'string' ? keyed : (ENGLISH_TO_SINHALA.get(text) || text));
+    const translationKey = parent.closest('[data-i18n]')?.dataset.i18n;
+    const keyedTranslation = translationKey ? getTranslation(language, translationKey) : null;
+    const translatedText = language === 'en'
+      ? (typeof keyedTranslation === 'string' ? keyedTranslation : englishText)
+      : (typeof keyedTranslation === 'string' ? keyedTranslation : ENGLISH_TO_SINHALA.get(englishText));
 
-    if (typeof translated === 'string') {
-      node.nodeValue = `${match[1]}${translated}${match[3]}`;
+    if (typeof translatedText === 'string') {
+      node.nodeValue = `${match[1]}${translatedText}${match[3]}`;
     }
   }
 
-  // Hydrate explicit data-i18n attributes
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.dataset.i18n;
-    const val = getTranslation(language, key);
-    if (typeof val === 'string' && el.children.length === 0) {
-      el.textContent = val;
-    }
-  });
-
+  // Explicitly hydrate all select options with data-i18n
   document.querySelectorAll('option[data-i18n]').forEach(opt => {
     const key = opt.dataset.i18n;
-    const val = getTranslation(language, key);
-    if (typeof val === 'string') opt.textContent = val;
+    const translation = getTranslation(language, key);
+    if (typeof translation === 'string') {
+      opt.textContent = translation;
+    }
   });
 }
 
 function translateDocumentAttributes(language) {
-  const translatable = ['aria-label', 'placeholder', 'title'];
-  document.querySelectorAll('[data-i18n-aria-label], [data-i18n-placeholder], [data-i18n-title]').forEach(el => {
-    translatable.forEach(attr => {
-      const datasetKey = attr === 'aria-label' ? 'i18nAriaLabel' : (attr === 'placeholder' ? 'i18nPlaceholder' : 'i18nTitle');
-      const key = el.dataset[datasetKey];
-      if (key) {
-        const val = getTranslation(language, key);
-        if (typeof val === 'string') el.setAttribute(attr, val);
-      }
+  const translatableAttributes = ['aria-label', 'placeholder', 'title'];
+  const elements = document.querySelectorAll('[aria-label], [placeholder], [title]');
+
+  elements.forEach(element => {
+    const originalValues = originalAttributeValues.get(element) || {};
+
+    translatableAttributes.forEach(attribute => {
+      if (!element.hasAttribute(attribute)) return;
+      if (!(attribute in originalValues)) originalValues[attribute] = element.getAttribute(attribute);
+      const original = originalValues[attribute];
+      const dataKey = element.dataset[i18nDataKeys[attribute]];
+      const keyedTranslation = dataKey ? getTranslation(language, dataKey) : null;
+      const translated = language === 'en'
+        ? (typeof keyedTranslation === 'string' ? keyedTranslation : original)
+        : (typeof keyedTranslation === 'string' ? keyedTranslation : ENGLISH_TO_SINHALA.get(original));
+
+      if (typeof translated === 'string') element.setAttribute(attribute, translated);
     });
+
+    originalAttributeValues.set(element, originalValues);
   });
 }
 
 function initializeLanguage() {
   const root = document.documentElement;
-  const langOptions = document.querySelectorAll('[data-language-choice]');
+  const languageOptions = document.querySelectorAll('[data-language-choice]');
+  const fadingElement = document.body;
+  const counters = document.querySelectorAll('[data-count-value]');
+  let transitionTimeout;
 
   const applyLanguage = (language, { persist = false, animate = false } = {}) => {
     if (!LANGUAGE_OPTIONS.includes(language)) language = 'en';
     const isChanging = currentLanguage !== language;
     currentLanguage = language;
 
+    const shouldAnimate = animate && isChanging && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (shouldAnimate && fadingElement) {
+      window.clearTimeout(transitionTimeout);
+      fadingElement.classList.add('is-language-fading', 'is-language-hidden');
+    }
+
     root.dataset.lang = language;
     root.lang = language;
 
+    // Restore plain text on split headings BEFORE text is rewritten.
+    if (window.Motion && typeof window.Motion.unsplitAll === 'function') {
+      window.Motion.unsplitAll();
+    }
+
+    // Apply page-specific title
     const pageKey = getResolvedPageKey();
-    const resolvedTitle = window.EXACT_SITE_TRANSLATIONS?.[language]?.pageTitles?.[pageKey];
+    const resolvedTitle = EXACT_SITE_TRANSLATIONS[language]?.pageTitles?.[pageKey] || EXACT_SITE_TRANSLATIONS[language]?.runtime?.pageTitle;
     if (resolvedTitle) {
       document.title = resolvedTitle;
     }
 
     translateDocumentText(language);
     translateDocumentAttributes(language);
-
-    langOptions.forEach(opt => {
-      const isActive = opt.dataset.languageChoice === language;
-      opt.classList.toggle('is-active', isActive);
-      opt.setAttribute('aria-pressed', String(isActive));
+    document.querySelectorAll('[data-i18n-aria-label], [data-i18n-placeholder]').forEach(element => {
+      ['aria-label', 'placeholder'].forEach(attribute => {
+        const key = element.dataset[i18nDataKeys[attribute]];
+        if (!key) return;
+        const translation = getTranslation(language, key);
+        if (typeof translation === 'string') element.setAttribute(attribute, translation);
+      });
     });
 
+    const themeLabelKey = root.dataset.theme === 'light' ? 'switchToDark' : 'switchToLight';
+    const themeLabel = EXACT_SITE_TRANSLATIONS[language].nav[themeLabelKey];
+    document.querySelectorAll('[data-theme-toggle]').forEach(toggle => {
+      toggle.setAttribute('aria-label', themeLabel);
+      toggle.title = themeLabel;
+      const screenReaderLabel = toggle.querySelector('.sr-only');
+      if (screenReaderLabel) screenReaderLabel.textContent = themeLabel;
+    });
+
+    const mobileNavToggle = document.getElementById('mobileNavToggle');
+    if (mobileNavToggle) {
+      const isOpen = mobileNavToggle.getAttribute('aria-expanded') === 'true';
+      mobileNavToggle.setAttribute('aria-label', EXACT_SITE_TRANSLATIONS[language].runtime[isOpen ? 'mobileMenuClose' : 'mobileMenuOpen']);
+    }
+
+    languageOptions.forEach(option => {
+      const isActive = option.dataset.languageChoice === language;
+      option.classList.toggle('is-active', isActive);
+      option.setAttribute('aria-pressed', String(isActive));
+    });
+
+    counters.forEach(counter => {
+      const progress = Number(counter.dataset.countProgress ?? 0);
+      const target = Number(counter.dataset.countValue);
+      counter.textContent = formatMetricCount(target * progress, counter.dataset.countFormat);
+    });
+
+    if (document.getElementById('hero')) {
+      setPillar(currentPillarKey, { animate: false });
+    }
     if (document.getElementById('industriesGrid')) {
       renderIndustries(currentIndustryQuery);
     }
@@ -235,97 +342,112 @@ function initializeLanguage() {
     if (persist && isChanging) {
       try {
         localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
-      } catch (err) {
-        console.warn('Unable to persist language choice', err);
+      } catch (error) {
+        console.warn('Unable to save the language preference; the current page language remains active.', error);
       }
     }
 
+    // Motion listens for this to re-split headings and refresh ScrollTrigger.
     window.dispatchEvent(new CustomEvent('langchange', {
-      detail: { language: currentLanguage }
+      detail: { language: currentLanguage, previousLanguage: isChanging ? (language === 'en' ? 'si' : 'en') : language }
     }));
+
+    if (shouldAnimate && fadingElement) {
+      transitionTimeout = window.setTimeout(() => {
+        window.requestAnimationFrame(() => fadingElement.classList.remove('is-language-hidden'));
+      }, 120);
+    }
   };
 
-  langOptions.forEach(opt => {
-    if (opt.dataset.langBound) return;
-    opt.dataset.langBound = 'true';
-    opt.addEventListener('click', () => {
-      applyLanguage(opt.dataset.languageChoice, { persist: true, animate: true });
-    });
+  languageOptions.forEach(option => {
+    option.addEventListener('click', () => applyLanguage(option.dataset.languageChoice, { persist: true, animate: true }));
   });
 
-  applyLanguage(root.dataset.lang || 'en', { persist: false, animate: false });
+  applyLanguage(root.dataset.lang, { persist: false, animate: false });
 }
 
-/**
- * Smart Navigation & Morphing Floating Pill Navbar
- * - Scrolled past 120px: adds .is-scrolled-compact (condensed pill matching Screenshot 2)
- * - Fast scroll down: hides header
- * - Scroll up: reveals header immediately
- */
 function initializeSmartNavigation() {
   const header = document.getElementById('siteHeader');
   const mobileNavToggle = document.getElementById('mobileNavToggle');
   const mobileNavPanel = document.getElementById('mobileNavPanel');
   if (!header) return;
 
-  let lastScrollY = window.scrollY;
-
+  // The capsule stays visible (like the reference) and condenses once you scroll.
+  let ticking = false;
+  const syncHeaderState = () => {
+    ticking = false;
+    header.classList.toggle('is-scrolled', window.scrollY > 24);
+  };
+  syncHeaderState();
   window.addEventListener('scroll', () => {
-    const currentScrollY = window.scrollY;
-    const scrollDelta = currentScrollY - lastScrollY;
-    const isMobileMenuOpen = mobileNavToggle?.getAttribute('aria-expanded') === 'true';
-
-    // Morphing compact state (Screenshot 2)
-    if (currentScrollY > 120) {
-      header.classList.add('is-scrolled-compact');
-    } else {
-      header.classList.remove('is-scrolled-compact');
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(syncHeaderState);
     }
-
-    // Hide/show on scroll delta
-    if (isMobileMenuOpen || currentScrollY <= 60) {
-      header.classList.remove('is-nav-hidden');
-    } else if (scrollDelta > 8 && currentScrollY > 160) {
-      header.classList.add('is-nav-hidden');
-    } else if (scrollDelta < -6) {
-      header.classList.remove('is-nav-hidden');
-    }
-
-    lastScrollY = currentScrollY;
   }, { passive: true });
 
-  // Mobile navigation overlay logic
-  if (mobileNavToggle && mobileNavPanel) {
-    const closeMobileMenu = () => {
-      mobileNavToggle.setAttribute('aria-expanded', 'false');
-      mobileNavPanel.hidden = true;
-      document.body.style.overflow = '';
-    };
+  const lockScroll = locked => {
+    document.documentElement.style.overflow = locked ? 'hidden' : '';
+    document.body.classList.toggle('menu-open', locked);
+    if (window.Motion) (locked ? window.Motion.lock : window.Motion.unlock)();
+  };
 
+  function closeMobileNavigation(restoreFocus = true) {
+    if (!mobileNavToggle || !mobileNavPanel) return;
+    mobileNavToggle.setAttribute('aria-expanded', 'false');
+    mobileNavToggle.setAttribute('aria-label', EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.mobileMenuOpen);
+    mobileNavPanel.hidden = true;
+    lockScroll(false);
+    if (restoreFocus) {
+      mobileNavToggle.focus();
+    }
+  }
+
+  if (mobileNavToggle && mobileNavPanel) {
     mobileNavToggle.addEventListener('click', (e) => {
       e.stopPropagation();
       const isOpen = mobileNavToggle.getAttribute('aria-expanded') === 'true';
       const willOpen = !isOpen;
       mobileNavToggle.setAttribute('aria-expanded', String(willOpen));
+      mobileNavToggle.setAttribute(
+        'aria-label',
+        EXACT_SITE_TRANSLATIONS[currentLanguage].runtime[willOpen ? 'mobileMenuClose' : 'mobileMenuOpen']
+      );
       mobileNavPanel.hidden = !willOpen;
-      document.body.style.overflow = willOpen ? 'hidden' : '';
+      lockScroll(willOpen);
+      if (willOpen) {
+        setTimeout(() => {
+          (document.getElementById('mobileNavCloseBtn') || mobileNavPanel.querySelector('a'))?.focus();
+        }, 50);
+      }
     });
 
-    const closeBtn = document.getElementById('mobileNavCloseBtn');
-    if (closeBtn) closeBtn.addEventListener('click', closeMobileMenu);
+    const mobileNavCloseBtn = document.getElementById('mobileNavCloseBtn');
+    if (mobileNavCloseBtn) {
+      mobileNavCloseBtn.addEventListener('click', () => closeMobileNavigation(true));
+    }
 
     mobileNavPanel.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMobileMenu);
+      link.addEventListener('click', () => closeMobileNavigation(false));
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !mobileNavPanel.hidden) closeMobileMenu();
+      if (e.key === 'Escape' && !mobileNavPanel.hidden) {
+        closeMobileNavigation(true);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024 && !mobileNavPanel.hidden) {
+        closeMobileNavigation(false);
+      }
     });
   }
 }
 
 function highlightCurrentNav() {
   const pageKey = getResolvedPageKey();
+  const solutionSubpages = ['services', 'bpo', 'it-solutions', 'software', 'pos'];
   const navItems = document.querySelectorAll('.primary-nav .nav-pill-item, .mobile-nav-panel .mobile-nav-link');
 
   navItems.forEach(item => {
@@ -335,10 +457,24 @@ function highlightCurrentNav() {
 
     if (navKey === pageKey) {
       isCurrent = true;
+    } else if (navKey === 'services' && solutionSubpages.includes(pageKey)) {
+      isCurrent = true;
     } else if (pageKey !== 'home' && href.includes(`${pageKey}.html`)) {
       isCurrent = true;
     }
 
+    item.classList.toggle('active', isCurrent);
+    if (isCurrent) {
+      item.setAttribute('aria-current', 'page');
+    } else {
+      item.removeAttribute('aria-current');
+    }
+  });
+
+  // Also highlight any matching mega-menu items or mobile sublinks
+  document.querySelectorAll('.mega-item, .mobile-nav-sublink').forEach(item => {
+    const href = item.getAttribute('href') || '';
+    const isCurrent = pageKey !== 'home' && href.includes(`${pageKey}.html`);
     item.classList.toggle('active', isCurrent);
     if (isCurrent) {
       item.setAttribute('aria-current', 'page');
@@ -353,6 +489,7 @@ function initializeSolutionsDropdown() {
   if (!dropdown) return;
 
   const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+  const caret = dropdown.querySelector('.nav-dropdown-caret');
   const menu = dropdown.querySelector('.nav-mega-menu');
 
   const updateState = (isOpen) => {
@@ -361,18 +498,59 @@ function initializeSolutionsDropdown() {
     if (menu) menu.setAttribute('aria-hidden', String(!isOpen));
   };
 
+  // Hover/focus open the menu through CSS; keep ARIA in sync with it.
   dropdown.addEventListener('mouseenter', () => updateState(true));
   dropdown.addEventListener('mouseleave', () => updateState(false));
 
+  if (caret) {
+    caret.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      updateState(!dropdown.classList.contains('is-open'));
+    });
+  }
+
   if (trigger) {
-    trigger.addEventListener('click', (e) => {
-      if (window.innerWidth < 1024) return;
-      // Allow navigation on click or toggle on caret
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        updateState(true);
+        menu?.querySelector('a')?.focus();
+      }
     });
   }
 
   document.addEventListener('click', (e) => {
-    if (!dropdown.contains(e.target)) updateState(false);
+    if (!dropdown.contains(e.target)) {
+      updateState(false);
+    }
+  });
+
+  dropdown.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      updateState(false);
+      trigger?.focus();
+    }
+  });
+
+  dropdown.addEventListener('focusout', (e) => {
+    if (!dropdown.contains(e.relatedTarget)) {
+      updateState(false);
+    }
+  });
+}
+
+function initializeSolutionCards() {
+  document.querySelectorAll('.solution-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      // Allow internal links (e.g. quick pill or arrow link) to handle their own navigation
+      if (e.target.closest('a')) return;
+      const arrow = card.querySelector('.solution-card-arrow');
+      const route = card.dataset.cardRoute || arrow?.getAttribute('href');
+      if (route) {
+        window.location.href = route;
+      }
+    });
   });
 }
 
@@ -384,7 +562,11 @@ function initializeSmoothScroll() {
         const target = document.querySelector(hash);
         if (target) {
           e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.Motion && typeof window.Motion.scrollTo === 'function') {
+            window.Motion.scrollTo(target, { offset: hash === '#siteHeader' ? 0 : -96 });
+          } else {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         }
       }
     });
@@ -393,89 +575,82 @@ function initializeSmoothScroll() {
 
 function initializeHeroBackground() {
   const frame = document.getElementById('heroBackgroundFrame');
-  const images = [
-    document.getElementById('heroBackgroundDarkImage'),
-    document.getElementById('heroBackgroundLightImage')
-  ].filter(img => Boolean(img));
+  const image = document.getElementById('heroBackgroundDarkImage');
+  if (!frame || !image) return;
 
-  if (!frame || images.length === 0) return;
+  const markLoaded = () => frame.classList.add('is-loaded');
 
-  let loadedCount = 0;
-  images.forEach(img => {
-    if (img.complete && img.naturalWidth > 0) {
-      loadedCount++;
-      if (loadedCount === images.length) frame.classList.add('is-loaded');
-    } else {
-      img.addEventListener('load', () => {
-        loadedCount++;
-        if (loadedCount === images.length) frame.classList.add('is-loaded');
-      }, { once: true });
-    }
-  });
+  if (image.complete) {
+    if (image.naturalWidth === 0) console.error('Unable to load the Citadel Triad hero image.', image.src);
+    markLoaded();
+    return;
+  }
+
+  image.addEventListener('load', markLoaded, { once: true });
+  image.addEventListener('error', () => {
+    console.error('Unable to load the Citadel Triad hero image.', image.src);
+    markLoaded();
+  }, { once: true });
 }
 
-/**
- * 15 Industries Sleek Minimal 3x5 Grid Rendering
- * Shows: 01, Industry Name, 2-word capability tag, and ↗
- */
-const INDUSTRY_TAGS_MAP = {
-  0: { en: 'FinOps & Audit', si: 'මූල්‍ය සහ විගණන' },
-  1: { en: 'Clinical Desks', si: 'රෝගී සහ බිල්පත්' },
-  2: { en: 'Omnichannel & POS', si: 'වෙළඳ සහ POS' },
-  3: { en: 'Tier-1/2 & DevOps', si: 'තාක්ෂණ සහ DevOps' },
-  4: { en: 'Guest & Booking', si: 'සත්කාරක සහ වෙන්කිරීම්' },
-  5: { en: 'Fleet & Dispatch', si: 'ප්‍රවාහන සහ සැපයුම්' },
-  6: { en: 'Leasing & CRM', si: 'දේපළ සහ CRM' },
-  7: { en: 'NOC & Billing', si: 'විදුලිසන්දේශ සහ NOC' },
-  8: { en: 'Admissions & LMS', si: 'අධ්‍යාපන සහ LMS' },
-  9: { en: 'Intake & Contracts', si: 'නීතිමය සහ ගිවිසුම්' },
-  10: { en: 'Claims & Policy', si: 'රක්ෂණ සහ හිමිකම්' },
-  11: { en: 'Supply & ERP Ops', si: 'නිෂ්පාදන සහ ERP' },
-  12: { en: 'Moderation & Ads', si: 'මාධ්‍ය සහ දැන්වීම්' },
-  13: { en: 'Donor & Grants', si: 'ප්‍රදාන සහ පරිත්‍යාග' },
-  14: { en: 'Field & Metering', si: 'බලශක්ති සහ ක්ෂේත්‍ර' }
-};
-
+// Populate Page Section: 15 Core Industries
 function renderIndustries(query = '') {
   const grid = document.getElementById('industriesGrid');
   if (!grid) return;
 
   currentIndustryQuery = query;
   const q = query.trim().toLowerCase();
-  const translations = window.EXACT_SITE_TRANSLATIONS?.[currentLanguage]?.industriesSection?.sectors || [];
-  const enTranslations = window.EXACT_SITE_TRANSLATIONS?.en?.industriesSection?.sectors || [];
-
-  const items = translations.map((sector, index) => {
-    const num = String(index + 1).padStart(2, '0');
-    const tag = INDUSTRY_TAGS_MAP[index]?.[currentLanguage] || INDUSTRY_TAGS_MAP[index]?.en || 'Enterprise Pod';
-    return {
+  const industries = EXACT_SITE_TRANSLATIONS[currentLanguage].industriesSection.sectors;
+  const englishIndustries = EXACT_SITE_TRANSLATIONS.en.industriesSection.sectors;
+  const sinhalaIndustries = EXACT_SITE_TRANSLATIONS.si.industriesSection.sectors;
+  const filtered = industries
+    .map((industry, index) => ({
+      ...industry,
       index,
-      num,
-      title: sector.title,
-      tag,
-      searchStr: `${sector.title} ${tag} ${enTranslations[index]?.title || ''}`.toLowerCase()
-    };
-  });
-
-  const filtered = items.filter(item => !q || item.searchStr.includes(q));
+      english: englishIndustries[index],
+      sinhala: sinhalaIndustries[index]
+    }))
+    .filter(industry =>
+      !q ||
+      industry.title.toLowerCase().includes(q) ||
+      industry.desc.toLowerCase().includes(q) ||
+      industry.english.title.toLowerCase().includes(q) ||
+      industry.english.desc.toLowerCase().includes(q) ||
+      industry.sinhala.title.toLowerCase().includes(q) ||
+      industry.sinhala.desc.toLowerCase().includes(q)
+    );
 
   if (filtered.length === 0) {
-    grid.innerHTML = `<div class="col-span-full text-sm text-[var(--text-muted)] py-6 text-center">No industries found.</div>`;
+    grid.innerHTML = `<div class="industry-empty">${EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.noIndustryResults}</div>`;
     return;
   }
 
-  grid.innerHTML = filtered.map(item => `
-    <a href="contact.html?sector=${encodeURIComponent(item.title)}" class="industry-minimal-tile group" data-industry-index="${item.index}">
+  grid.innerHTML = filtered.map(ind => `
+    <article class="industry-card">
       <div>
-        <span class="industry-tile-num">${item.num}</span>
-        <h3 class="industry-tile-name font-sinhala-heading">${item.title}</h3>
+        <div class="industry-badge">${ind.badge}</div>
+        <h4 class="industry-title font-sinhala-heading">${ind.title}</h4>
+        <p class="industry-desc font-sinhala-body">${ind.desc}</p>
       </div>
-      <div class="industry-tile-footer">
-        <span class="industry-tile-tag font-sinhala-body">${item.tag}</span>
-        <span class="industry-tile-arrow" aria-hidden="true">↗</span>
-      </div>
-    </a>
+      <button type="button" data-industry-index="${ind.index}" class="industry-inquire-btn font-sinhala-heading">
+        <span>${EXACT_SITE_TRANSLATIONS[currentLanguage].industriesSection.requestPodCta}</span>
+      </button>
+    </article>
   `).join('');
+
+  grid.querySelectorAll('.industry-inquire-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sectorIndex = Number(btn.getAttribute('data-industry-index'));
+      const sector = industries[sectorIndex]?.title || englishIndustries[sectorIndex]?.title;
+      const msg = document.getElementById('formMessage');
+      if (msg && sector) {
+        msg.value = EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.inquiryMessage.replace('{sector}', sector);
+        scrollToSection('section-contact');
+      } else if (sector) {
+        window.location.href = `contact.html?sector=${encodeURIComponent(sector)}`;
+      }
+    });
+  });
 }
 
 function initializeIndustries() {
@@ -484,142 +659,268 @@ function initializeIndustries() {
 
   renderIndustries('');
 
-  const searchInput = document.getElementById('industrySearchInput');
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
+  const industrySearch = document.getElementById('industrySearchInput');
+  if (industrySearch) {
+    industrySearch.addEventListener('input', (e) => {
       renderIndustries(e.target.value);
     });
   }
 }
 
-/**
- * Hero Features & Triad Cycling
- */
-function setPillar(pillarKey) {
-  currentPillarKey = Object.prototype.hasOwnProperty.call(window.EXACT_SITE_TRANSLATIONS?.en?.hero?.pillarContent || {}, pillarKey) ? pillarKey : 'all';
-  const data = window.EXACT_SITE_TRANSLATIONS?.[currentLanguage]?.hero?.pillarContent?.[currentPillarKey];
-  if (!data) return;
+// Pillar switcher in the hero (orb click or chips)
+function setPillar(pillarKey, { animate = false } = {}) {
+  currentPillarKey = Object.prototype.hasOwnProperty.call(EXACT_SITE_TRANSLATIONS.en.hero.pillarContent, pillarKey) ? pillarKey : 'all';
+  const data = EXACT_SITE_TRANSLATIONS[currentLanguage].hero.pillarContent[currentPillarKey];
+  const actionEl = document.getElementById('heroActionPhrase');
+  const descEl = document.getElementById('heroDescription');
+  const ctaLabels = document.querySelectorAll('#heroExploreBtn .roll-btn-label');
 
-  const actionPhrase = document.getElementById('heroActionPhrase');
-  const ctaLabel = document.getElementById('heroCtaLabel');
-  const heroDesc = document.getElementById('heroDescription');
-
-  if (actionPhrase) actionPhrase.textContent = data.verb || 'Built as One.';
-  if (ctaLabel) ctaLabel.textContent = data.cta || 'Explore Triad';
-  if (heroDesc) heroDesc.textContent = data.desc || '';
+  if (actionEl) {
+    actionEl.textContent = data.verb;
+    // If the phrase was already split into words, split it again (and animate on user clicks).
+    if (window.Motion && actionEl.dataset.splitDone !== undefined) {
+      window.Motion.refreshSplit(actionEl, { animate });
+    }
+  }
+  if (descEl) descEl.textContent = data.desc;
+  ctaLabels.forEach(label => { label.textContent = data.cta; });
 
   document.querySelectorAll('.pillar-chip').forEach(chip => {
     const isMatch = chip.getAttribute('data-pillar') === currentPillarKey;
-    chip.classList.toggle('active', isMatch);
+    chip.classList.toggle('is-active', isMatch);
+    chip.setAttribute('aria-pressed', String(isMatch));
   });
 }
 
-function initializeHeroFeatures() {
-  const heroCanvas = document.getElementById('hero');
-  if (!heroCanvas) return;
+function formatTemplate(template, values) {
+  return template.replace(/\{(\w+)\}/g, (_, key) => values[key] || '');
+}
 
-  const triadBtn = document.getElementById('triadIconBtn');
-  if (triadBtn) {
-    triadBtn.addEventListener('click', () => {
+function renderConsultationBrief(data) {
+  const translation = EXACT_SITE_TRANSLATIONS[currentLanguage];
+  const briefLabels = translation.runtime.brief;
+  const serviceSelect = document.getElementById('formService');
+  const selectedService = serviceSelect?.selectedOptions[0]?.textContent.trim() || '';
+  const message = data.message;
+  const budget = data.budget;
+  const budgetLabel = currentLanguage === 'si' ? 'අයවැය පරාසය:' : 'Indicative Budget:';
+  const briefText = [
+    briefLabels.greeting,
+    '',
+    formatTemplate(briefLabels.introduction, data),
+    `${briefLabels.emailLabel} ${data.email}`,
+    `${briefLabels.requirementLabel} ${selectedService}`,
+    ...(budget ? [`${budgetLabel} ${budget}`] : []),
+    ...(message ? [`${briefLabels.scopeLabel} ${message}`] : []),
+    '',
+    briefLabels.closing
+  ].join('\n');
+
+  const feedback = document.getElementById('formFeedback');
+  const preview = document.getElementById('whatsappBriefPreview');
+  const previewBox = document.getElementById('whatsappPreviewBox');
+  const whatsappLink = document.getElementById('openWhatsAppBtn');
+  const copyButton = document.getElementById('copyBriefBtn');
+  const emailButton = document.getElementById('emailBriefBtn');
+
+  if (feedback) {
+    feedback.textContent = `✓ ${formatTemplate(translation.runtime.formFeedback, data)}`;
+    feedback.classList.remove('hidden');
+  }
+  if (preview) preview.textContent = briefText;
+  if (previewBox) previewBox.classList.remove('hidden');
+  if (whatsappLink) whatsappLink.href = `https://wa.me/94770000000?text=${encodeURIComponent(briefText)}`;
+  if (emailButton) {
+    const subject = encodeURIComponent(`Consultation Brief: ${data.company || 'New Inquiry'} (${selectedService})`);
+    emailButton.href = `mailto:hello@citadeltriad.com?subject=${subject}&body=${encodeURIComponent(briefText)}`;
+  }
+  if (copyButton) copyButton.textContent = isBriefCopied ? translation.runtime.copiedBrief : translation.runtime.copyBrief;
+}
+
+function initializeHeroFeatures() {
+  if (!document.getElementById('hero')) return;
+
+  // Orb cycles the pillars: All Triad → Support → Workforce → Software
+  const orb = document.getElementById('triadIconBtn');
+  if (orb) {
+    orb.addEventListener('click', () => {
       currentPillarIndex = (currentPillarIndex + 1) % pillarOrder.length;
-      setPillar(pillarOrder[currentPillarIndex]);
+      setPillar(pillarOrder[currentPillarIndex], { animate: true });
     });
   }
 
   document.querySelectorAll('.pillar-chip').forEach(chip => {
     chip.addEventListener('click', () => {
       const key = chip.getAttribute('data-pillar');
-      currentPillarIndex = pillarOrder.indexOf(key);
-      setPillar(key);
+      currentPillarIndex = Math.max(0, pillarOrder.indexOf(key));
+      setPillar(key, { animate: true });
     });
   });
-
-  // Whisper-quiet hex cursor glow
-  const hexOverlay = document.getElementById('hexGridOverlay');
-  if (hexOverlay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    heroCanvas.addEventListener('mousemove', (e) => {
-      const rect = heroCanvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      heroCanvas.style.setProperty('--mouse-x', `${x.toFixed(1)}px`);
-      heroCanvas.style.setProperty('--mouse-y', `${y.toFixed(1)}px`);
-      heroCanvas.style.setProperty('--spotlight-opacity', '1');
-    }, { passive: true });
-
-    heroCanvas.addEventListener('mouseleave', () => {
-      heroCanvas.style.setProperty('--spotlight-opacity', '0');
-    }, { passive: true });
-  }
-}
-
-/**
- * Contact Section Form (Flexy Screenshot 2 Layout)
- */
-function renderConsultationBrief(data) {
-  const t = window.EXACT_SITE_TRANSLATIONS?.[currentLanguage]?.runtime || {};
-  const brief = t.brief || {};
-  const greeting = brief.greeting || 'Hello Citadel Triad Operations Team,';
-  const intro = (brief.introduction || 'My name is {name} from {company}.')
-    .replace('{name}', data.name || '')
-    .replace('{company}', data.company || '');
-  const emailLine = `${brief.emailLabel || 'Email:'} ${data.email || ''}`;
-  const serviceLine = `${brief.requirementLabel || 'Requirement:'} ${data.service || 'Full Triad'}`;
-  const scopeLine = data.message ? `${brief.scopeLabel || 'Scope:'} ${data.message}` : '';
-  const closing = brief.closing || 'Please provide a scoping quote range.';
-
-  const fullBrief = [greeting, '', intro, emailLine, serviceLine, scopeLine, '', closing].filter(Boolean).join('\n');
-
-  const preview = document.getElementById('whatsappBriefPreview');
-  const previewBox = document.getElementById('whatsappPreviewBox');
-  const waLink = document.getElementById('openWhatsAppBtn');
-  const copyBtn = document.getElementById('copyBriefBtn');
-
-  if (preview) preview.textContent = fullBrief;
-  if (previewBox) previewBox.classList.remove('hidden');
-  if (waLink) waLink.href = `https://wa.me/94770000000?text=${encodeURIComponent(fullBrief)}`;
-  if (copyBtn) copyBtn.textContent = isBriefCopied ? (t.copiedBrief || 'Copied!') : (t.copyBrief || 'Copy Brief');
 }
 
 function initializeContactForm() {
-  const form = document.getElementById('contactForm');
-  if (!form) return;
+  const contactForm = document.getElementById('contactForm');
+  if (!contactForm) return;
 
-  // Handle service chips (Screenshot 2 Row 2)
-  const serviceChips = document.querySelectorAll('.contact-service-chip');
-  const serviceSelect = document.getElementById('formService');
-  let selectedService = 'Full Triad';
+  // Handle Budget Chips (if present)
+  const budgetChips = document.querySelectorAll('.chip-budget');
+  const budgetInput = document.getElementById('formBudget');
 
-  serviceChips.forEach(chip => {
+  budgetChips.forEach(chip => {
     chip.addEventListener('click', () => {
-      serviceChips.forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      selectedService = chip.dataset.service || chip.textContent.trim();
-      if (serviceSelect) serviceSelect.value = selectedService;
+      budgetChips.forEach(c => {
+        c.classList.remove('is-active');
+        c.setAttribute('aria-pressed', 'false');
+      });
+      chip.classList.add('is-active');
+      chip.setAttribute('aria-pressed', 'true');
+      const val = chip.dataset.budget || chip.textContent.trim();
+      if (budgetInput) {
+        budgetInput.value = val;
+      }
+      if (currentConsultationData) {
+        currentConsultationData.budget = val;
+        renderConsultationBrief(currentConsultationData);
+      }
     });
   });
 
-  // URL query parameter support (e.g. ?sector=Healthcare)
+  // Handle URL query parameters (e.g. ?service=pos&sector=Retail)
   try {
     const urlParams = new URLSearchParams(window.location.search);
+    const serviceParam = urlParams.get('service');
     const sectorParam = urlParams.get('sector');
-    const msgInput = document.getElementById('formMessage');
-    if (sectorParam && msgInput && !msgInput.value) {
-      msgInput.value = currentLanguage === 'si'
-        ? `${sectorParam} ක්ෂේත්‍රය සඳහා විශේෂඥ උපදේශනයක් සහ කණ්ඩායම් සැලසුමක් ලබා ගැනීමට කැමැත්තෙමු.`
-        : `Interested in Citadel Triad dedicated pods and architecture review for the ${sectorParam} sector.`;
+
+    const serviceAliasMap = {
+      pos: ['ai cloud pos', 'pos', 'point of sale', 'iot'],
+      bpo: ['customer experience', 'inbound', 'outbound', 'bpo', 'call center'],
+      cx: ['customer experience', 'inbound', 'outbound'],
+      workforce: ['dedicated workforce', 'hr outsourcing', 'staffing', 'manpower'],
+      hr: ['dedicated workforce', 'hr outsourcing'],
+      software: ['custom software', 'web/mobile', 'engineering', 'saas'],
+      finance: ['financial accounting', 'bookkeeping', 'ledger'],
+      accounting: ['financial accounting', 'bookkeeping', 'ledger'],
+      it: ['managed it', 'cloud (aws/azure)', 'secops'],
+      'it-solutions': ['managed it', 'cloud (aws/azure)', 'secops'],
+      secops: ['managed it', 'secops'],
+      verification: ['background verification', 'screening']
+    };
+
+    let matchedServiceText = '';
+
+    if (serviceParam) {
+      const serviceSelect = document.getElementById('formService');
+      if (serviceSelect) {
+        const lowerParam = serviceParam.toLowerCase().trim();
+        const keywords = serviceAliasMap[lowerParam] || [lowerParam];
+        let found = false;
+
+        for (const kw of keywords) {
+          for (let i = 0; i < serviceSelect.options.length; i++) {
+            const optVal = serviceSelect.options[i].value.toLowerCase();
+            const optText = serviceSelect.options[i].text.toLowerCase();
+            if (optVal.includes(kw) || optText.includes(kw)) {
+              serviceSelect.selectedIndex = i;
+              matchedServiceText = serviceSelect.options[i].text;
+              found = true;
+              break;
+            }
+          }
+          if (found) break;
+        }
+      }
+    }
+
+    const messageInput = document.getElementById('formMessage');
+    if (messageInput && !messageInput.value) {
+      if (serviceParam && sectorParam) {
+        const serviceName = matchedServiceText || serviceParam.toUpperCase();
+        messageInput.value = currentLanguage === 'si'
+          ? `${sectorParam} ක්ෂේත්‍රය සඳහා ${serviceName} පිළිබඳ උපදේශනයක් ලබා ගැනීමට කැමැත්තෙමු.`
+          : `Interested in Citadel Triad ${serviceName} solutions for the ${sectorParam} sector.`;
+      } else if (sectorParam) {
+        messageInput.value = EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.inquiryMessage.replace('{sector}', sectorParam);
+      } else if (serviceParam) {
+        const serviceName = matchedServiceText || serviceParam.toUpperCase();
+        messageInput.value = currentLanguage === 'si'
+          ? `${serviceName} පිළිබඳ විශේෂඥ උපදේශනයක් සහ කණ්ඩායම් සැලසුමක් ලබා ගැනීමට කැමැත්තෙමු.`
+          : `Interested in scoping requirements and dedicated pods for ${serviceName}.`;
+      }
     }
   } catch (err) {
-    console.warn('URL param parse error', err);
+    console.warn('Unable to parse URL parameters for consultation form.', err);
   }
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('formName')?.value.trim() || '';
-    const email = document.getElementById('formEmail')?.value.trim() || '';
-    const company = document.getElementById('formCompany')?.value.trim() || '';
-    const message = document.getElementById('formMessage')?.value.trim() || '';
+  // Clear validation error on field input
+  const formInputs = contactForm.querySelectorAll('input, textarea, select');
+  formInputs.forEach(input => {
+    const clearError = () => {
+      input.classList.remove('form-input-invalid');
+      input.removeAttribute('aria-invalid');
+      const errorMsg = document.getElementById(`${input.id}Error`);
+      if (errorMsg) errorMsg.classList.add('hidden');
+      const errorBanner = document.getElementById('formErrorBanner');
+      if (errorBanner) errorBanner.classList.add('hidden');
+    };
+    input.addEventListener('input', clearError);
+    input.addEventListener('change', clearError);
+  });
 
-    currentConsultationData = { name, email, company, service: selectedService, message };
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nameInput = document.getElementById('formName');
+    const companyInput = document.getElementById('formCompany');
+    const emailInput = document.getElementById('formEmail');
+    const countryInput = document.getElementById('formCountry');
+    const messageInput = document.getElementById('formMessage');
+    const budgetInput = document.getElementById('formBudget');
+    const errorBanner = document.getElementById('formErrorBanner');
+    const successBanner = document.getElementById('formSuccessBanner');
+
+    const name = nameInput ? nameInput.value.trim() : '';
+    const company = companyInput ? companyInput.value.trim() : '';
+    const email = emailInput ? emailInput.value.trim() : '';
+    const country = countryInput ? countryInput.value.trim() : '';
+    const message = messageInput ? messageInput.value.trim() : '';
+    const budget = budgetInput ? budgetInput.value.trim() : '';
+
+    let hasErrors = false;
+    let firstInvalidInput = null;
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setFieldError(input, errorElementId, isError) {
+      if (!input) return;
+      const errorSpan = document.getElementById(errorElementId);
+      if (isError) {
+        input.classList.add('form-input-invalid');
+        input.setAttribute('aria-invalid', 'true');
+        if (errorSpan) errorSpan.classList.remove('hidden');
+        if (!firstInvalidInput) firstInvalidInput = input;
+        hasErrors = true;
+      } else {
+        input.classList.remove('form-input-invalid');
+        input.removeAttribute('aria-invalid');
+        if (errorSpan) errorSpan.classList.add('hidden');
+      }
+    }
+
+    setFieldError(nameInput, 'formNameError', name.length < 2);
+    setFieldError(companyInput, 'formCompanyError', company.length < 2);
+    setFieldError(emailInput, 'formEmailError', !emailRegex.test(email));
+    setFieldError(countryInput, 'formCountryError', country.length < 2);
+
+    if (hasErrors) {
+      if (errorBanner) errorBanner.classList.remove('hidden');
+      if (successBanner) successBanner.classList.add('hidden');
+      if (firstInvalidInput) firstInvalidInput.focus();
+      return;
+    }
+
+    if (errorBanner) errorBanner.classList.add('hidden');
+    if (successBanner) successBanner.classList.remove('hidden');
+
+    currentConsultationData = { name, company, email, country, message, budget };
     isBriefCopied = false;
     renderConsultationBrief(currentConsultationData);
 
@@ -629,37 +930,45 @@ function initializeContactForm() {
     }
   });
 
-  const copyBtn = document.getElementById('copyBriefBtn');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      const previewText = document.getElementById('whatsappBriefPreview')?.textContent || '';
-      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
-      try {
-        await navigator.clipboard.writeText(previewText);
-        isBriefCopied = true;
-        copyBtn.textContent = window.EXACT_SITE_TRANSLATIONS?.[currentLanguage]?.runtime?.copiedBrief || 'Copied!';
-        clearTimeout(copyResetTimeout);
-        copyResetTimeout = setTimeout(() => {
-          isBriefCopied = false;
-          copyBtn.textContent = window.EXACT_SITE_TRANSLATIONS?.[currentLanguage]?.runtime?.copyBrief || 'Copy Brief';
-        }, 2000);
-      } catch (err) {
-        console.warn('Copy failed', err);
+  const copyBriefBtn = document.getElementById('copyBriefBtn');
+  if (copyBriefBtn) {
+    copyBriefBtn.addEventListener('click', async () => {
+      const text = document.getElementById('whatsappBriefPreview').textContent;
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        console.warn('Clipboard access is unavailable in this browser context.');
+        return;
       }
+
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (error) {
+        console.warn('Unable to copy the consultation brief.', error);
+        return;
+      }
+
+      isBriefCopied = true;
+      copyBriefBtn.textContent = EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.copiedBrief;
+      window.clearTimeout(copyResetTimeout);
+      copyResetTimeout = window.setTimeout(() => {
+        isBriefCopied = false;
+        copyBriefBtn.textContent = EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.copyBrief;
+      }, 2000);
     });
   }
 }
 
 /**
- * Shared Chrome Mount Controller (Header & Footer)
- * Reserved header space (min-height: 88px;) prevents layout shift.
- * Morphing floating pill navbar matches Screenshot 1 at top and Screenshot 2 on scroll.
+ * Shared Chrome Mount Controller
+ * Renders the floating-capsule header (with mega menu, roll CTA, full-screen
+ * mobile overlay) and the dark footer (Citadel background scaleX(-1),
+ * "Let's build" marquee, link columns) into #siteHeaderMount / #siteFooterMount.
  */
 function renderChrome(pageId) {
   let headerMount = document.getElementById('siteHeaderMount');
   let footerMount = document.getElementById('siteFooterMount');
 
-  // Progressive enhancement: replace legacy static mounts if present
+  // Progressive enhancement: if a page still contains a static header or footer,
+  // replace it with a mount point so every page gets the same chrome.
   if (!headerMount) {
     const existingHeader = document.getElementById('siteHeader');
     if (existingHeader) {
@@ -681,181 +990,168 @@ function renderChrome(pageId) {
     }
   }
 
+  const brandMarkSvg = `
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M16 2.5 28 9.2 16 15.8 4 9.2 16 2.5Z" fill="#F8FAFC"/>
+      <path d="m4 12.5 12 6.7 12-6.7v10L16 29 4 22.5v-10Z" fill="#2563EB"/>
+      <path d="M11 16.4v-3.1l5-2.8 5 2.8v3.1l-5 2.8-5-2.8Z" fill="#0B111E" fill-opacity=".72"/>
+    </svg>`;
+
+  const arrowSvg = `
+    <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+
   if (headerMount) {
-    headerMount.classList.add('chrome-header-mount');
-    headerMount.style.minHeight = '88px';
     headerMount.innerHTML = `
       <header class="site-header" id="siteHeader">
         <div class="nav-capsule">
-          <!-- Left: Citadel Triad Brand Mark + Wordmark -->
-          <a href="index.html" class="brand-dock" aria-label="Citadel Triad Home">
-            <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <path d="M16 2.5 28 9.2 16 15.8 4 9.2 16 2.5Z" fill="#F8FAFC"/>
-                <path d="m4 12.5 12 6.7 12-6.7v10L16 29 4 22.5v-10Z" fill="#2563EB"/>
-                <path d="M11 16.4v-3.1l5-2.8 5 2.8v3.1l-5 2.8-5-2.8Z" fill="#0A0A0A" fill-opacity=".72"/>
-              </svg>
-            </span>
-            <span class="brand-wordmark">CITADEL <span>TRIAD</span></span>
+          <a href="index.html" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">
+            <span class="brand-mark" aria-hidden="true">${brandMarkSvg}</span>
+            <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
           </a>
 
-          <!-- Center: Minimal Nav Links (Services +, Industries [15], Methodology, About) -->
-          <nav class="primary-nav" aria-label="Primary navigation">
-            <ul class="primary-nav-links">
-              <!-- Services Mega-Menu Dropdown -->
-              <li class="nav-dropdown">
-                <a href="services.html" data-nav="services" class="nav-pill-item nav-dropdown-trigger font-sinhala-heading" aria-haspopup="true" aria-expanded="false">
-                  <span data-i18n="nav.solutions">Services</span>
-                  <svg class="nav-dropdown-caret" viewBox="0 0 10 6" fill="none" aria-hidden="true">
-                    <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
+          <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel">
+            <div class="primary-nav-links">
+
+              <div class="nav-dropdown">
+                <a href="services.html" data-nav="services" id="navSolutionsTrigger" class="nav-pill-item nav-dropdown-trigger font-sinhala-heading" aria-haspopup="true" aria-expanded="false" aria-controls="solutionsMegaMenu">
+                  <span data-i18n="nav.solutions">Solutions</span>
+                  <svg class="nav-dropdown-caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 1v8M1 5h8"/></svg>
                 </a>
-                <div class="nav-mega-menu" role="menu" aria-label="Services Mega Menu">
-                  <div class="mega-grid">
+
+                <div class="nav-mega-menu" id="solutionsMegaMenu" role="menu" aria-label="Solutions Divisions" aria-hidden="true" data-lenis-prevent>
+                  <div class="mega-list" role="none">
                     <a href="bpo.html" class="mega-item" role="menuitem">
-                      <span class="mega-item-num">01</span>
-                      <div>
-                        <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</div>
-                        <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.bpoDesc">Inbound, Outbound &amp; Back-Office Ops</div>
-                      </div>
+                      <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</div>
+                      <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.bpoDesc">Inbound, Outbound &amp; Back-Office Ops</div>
                     </a>
                     <a href="it-solutions.html" class="mega-item" role="menuitem">
-                      <span class="mega-item-num">02</span>
-                      <div>
-                        <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</div>
-                        <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.itDesc">L1–L3 Desk, Cloud &amp; Zero-Trust SecOps</div>
-                      </div>
+                      <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</div>
+                      <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.itDesc">L1–L3 Desk, Cloud &amp; Zero-Trust SecOps</div>
                     </a>
                     <a href="software.html" class="mega-item" role="menuitem">
-                      <span class="mega-item-num">03</span>
-                      <div>
-                        <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.software">Custom Software &amp; Cloud</div>
-                        <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.softwareDesc">Enterprise Web, SaaS &amp; Mobile Apps</div>
-                      </div>
+                      <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.software">Custom Software &amp; Cloud</div>
+                      <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.softwareDesc">Enterprise Web, SaaS &amp; Mobile Apps</div>
                     </a>
                     <a href="pos.html" class="mega-item" role="menuitem">
-                      <span class="mega-item-num">04</span>
-                      <div>
-                        <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</div>
-                        <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.posDesc">Next-Gen Cloud POS &amp; Smart Terminal</div>
-                      </div>
+                      <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</div>
+                      <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.posDesc">Next-Gen Cloud POS &amp; Smart Terminal</div>
                     </a>
                   </div>
-                  <div class="mega-featured">
-                    <div>
-                      <span class="mega-featured-badge">
-                        <span class="live-dot live-dot-cyan"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span>
-                        <span data-i18n="nav.featuredBadge">FEATURED</span>
-                      </span>
-                      <div class="mega-featured-title font-sinhala-heading mt-2" data-i18n="nav.featuredTitle">24/7 Dedicated Pods</div>
-                      <p class="mega-featured-desc font-sinhala-body mt-1" data-i18n="nav.featuredDesc">Engineered SLA delivery, zero-trust cloud security, and bilingual teams.</p>
+
+                  <div>
+                    <div class="mega-feature-head">
+                      <span class="font-sinhala-heading" data-i18n="nav.featuredTitle">24/7 Dedicated Pods</span>
+                      <span class="badge-hot font-sinhala-heading" data-i18n="nav.featuredBadge">FEATURED</span>
                     </div>
-                    <a href="contact.html" class="roll-btn roll-btn-primary roll-btn-sm w-full mt-3">
-                      <span class="roll-btn-inner">
-                        <span class="roll-btn-label" data-i18n="nav.featuredCta">Scope Your Pod</span>
-                        <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="nav.featuredCta">Scope Your Pod</span>
-                      </span>
-                    </a>
+                    <div class="mega-cards">
+                      <a href="contact.html" class="mega-card" role="menuitem">
+                        <div>
+                          <div class="mega-card-title font-sinhala-heading" data-i18n="nav.featuredCta">Scope Your Pod</div>
+                          <div class="mega-card-desc font-sinhala-body" data-i18n="nav.featuredDesc">Engineered SLA delivery, zero-trust cloud security, and bilingual technical teams.</div>
+                        </div>
+                        <div class="mega-card-visual stage-0" aria-hidden="true"></div>
+                      </a>
+                      <a href="pos.html" class="mega-card" role="menuitem">
+                        <div>
+                          <div class="mega-card-title font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</div>
+                          <div class="mega-card-desc font-sinhala-body" data-i18n="nav.divisions.posDesc">Next-Gen Cloud POS &amp; Smart Terminal</div>
+                        </div>
+                        <div class="mega-card-visual stage-3" aria-hidden="true"></div>
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </li>
+              </div>
 
-              <!-- Industries with tiny circular count pill 15 matching Screenshot 1 -->
-              <li>
-                <a href="industries.html" data-nav="industries" class="nav-pill-item font-sinhala-heading">
-                  <span data-i18n="nav.industries">Industries</span>
-                  <span class="inline-flex items-center justify-center w-5 h-5 text-[10px] font-bold rounded-full bg-[#2563EB] text-white shrink-0 ml-0.5">15</span>
-                </a>
-              </li>
-
-              <!-- Methodology -->
-              <li>
-                <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="nav-pill-item font-sinhala-heading">Methodology</a>
-              </li>
-
-              <!-- About -->
-              <li>
-                <a href="about.html" data-nav="about" data-i18n="nav.company" class="nav-pill-item font-sinhala-heading">About</a>
-              </li>
-            </ul>
+              <a href="industries.html" data-nav="industries" class="nav-pill-item font-sinhala-heading">
+                <span data-i18n="nav.industries">Industries</span>
+                <span class="nav-count" aria-hidden="true">15</span>
+              </a>
+              <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="nav-pill-item font-sinhala-heading">Methodology</a>
+              <a href="about.html" data-nav="about" data-i18n="nav.company" class="nav-pill-item font-sinhala-heading">Company</a>
+            </div>
           </nav>
 
-          <!-- Right Group: Compact EN/SI switch + Theme Toggle + Outlined Contact Us Button -->
           <div class="utility-dock">
-            <div class="header-lang-switch" role="group" aria-label="Language selection">
-              <button type="button" class="language-switch-option" data-language-choice="en" lang="en">EN</button>
-              <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si">සිං</button>
+            <a href="contact.html" data-nav="contact" class="roll-btn roll-btn-outline roll-btn-sm nav-roll-cta">
+              <span class="roll-btn-inner">
+                <span class="roll-btn-label font-sinhala-heading" data-i18n="nav.contactUs">Contact us</span>
+                <span class="roll-btn-label roll-btn-duplicate font-sinhala-heading" aria-hidden="true" data-i18n="nav.contactUs">Contact us</span>
+              </span>
+            </a>
+
+            <div class="header-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
+              <button type="button" class="language-switch-option" data-language-choice="en" lang="en" aria-label="English">EN</button>
+              <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල">සිං</button>
             </div>
 
-            <span class="header-divider" aria-hidden="true"></span>
-
-            <button type="button" class="theme-toggle-header" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
-              <span class="sr-only">Switch theme</span>
+            <button type="button" class="theme-toggle-header" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="true" title="Switch to dark mode">
+              <span class="sr-only">Switch to dark mode</span>
               <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
               </svg>
               <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
-                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m14.14-14.14-1.41 1.41" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
               </svg>
             </button>
 
-            <!-- Outlined Roll Button Contact Us matching Screenshot 1 -->
-            <a href="contact.html" data-nav="contact" class="roll-btn roll-btn-outline roll-btn-sm hidden sm:inline-flex">
-              <span class="roll-btn-inner">
-                <span class="roll-btn-label" data-i18n="nav.contactUs">Contact Us</span>
-                <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="nav.contactUs">Contact Us</span>
-              </span>
-            </a>
-
-            <!-- Mobile Menu Toggle -->
-            <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false">
-              <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-controls="mobileNavPanel" aria-expanded="false">
+              <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
             </button>
           </div>
         </div>
       </header>
 
-      <!-- Full-screen Mobile Navigation Drawer -->
-      <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Mobile Navigation" hidden>
+      <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Mobile Navigation" data-i18n-aria-label="runtime.navLabel" data-lenis-prevent hidden>
         <div class="mobile-nav-header">
           <a href="index.html" class="brand-dock">
-            <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <path d="M16 2.5 28 9.2 16 15.8 4 9.2 16 2.5Z" fill="#F8FAFC"/>
-                <path d="m4 12.5 12 6.7 12-6.7v10L16 29 4 22.5v-10Z" fill="#2563EB"/>
-              </svg>
-            </span>
-            <span class="brand-wordmark">CITADEL <span>TRIAD</span></span>
+            <span class="brand-mark" aria-hidden="true">${brandMarkSvg}</span>
+            <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
           </a>
-          <button type="button" id="mobileNavCloseBtn" class="mobile-nav-close-btn" aria-label="Close navigation menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
+          <div class="mobile-nav-header-controls">
+            <button type="button" class="theme-toggle-header" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="true" title="Switch to dark mode">
+              <span class="sr-only">Switch to dark mode</span>
+              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              </svg>
+              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button type="button" id="mobileNavCloseBtn" class="mobile-nav-close-btn" aria-label="Close navigation menu" data-i18n-aria-label="runtime.mobileMenuClose">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
         </div>
 
         <div class="mobile-nav-links-wrap">
-          <a href="services.html" class="mobile-nav-link font-sinhala-heading" data-i18n="nav.solutions">Services</a>
-          <div class="mobile-nav-sublinks">
-            <a href="bpo.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</a>
-            <a href="it-solutions.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</a>
-            <a href="software.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.software">Custom Software &amp; Cloud</a>
-            <a href="pos.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</a>
+          <div>
+            <a href="services.html" data-nav="services" data-i18n="nav.solutions" class="mobile-nav-link font-sinhala-heading">Solutions</a>
+            <div class="mobile-nav-sublinks">
+              <a href="bpo.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</a>
+              <a href="it-solutions.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</a>
+              <a href="software.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.software">Custom Software &amp; Cloud</a>
+              <a href="pos.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</a>
+            </div>
           </div>
-          <a href="industries.html" class="mobile-nav-link font-sinhala-heading" data-i18n="nav.industries">Industries</a>
-          <a href="methodology.html" class="mobile-nav-link font-sinhala-heading" data-i18n="nav.methodology">Methodology</a>
-          <a href="about.html" class="mobile-nav-link font-sinhala-heading" data-i18n="nav.company">About</a>
-          <a href="contact.html" class="mobile-nav-link font-sinhala-heading" data-i18n="nav.contactUs">Contact Us</a>
+          <a href="industries.html" data-nav="industries" data-i18n="nav.industries" class="mobile-nav-link font-sinhala-heading">Industries</a>
+          <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="mobile-nav-link font-sinhala-heading">Methodology</a>
+          <a href="about.html" data-nav="about" data-i18n="nav.company" class="mobile-nav-link font-sinhala-heading">Company</a>
         </div>
 
-        <div class="pt-4 border-t border-[var(--border-subtle)]">
-          <a href="contact.html" class="roll-btn roll-btn-primary w-full text-center">
+        <div class="mobile-nav-footer-dock">
+          <div class="header-lang-switch mobile-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
+            <button type="button" class="language-switch-option" data-language-choice="en" lang="en" aria-label="English">EN</button>
+            <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල">සිං</button>
+          </div>
+          <a href="contact.html" data-nav="contact" class="roll-btn roll-btn-primary" style="width:100%">
             <span class="roll-btn-inner">
-              <span class="roll-btn-label" data-i18n="nav.contactUs">Contact Us</span>
-              <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="nav.contactUs">Contact Us</span>
+              <span class="roll-btn-label font-sinhala-heading" data-i18n="nav.contactUs">Contact us</span>
+              <span class="roll-btn-label roll-btn-duplicate font-sinhala-heading" aria-hidden="true" data-i18n="nav.contactUs">Contact us</span>
             </span>
+            ${arrowSvg}
           </a>
         </div>
       </nav>
@@ -863,114 +1159,114 @@ function renderChrome(pageId) {
   }
 
   if (footerMount) {
-    footerMount.classList.add('chrome-footer-mount');
+    const marqueeItems = `
+      <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.build">LET'S BUILD TOGETHER</span>
+      <span class="footer-marquee-dot" aria-hidden="true">•</span>
+      <span class="footer-marquee-item is-outline font-sinhala-heading" data-i18n="footer.marquee.scale">SCALE YOUR OPERATIONS</span>
+      <span class="footer-marquee-dot" aria-hidden="true">•</span>
+      <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.pods">24/7 DEDICATED PODS</span>
+      <span class="footer-marquee-dot" aria-hidden="true">•</span>
+      <span class="footer-marquee-item is-outline font-sinhala-heading" data-i18n="footer.marquee.security">ZERO-TRUST ARCHITECTURE</span>
+      <span class="footer-marquee-dot" aria-hidden="true">•</span>
+      <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.tech">MANAGED IT &amp; SOFTWARE</span>
+      <span class="footer-marquee-dot" aria-hidden="true">•</span>`;
+
     footerMount.innerHTML = `
       <footer class="site-footer" id="siteFooter">
-        <div class="footer-background-stack" aria-hidden="true">
-          <img src="assets/images/590915.jpg" alt="" class="footer-background-image footer-background-image-dark" loading="lazy" />
-          <img src="assets/images/599396.jpg" alt="" class="footer-background-image footer-background-image-light" loading="lazy" />
-          <div class="footer-background-overlay"></div>
-          <div class="footer-background-atmosphere"></div>
+        <div class="footer-bg-stack" aria-hidden="true">
+          <picture class="footer-bg-picture">
+            <source srcset="assets/images/590915.webp" type="image/webp">
+            <img src="assets/images/590915.jpg" alt="" width="2048" height="1365" loading="lazy" class="footer-bg-image" />
+          </picture>
+          <div class="footer-bg-overlay"></div>
         </div>
 
         <div class="footer-marquee-band" role="region" aria-label="Citadel Marquee">
-          <div class="marquee">
+          <div class="marquee marquee-slow">
             <div class="marquee-track">
-              <div class="marquee-content">
-                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.build">LET'S BUILD TOGETHER</span>
-                <span class="footer-marquee-dot" aria-hidden="true">•</span>
-                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.scale">SCALE YOUR OPERATIONS</span>
-                <span class="footer-marquee-dot" aria-hidden="true">•</span>
-                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.pods">24/7 DEDICATED PODS</span>
-                <span class="footer-marquee-dot" aria-hidden="true">•</span>
-                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.security">ZERO-TRUST ARCHITECTURE</span>
-                <span class="footer-marquee-dot" aria-hidden="true">•</span>
-              </div>
-              <div class="marquee-content" aria-hidden="true">
-                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.build">LET'S BUILD TOGETHER</span>
-                <span class="footer-marquee-dot">•</span>
-                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.scale">SCALE YOUR OPERATIONS</span>
-                <span class="footer-marquee-dot">•</span>
-                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.pods">24/7 DEDICATED PODS</span>
-                <span class="footer-marquee-dot">•</span>
-                <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.security">ZERO-TRUST ARCHITECTURE</span>
-                <span class="footer-marquee-dot">•</span>
-              </div>
+              <div class="marquee-content">${marqueeItems}</div>
+              <div class="marquee-content" aria-hidden="true">${marqueeItems}</div>
             </div>
           </div>
         </div>
 
         <div class="footer-main-container">
+          <div class="footer-cta-row">
+            <span class="footer-status font-sinhala-body">
+              <span class="live-dot"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span>
+              <span data-i18n="footer.statusBadge">COLOMBO HUB // 24/7 ONLINE</span>
+            </span>
+            <a href="contact.html" class="roll-btn roll-btn-light">
+              <span class="roll-btn-inner">
+                <span class="roll-btn-label font-sinhala-heading" data-i18n="nav.contactUs">Contact us</span>
+                <span class="roll-btn-label roll-btn-duplicate font-sinhala-heading" aria-hidden="true" data-i18n="nav.contactUs">Contact us</span>
+              </span>
+              ${arrowSvg}
+            </a>
+          </div>
+
           <div class="footer-grid">
-            <div class="space-y-3">
-              <a href="index.html" class="flex items-center gap-2.5 text-decoration-none">
-                <span class="w-7 h-7 rounded-full bg-[#2563EB] flex items-center justify-center text-white">
-                  <svg width="14" height="14" viewBox="0 0 32 32" fill="none">
-                    <path d="M16 2.5 28 9.2 16 15.8 4 9.2 16 2.5Z" fill="#FFFFFF"/>
-                  </svg>
-                </span>
-                <span class="font-display font-semibold tracking-wider text-sm text-white">CITADEL TRIAD</span>
+            <div>
+              <a href="index.html" class="brand-dock" style="color:var(--ink-text)">
+                <span class="brand-mark" aria-hidden="true" style="background:#0A0A0B;border:1px solid var(--ink-border)">${brandMarkSvg}</span>
+                <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
               </a>
-              <p class="text-xs text-slate-400 leading-relaxed font-sinhala-body" data-i18n="footer.brandSummary">
-                Dedicated 24/7 support teams, resilient IT infrastructure, and custom software from Colombo, Sri Lanka.
-              </p>
-              <div class="flex items-center gap-2 text-[11px] font-mono-tech text-emerald-400">
-                <span class="live-dot"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span>
-                <span data-i18n="footer.statusBadge">COLOMBO HUB // 24/7 ONLINE</span>
-              </div>
+              <p class="footer-brand-summary font-sinhala-body" data-i18n="footer.brandSummary">Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.</p>
             </div>
 
-            <div class="space-y-3">
-              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col1Title">01 CX &amp; BPO</div>
+            <div>
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col1Title">Pillar 01 // CX &amp; BPO</div>
               <ul class="footer-links-list font-sinhala-body">
-                <li><a href="bpo.html" data-i18n="footer.col1Links.0">Inbound Call Centers</a></li>
-                <li><a href="bpo.html" data-i18n="footer.col1Links.1">Outbound &amp; Sales Desks</a></li>
-                <li><a href="bpo.html" data-i18n="footer.col1Links.2">Live Chat &amp; Omnichannel</a></li>
-                <li><a href="bpo.html" data-i18n="footer.col1Links.3">Back-Office Processing</a></li>
+                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.0">24/7 Inbound Call Centers</a></li>
+                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.1">Outbound Sales &amp; Lead Desks</a></li>
+                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.2">Live Chat &amp; WhatsApp Support</a></li>
+                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.3">Back-Office Data Processing</a></li>
+                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.4">Document Verification Workflows</a></li>
               </ul>
             </div>
 
-            <div class="space-y-3">
-              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col2Title">02 Workforce &amp; Fin</div>
+            <div>
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col2Title">Pillar 02 // Workforce &amp; Fin</div>
               <ul class="footer-links-list font-sinhala-body">
-                <li><a href="bpo.html#workforce-finance" data-i18n="footer.col2Links.0">Dedicated Talent Pods</a></li>
-                <li><a href="bpo.html#workforce-finance" data-i18n="footer.col2Links.1">End-to-End HR Operations</a></li>
-                <li><a href="bpo.html#workforce-finance" data-i18n="footer.col2Links.2">Background Verification</a></li>
-                <li><a href="bpo.html#workforce-finance" data-i18n="footer.col2Links.3">AP/AR Ledger Management</a></li>
+                <li><a href="services.html#pillar-02" data-i18n="footer.col2Links.0">Dedicated Manpower Staffing</a></li>
+                <li><a href="services.html#pillar-02" data-i18n="footer.col2Links.1">End-to-End HR Lifecycle</a></li>
+                <li><a href="services.html#pillar-02" data-i18n="footer.col2Links.2">Background Employee Screening</a></li>
+                <li><a href="services.html#pillar-02" data-i18n="footer.col2Links.3">AP/AR Ledger Management</a></li>
+                <li><a href="services.html#pillar-02" data-i18n="footer.col2Links.4">Daily Xero/QuickBooks Books</a></li>
               </ul>
             </div>
 
-            <div class="space-y-3">
-              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col3Title">03 IT &amp; Software</div>
+            <div>
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col3Title">Pillar 03 // IT &amp; Software</div>
               <ul class="footer-links-list font-sinhala-body">
-                <li><a href="it-solutions.html" data-i18n="footer.col3Links.0">Managed IT Helpdesk (L1–L3)</a></li>
-                <li><a href="it-solutions.html" data-i18n="footer.col3Links.1">Cloud &amp; DevOps (AWS/Azure)</a></li>
-                <li><a href="software.html" data-i18n="footer.col3Links.2">Enterprise Web &amp; Mobile</a></li>
-                <li><a href="pos.html" data-i18n="footer.col3Links.3">Citadel POS &amp; Smart Terminal</a></li>
+                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.0">Custom Enterprise Web Portals</a></li>
+                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.1">Native &amp; React Native Mobile</a></li>
+                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.2">AWS, Azure &amp; GCP Cloud DevOps</a></li>
+                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.3">Managed IT Helpdesk (L1–L3)</a></li>
+                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.4">AI-Powered Cloud POS &amp; IoT</a></li>
               </ul>
             </div>
 
-            <div class="space-y-3">
-              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col4Title">Company</div>
+            <div>
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col4Title">Company &amp; Delivery</div>
               <ul class="footer-links-list font-sinhala-body">
                 <li><a href="about.html" data-i18n="footer.col4Links.0">About Citadel Triad</a></li>
+                <li><a href="services.html" data-i18n="footer.col4Links.1">Four Strategic Pillars</a></li>
                 <li><a href="industries.html" data-i18n="footer.col4Links.2">15 Industry Verticals</a></li>
-                <li><a href="methodology.html" data-i18n="footer.col4Links.1">Our Delivery Model</a></li>
-                <li><a href="contact.html" data-i18n="footer.col4Links.3">Contact &amp; Scoping Desk</a></li>
+                <li><a href="contact.html" data-i18n="footer.col4Links.3">Consultation &amp; Brief Desk</a></li>
+                <li><a href="#siteHeader" data-i18n="footer.col4Links.4">Return to Top ↑</a></li>
               </ul>
             </div>
           </div>
 
           <div class="footer-bottom-bar">
-            <div data-i18n="footer.copyright" class="font-sinhala-body">
-              © 2026 Citadel Triad IT, Software &amp; BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.
-            </div>
-            <div class="flex items-center gap-3 font-sinhala-body text-xs">
+            <div class="font-sinhala-body" data-i18n="footer.copyright">© 2026 Citadel Triad IT, Software &amp; BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.</div>
+            <div class="footer-badges font-sinhala-body">
               <span data-i18n="footer.complianceBadges.0">ISO/IEC 27001 Aligned</span>
-              <span>·</span>
+              <span aria-hidden="true">·</span>
               <span data-i18n="footer.complianceBadges.1">GDPR Compliant</span>
-              <span>·</span>
-              <span data-i18n="footer.complianceBadges.2">Zero-Trust Security</span>
+              <span aria-hidden="true">·</span>
+              <span data-i18n="footer.complianceBadges.2">Security First</span>
             </div>
           </div>
         </div>
@@ -979,36 +1275,34 @@ function renderChrome(pageId) {
   }
 }
 
-/**
- * Strict Boot Sequence on DOMContentLoaded:
- * 1. renderChrome(resolvedPageId)
- * 2. initializeLanguage()
- * 3. Motion.init(resolvedPageId)
- */
+// Initialize All Listeners on DOM Load with Strict Boot Sequence
 window.addEventListener('DOMContentLoaded', () => {
   const resolvedPageId = document.querySelector('meta[name="page-id"]')?.content || getResolvedPageKey() || 'home';
+  document.body.dataset.skin = resolvedPageId;
 
-  // 1. Render Chrome first
+  // 1. Strict boot order step 1: renderChrome(pageId)
   renderChrome(resolvedPageId);
 
   // Initialize theme state
   initializeThemeToggle();
 
-  // 2. Apply translations and language
+  // 2. Strict boot order step 2: applyLanguage() (invoked via initializeLanguage)
   initializeLanguage();
 
-  // Initialize navigation & page-specific interactions
+  // Initialize page-specific features and listeners
   initializeSmartNavigation();
   initializeSolutionsDropdown();
+  initializeSolutionCards();
   highlightCurrentNav();
   initializeSmoothScroll();
   initializeHeroBackground();
   initializeHeroFeatures();
   initializeIndustries();
+  initializeMetricsAnimation();
   initializeContactForm();
 
-  // 3. Initialize motion controller
-  if (typeof window.Motion !== 'undefined' && typeof window.Motion.init === 'function') {
-    window.Motion.init(resolvedPageId);
+  // 3. Strict boot order step 3: Motion.init(pageId)
+  if (typeof Motion !== 'undefined' && typeof Motion.init === 'function') {
+    Motion.init(resolvedPageId);
   }
 });

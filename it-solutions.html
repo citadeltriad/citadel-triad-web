@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,16 +36,16 @@
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/subpages.css" />
 </head>
-<body class="min-h-screen bg-[var(--outer-bg,#05070A)] text-[var(--text-primary,#F8FAFC)] overflow-x-clip selection:bg-blue-600 selection:text-white p-3 sm:p-5 md:p-6">
+<body>
 
   <!-- Grain Overlay for Editorial Depth -->
   <div class="grain-overlay" aria-hidden="true"></div>
 
-  <!-- Obsidian Outer Frame -->
-  <div id="appFrame" class="obsidian-outer-frame space-y-8 md:space-y-12">
+  <!-- Shared Header Mount Container -->
+  <div id="siteHeaderMount"></div>
 
-    <!-- Shared Header Mount Container -->
-    <div id="siteHeaderMount"></div>
+  <!-- Obsidian Outer Frame -->
+  <div id="appFrame" class="site-frame space-y-8 md:space-y-12">
 
     <!-- MAIN DIVISION CONTENT -->
     <main class="space-y-12 sm:space-y-16">
@@ -645,11 +645,10 @@
       </section>
 
     </main>
-
-    <!-- Shared Global Footer Mount Container -->
-    <div id="siteFooterMount"></div>
-
   </div>
+
+  <!-- Shared Global Footer Mount Container -->
+  <div id="siteFooterMount"></div>
 
   <!-- Pinned Animation & Motion CDNs in Strict Sequence -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>

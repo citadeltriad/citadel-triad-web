@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,13 +36,13 @@
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/components.css" />
 </head>
-<body class="min-h-screen bg-[var(--canvas-bg,#FFFFFF)] text-[var(--text-primary,#0A0A0A)] overflow-x-clip selection:bg-blue-600 selection:text-white px-4 sm:px-6 md:px-8">
+<body>
 
-  <!-- Obsidian Outer Frame -->
-  <div id="appFrame" class="obsidian-outer-frame space-y-12 md:space-y-16">
+  <!-- Shared Header Mount Container -->
+  <div id="siteHeaderMount"></div>
 
-    <!-- Shared Header Mount Container -->
-    <div id="siteHeaderMount" class="chrome-header-mount" style="min-height: 88px;"></div>
+  <!-- Main Outer Frame -->
+  <div id="appFrame" class="site-frame space-y-12 md:space-y-16">
 
     <!-- ==================================================================== -->
     <!-- 1. CONTACT SECTION: Exact Flexy Screenshot 2 Layout                  -->
@@ -214,10 +214,10 @@
       </div>
     </section>
 
-    <!-- Shared Global Footer Mount Container -->
-    <div id="siteFooterMount"></div>
-
   </div>
+
+  <!-- Shared Global Footer Mount Container -->
+  <div id="siteFooterMount"></div>
 
   <!-- Pinned Animation & Motion CDNs in Strict Sequence -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>

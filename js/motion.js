@@ -1,361 +1,442 @@
-/**
- * ==========================================================================
- * CITADEL TRIAD — MOTION CONTROLLER
- * js/motion.js
- *
- * Powered by Lenis 1.1.18, GSAP 3.12.5, ScrollTrigger 3.12.5, and Native IO.
- * Strictly respects prefers-reduced-motion, animates ONLY transform & opacity,
- * supports Sinhala Unicode typography (words-only split), provides progressive
- * enhancement failsafes, and coordinates with app.js via "langchange".
- * ==========================================================================
- */
+/* ==========================================================================
+   CITADEL TRIAD — MOTION CONTROLLER
+   js/motion.js
 
-const Motion = (function () {
+   Depends (all optional, with graceful fallbacks):
+     GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.x
+
+   Public API (window.Motion):
+     Motion.init(pageId)            boot (called last by app.js)
+     Motion.unsplitAll()            restore plain text before i18n rewrites it
+     Motion.refreshSplit(el, opts)  re-split one element ({animate:true})
+     Motion.scrollTo(target, opts)  Lenis-aware scroll (element | selector | px)
+     Motion.lock() / Motion.unlock() pause / resume smooth scroll (mobile menu)
+
+   Rules:
+     - Only transform/opacity are animated.
+     - Text is split by WORDS only (Sinhala combining marks stay intact).
+     - Content is hidden only after init() adds html.motion-ready, so a
+       script failure can never leave the page blank.
+     - Mobile gets native momentum scroll (no touch hijacking).
+     - Responsive matchMedia reverts inline styles on resize across 1024px.
+   ========================================================================== */
+(function () {
   'use strict';
 
-  let lenis = null;
-  let splitTriggers = [];
-  let isInitialized = false;
+  var gsapRef = null;
+  var ST = null;
+  var lenis = null;
+  var booted = false;
+  var reduced = false;
+  var revealIO = null;
+  var splitTriggers = new WeakMap();
 
-  /**
-   * Check if user prefers reduced motion
-   */
-  function prefersReducedMotion() {
+  function qsa(selector, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(selector));
+  }
+
+  function prefersReduced() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  /**
-   * 1. Initialize Lenis Smooth Scroll
-   */
-  function initLenis() {
-    if (prefersReducedMotion()) {
-      document.documentElement.style.scrollBehavior = 'auto';
-      return;
-    }
+  function isCoarsePointer() {
+    return window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  }
 
-    if (typeof window.Lenis === 'undefined') {
-      return;
-    }
+  /* ------------------------------------------------------------------ */
+  /* Split text (words only — safe for Sinhala ligatures)                */
+  /* ------------------------------------------------------------------ */
+  function splitEl(el) {
+    if (!el || el.dataset.splitDone === '1') return;
+    var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!text) return;
 
-    document.documentElement.style.scrollBehavior = 'auto';
+    el.dataset.splitText = text;
 
-    try {
-      lenis = new window.Lenis({
-        duration: 1.15,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        orientation: 'vertical',
-        gestureOrientation: 'vertical',
-        smoothWheel: true,
-        wheelMultiplier: 1.0,
-        touchMultiplier: 1.5
-      });
+    var label = document.createElement('span');
+    label.className = 'sr-only';
+    label.textContent = text;
 
-      if (window.gsap && window.ScrollTrigger) {
-        window.gsap.registerPlugin(window.ScrollTrigger);
-        lenis.on('scroll', window.ScrollTrigger.update);
+    var frag = document.createDocumentFragment();
+    frag.appendChild(label);
 
-        window.gsap.ticker.add((time) => {
-          lenis.raf(time * 1000);
-        });
+    var words = text.split(' ');
+    words.forEach(function (word, index) {
+      var wrap = document.createElement('span');
+      wrap.className = 'split-word-wrapper';
+      wrap.setAttribute('aria-hidden', 'true');
+      var inner = document.createElement('span');
+      inner.className = 'split-word';
+      inner.textContent = word;
+      wrap.appendChild(inner);
+      frag.appendChild(wrap);
+      if (index < words.length - 1) frag.appendChild(document.createTextNode(' '));
+    });
 
-        window.gsap.ticker.lagSmoothing(0);
-      } else {
-        function raf(time) {
-          lenis.raf(time);
-          requestAnimationFrame(raf);
+    el.textContent = '';
+    el.appendChild(frag);
+    el.dataset.splitDone = '1';
+  }
+
+  function unsplitEl(el) {
+    if (!el || el.dataset.splitDone !== '1') return;
+    var trigger = splitTriggers.get(el);
+    if (trigger && trigger.kill) trigger.kill();
+    splitTriggers.delete(el);
+    el.textContent = el.dataset.splitText || el.textContent;
+    delete el.dataset.splitDone;
+    delete el.dataset.splitText;
+  }
+
+  function wordsOf(el) {
+    return qsa('.split-word', el);
+  }
+
+  /* Split every [data-split]. Already-revealed headings stay revealed after a
+     language switch so nothing flashes. */
+  function splitAll() {
+    qsa('[data-split]').forEach(function (el) {
+      var wasRevealed = el.dataset.revealed === '1';
+      splitEl(el);
+      var words = wordsOf(el);
+      if (!words.length || !gsapRef || reduced) return;
+
+      if (el.hasAttribute('data-split-scroll') && !wasRevealed) {
+        gsapRef.set(words, { yPercent: 115 });
+        if (ST) {
+          var trigger = ST.create({
+            trigger: el,
+            start: 'top 88%',
+            once: true,
+            onEnter: function () { animateWords(el, 0); }
+          });
+          splitTriggers.set(el, trigger);
+        } else {
+          animateWords(el, 0);
         }
-        requestAnimationFrame(raf);
+      } else {
+        gsapRef.set(words, { yPercent: 0 });
       }
-    } catch (err) {
-      console.warn('[Motion] Lenis fallback to native scroll.', err);
+    });
+  }
+
+  function animateWords(el, delay) {
+    el.dataset.revealed = '1';
+    var words = wordsOf(el);
+    if (!words.length || !gsapRef) return;
+    gsapRef.to(words, {
+      yPercent: 0,
+      duration: 1.1,
+      ease: 'expo.out',
+      stagger: 0.055,
+      delay: delay || 0
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Lenis smooth scroll: Desktop only (No mobile touch hijacking)       */
+  /* ------------------------------------------------------------------ */
+  function initLenis() {
+    // Native 60fps on touch devices (phones/tablets) & reduced motion compliance
+    if (reduced || typeof window.Lenis === 'undefined' || isCoarsePointer()) return;
+
+    lenis = new window.Lenis({
+      duration: 1.15,
+      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.4
+    });
+
+    if (gsapRef) {
+      if (ST) lenis.on('scroll', ST.update);
+      gsapRef.ticker.add(function (time) { lenis.raf(time * 1000); });
+      gsapRef.ticker.lagSmoothing(0);
+    } else {
+      var raf = function (time) { lenis.raf(time); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
     }
   }
 
-  /**
-   * 2. Split Text Headlines ([data-split])
-   * Splits exclusively by WORDS (never by characters).
-   * Ensures Sinhala combining marks, diacritics, and ligatures remain pristine.
-   */
-  function splitAndAnimateHeading(el) {
-    if (!el) return;
+  function scrollTo(target, opts) {
+    opts = opts || {};
+    var offset = typeof opts.offset === 'number' ? opts.offset : -96;
+    var el = target;
+    if (typeof target === 'string') el = document.querySelector(target);
 
-    const rawText = el.textContent.trim();
-    if (!rawText) return;
-
-    el.setAttribute('aria-label', rawText);
-    el.innerHTML = '';
-    el.classList.add('is-split-ready');
-
-    const words = rawText.split(/\s+/);
-    words.forEach((word, idx) => {
-      const wrapper = document.createElement('span');
-      wrapper.className = 'split-word-wrapper';
-      wrapper.setAttribute('aria-hidden', 'true');
-
-      const wordSpan = document.createElement('span');
-      wordSpan.className = 'split-word';
-      wordSpan.textContent = word;
-
-      wrapper.appendChild(wordSpan);
-      el.appendChild(wrapper);
-
-      if (idx < words.length - 1) {
-        el.appendChild(document.createTextNode(' '));
-      }
-    });
-
-    if (prefersReducedMotion()) {
-      el.querySelectorAll('.split-word').forEach((w) => {
-        w.style.transform = 'none';
-        w.style.opacity = '1';
-      });
+    var y;
+    if (typeof el === 'number') {
+      y = el;
+    } else if (el && el.getBoundingClientRect) {
+      y = el.getBoundingClientRect().top + window.pageYOffset + offset;
+    } else {
       return;
     }
 
-    if (window.gsap && window.ScrollTrigger) {
-      const wordsSpans = el.querySelectorAll('.split-word');
-      const tween = window.gsap.fromTo(
-        wordsSpans,
-        { y: '110%', opacity: 0 },
-        {
-          y: '0%',
-          opacity: 1,
-          duration: 0.8,
-          ease: 'power3.out',
-          stagger: 0.04,
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 90%',
-            once: true
+    if (lenis) {
+      lenis.scrollTo(Math.max(0, y), { duration: opts.duration || 1.4 });
+    } else {
+      window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'auto' : 'smooth' });
+    }
+  }
+
+  function lock() { if (lenis) lenis.stop(); }
+  function unlock() { if (lenis) lenis.start(); }
+
+  /* ------------------------------------------------------------------ */
+  /* Reveals ([data-reveal]) — CSS animates, IO flips, 1000ms failsafe   */
+  /* ------------------------------------------------------------------ */
+  function initReveals() {
+    var els = qsa('[data-reveal]');
+
+    // Apply explicit data-reveal-delay if specified
+    els.forEach(function (el) {
+      var delayAttr = el.getAttribute('data-reveal-delay');
+      if (delayAttr) {
+        el.style.transitionDelay = delayAttr + 'ms';
+      }
+    });
+
+    if (!('IntersectionObserver' in window) || reduced) {
+      els.forEach(function (el) { el.classList.add('is-revealed'); });
+      return;
+    }
+
+    revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+    els.forEach(function (el) { revealIO.observe(el); });
+
+    // 1000ms failsafe sweep: reveal any element already in viewport on load
+    setTimeout(function () {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      els.forEach(function (el) {
+        if (!el.classList.contains('is-revealed')) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top < vh && rect.bottom > 0) {
+            el.classList.add('is-revealed');
           }
         }
-      );
+      });
+    }, 1000);
+  }
 
-      if (tween && tween.scrollTrigger) {
-        splitTriggers.push(tween.scrollTrigger);
+  /* ------------------------------------------------------------------ */
+  /* Hero: Orchestrated entrance                                         */
+  /* ------------------------------------------------------------------ */
+  function initHero() {
+    var hero = document.getElementById('hero');
+    if (!hero || !gsapRef || reduced) return;
+
+    var words = qsa('.hero-headline .split-word', hero);
+    var orb = hero.querySelector('.orb-btn');
+    var cta = hero.querySelector('.hero-cta');
+    var media = hero.querySelector('.hero-media');
+    var meta = qsa('.hero-media-meta .glass-pill', hero);
+
+    gsapRef.set(words, { yPercent: 115 });
+    words.forEach(function (w) {
+      var host = w.closest('[data-split]');
+      if (host) host.dataset.revealed = '1';
+    });
+
+    var tl = gsapRef.timeline({ defaults: { ease: 'expo.out' } });
+    tl.to(words, { yPercent: 0, duration: 1.25, stagger: 0.07 }, 0.15);
+    if (orb) tl.from(orb, { scale: 0, rotate: -120, duration: 1.2, ease: 'back.out(1.7)' }, 0.55);
+    if (cta) tl.from(cta, { autoAlpha: 0, y: 18, duration: 1 }, 0.85);
+    if (media) tl.from(media, { y: 90, autoAlpha: 0, duration: 1.5 }, 0.45);
+    if (meta.length) tl.from(meta, { autoAlpha: 0, y: 14, duration: 0.9, stagger: 0.07 }, 1.1);
+
+    /* Orb sparkle turns with scroll */
+    var spark = hero.querySelector('.orb-spark');
+    if (spark && ST) {
+      gsapRef.to(spark, {
+        rotation: 360,
+        ease: 'none',
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
+      });
+    }
+
+    /* Image card parallax */
+    if (media && ST) {
+      var parallax = media.querySelector('.hero-media-parallax');
+      if (parallax) {
+        gsapRef.fromTo(parallax,
+          { yPercent: -6, scale: 1.14 },
+          {
+            yPercent: 6,
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom top', scrub: true }
+          });
       }
-    } else {
-      const observer = new IntersectionObserver(
-        (entries, obs) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const spans = entry.target.querySelectorAll('.split-word');
-              spans.forEach((s, i) => {
-                setTimeout(() => {
-                  s.style.transform = 'translateY(0)';
-                  s.style.opacity = '1';
-                }, i * 40);
-              });
-              obs.unobserve(entry.target);
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Responsive Desktop Motion (>= 1024px): Stack & Parallax            */
+  /* gsap.matchMedia cleanly reverts transforms on mobile/resize        */
+  /* ------------------------------------------------------------------ */
+  function initResponsiveMotion() {
+    if (!gsapRef || !ST || reduced) return;
+
+    if (typeof gsapRef.matchMedia === 'function') {
+      var mm = gsapRef.matchMedia();
+
+      mm.add('(min-width: 1024px)', function () {
+        // 1. Stacking pillar cards: earlier cards recede as next arrives
+        var cards = qsa('[data-pillar-card]');
+        cards.forEach(function (card, index) {
+          var next = cards[index + 1];
+          if (!next) return;
+          var layout = card.querySelector('.sticky-card-layout');
+          if (!layout) return;
+          gsapRef.to(layout, {
+            scale: 0.94,
+            opacity: 0.45,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: next,
+              start: 'top bottom',
+              end: 'top ' + (110 + (index + 1) * 14),
+              scrub: true
             }
           });
-        },
-        { threshold: 0.15 }
-      );
-      observer.observe(el);
+        });
+
+        // 2. Generic parallax: <div data-parallax="0.15">
+        qsa('[data-parallax]').forEach(function (el) {
+          var amount = parseFloat(el.getAttribute('data-parallax')) || 0.12;
+          gsapRef.fromTo(el, { yPercent: -amount * 100 }, {
+            yPercent: amount * 100,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true }
+          });
+        });
+      });
     }
   }
 
-  function initSplitHeadings() {
-    const splitElements = document.querySelectorAll('[data-split]');
-    splitElements.forEach((el) => {
-      if (el.querySelector('svg, button, a, img, input, select, textarea')) return;
-      splitAndAnimateHeading(el);
+  /* ------------------------------------------------------------------ */
+  /* Floating pillar tab pill (Desktop only)                            */
+  /* ------------------------------------------------------------------ */
+  function initPillarTabs() {
+    var tabs = qsa('[data-pillar-tab]');
+    var cards = qsa('[data-pillar-card]');
+    if (!tabs.length || tabs.length !== cards.length) return;
+
+    function setActive(index) {
+      tabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.classList.toggle('is-active', on);
+        if (on) tab.setAttribute('aria-current', 'true');
+        else tab.removeAttribute('aria-current');
+      });
+    }
+
+    var ticking = false;
+    function update() {
+      ticking = false;
+      if (window.innerWidth < 1024) return;
+      var line = window.innerHeight * 0.45;
+      var active = 0;
+      cards.forEach(function (card, i) {
+        if (card.getBoundingClientRect().top <= line) active = i;
+      });
+      setActive(active);
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    function targetFor(index) {
+      var stack = cards[0].parentElement;
+      var styles = window.getComputedStyle(stack);
+      var gap = parseFloat(styles.rowGap || styles.gap) || 0;
+      var y = stack.getBoundingClientRect().top + window.pageYOffset;
+      for (var i = 0; i < index; i += 1) y += cards[i].offsetHeight + gap;
+      var header = parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue('--header-min-height')) || 80;
+      return y - (header + index * 14);
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { scrollTo(targetFor(i), { duration: 1.5 }); });
     });
   }
 
-  /**
-   * 3. Element Reveals ([data-reveal])
-   * Progressive Enhancement:
-   * Sets js-motion-ready class, observes with IntersectionObserver,
-   * and enforces 1200ms failsafe so no section can ever remain hidden.
-   */
-  function initReveals() {
-    const revealElements = document.querySelectorAll('[data-reveal]');
-    if (!revealElements.length) return;
-
-    if (prefersReducedMotion()) {
-      revealElements.forEach((el) => el.classList.add('is-revealed'));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.08,
-        rootMargin: '0px 0px -30px 0px'
-      }
-    );
-
-    revealElements.forEach((el) => observer.observe(el));
-
-    // 1200ms Failsafe: Ensure zero invisible sections even if IO or ScrollTrigger fails
-    setTimeout(() => {
-      revealElements.forEach((el) => {
-        if (!el.classList.contains('is-revealed')) {
-          el.classList.add('is-revealed');
-        }
-      });
-    }, 1200);
+  /* ------------------------------------------------------------------ */
+  /* Public API                                                          */
+  /* ------------------------------------------------------------------ */
+  function unsplitAll() {
+    qsa('[data-split]').forEach(unsplitEl);
   }
 
-  /**
-   * 4. Count-Up Stats ([data-count])
-   */
-  function animateCounter(el) {
+  function refreshSplit(el, opts) {
     if (!el) return;
-    const target = parseFloat(el.dataset.count || el.textContent);
-    if (isNaN(target)) return;
-
-    const decimals = parseInt(el.dataset.countDecimals || '0', 10);
-    const suffix = el.dataset.countSuffix || '';
-    const prefix = el.dataset.countPrefix || '';
-
-    if (prefersReducedMotion()) {
-      el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
-      return;
-    }
-
-    const duration = 1800;
-    const startTime = performance.now();
-
-    function update(now) {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const easedProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      const current = target * easedProgress;
-
-      el.textContent = `${prefix}${current.toFixed(decimals)}${suffix}`;
-
-      if (progress < 1) {
-        requestAnimationFrame(update);
-      } else {
-        el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
-      }
-    }
-
-    requestAnimationFrame(update);
-  }
-
-  function initCountUps() {
-    const countElements = document.querySelectorAll('[data-count]');
-    if (!countElements.length) return;
-
-    const countObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animateCounter(entry.target);
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    countElements.forEach((el) => countObserver.observe(el));
-  }
-
-  /**
-   * 5. Hero Parallax & Subtle Zoom
-   */
-  function initHeroParallax() {
-    if (prefersReducedMotion()) return;
-
-    const heroImage = document.querySelector('.hero-parallax-img, .hero-background-image');
-    const heroSection = document.getElementById('hero') || document.querySelector('.hero-canvas-body');
-
-    if (heroImage && heroSection && window.gsap && window.ScrollTrigger) {
-      window.gsap.to(heroImage, {
-        yPercent: 12,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroSection,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
-      });
-    }
-  }
-
-  /**
-   * 6. Bind Global Lifecycle Listeners
-   */
-  function bindGlobalListeners() {
-    window.addEventListener('langchange', () => {
-      splitTriggers.forEach((trigger) => {
-        try {
-          if (trigger && typeof trigger.kill === 'function') trigger.kill();
-        } catch (e) {
-          // ignore
-        }
-      });
-      splitTriggers = [];
-
-      const splitElements = document.querySelectorAll('[data-split]');
-      splitElements.forEach((el) => {
-        if (el.querySelector('svg, button, a, img, input, select, textarea')) return;
-        splitAndAnimateHeading(el);
-      });
-
-      if (window.ScrollTrigger) {
-        window.ScrollTrigger.refresh();
-      }
-    });
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        if (window.ScrollTrigger) {
-          window.ScrollTrigger.refresh();
-        }
-      });
-    }
-  }
-
-  /**
-   * Public Init Method
-   * Called by app.js: Motion.init(pageId)
-   */
-  function init(pageId) {
-    if (isInitialized) {
-      if (window.ScrollTrigger) {
-        window.ScrollTrigger.refresh();
-      }
-      return;
-    }
-    isInitialized = true;
-
-    // Progressive enhancement marker
-    if (prefersReducedMotion()) {
-      document.documentElement.classList.add('reduced-motion');
+    opts = opts || {};
+    el.dataset.splitDone = '';
+    splitEl(el);
+    var words = wordsOf(el);
+    if (!words.length || !gsapRef || reduced) return;
+    el.dataset.revealed = '1';
+    if (opts.animate) {
+      gsapRef.fromTo(words, { yPercent: 115 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.05 });
     } else {
-      document.documentElement.classList.add('js-motion-ready');
+      gsapRef.set(words, { yPercent: 0 });
     }
+  }
+
+  function onLangChange() {
+    if (!booted) return;
+    splitAll();
+    if (ST) ST.refresh();
+  }
+
+  function init() {
+    if (booted) return;
+    booted = true;
+    reduced = prefersReduced();
+
+    gsapRef = window.gsap || null;
+    if (gsapRef && window.ScrollTrigger) {
+      gsapRef.registerPlugin(window.ScrollTrigger);
+      ST = window.ScrollTrigger;
+    }
+
+    /* Reduced motion: leave everything visible and static. */
+    if (!reduced) document.documentElement.classList.add('motion-ready');
 
     initLenis();
-    initSplitHeadings();
+    splitAll();
     initReveals();
-    initCountUps();
-    initHeroParallax();
-    bindGlobalListeners();
+    initHero();
+    initResponsiveMotion();
+    initPillarTabs();
+
+    window.addEventListener('langchange', onLangChange);
+
+    if (ST) {
+      var refresh = function () { ST.refresh(); };
+      window.addEventListener('load', refresh);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+    }
   }
 
-  return {
-    init,
-    refresh: () => {
-      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
-    },
-    getLenis: () => lenis
+  window.Motion = {
+    init: init,
+    unsplitAll: unsplitAll,
+    refreshSplit: refreshSplit,
+    scrollTo: scrollTo,
+    lock: lock,
+    unlock: unlock
   };
 })();
-
-// Attach to window
-window.Motion = Motion;
