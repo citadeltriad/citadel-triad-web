@@ -337,6 +337,50 @@ html[data-lang="si"] footer a {
 .is-language-fading.is-language-hidden { opacity: 0; }
 
 /* ==========================================================================
+   VANTA FOG 3D BACKGROUND (HOME ONLY)
+   ========================================================================== */
+.vanta-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  contain: strict;
+  will-change: opacity;
+}
+.vanta-bg.is-ready {
+  opacity: 0.48; /* Light mode: airy editorial tint, preserves text legibility */
+}
+html[data-theme="dark"] .vanta-bg.is-ready {
+  opacity: 0.38; /* Dark mode: atmospheric dusk glow without washing out cards */
+}
+
+/* Ensure app frame and site footer sit cleanly above the vanta backdrop */
+#appFrame,
+.site-frame {
+  position: relative;
+  z-index: 1;
+}
+
+#siteFooterMount {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--section-gap);
+  display: block;
+}
+
+/* Disable grain-overlay on index.html or when vanta is active */
+body[data-skin="home"] .grain-overlay,
+.vanta-bg ~ .grain-overlay,
+.vanta-bg.is-ready ~ .grain-overlay {
+  display: none !important;
+}
+
+/* ==========================================================================
    HOME LAYOUT
    ========================================================================== */
 .site-frame {
@@ -476,25 +520,68 @@ html[data-lang="si"] .hero-headline { font-size: clamp(2.1rem, 4.2vw, 3.9rem); f
   transform-origin: 50% 0;
 }
 
-.hero-media-parallax { position: absolute; left: 0; right: 0; top: -10%; height: 120%; will-change: transform; }
-.hero-media-parallax picture { display: block; width: 100%; height: 100%; }
+.hero-media-parallax {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10%;
+  height: 120%;
+  will-change: transform;
+}
+.hero-media-parallax picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 
 .hero-media-image {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 30% center;
   transform: scaleX(-1);
+  will-change: opacity;
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root .hero-media-image-light,
+html[data-theme="light"] .hero-media-image-light {
+  opacity: 1;
+}
+:root .hero-media-image-dark,
+html[data-theme="light"] .hero-media-image-dark {
+  opacity: 0;
+}
+
+html[data-theme="dark"] .hero-media-image-light {
+  opacity: 0;
+}
+html[data-theme="dark"] .hero-media-image-dark {
+  opacity: 1;
 }
 
 .hero-media-shade {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(5, 5, 7, 0.25) 0%, transparent 28%, rgba(5, 5, 7, 0.78) 100%),
-    radial-gradient(ellipse at 78% 30%, rgba(37, 99, 235, 0.28), transparent 60%);
+  background: linear-gradient(180deg, rgba(16, 12, 20, 0.08) 0%, transparent 38%, rgba(16, 10, 18, 0.72) 100%);
   pointer-events: none;
+}
+.hero-media-shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 7, 14, 0.20) 0%, transparent 32%, rgba(5, 7, 14, 0.80) 100%);
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+html[data-theme="dark"] .hero-media-shade::after {
+  opacity: 1;
 }
 
 .hero-media-meta {

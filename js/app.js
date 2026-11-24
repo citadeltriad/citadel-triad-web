@@ -168,6 +168,8 @@ function initializeThemeToggle() {
       const screenReaderLabel = toggle.querySelector('.sr-only');
       if (screenReaderLabel) screenReaderLabel.textContent = label;
     });
+
+    window.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
   };
 
   applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
@@ -575,22 +577,26 @@ function initializeSmoothScroll() {
 
 function initializeHeroBackground() {
   const frame = document.getElementById('heroBackgroundFrame');
-  const image = document.getElementById('heroBackgroundDarkImage');
-  if (!frame || !image) return;
+  const lightImage = document.getElementById('heroBackgroundLightImage');
+  const darkImage = document.getElementById('heroBackgroundDarkImage');
+  if (!frame) return;
 
   const markLoaded = () => frame.classList.add('is-loaded');
 
-  if (image.complete) {
-    if (image.naturalWidth === 0) console.error('Unable to load the Citadel Triad hero image.', image.src);
-    markLoaded();
-    return;
-  }
+  const checkImage = img => {
+    if (!img) return;
+    if (img.complete) {
+      if (img.naturalWidth > 0) markLoaded();
+      return;
+    }
+    img.addEventListener('load', markLoaded, { once: true });
+    img.addEventListener('error', () => {
+      markLoaded();
+    }, { once: true });
+  };
 
-  image.addEventListener('load', markLoaded, { once: true });
-  image.addEventListener('error', () => {
-    console.error('Unable to load the Citadel Triad hero image.', image.src);
-    markLoaded();
-  }, { once: true });
+  checkImage(lightImage);
+  checkImage(darkImage);
 }
 
 // Populate Page Section: 15 Core Industries
@@ -1174,9 +1180,13 @@ function renderChrome(pageId) {
     footerMount.innerHTML = `
       <footer class="site-footer" id="siteFooter">
         <div class="footer-bg-stack" aria-hidden="true">
-          <picture class="footer-bg-picture">
+          <picture class="footer-bg-picture footer-bg-picture-light">
+            <source srcset="assets/images/599396.webp" type="image/webp">
+            <img src="assets/images/599396.webp" alt="" width="2048" height="1365" loading="lazy" decoding="async" class="footer-bg-image footer-bg-image-light" />
+          </picture>
+          <picture class="footer-bg-picture footer-bg-picture-dark">
             <source srcset="assets/images/590915.webp" type="image/webp">
-            <img src="assets/images/590915.jpg" alt="" width="2048" height="1365" loading="lazy" class="footer-bg-image" />
+            <img src="assets/images/590915.webp" alt="" width="2048" height="1365" loading="lazy" decoding="async" class="footer-bg-image footer-bg-image-dark" />
           </picture>
           <div class="footer-bg-overlay"></div>
         </div>

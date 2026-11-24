@@ -374,6 +374,158 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Lag-Free Animated 3D Vanta Fog Background (Home page only)         */
+  /* ------------------------------------------------------------------ */
+  var vantaEffect = null;
+
+  function initVantaFog(pageId) {
+    var vantaContainer = document.getElementById('vantaBg');
+    if (!vantaContainer) return;
+
+    var applyFallbackGradient = function () {
+      vantaContainer.style.background =
+        'radial-gradient(ellipse at 75% 25%, rgba(232, 189, 139, 0.22) 0%, transparent 60%), ' +
+        'radial-gradient(ellipse at 25% 75%, rgba(255, 0, 106, 0.15) 0%, transparent 65%)';
+      vantaContainer.classList.add('is-ready');
+    };
+
+    // ONLY initialize when pageId === 'home'
+    if (pageId !== 'home') return;
+
+    // Reduced motion compliance: skip WebGL animation cleanly
+    if (reduced || prefersReduced()) {
+      applyFallbackGradient();
+      return;
+    }
+
+    // Check WebGL availability
+    var hasWebGL = (function () {
+      try {
+        var canvas = document.createElement('canvas');
+        return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+      } catch (e) {
+        return false;
+      }
+    })();
+
+    if (!hasWebGL) {
+      applyFallbackGradient();
+      return;
+    }
+
+    if (typeof window.VANTA === 'undefined' || typeof window.VANTA.FOG !== 'function') {
+      applyFallbackGradient();
+      return;
+    }
+
+    var LIGHT_THEME_COLORS = {
+      highlightColor: 0xfff3e4,
+      midtoneColor: 0xe8bd8b,
+      lowlightColor: 0xff006a,
+      baseColor: 0xfafafa
+    };
+
+    var DARK_THEME_COLORS = {
+      highlightColor: 0x1b1636,
+      midtoneColor: 0xe8bd8b,
+      lowlightColor: 0xff006a,
+      baseColor: 0x05070a
+    };
+
+    var getThemeColors = function () {
+      var isDark = document.documentElement.dataset.theme === 'dark';
+      return isDark ? DARK_THEME_COLORS : LIGHT_THEME_COLORS;
+    };
+
+    var isCoarse = isCoarsePointer();
+    var themeColors = getThemeColors();
+
+    try {
+      vantaEffect = window.VANTA.FOG({
+        el: '#vantaBg',
+        mouseControls: !isCoarse,
+        touchControls: isCoarse,
+        gyroControls: false,
+        minHeight: 200.0,
+        minWidth: 200.0,
+        scale: 1.0,
+        scaleMobile: 1.0,
+        blurFactor: 0.65,
+        speed: isCoarse ? 0.75 : 1.0,
+        zoom: 0.9,
+        highlightColor: themeColors.highlightColor,
+        midtoneColor: themeColors.midtoneColor,
+        lowlightColor: themeColors.lowlightColor,
+        baseColor: themeColors.baseColor
+      });
+
+      // Cap WebGL Pixel Ratio Immediately:
+      // Desktop DPR <= 1.25, Mobile DPR <= 1.0 to save up to 75% GPU fragment load
+      if (vantaEffect && vantaEffect.renderer) {
+        var maxDpr = isCoarse ? 1.0 : 1.25;
+        vantaEffect.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+        if (typeof vantaEffect.resize === 'function') {
+          vantaEffect.resize();
+        }
+      }
+
+      // Smooth fade-in
+      vantaContainer.classList.add('is-ready');
+
+      // Instant Zero-Lag Theme Switching (themechange event)
+      var handleThemeChange = function (event) {
+        if (!vantaEffect || typeof vantaEffect.setOptions !== 'function') return;
+        var theme = (event && event.detail && event.detail.theme) || document.documentElement.dataset.theme || 'light';
+        var nextColors = theme === 'dark' ? DARK_THEME_COLORS : LIGHT_THEME_COLORS;
+        vantaEffect.setOptions(nextColors);
+      };
+      window.addEventListener('themechange', handleThemeChange);
+
+      // Tab Visibility Pause (Zero Background CPU/GPU Burn)
+      var isHiddenPaused = false;
+      var handleVisibilityChange = function () {
+        if (!vantaEffect) return;
+        if (document.hidden) {
+          isHiddenPaused = true;
+          if (vantaEffect.options) vantaEffect.options.speed = 0;
+          if (vantaEffect.req) {
+            cancelAnimationFrame(vantaEffect.req);
+            vantaEffect.req = null;
+          }
+        } else if (isHiddenPaused) {
+          isHiddenPaused = false;
+          if (vantaEffect.options) {
+            vantaEffect.options.speed = isCoarse ? 0.75 : 1.0;
+          }
+          if (typeof vantaEffect.onUpdate === 'function' && !vantaEffect.req) {
+            vantaEffect.req = requestAnimationFrame(vantaEffect.onUpdate);
+          }
+        }
+      };
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+
+      // Clean cleanup on unload
+      var cleanupVanta = function () {
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+        window.removeEventListener('themechange', handleThemeChange);
+        if (vantaEffect && typeof vantaEffect.destroy === 'function') {
+          try {
+            vantaEffect.destroy();
+            vantaEffect = null;
+          } catch (e) {
+            // Silently handled
+          }
+        }
+      };
+      window.addEventListener('pagehide', cleanupVanta, { once: true });
+      window.addEventListener('beforeunload', cleanupVanta, { once: true });
+    } catch (err) {
+      console.warn('Vanta Fog initialization skipped or failed:', err);
+      applyFallbackGradient();
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Public API                                                          */
   /* ------------------------------------------------------------------ */
   function unsplitAll() {
@@ -401,10 +553,13 @@
     if (ST) ST.refresh();
   }
 
-  function init() {
+  function init(pageId) {
     if (booted) return;
     booted = true;
     reduced = prefersReduced();
+
+    var metaPage = document.querySelector('meta[name="page-id"]');
+    var activePage = pageId || (metaPage ? metaPage.getAttribute('content') : 'home') || 'home';
 
     gsapRef = window.gsap || null;
     if (gsapRef && window.ScrollTrigger) {
@@ -421,6 +576,7 @@
     initHero();
     initResponsiveMotion();
     initPillarTabs();
+    initVantaFog(activePage);
 
     window.addEventListener('langchange', onLangChange);
 

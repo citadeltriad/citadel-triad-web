@@ -7,8 +7,9 @@
   <meta id="themeColorMeta" name="theme-color" content="#FAFAFA" />
   <title data-i18n="pageTitles.home">Citadel Triad — Support Operations, Managed IT &amp; Custom Software</title>
 
-  <!-- Hero image (dark Citadel image sits on the always-dark media card) -->
-  <link rel="preload" as="image" href="assets/images/590915.webp" type="image/webp" fetchpriority="high" />
+  <!-- Hero images (sunset in light mode, moonlit night in dark mode) -->
+  <link rel="preload" as="image" href="assets/images/599396.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/images/590915.webp" type="image/webp" />
 
   <script>
     /* Light is the default. Only an explicit saved "dark" switches it. */
@@ -35,6 +36,9 @@
   <link rel="stylesheet" href="css/components.css" />
 </head>
 <body>
+
+  <!-- Lag-free 3D Vanta Fog Background (Home only) -->
+  <div id="vantaBg" class="vanta-bg" aria-hidden="true"></div>
 
   <div class="grain-overlay" aria-hidden="true"></div>
 
@@ -93,12 +97,16 @@
           </div>
         </div>
 
-        <!-- Image card (replaces the reference site's hero video) -->
+        <!-- Image card (theme-aware: sunset in light mode, moonlit night in dark mode) -->
         <div class="hero-media" id="heroMedia">
           <div class="hero-media-parallax" id="heroBackgroundFrame" aria-hidden="true">
-            <picture>
+            <picture class="hero-media-picture hero-media-picture-light">
+              <source srcset="assets/images/599396.webp" type="image/webp">
+              <img id="heroBackgroundLightImage" class="hero-media-image hero-media-image-light" src="assets/images/599396.webp" alt="" decoding="async" fetchpriority="high" width="1920" height="1080">
+            </picture>
+            <picture class="hero-media-picture hero-media-picture-dark">
               <source srcset="assets/images/590915.webp" type="image/webp">
-              <img id="heroBackgroundDarkImage" class="hero-media-image" src="assets/images/590915.jpg" alt="" decoding="async" fetchpriority="high" width="1920" height="1080">
+              <img id="heroBackgroundDarkImage" class="hero-media-image hero-media-image-dark" src="assets/images/590915.webp" alt="" decoding="async" width="1920" height="1080">
             </picture>
           </div>
           <div class="hero-media-shade" aria-hidden="true"></div>
@@ -657,8 +665,10 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="js/translations.js"></script>
-  <script src="js/motion.js"></script>
-  <script src="js/app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js" defer></script>
+  <script src="js/translations.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
