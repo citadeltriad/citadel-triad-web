@@ -408,15 +408,94 @@ html[data-theme="dark"] .site-header.is-scrolled .nav-capsule {
   box-shadow: 0 14px 38px rgba(0, 0, 0, 0.65);
 }
 
-/* Brand dock */
+/* Theme-aware logo swap (Light = Blue, Dark = White) */
 .brand-dock {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
   flex-shrink: 0;
   text-decoration: none;
+  line-height: 0;
 }
 
+.site-header .brand-dock {
+  padding-left: 2px;
+}
+
+.brand-logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: none; /* Prevent accidental dark-mode invert filters */
+  transition: height 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, transform 220ms ease;
+}
+
+.brand-dock:hover .brand-logo {
+  opacity: 0.92;
+}
+
+/* Light theme default: show blue, hide white */
+.brand-logo-light { display: block; }
+.brand-logo-dark  { display: none; }
+
+/* Dark theme: hide blue, show white */
+html[data-theme="dark"] .brand-logo-light { display: none; }
+html[data-theme="dark"] .brand-logo-dark  { display: block; }
+
+/* Horizontal logo sizing inside floating pill navbar (.nav-capsule) */
+.brand-logo-hrz {
+  aspect-ratio: 3908 / 1211;
+}
+
+.site-header .brand-logo-hrz {
+  height: 34px; /* Desktop default inside 60–64px capsule */
+}
+
+/* Smooth slight condensation when floating header scrolls */
+.site-header.is-scrolled .brand-logo-hrz {
+  height: 29px;
+}
+
+/* Tablet & Mobile horizontal logo sizing */
+@media (max-width: 1023px) {
+  .site-header .brand-logo-hrz,
+  .site-header.is-scrolled .brand-logo-hrz {
+    height: 28px;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-header .brand-logo-hrz,
+  .site-header.is-scrolled .brand-logo-hrz {
+    height: 24px;
+  }
+}
+
+/* Mobile drawer header logo */
+.mobile-nav-header .brand-logo-hrz {
+  height: 28px;
+}
+
+/* Stacked vertical logo sizing (Footer & Editorial Brand Cards) */
+.brand-logo-stacked {
+  aspect-ratio: 2554 / 2462;
+}
+
+.site-footer .brand-logo-stacked {
+  height: 82px;
+  width: auto;
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 767px) {
+  .site-footer .brand-logo-stacked {
+    height: 68px;
+  }
+}
+
+/* Fallback backwards-compatibility styles */
 .brand-mark {
   display: inline-flex;
   align-items: center;

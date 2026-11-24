@@ -7,6 +7,11 @@
   <meta id="themeColorMeta" name="theme-color" content="#FFFFFF" />
   <title data-i18n="pageTitles.contact">Contact Us — Citadel Triad</title>
 
+  <!-- Theme-aware Favicons -->
+  <link rel="icon" type="image/png" href="assets/images/CTBL1.png" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" href="assets/images/CTWH1.png" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" href="assets/images/CTBL1.png" />
+
   <!-- Preload high-priority imagery -->
   <link rel="preload" as="image" href="assets/images/599396.webp" type="image/webp" fetchpriority="high" />
 
@@ -163,11 +168,8 @@
           <!-- Card 1: Delivery Desk -->
           <div class="rounded-[24px] bg-white dark:bg-[#181B20] border border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] p-6 transition-all duration-300 hover:shadow-md">
             <div class="flex items-center gap-3.5 pb-5">
-              <div class="w-12 h-12 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center shrink-0">
-                <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
-                  <path d="M16 2.5 28 9.2 16 15.8 4 9.2 16 2.5Z" fill="#F8FAFC"/>
-                  <path d="m4 12.5 12 6.7 12-6.7v10L16 29 4 22.5v-10Z" fill="#2563EB"/>
-                </svg>
+              <div class="w-12 h-12 rounded-full bg-[#0A0A0A] p-2 flex items-center justify-center shrink-0 overflow-hidden">
+                <img src="assets/images/CTWH1.png" alt="Citadel Triad" class="w-full h-full object-contain" decoding="async" />
               </div>
               <div>
                 <div class="font-display font-medium text-base text-[var(--text-primary,#0A0A0A)] font-sinhala-heading" data-i18n="connectSection.hqTitle">Colombo Delivery Desk</div>

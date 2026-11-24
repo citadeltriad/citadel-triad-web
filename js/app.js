@@ -996,13 +996,6 @@ function renderChrome(pageId) {
     }
   }
 
-  const brandMarkSvg = `
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <path d="M16 2.5 28 9.2 16 15.8 4 9.2 16 2.5Z" fill="#F8FAFC"/>
-      <path d="m4 12.5 12 6.7 12-6.7v10L16 29 4 22.5v-10Z" fill="#2563EB"/>
-      <path d="M11 16.4v-3.1l5-2.8 5 2.8v3.1l-5 2.8-5-2.8Z" fill="#0B111E" fill-opacity=".72"/>
-    </svg>`;
-
   const arrowSvg = `
     <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 
@@ -1011,8 +1004,8 @@ function renderChrome(pageId) {
       <header class="site-header" id="siteHeader">
         <div class="nav-capsule">
           <a href="index.html" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">
-            <span class="brand-mark" aria-hidden="true">${brandMarkSvg}</span>
-            <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
+            <img src="assets/images/CTBL-HRZ.png" alt="Citadel Triad" class="brand-logo brand-logo-hrz brand-logo-light" decoding="async" fetchpriority="high" />
+            <img src="assets/images/CTWH-HRZ.png" alt="Citadel Triad" class="brand-logo brand-logo-hrz brand-logo-dark" decoding="async" fetchpriority="high" />
           </a>
 
           <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel">
@@ -1111,9 +1104,9 @@ function renderChrome(pageId) {
 
       <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Mobile Navigation" data-i18n-aria-label="runtime.navLabel" data-lenis-prevent hidden>
         <div class="mobile-nav-header">
-          <a href="index.html" class="brand-dock">
-            <span class="brand-mark" aria-hidden="true">${brandMarkSvg}</span>
-            <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
+          <a href="index.html" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">
+            <img src="assets/images/CTBL-HRZ.png" alt="Citadel Triad" class="brand-logo brand-logo-hrz brand-logo-light" decoding="async" />
+            <img src="assets/images/CTWH-HRZ.png" alt="Citadel Triad" class="brand-logo brand-logo-hrz brand-logo-dark" decoding="async" />
           </a>
           <div class="mobile-nav-header-controls">
             <button type="button" class="theme-toggle-header" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="true" title="Switch to dark mode">
@@ -1217,9 +1210,8 @@ function renderChrome(pageId) {
 
           <div class="footer-grid">
             <div>
-              <a href="index.html" class="brand-dock" style="color:var(--ink-text)">
-                <span class="brand-mark" aria-hidden="true" style="background:#0A0A0B;border:1px solid var(--ink-border)">${brandMarkSvg}</span>
-                <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
+              <a href="index.html" class="brand-dock footer-brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">
+                <img src="assets/images/CTWH1.png" alt="Citadel Triad" class="brand-logo brand-logo-stacked" decoding="async" />
               </a>
               <p class="footer-brand-summary font-sinhala-body" data-i18n="footer.brandSummary">Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.</p>
             </div>
