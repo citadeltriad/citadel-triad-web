@@ -375,7 +375,7 @@ html.motion-ready [data-reveal].is-revealed {
   max-width: 1360px;
   height: 64px;
   margin: 0 auto;
-  padding: 0 0.4rem 0 0;
+  padding: 0 0.4rem 0 24px;
   border-radius: 9999px;
   background: var(--nav-capsule-bg, rgba(255, 255, 255, 0.82));
   border: 1px solid var(--nav-capsule-border, rgba(10, 10, 10, 0.08));
@@ -400,14 +400,15 @@ html[data-theme="dark"] .nav-capsule {
 .site-header.is-scrolled .nav-capsule {
   max-width: 1100px;
   height: 56px;
-  padding: 0 12px 0 18px;
+  padding: 0 12px 0 24px;
   box-shadow: 0 12px 36px -4px rgba(10, 10, 10, 0.12);
 }
 
-.site-header.is-scrolled .nav-capsule { padding-left: 1.25rem; }
-
 @media (max-width: 1023px) {
-  .nav-capsule { padding-left: 1rem; }
+  .nav-capsule,
+  .site-header.is-scrolled .nav-capsule {
+    padding-left: 18px;
+  }
 }
 
 html[data-theme="dark"] .site-header.is-scrolled .nav-capsule {
@@ -418,14 +419,17 @@ html[data-theme="dark"] .site-header.is-scrolled .nav-capsule {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
+  margin: 0;
+  padding: 0;
   line-height: 0;
   text-decoration: none;
 }
 
-.brand-logo {
+.brand-logo,
+.brand-logo-hrz {
   display: block;
   width: auto;
-  height: 34px;              /* ≈160px wide; capsule is 52px tall */
+  height: 30px;              /* ≈141px wide; capsule is 64px tall */
   max-width: none;
   object-fit: contain;
 }
@@ -433,16 +437,34 @@ html[data-theme="dark"] .site-header.is-scrolled .nav-capsule {
 html[data-theme="dark"] .brand-logo-blue { display: none; }
 html[data-theme="dark"] .brand-logo-white { display: block; }
 
+.site-header .brand-logo,
+.site-header .brand-logo-hrz {
+  height: 30px;
+}
+
+.site-header.is-scrolled .brand-logo,
+.site-header.is-scrolled .brand-logo-hrz {
+  height: 28px;
+}
+
+/* Mobile & Tablet (<1024px): 26px so the triangle base sits comfortably inside the pill */
+@media (max-width: 1023px) {
+  .site-header .brand-logo,
+  .site-header .brand-logo-hrz,
+  .site-header.is-scrolled .brand-logo,
+  .site-header.is-scrolled .brand-logo-hrz {
+    height: 26px;
+  }
+}
+
 /* Footer is always dark: force white logo in BOTH themes */
 .site-footer .brand-logo-blue { display: none; }
 .site-footer .brand-logo-white { display: block; }
-.site-footer .brand-logo { height: clamp(40px, 4.4vw, 58px); }
+.site-footer .brand-logo,
+.site-footer .brand-logo-hrz { height: clamp(40px, 4.4vw, 58px); }
 
-.mobile-nav-header .brand-logo { height: 32px; }
-
-@media (max-width: 420px) {
-  .site-header .brand-logo { height: 28px; }
-}
+.mobile-nav-header .brand-logo,
+.mobile-nav-header .brand-logo-hrz { height: 32px; }
 
 .footer-top {
   padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 3.5rem) 0;

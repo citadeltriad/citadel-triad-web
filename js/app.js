@@ -997,8 +997,8 @@ function renderChrome(pageId) {
   }
 
   const brandLogoHtml = () => `
-  <img class="brand-logo brand-logo-blue" src="assets/images/logo-citadel-blue.png" alt="Citadel Triad" width="4029" height="858" decoding="async">
-  <img class="brand-logo brand-logo-white" src="assets/images/logo-citadel-white.png" alt="Citadel Triad" width="4029" height="858" decoding="async">`;
+  <img class="brand-logo brand-logo-hrz brand-logo-blue" src="assets/images/logo-citadel-blue.png" alt="Citadel Triad" width="4029" height="858" decoding="async">
+  <img class="brand-logo brand-logo-hrz brand-logo-white" src="assets/images/logo-citadel-white.png" alt="Citadel Triad" width="4029" height="858" decoding="async">`;
 
   const arrowSvg = `
     <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
