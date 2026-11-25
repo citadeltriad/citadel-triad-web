@@ -137,8 +137,8 @@
   /* Lenis smooth scroll: Desktop only (No mobile touch hijacking)       */
   /* ------------------------------------------------------------------ */
   function initLenis() {
-    // Native 60fps on touch devices (phones/tablets) & reduced motion compliance
-    if (reduced || typeof window.Lenis === 'undefined' || isCoarsePointer()) return;
+    // Native 60fps on touch devices (phones/tablets), perf-lite & reduced motion compliance
+    if (reduced || document.documentElement.classList.contains('perf-lite') || typeof window.Lenis === 'undefined' || isCoarsePointer()) return;
 
     lenis = new window.Lenis({
       duration: 1.15,
@@ -232,7 +232,10 @@
   /* ------------------------------------------------------------------ */
   function initHero() {
     var hero = document.getElementById('hero');
-    if (!hero || !gsapRef || reduced) return;
+    if (!hero || !gsapRef || reduced || document.documentElement.classList.contains('perf-lite')) {
+      document.documentElement.classList.remove('hero-anim-pending');
+      return;
+    }
 
     var words = qsa('.hero-headline .split-word', hero);
     var orb = hero.querySelector('.orb-btn');
@@ -247,6 +250,8 @@
     });
 
     var tl = gsapRef.timeline({ defaults: { ease: 'expo.out' } });
+    document.documentElement.classList.remove('hero-anim-pending');
+    setTimeout(function () { document.documentElement.classList.remove('hero-anim-pending'); }, 2500);
     tl.to(words, { yPercent: 0, duration: 1.25, stagger: 0.07 }, 0.15);
     if (orb) tl.from(orb, { scale: 0, rotate: -120, duration: 1.2, ease: 'back.out(1.7)' }, 0.55);
     if (cta) tl.from(cta, { autoAlpha: 0, y: 18, duration: 1 }, 0.85);
@@ -259,7 +264,7 @@
       gsapRef.to(spark, {
         rotation: 360,
         ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.5 }
       });
     }
 
@@ -273,7 +278,7 @@
             yPercent: 6,
             scale: 1,
             ease: 'none',
-            scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom top', scrub: true }
+            scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom top', scrub: 0.5 }
           });
       }
     }
@@ -305,7 +310,7 @@
               trigger: next,
               start: 'top bottom',
               end: 'top ' + (110 + (index + 1) * 14),
-              scrub: true
+              scrub: 0.5
             }
           });
         });
@@ -316,7 +321,7 @@
           gsapRef.fromTo(el, { yPercent: -amount * 100 }, {
             yPercent: amount * 100,
             ease: 'none',
-            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true }
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.5 }
           });
         });
       });
@@ -340,23 +345,20 @@
       });
     }
 
-    var ticking = false;
-    function update() {
-      ticking = false;
-      if (window.innerWidth < 1024) return;
-      var line = window.innerHeight * 0.45;
-      var active = 0;
-      cards.forEach(function (card, i) {
-        if (card.getBoundingClientRect().top <= line) active = i;
-      });
-      setActive(active);
-    }
+    if ('IntersectionObserver' in window) {
+      var tabIO = new IntersectionObserver(function (entries) {
+        if (window.innerWidth < 1024) return;
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var idx = cards.indexOf(entry.target);
+            if (idx !== -1) setActive(idx);
+          }
+        });
+      }, { threshold: 0.5, rootMargin: '-10% 0px -40% 0px' });
 
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
+      cards.forEach(function (card) { tabIO.observe(card); });
+    }
+    setActive(0);
 
     function targetFor(index) {
       var stack = cards[0].parentElement;
@@ -374,154 +376,254 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Lag-Free Animated 3D Vanta Fog Background (Home page only)         */
+  /* Hero-Scoped Animated 3D Vanta Fog (Home page only)                 */
   /* ------------------------------------------------------------------ */
   var vantaEffect = null;
+  var vantaPaused = false;
+  var vantaGovernorRaf = null;
+  var vantaHeroIO = null;
+  var vantaScriptsLoaded = false;
+  var vantaActivePage = null;
 
-  function initVantaFog(pageId) {
-    var vantaContainer = document.getElementById('vantaBg');
-    if (!vantaContainer) return;
+  var VANTA_LIGHT_COLORS = {
+    highlightColor: 0xfff3e4,
+    midtoneColor: 0xe8bd8b,
+    lowlightColor: 0xff006a,
+    baseColor: 0xfafafa
+  };
 
-    var applyFallbackGradient = function () {
-      vantaContainer.style.background =
-        'radial-gradient(ellipse at 75% 25%, rgba(232, 189, 139, 0.22) 0%, transparent 60%), ' +
-        'radial-gradient(ellipse at 25% 75%, rgba(255, 0, 106, 0.15) 0%, transparent 65%)';
-      vantaContainer.classList.add('is-ready');
-    };
+  var VANTA_DARK_COLORS = {
+    highlightColor: 0x1b1636,
+    midtoneColor: 0xe8bd8b,
+    lowlightColor: 0xff006a,
+    baseColor: 0x05070a
+  };
 
-    // ONLY initialize when pageId === 'home'
-    if (pageId !== 'home') return;
-
-    // Reduced motion compliance: skip WebGL animation cleanly
-    if (reduced || prefersReduced()) {
-      applyFallbackGradient();
-      return;
+  function isVantaEligible() {
+    var root = document.documentElement;
+    if (root.classList.contains('perf-lite') || root.classList.contains('novanta')) return false;
+    if (reduced || prefersReduced()) return false;
+    if (document.prerendering) return false;
+    if (window.innerWidth < 768 || isCoarsePointer()) return false;
+    try {
+      var c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+    } catch (e) {
+      return false;
     }
+  }
 
-    // Check WebGL availability
-    var hasWebGL = (function () {
-      try {
-        var canvas = document.createElement('canvas');
-        return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
-      } catch (e) {
-        return false;
+  function loadScriptOnce(src) {
+    return new Promise(function (resolve, reject) {
+      var existing = document.querySelector('script[src="' + src + '"]');
+      if (existing) {
+        if (existing.dataset.loaded === '1') return resolve();
+        existing.addEventListener('load', resolve, { once: true });
+        existing.addEventListener('error', reject, { once: true });
+        return;
       }
-    })();
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { s.dataset.loaded = '1'; resolve(); };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
 
-    if (!hasWebGL) {
-      applyFallbackGradient();
-      return;
+  function pauseVanta() {
+    if (!vantaEffect || vantaPaused) return;
+    vantaPaused = true;
+    if (vantaGovernorRaf) { cancelAnimationFrame(vantaGovernorRaf); vantaGovernorRaf = null; }
+    if (vantaEffect.options) vantaEffect.options.speed = 0;
+    if (vantaEffect.req) {
+      cancelAnimationFrame(vantaEffect.req);
+      vantaEffect.req = null;
     }
+    document.documentElement.classList.remove('vanta-active');
+  }
 
-    if (typeof window.VANTA === 'undefined' || typeof window.VANTA.FOG !== 'function') {
-      applyFallbackGradient();
-      return;
+  function resumeVanta() {
+    if (!vantaEffect || !vantaPaused || document.hidden) return;
+    if (document.documentElement.classList.contains('perf-lite')) return;
+    vantaPaused = false;
+    if (vantaEffect.options) vantaEffect.options.speed = 0.9;
+    if (typeof vantaEffect.onUpdate === 'function' && !vantaEffect.req) {
+      vantaEffect.req = requestAnimationFrame(vantaEffect.onUpdate);
     }
+    document.documentElement.classList.add('vanta-active');
+    startVantaGovernor();
+  }
 
-    var LIGHT_THEME_COLORS = {
-      highlightColor: 0xfff3e4,
-      midtoneColor: 0xe8bd8b,
-      lowlightColor: 0xff006a,
-      baseColor: 0xfafafa
-    };
+  function destroyVanta(markLite) {
+    if (vantaGovernorRaf) { cancelAnimationFrame(vantaGovernorRaf); vantaGovernorRaf = null; }
+    if (vantaHeroIO) { vantaHeroIO.disconnect(); vantaHeroIO = null; }
+    document.documentElement.classList.remove('vanta-active');
+    if (vantaEffect && typeof vantaEffect.destroy === 'function') {
+      try { vantaEffect.destroy(); } catch (e) {}
+    }
+    vantaEffect = null;
+    vantaPaused = false;
+    if (markLite) {
+      document.documentElement.classList.add('perf-lite');
+      try { sessionStorage.setItem('perf-lite', '1'); } catch (e) {}
+    }
+  }
 
-    var DARK_THEME_COLORS = {
-      highlightColor: 0x1b1636,
-      midtoneColor: 0xe8bd8b,
-      lowlightColor: 0xff006a,
-      baseColor: 0x05070a
-    };
+  function startVantaGovernor() {
+    if (vantaGovernorRaf || !vantaEffect) return;
+    var step = 0;
+    var frames = [];
+    var last = performance.now();
 
-    var getThemeColors = function () {
-      var isDark = document.documentElement.dataset.theme === 'dark';
-      return isDark ? DARK_THEME_COLORS : LIGHT_THEME_COLORS;
-    };
+    function tick(now) {
+      if (!vantaEffect || vantaPaused) { vantaGovernorRaf = null; return; }
+      var dt = now - last;
+      last = now;
+      if (dt > 0 && dt < 500) {
+        frames.push(dt);
+        if (frames.length > 60) frames.shift();
+      }
+      if (frames.length === 60) {
+        var avg = frames.reduce(function (a, b) { return a + b; }, 0) / 60;
+        if (avg > 28) {
+          step += 1;
+          frames.length = 0;
+          if (step === 1 && vantaEffect.renderer) {
+            vantaEffect.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+            if (typeof vantaEffect.resize === 'function') vantaEffect.resize();
+          } else if (step === 2 && vantaEffect.renderer) {
+            vantaEffect.renderer.setPixelRatio(1.0);
+            if (typeof vantaEffect.resize === 'function') vantaEffect.resize();
+          } else if (step === 3 && typeof vantaEffect.setOptions === 'function') {
+            vantaEffect.setOptions({ speed: 0.45, blurFactor: 0.45 });
+          } else if (step >= 4) {
+            destroyVanta(true);
+            return;
+          }
+        }
+      }
+      vantaGovernorRaf = requestAnimationFrame(tick);
+    }
+    vantaGovernorRaf = requestAnimationFrame(tick);
+  }
 
-    var isCoarse = isCoarsePointer();
-    var themeColors = getThemeColors();
+  function createVantaEffect() {
+    var container = document.getElementById('vantaHeroBg');
+    var hero = document.getElementById('hero');
+    if (!container || !hero || vantaEffect || !isVantaEligible()) return;
+    if (typeof window.VANTA === 'undefined' || typeof window.VANTA.FOG !== 'function') return;
+
+    var isDark = document.documentElement.dataset.theme === 'dark';
+    var themeColors = isDark ? VANTA_DARK_COLORS : VANTA_LIGHT_COLORS;
 
     try {
       vantaEffect = window.VANTA.FOG({
-        el: '#vantaBg',
-        mouseControls: !isCoarse,
-        touchControls: isCoarse,
+        el: '#vantaHeroBg',
+        mouseControls: false,
+        touchControls: false,
         gyroControls: false,
         minHeight: 200.0,
         minWidth: 200.0,
         scale: 1.0,
         scaleMobile: 1.0,
         blurFactor: 0.65,
-        speed: isCoarse ? 0.75 : 1.0,
-        zoom: 0.9,
+        speed: 0.9,
+        zoom: 0.85,
         highlightColor: themeColors.highlightColor,
         midtoneColor: themeColors.midtoneColor,
         lowlightColor: themeColors.lowlightColor,
         baseColor: themeColors.baseColor
       });
 
-      // Cap WebGL Pixel Ratio Immediately:
-      // Desktop DPR <= 1.25, Mobile DPR <= 1.0 to save up to 75% GPU fragment load
       if (vantaEffect && vantaEffect.renderer) {
-        var maxDpr = isCoarse ? 1.0 : 1.25;
-        vantaEffect.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
-        if (typeof vantaEffect.resize === 'function') {
-          vantaEffect.resize();
-        }
+        vantaEffect.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        if (typeof vantaEffect.resize === 'function') vantaEffect.resize();
       }
 
-      // Smooth fade-in
-      vantaContainer.classList.add('is-ready');
+      container.classList.add('is-ready');
+      document.documentElement.classList.add('vanta-active');
+      startVantaGovernor();
 
-      // Instant Zero-Lag Theme Switching (themechange event)
-      var handleThemeChange = function (event) {
-        if (!vantaEffect || typeof vantaEffect.setOptions !== 'function') return;
-        var theme = (event && event.detail && event.detail.theme) || document.documentElement.dataset.theme || 'light';
-        var nextColors = theme === 'dark' ? DARK_THEME_COLORS : LIGHT_THEME_COLORS;
-        vantaEffect.setOptions(nextColors);
-      };
-      window.addEventListener('themechange', handleThemeChange);
-
-      // Tab Visibility Pause (Zero Background CPU/GPU Burn)
-      var isHiddenPaused = false;
-      var handleVisibilityChange = function () {
-        if (!vantaEffect) return;
-        if (document.hidden) {
-          isHiddenPaused = true;
-          if (vantaEffect.options) vantaEffect.options.speed = 0;
-          if (vantaEffect.req) {
-            cancelAnimationFrame(vantaEffect.req);
-            vantaEffect.req = null;
-          }
-        } else if (isHiddenPaused) {
-          isHiddenPaused = false;
-          if (vantaEffect.options) {
-            vantaEffect.options.speed = isCoarse ? 0.75 : 1.0;
-          }
-          if (typeof vantaEffect.onUpdate === 'function' && !vantaEffect.req) {
-            vantaEffect.req = requestAnimationFrame(vantaEffect.onUpdate);
-          }
-        }
-      };
-      document.addEventListener('visibilitychange', handleVisibilityChange);
-
-      // Clean cleanup on unload
-      var cleanupVanta = function () {
-        document.removeEventListener('visibilitychange', handleVisibilityChange);
-        window.removeEventListener('themechange', handleThemeChange);
-        if (vantaEffect && typeof vantaEffect.destroy === 'function') {
-          try {
-            vantaEffect.destroy();
-            vantaEffect = null;
-          } catch (e) {
-            // Silently handled
-          }
-        }
-      };
-      window.addEventListener('pagehide', cleanupVanta, { once: true });
-      window.addEventListener('beforeunload', cleanupVanta, { once: true });
+      if ('IntersectionObserver' in window) {
+        vantaHeroIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) resumeVanta();
+            else pauseVanta();
+          });
+        }, { threshold: 0.05 });
+        vantaHeroIO.observe(hero);
+      }
     } catch (err) {
-      console.warn('Vanta Fog initialization skipped or failed:', err);
-      applyFallbackGradient();
+      console.warn('Vanta Fog skipped:', err);
+    }
+  }
+
+  function bootVantaLazy() {
+    if (!isVantaEligible() || vantaEffect) return;
+    if (vantaScriptsLoaded && typeof window.VANTA !== 'undefined') {
+      createVantaEffect();
+      return;
+    }
+    loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js')
+      .then(function () {
+        return loadScriptOnce('https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js');
+      })
+      .then(function () {
+        vantaScriptsLoaded = true;
+        createVantaEffect();
+      })
+      .catch(function (err) {
+        console.warn('Vanta scripts failed to load:', err);
+      });
+  }
+
+  function initVantaFog(pageId) {
+    vantaActivePage = pageId;
+    var container = document.getElementById('vantaHeroBg');
+    if (!container || pageId !== 'home') return;
+
+    // Theme switch updates options without destroy/recreate
+    window.addEventListener('themechange', function (event) {
+      if (!vantaEffect || typeof vantaEffect.setOptions !== 'function') return;
+      var theme = (event && event.detail && event.detail.theme) || document.documentElement.dataset.theme || 'light';
+      vantaEffect.setOptions(theme === 'dark' ? VANTA_DARK_COLORS : VANTA_LIGHT_COLORS);
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) pauseVanta();
+      else resumeVanta();
+    });
+
+    window.addEventListener('pagehide', function () {
+      destroyVanta(false);
+    });
+
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted && vantaActivePage === 'home' && isVantaEligible() && !vantaEffect) {
+        bootVantaLazy();
+      }
+    });
+
+    var scheduleVanta = function () {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(bootVantaLazy, { timeout: 2000 });
+      } else {
+        setTimeout(bootVantaLazy, 1500);
+      }
+    };
+
+    if (document.prerendering) {
+      document.addEventListener('prerenderingchange', scheduleVanta, { once: true });
+      return;
+    }
+
+    if (!isVantaEligible()) return;
+
+    if (document.readyState === 'complete') {
+      scheduleVanta();
+    } else {
+      window.addEventListener('load', scheduleVanta, { once: true });
     }
   }
 
@@ -547,10 +649,14 @@
     }
   }
 
+  var langRefreshTimer = null;
   function onLangChange() {
     if (!booted) return;
     splitAll();
-    if (ST) ST.refresh();
+    if (ST) {
+      clearTimeout(langRefreshTimer);
+      langRefreshTimer = setTimeout(function () { ST.refresh(); }, 150);
+    }
   }
 
   function init(pageId) {
@@ -565,6 +671,7 @@
     if (gsapRef && window.ScrollTrigger) {
       gsapRef.registerPlugin(window.ScrollTrigger);
       ST = window.ScrollTrigger;
+      ST.config({ ignoreMobileResize: true });
     }
 
     /* Reduced motion: leave everything visible and static. */
@@ -581,8 +688,12 @@
     window.addEventListener('langchange', onLangChange);
 
     if (ST) {
-      var refresh = function () { ST.refresh(); };
-      window.addEventListener('load', refresh);
+      var stTimer = null;
+      var refresh = function () {
+        clearTimeout(stTimer);
+        stTimer = setTimeout(function () { ST.refresh(); }, 120);
+      };
+      window.addEventListener('load', refresh, { once: true });
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
     }
   }
