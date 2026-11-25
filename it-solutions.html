@@ -16,30 +16,54 @@
   <link rel="preload" as="image" href="assets/images/590915.webp" type="image/webp" fetchpriority="high" />
 
   <script>
-    try {
-      if (localStorage.getItem('citadel-theme') === 'dark') {
-        document.documentElement.dataset.theme = 'dark';
-      } else {
-        document.documentElement.dataset.theme = 'light';
+    /* -- Citadel Triad: Theme + Language + Perf-Lite bootstrap -- */
+    (function () {
+      var root = document.documentElement;
+      try { if (localStorage.getItem('citadel-theme') === 'dark') root.dataset.theme = 'dark'; } catch (e) {}
+      try {
+        var lang = localStorage.getItem('citadel-lang');
+        if (lang === 'en' || lang === 'si') { root.dataset.lang = lang; root.lang = lang; }
+      } catch (e) {}
+      try {
+        if (localStorage.getItem('citadel-lang') === 'si') {
+          var lk = document.createElement('link');
+          lk.rel = 'stylesheet'; lk.id = 'sinhala-fonts';
+          lk.href = 'https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap';
+          document.head.appendChild(lk);
+        }
+      } catch (e) {}
+      var lite = false;
+      try { lite = sessionStorage.getItem('perf-lite') === '1'; } catch (e) {}
+      try { if (localStorage.getItem('citadel-motion') === 'off') lite = true; } catch (e) {}
+      if (!lite) {
+        try {
+          var conn = navigator.connection;
+          if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === '3g' || conn.effectiveType === 'slow-2g')) lite = true;
+        } catch (e) {}
+        if (!lite && navigator.hardwareConcurrency <= 2) lite = true;
+        if (!lite && navigator.deviceMemory <= 2) lite = true;
+        if (!lite && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) lite = true;
+        if (!lite && window.location.search.indexOf('lite') !== -1) lite = true;
       }
-      const savedLanguage = localStorage.getItem('citadel-lang');
-      if (savedLanguage === 'en' || savedLanguage === 'si') {
-        document.documentElement.dataset.lang = savedLanguage;
-        document.documentElement.lang = savedLanguage;
-      }
-    } catch (error) {
-      console.warn('Unable to read saved preferences; using the default theme and language.', error);
-    }
+      if (lite) root.classList.add('perf-lite');
+      if (window.location.search.indexOf('novanta') !== -1) root.classList.add('novanta');
+      if (window.location.search.indexOf('perf') !== -1) root.classList.add('perf-hud');
+      if (!lite) root.classList.add('hero-anim-pending');
+    })();
   </script>
 
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="css/tailwind.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/subpages.css" />
+  <script type="speculationrules">
+  {"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}
+  </script>
 </head>
 <body>
 
@@ -53,7 +77,7 @@
   <div id="appFrame" class="site-frame space-y-8 md:space-y-12">
 
     <!-- MAIN DIVISION CONTENT -->
-    <main class="space-y-12 sm:space-y-16">
+    <main id="main" class="space-y-12 sm:space-y-16">
 
       <!-- ====================================================================
            1. HIGH-CONTRAST DARK TELEMETRY HERO
@@ -656,12 +680,12 @@
   <div id="siteFooterMount"></div>
 
   <!-- Pinned Animation & Motion CDNs in Strict Sequence -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="js/translations.js"></script>
-  <script src="js/motion.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/it-solutions.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="js/translations.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/it-solutions.js" defer></script>
 </body>
 </html>
