@@ -1,14 +1,25 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="page-id" content="software" />
-  <meta id="themeColorMeta" name="theme-color" content="#05070A" />
-  <title>Custom Software &amp; Cloud — Citadel Triad</title>
+  <meta id="themeColorMeta" name="theme-color" content="#FFFFFF" />
+  <title data-i18n="pageTitles.software">Custom Software &amp; Cloud — Citadel Triad</title>
+
+  <!-- Official CT Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
+  <link rel="apple-touch-icon" href="assets/images/CTFAVICON.png?v=2" />
+
+  <!-- Preload high-priority imagery -->
+  <link rel="preload" as="image" href="assets/images/590915.webp" type="image/webp" fetchpriority="high" />
+
   <script>
     try {
-      if (localStorage.getItem('citadel-theme') === 'light') {
+      if (localStorage.getItem('citadel-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      } else {
         document.documentElement.dataset.theme = 'light';
       }
       const savedLanguage = localStorage.getItem('citadel-lang');
@@ -20,897 +31,775 @@
       console.warn('Unable to read saved preferences; using the default theme and language.', error);
     }
   </script>
+
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/it-solutions.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/subpages.css" />
 </head>
-<body class="p-4 md:p-6 min-h-screen overflow-x-hidden bg-[#05070A] text-[#F8FAFC]">
+<body>
 
-  <div id="appFrame" class="obsidian-outer-frame space-y-6">
+  <!-- Grain Overlay for Editorial Depth -->
+  <div class="grain-overlay" aria-hidden="true"></div>
 
-    <!-- ====================================================================
-         1. DEDICATED DIVISION NAVBAR (.site-header + .nav-capsule)
-         ==================================================================== -->
-    <header class="site-header" id="siteHeader">
-      <div class="nav-capsule">
-        <!-- Left Brand Zone: Sub-brand mark + Back to Triad Hub -->
-        <div class="flex items-center gap-3">
-          <a href="software.html" class="brand-dock" aria-label="Citadel Engineering">
-            <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <rect x="4" y="4" width="24" height="24" rx="6" fill="#2563EB" fill-opacity="0.25" stroke="#3B82F6" stroke-width="1.6" />
-                <path d="M11 12l-4 4 4 4M21 12l4 4-4 4M18 10l-4 12" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-            <span class="brand-wordmark font-bold tracking-wider">CITADEL <span class="text-[#3B82F6] font-semibold">ENGINEERING</span></span>
-          </a>
-          <a href="index.html" class="subbrand-back-link hidden sm:inline-flex font-sinhala-heading" data-i18n="software.nav.backHub">
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>← Triad Hub</span>
-          </a>
-        </div>
+  <!-- Shared Header Mount Container -->
+  <div id="siteHeaderMount"></div>
 
-        <!-- Center Product Links -->
-        <nav class="primary-nav hidden lg:flex" aria-label="Software Engineering navigation">
-          <div class="primary-nav-links">
-            <a href="#soft-web" class="nav-pill-item font-sinhala-heading" data-i18n="software.nav.webSaas">Web &amp; SaaS</a>
-            <a href="#soft-mobile" class="nav-pill-item font-sinhala-heading" data-i18n="software.nav.mobile">Mobile Apps</a>
-            <a href="#soft-legacy" class="nav-pill-item font-sinhala-heading" data-i18n="software.nav.modernization">Modernization</a>
-            <a href="#soft-stack" class="nav-pill-item font-sinhala-heading" data-i18n="software.nav.techStack">Tech Stack</a>
-            <a href="#soft-scope" class="nav-pill-item font-sinhala-heading" data-i18n="software.nav.scopeProject">Scope Project</a>
-          </div>
-        </nav>
+  <!-- Obsidian Outer Frame -->
+  <div id="appFrame" class="site-frame space-y-8 md:space-y-12">
 
-        <!-- Far-Right Utility Dock -->
-        <div class="utility-dock">
-          <!-- Compact Language Toggle -->
-          <div class="header-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
-            <button type="button" class="language-switch-option is-active" data-language-choice="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-            <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල" aria-pressed="false">සිං</button>
-          </div>
-          <span class="header-divider" aria-hidden="true"></span>
-          <!-- Theme Toggle Button -->
-          <button type="button" class="theme-toggle theme-toggle-header" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
-            <span class="sr-only">Switch to light mode</span>
-            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="m17.5 3 .55 1.45L19.5 5l-1.45.55L17.5 7l-.55-1.45L15.5 5l1.45-.55L17.5 3Z" fill="currentColor"/>
-            </svg>
-            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 3v2m6.36.64-1.42 1.42M21 12h-2M5 12H3m2.64-6.36 1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <!-- Primary CTA Button -->
-          <a href="#soft-scope" class="hidden sm:inline-flex items-center justify-center bg-[#2563EB] hover:bg-[#3B82F6] text-white px-4 py-2 rounded-lg text-xs font-semibold transition shadow-[0_0_12px_rgba(37,99,235,0.3)] font-sinhala-heading" data-i18n="software.nav.scopeBuildBtn">
-            Scope a Build
-          </a>
-          <!-- Mobile Menu Toggle -->
-          <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-controls="mobileNavPanel" aria-expanded="false">
-            <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-          </button>
-        </div>
-      </div>
-    </header>
+    <!-- MAIN DIVISION CONTENT -->
+    <main class="space-y-12 sm:space-y-16">
 
-    <!-- Mobile Nav Panel -->
-    <nav id="mobileNavPanel" aria-label="Software Engineering navigation" class="mobile-nav-panel" hidden>
-      <a href="index.html" class="mobile-nav-link font-sinhala-heading flex items-center gap-2 text-slate-400 mb-2 pb-2 border-b border-slate-800" data-i18n="software.nav.backHub">
-        <span>← Triad Hub</span>
-      </a>
-      <a href="#soft-web" class="mobile-nav-link font-sinhala-heading" data-i18n="software.nav.webSaas">Web &amp; SaaS</a>
-      <a href="#soft-mobile" class="mobile-nav-link font-sinhala-heading" data-i18n="software.nav.mobile">Mobile Apps</a>
-      <a href="#soft-legacy" class="mobile-nav-link font-sinhala-heading" data-i18n="software.nav.modernization">Modernization</a>
-      <a href="#soft-stack" class="mobile-nav-link font-sinhala-heading" data-i18n="software.nav.techStack">Tech Stack</a>
-      <a href="#soft-scope" class="mobile-nav-link font-sinhala-heading" data-i18n="software.nav.scopeProject">Scope Project</a>
-      <div class="pt-3">
-        <a href="#soft-scope" class="w-full inline-flex items-center justify-center bg-[#2563EB] hover:bg-[#3B82F6] text-white px-4 py-2.5 rounded-lg text-xs font-semibold font-sinhala-heading" data-i18n="software.nav.scopeBuildBtn">
-          Scope a Build
-        </a>
-      </div>
-    </nav>
+      <!-- ====================================================================
+           1. SPLIT ENGINEERING HERO & ARCHITECTURE BLUEPRINT
+           ==================================================================== -->
+      <section id="soft-hero" class="div-hero-canvas it-hero-canvas p-6 sm:p-10 lg:p-12 relative" data-reveal="fade">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-
-    <!-- ====================================================================
-         2. SPLIT ENGINEERING HERO & ARCHITECTURE BLUEPRINT
-         ==================================================================== -->
-    <section id="soft-hero" class="it-hero-canvas p-6 sm:p-10 lg:p-12 relative">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-
-        <!-- Left Column: Copy & Dual CTAs -->
-        <div class="lg:col-span-7 space-y-6">
-          <!-- Eyebrow Pill -->
-          <div>
-            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-mono-tech text-[#3B82F6] bg-[#2563EB]/10 border border-[#2563EB]/25 font-sinhala-heading" data-i18n="software.hero.eyebrow">
-              BESPOKE ENGINEERING &amp; SYSTEM AUTOMATION
-            </span>
-          </div>
-
-          <!-- Bold Display Headline -->
-          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white leading-[1.12] font-sinhala-heading">
-            <span data-i18n="software.hero.headlinePrefix">Custom Software &amp; Automation </span><span class="it-gradient-text" data-i18n="software.hero.headlineGradient">Built to Scale.</span>
-          </h1>
-
-          <!-- Punchy Sub-Lead -->
-          <div class="text-base sm:text-lg font-semibold text-slate-200 font-sinhala-heading" data-i18n="software.hero.subLead">
-            From zero-to-one SaaS products to mission-critical enterprise workflows.
-          </div>
-
-          <!-- Body Copy -->
-          <p class="text-sm sm:text-base text-slate-400 max-w-xl leading-relaxed font-sinhala-body" data-i18n="software.hero.body">
-            We design, build, and maintain production-grade cloud software, high-throughput APIs, and cross-platform mobile apps with modern architecture and zero technical debt.
-          </p>
-
-          <!-- Dual CTAs -->
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#soft-scope" class="bg-[#2563EB] hover:bg-[#3B82F6] text-white rounded-xl px-6 py-3.5 text-sm font-semibold transition shadow-[0_0_20px_rgba(37,99,235,0.4)] inline-flex items-center gap-2 font-sinhala-heading" data-i18n="software.hero.scopeCta">
-              Scope Your Project →
-            </a>
-            <a href="#soft-stack" class="border border-slate-700 hover:border-[#3B82F6] hover:bg-slate-800/40 text-slate-200 rounded-xl px-6 py-3.5 text-sm font-medium transition inline-flex items-center gap-2 font-sinhala-heading" data-i18n="software.hero.exploreStackCta">
-              Explore Tech Stack ↓
-            </a>
-          </div>
-
-          <!-- Engineering Guarantees Strip -->
-          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800/80 font-mono-tech text-xs">
-            <div class="flex items-center gap-2 bg-slate-900/60 border border-slate-800 px-3 py-1.5 rounded-lg text-emerald-400">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span data-i18n="software.hero.badgeVel">Bi-Weekly Sprint Cadence</span>
+          <!-- Left Column: Copy & Dual CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Eyebrow Pill -->
+            <div>
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-mono-tech text-[#3B82F6] bg-[#2563EB]/10 border border-[#2563EB]/25 font-sinhala-heading" data-i18n="software.hero.eyebrow">
+                BESPOKE ENGINEERING &amp; SYSTEM AUTOMATION
+              </span>
             </div>
-            <div class="flex items-center gap-2 bg-slate-900/60 border border-slate-800 px-3 py-1.5 rounded-lg text-[#38BDF8]">
-              <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
-              <span data-i18n="software.hero.badgeCode">100% IP Ownership &amp; Clean Code</span>
-            </div>
-            <div class="flex items-center gap-2 bg-slate-900/60 border border-slate-800 px-3 py-1.5 rounded-lg text-purple-400">
-              <span class="w-2 h-2 rounded-full bg-purple-400"></span>
-              <span data-i18n="software.hero.badgeSla">Post-Launch SLA Guarantee</span>
-            </div>
-          </div>
-        </div>
 
-        <!-- Right Column: Interactive Architecture Blueprint Card -->
-        <div class="lg:col-span-5 relative">
-          <div class="soft-blueprint-card space-y-4">
-            <!-- Header Bar -->
-            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></span>
-                <span class="text-xs font-mono-tech font-semibold text-white font-sinhala-heading" data-i18n="software.blueprint.title">
-                  Modern Cloud Architecture Pipeline
+            <!-- Bold Display Headline -->
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white leading-[1.12] font-sinhala-heading">
+              <span data-i18n="software.hero.headlinePrefix">Custom Software &amp; Automation </span><span class="div-gradient-text it-gradient-text" data-i18n="software.hero.headlineGradient">Built to Scale.</span>
+            </h1>
+
+            <!-- Punchy Sub-Lead -->
+            <div class="text-base sm:text-lg font-semibold text-slate-200 font-sinhala-heading" data-i18n="software.hero.subLead">
+              From zero-to-one SaaS products to mission-critical enterprise workflows.
+            </div>
+
+            <!-- Body Copy -->
+            <p class="text-sm sm:text-base text-slate-400 max-w-xl leading-relaxed font-sinhala-body" data-i18n="software.hero.body">
+              We design, build, and maintain production-grade cloud software, high-throughput APIs, and cross-platform mobile apps with modern architecture and zero technical debt.
+            </p>
+
+            <!-- Dual CTAs -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#soft-scope" class="roll-btn roll-btn-primary">
+                <span class="roll-btn-inner">
+                  <span class="roll-btn-label" data-i18n="software.hero.scopeCta">Scope Your Project →</span>
+                  <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="software.hero.scopeCta">Scope Your Project →</span>
                 </span>
-              </div>
-              <span class="text-[10px] font-mono-tech text-[#38BDF8] bg-[#2563EB]/15 border border-[#2563EB]/30 px-2 py-0.5 rounded" data-i18n="software.blueprint.status">
-                SYSTEM DESIGN ARCHITECTURE
-              </span>
-            </div>
-
-            <!-- Flow Stages -->
-            <div class="space-y-2">
-
-              <!-- Node 1: Legacy / Manual -->
-              <div class="soft-flow-node">
-                <div class="w-7 h-7 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center shrink-0 text-xs font-mono-tech">01</div>
-                <div>
-                  <div class="text-xs font-semibold text-white font-sinhala-heading" data-i18n="software.blueprint.stage1Title">Legacy &amp; Manual Ops</div>
-                  <div class="text-[10.5px] text-slate-400 font-sinhala-body" data-i18n="software.blueprint.stage1Desc">Fragmented spreadsheets, paper forms &amp; legacy databases</div>
-                </div>
-              </div>
-
-              <!-- Animated Connector Line -->
-              <div class="soft-flow-connector" aria-hidden="true"></div>
-
-              <!-- Node 2: Custom API & Webhooks -->
-              <div class="soft-flow-node">
-                <div class="w-7 h-7 rounded-lg bg-blue-500/15 text-[#38BDF8] flex items-center justify-center shrink-0 text-xs font-mono-tech">02</div>
-                <div>
-                  <div class="text-xs font-semibold text-white font-sinhala-heading" data-i18n="software.blueprint.stage2Title">Custom API &amp; Webhooks</div>
-                  <div class="text-[10.5px] text-slate-400 font-sinhala-body" data-i18n="software.blueprint.stage2Desc">Node/Go/Python microservices &amp; secure event streaming</div>
-                </div>
-              </div>
-
-              <!-- Animated Connector Line -->
-              <div class="soft-flow-connector" aria-hidden="true"></div>
-
-              <!-- Node 3: Next.js & Cloud SaaS -->
-              <div class="soft-flow-node">
-                <div class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 text-xs font-mono-tech">03</div>
-                <div>
-                  <div class="text-xs font-semibold text-white font-sinhala-heading" data-i18n="software.blueprint.stage3Title">Next.js &amp; Cloud SaaS</div>
-                  <div class="text-[10.5px] text-slate-400 font-sinhala-body" data-i18n="software.blueprint.stage3Desc">Reactive web apps, mobile apps &amp; enterprise dashboards</div>
-                </div>
-              </div>
-
-              <!-- Animated Connector Line -->
-              <div class="soft-flow-connector" aria-hidden="true"></div>
-
-              <!-- Node 4: Real-Time Telemetry -->
-              <div class="soft-flow-node">
-                <div class="w-7 h-7 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0 text-xs font-mono-tech">04</div>
-                <div>
-                  <div class="text-xs font-semibold text-white font-sinhala-heading" data-i18n="software.blueprint.stage4Title">Real-Time Telemetry</div>
-                  <div class="text-[10.5px] text-slate-400 font-sinhala-body" data-i18n="software.blueprint.stage4Desc">Instant BI dashboards, analytics &amp; automated ledger sync</div>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- Blueprint Footer -->
-            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono-tech text-slate-400">
-              <span>ZERO VENDOR LOCK-IN</span>
-              <span class="text-emerald-400" data-i18n="software.blueprint.pulseTag">EVENT-DRIVEN STREAMING</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- ====================================================================
-         3. 4-PILLAR CORE ENGINEERING CAPABILITIES
-         ==================================================================== -->
-    <section id="soft-web" class="dark-section-card p-6 sm:p-10 lg:p-12">
-      <!-- Section Header -->
-      <div class="max-w-3xl space-y-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase font-semibold text-[#3B82F6] bg-[#2563EB]/10 border border-[#2563EB]/25 font-sinhala-heading" data-i18n="software.pillars.eyebrow">
-          01 // CORE ENGINEERING CAPABILITIES
-        </span>
-        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl text-white font-medium tracking-tight font-sinhala-heading" data-i18n="software.pillars.heading">
-          Full-Cycle Software Delivery from Inception to Scale.
-        </h2>
-        <p class="text-sm text-slate-400 leading-relaxed font-sinhala-body" data-i18n="software.pillars.subheadline">
-          Combining product design, distributed backend architecture, and automated cloud infrastructure under dedicated agile squads.
-        </p>
-      </div>
-
-      <!-- 4 Bento Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-
-        <!-- Pillar 1: Enterprise Web & SaaS -->
-        <div class="it-capability-card">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="it-spec-badge" data-i18n="software.pillars.p1Badge">SAAS &amp; PORTALS</span>
-              <span class="text-xs font-mono-tech text-[#38BDF8]">NEXT.JS / REACT</span>
-            </div>
-            <h3 class="font-display text-xl text-white font-semibold font-sinhala-heading" data-i18n="software.pillars.p1Title">
-              Enterprise Web &amp; SaaS Platforms
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed font-sinhala-body" data-i18n="software.pillars.p1Desc">
-              Modern single-page and server-rendered web applications built on Next.js, React, and TypeScript with enterprise multi-tenancy, RBAC, and subscription billing.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-800">
-            <ul class="space-y-1.5 text-xs text-slate-300 font-sinhala-body">
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p1Specs.0">React, Next.js &amp; Tailwind Architecture</span></li>
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p1Specs.1">Multi-Tenant Architecture &amp; RBAC</span></li>
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p1Specs.2">Stripe, PayPal &amp; Local Payment Gateways</span></li>
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p1Specs.3">Zero-Downtime Blue/Green Deployments</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Pillar 2: Native & Hybrid Mobile -->
-        <div id="soft-mobile" class="it-capability-card">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="it-spec-badge" data-i18n="software.pillars.p2Badge">CROSS-PLATFORM</span>
-              <span class="text-xs font-mono-tech text-emerald-400">FLUTTER / REACT NATIVE</span>
-            </div>
-            <h3 class="font-display text-xl text-white font-semibold font-sinhala-heading" data-i18n="software.pillars.p2Title">
-              Native &amp; Hybrid Mobile Apps
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed font-sinhala-body" data-i18n="software.pillars.p2Desc">
-              High-performance iOS and Android applications developed using Flutter and React Native, featuring offline-first data caching, biometric auth, and real-time push notifications.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-800">
-            <ul class="space-y-1.5 text-xs text-slate-300 font-sinhala-body">
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p2Specs.0">iOS (Swift) &amp; Android (Kotlin)</span></li>
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p2Specs.1">React Native &amp; Flutter Cross-Platform</span></li>
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p2Specs.2">Offline SQLite / WatermelonDB Sync</span></li>
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p2Specs.3">Biometric &amp; Apple Pay / Google Pay</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Pillar 3: Legacy Modernization & APIs -->
-        <div id="soft-legacy" class="it-capability-card">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="it-spec-badge" data-i18n="software.pillars.p3Badge">SYSTEM INTEGRATION</span>
-              <span class="text-xs font-mono-tech text-purple-400">REST / GRAPHQL / GRPC</span>
-            </div>
-            <h3 class="font-display text-xl text-white font-semibold font-sinhala-heading" data-i18n="software.pillars.p3Title">
-              Legacy Modernization &amp; APIs
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed font-sinhala-body" data-i18n="software.pillars.p3Desc">
-              Deconstruct monoliths into modular microservices. Replace repetitive manual back-office tasks with high-throughput REST/GraphQL APIs and automated ETL pipelines.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-800">
-            <ul class="space-y-1.5 text-xs text-slate-300 font-sinhala-body">
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p3Specs.0">RESTful, GraphQL &amp; gRPC APIs</span></li>
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p3Specs.1">Legacy Database Migrations (SQL/NoSQL)</span></li>
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p3Specs.2">Automated RPA &amp; Cron Pipelines</span></li>
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p3Specs.3">Enterprise ERP / CRM Integrations</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Pillar 4: IoT & Real-Time Automation -->
-        <div class="it-capability-card">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="it-spec-badge" data-i18n="software.pillars.p4Badge">CONNECTED SYSTEMS</span>
-              <span class="text-xs font-mono-tech text-cyan-400">MQTT / WEBSOCKETS</span>
-            </div>
-            <h3 class="font-display text-xl text-white font-semibold font-sinhala-heading" data-i18n="software.pillars.p4Title">
-              IoT &amp; Real-Time Automation
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed font-sinhala-body" data-i18n="software.pillars.p4Desc">
-              Telemetry ingestion engines and MQTT/WebSocket event architectures connecting sensors, hardware terminals, POS systems, and fleet logistics.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-800">
-            <ul class="space-y-1.5 text-xs text-slate-300 font-sinhala-body">
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p4Specs.0">MQTT &amp; WebSockets Event Streams</span></li>
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p4Specs.1">Hardware &amp; Peripherals Integration</span></li>
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p4Specs.2">Real-Time Telemetry Dashboards</span></li>
-              <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p4Specs.3">Edge Computing &amp; Caching Engine</span></li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- ====================================================================
-         4. INTERACTIVE FILTERABLE TECH STACK MATRIX
-         ==================================================================== -->
-    <section id="soft-stack" class="dark-section-card p-6 sm:p-10 lg:p-12">
-      <!-- Section Header -->
-      <div class="max-w-3xl space-y-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase font-semibold text-[#06B6D4] bg-[#06B6D4]/10 border border-[#06B6D4]/25 font-sinhala-heading" data-i18n="software.stack.eyebrow">
-          02 // CERTIFIED PRODUCTION STACK
-        </span>
-        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl text-white font-medium tracking-tight font-sinhala-heading" data-i18n="software.stack.heading">
-          Battle-Tested Technologies We Build With.
-        </h2>
-        <p class="text-sm text-slate-400 leading-relaxed font-sinhala-body" data-i18n="software.stack.subheadline">
-          We avoid hype-driven churn and engineer with proven, scalable languages, frameworks, and cloud infrastructure.
-        </p>
-      </div>
-
-      <!-- Filter Pills Navigation -->
-      <div class="mt-8">
-        <div class="soft-stack-nav" role="tablist" aria-label="Technology Stack Categories">
-          <button type="button" role="tab" class="soft-stack-btn active font-sinhala-heading" data-stack-filter="all" aria-selected="true" data-i18n="software.stack.filterAll">
-            All Technologies
-          </button>
-          <button type="button" role="tab" class="soft-stack-btn font-sinhala-heading" data-stack-filter="frontend" aria-selected="false" data-i18n="software.stack.filterFrontend">
-            Frontend &amp; Mobile
-          </button>
-          <button type="button" role="tab" class="soft-stack-btn font-sinhala-heading" data-stack-filter="backend" aria-selected="false" data-i18n="software.stack.filterBackend">
-            Backend &amp; APIs
-          </button>
-          <button type="button" role="tab" class="soft-stack-btn font-sinhala-heading" data-stack-filter="cloud" aria-selected="false" data-i18n="software.stack.filterCloud">
-            Cloud &amp; DevOps
-          </button>
-          <button type="button" role="tab" class="soft-stack-btn font-sinhala-heading" data-stack-filter="ai" aria-selected="false" data-i18n="software.stack.filterAi">
-            AI &amp; Data Engines
-          </button>
-        </div>
-      </div>
-
-      <!-- Tech Cards Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mt-6">
-
-        <!-- 1. Next.js -->
-        <div class="soft-tech-card" data-tech-cat="frontend">
-          <div class="w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center font-bold text-white text-xs mb-3">
-            N
-          </div>
-          <div>
-            <div class="text-xs font-semibold text-white">Next.js 14+</div>
-            <div class="text-[10.5px] text-slate-400">SSR / App Router</div>
-          </div>
-          <span class="text-[9.5px] font-mono-tech text-[#38BDF8] mt-2">FRONTEND</span>
-        </div>
-
-        <!-- 2. React -->
-        <div class="soft-tech-card" data-tech-cat="frontend">
-          <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center font-bold text-[#38BDF8] text-xs mb-3">
-            ⚛
-          </div>
-          <div>
-            <div class="text-xs font-semibold text-white">React &amp; TS</div>
-            <div class="text-[10.5px] text-slate-400">SPA Architecture</div>
-          </div>
-          <span class="text-[9.5px] font-mono-tech text-[#38BDF8] mt-2">FRONTEND</span>
-        </div>
-
-        <!-- 3. Flutter -->
-        <div class="soft-tech-card" data-tech-cat="frontend">
-          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center font-bold text-[#06B6D4] text-xs mb-3">
-            F
-          </div>
-          <div>
-            <div class="text-xs font-semibold text-white">Flutter / Dart</div>
-            <div class="text-[10.5px] text-slate-400">iOS &amp; Android Native</div>
-          </div>
-          <span class="text-[9.5px] font-mono-tech text-cyan-400 mt-2">MOBILE</span>
-        </div>
-
-        <!-- 4. Node.js / NestJS -->
-        <div class="soft-tech-card" data-tech-cat="backend">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center font-bold text-emerald-400 text-xs mb-3">
-            JS
-          </div>
-          <div>
-            <div class="text-xs font-semibold text-white">Node / NestJS</div>
-            <div class="text-[10.5px] text-slate-400">Modular Microservices</div>
-          </div>
-          <span class="text-[9.5px] font-mono-tech text-emerald-400 mt-2">BACKEND</span>
-        </div>
-
-        <!-- 5. Go / Golang -->
-        <div class="soft-tech-card" data-tech-cat="backend">
-          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center font-bold text-cyan-300 text-xs mb-3">
-            GO
-          </div>
-          <div>
-            <div class="text-xs font-semibold text-white">Golang</div>
-            <div class="text-[10.5px] text-slate-400">High-Throughput APIs</div>
-          </div>
-          <span class="text-[9.5px] font-mono-tech text-cyan-400 mt-2">BACKEND</span>
-        </div>
-
-        <!-- 6. Python & FastAPI -->
-        <div class="soft-tech-card" data-tech-cat="backend ai">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center font-bold text-amber-400 text-xs mb-3">
-            PY
-          </div>
-          <div>
-            <div class="text-xs font-semibold text-white">Python FastAPI</div>
-            <div class="text-[10.5px] text-slate-400">Async Services &amp; AI</div>
-          </div>
-          <span class="text-[9.5px] font-mono-tech text-amber-400 mt-2">BACKEND / AI</span>
-        </div>
-
-        <!-- 7. PostgreSQL & Prisma -->
-        <div class="soft-tech-card" data-tech-cat="backend">
-          <div class="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-600/20 flex items-center justify-center font-bold text-blue-400 text-xs mb-3">
-            PG
-          </div>
-          <div>
-            <div class="text-xs font-semibold text-white">PostgreSQL</div>
-            <div class="text-[10.5px] text-slate-400">Relational &amp; JSONB</div>
-          </div>
-          <span class="text-[9.5px] font-mono-tech text-blue-400 mt-2">DATABASE</span>
-        </div>
-
-        <!-- 8. Redis -->
-        <div class="soft-tech-card" data-tech-cat="backend">
-          <div class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center font-bold text-red-400 text-xs mb-3">
-            RD
-          </div>
-          <div>
-            <div class="text-xs font-semibold text-white">Redis &amp; BullMQ</div>
-            <div class="text-[10.5px] text-slate-400">In-Memory Queues</div>
-          </div>
-          <span class="text-[9.5px] font-mono-tech text-red-400 mt-2">CACHING</span>
-        </div>
-
-        <!-- 9. AWS Cloud -->
-        <div class="soft-tech-card" data-tech-cat="cloud">
-          <div class="w-10 h-10 rounded-xl bg-amber-600/10 border border-amber-600/20 flex items-center justify-center font-bold text-amber-500 text-xs mb-3">
-            AWS
-          </div>
-          <div>
-            <div class="text-xs font-semibold text-white">AWS Ecosystem</div>
-            <div class="text-[10.5px] text-slate-400">ECS, Lambda, RDS</div>
-          </div>
-          <span class="text-[9.5px] font-mono-tech text-amber-400 mt-2">CLOUD</span>
-        </div>
-
-        <!-- 10. Docker & Kubernetes -->
-        <div class="soft-tech-card" data-tech-cat="cloud">
-          <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center font-bold text-[#38BDF8] text-xs mb-3">
-            K8S
-          </div>
-          <div>
-            <div class="text-xs font-semibold text-white">Docker &amp; K8s</div>
-            <div class="text-[10.5px] text-slate-400">Container Clusters</div>
-          </div>
-          <span class="text-[9.5px] font-mono-tech text-[#38BDF8] mt-2">DEVOPS</span>
-        </div>
-
-        <!-- 11. Cloudflare Workers -->
-        <div class="soft-tech-card" data-tech-cat="cloud">
-          <div class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center font-bold text-orange-400 text-xs mb-3">
-            CF
-          </div>
-          <div>
-            <div class="text-xs font-semibold text-white">Cloudflare</div>
-            <div class="text-[10.5px] text-slate-400">Edge Compute &amp; WAF</div>
-          </div>
-          <span class="text-[9.5px] font-mono-tech text-orange-400 mt-2">EDGE</span>
-        </div>
-
-        <!-- 12. AI Models & LLM APIs -->
-        <div class="soft-tech-card" data-tech-cat="ai">
-          <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center font-bold text-purple-400 text-xs mb-3">
-            AI
-          </div>
-          <div>
-            <div class="text-xs font-semibold text-white">LLM / OpenAI</div>
-            <div class="text-[10.5px] text-slate-400">RAG &amp; Vector Embeds</div>
-          </div>
-          <span class="text-[9.5px] font-mono-tech text-purple-400 mt-2">INTELLIGENCE</span>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- ====================================================================
-         5. 4-STAGE AGILE DELIVERY PIPELINE
-         ==================================================================== -->
-    <section class="dark-section-card p-6 sm:p-10 lg:p-12">
-      <!-- Section Header -->
-      <div class="max-w-3xl space-y-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase font-semibold text-[#8B5CF6] bg-[#8B5CF6]/10 border border-[#8B5CF6]/25 font-sinhala-heading" data-i18n="software.pipeline.eyebrow">
-          03 // AGILE DELIVERY LIFECYCLE
-        </span>
-        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl text-white font-medium tracking-tight font-sinhala-heading" data-i18n="software.pipeline.heading">
-          Transparent 4-Stage Delivery Pipeline.
-        </h2>
-        <p class="text-sm text-slate-400 leading-relaxed font-sinhala-body" data-i18n="software.pipeline.subheadline">
-          Structured sprint execution ensuring complete code ownership, weekly staging demos, and predictable shipping timelines.
-        </p>
-      </div>
-
-      <!-- 4 Stages Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
-
-        <!-- Stage 1 -->
-        <div class="soft-pipeline-card">
-          <div>
-            <div class="text-3xl font-display font-bold text-[#3B82F6]/40 mb-3" data-i18n="software.pipeline.s1Num">01</div>
-            <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="software.pipeline.s1Title">
-              Architecture &amp; Spec
-            </h3>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sinhala-body" data-i18n="software.pipeline.s1Desc">
-              Interactive wireframes, technical PRD, database schema, API contracts, and security threat models signed off before coding begins.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-800 text-[10.5px] font-mono-tech text-[#38BDF8]">
-            WEEK 1–2 // DISCOVERY
-          </div>
-        </div>
-
-        <!-- Stage 2 -->
-        <div class="soft-pipeline-card">
-          <div>
-            <div class="text-3xl font-display font-bold text-[#38BDF8]/40 mb-3" data-i18n="software.pipeline.s2Num">02</div>
-            <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="software.pipeline.s2Title">
-              Sprint Engineering
-            </h3>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sinhala-body" data-i18n="software.pipeline.s2Desc">
-              2-week agile sprints with bi-weekly staging builds, pull request code reviews, and automated CI/CD unit and integration tests.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-800 text-[10.5px] font-mono-tech text-[#38BDF8]">
-            BI-WEEKLY SPRINTS
-          </div>
-        </div>
-
-        <!-- Stage 3 -->
-        <div class="soft-pipeline-card">
-          <div>
-            <div class="text-3xl font-display font-bold text-[#A78BFA]/40 mb-3" data-i18n="software.pipeline.s3Num">03</div>
-            <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="software.pipeline.s3Title">
-              Security &amp; QA
-            </h3>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sinhala-body" data-i18n="software.pipeline.s3Desc">
-              Automated end-to-end Cypress tests, OWASP Top 10 vulnerability scans, performance budgeting, and cross-browser stress testing.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-800 text-[10.5px] font-mono-tech text-[#A78BFA]">
-            AUTOMATED TESTING
-          </div>
-        </div>
-
-        <!-- Stage 4 -->
-        <div class="soft-pipeline-card">
-          <div>
-            <div class="text-3xl font-display font-bold text-emerald-500/40 mb-3" data-i18n="software.pipeline.s4Num">04</div>
-            <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="software.pipeline.s4Title">
-              Cloud Deployment &amp; SLA
-            </h3>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sinhala-body" data-i18n="software.pipeline.s4Desc">
-              Production rollout with automated rollback guards, full source code handover with IP transfer, and ongoing 24/7 maintenance SLAs.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-800 text-[10.5px] font-mono-tech text-emerald-400">
-            PRODUCTION RELEASE
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- ====================================================================
-         6. FEATURED PRODUCT CALLOUT BANNER (CITADEL POS)
-         ==================================================================== -->
-    <section class="soft-pos-banner p-6 sm:p-8 lg:p-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-8 space-y-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10.5px] font-mono-tech uppercase font-semibold text-[#3B82F6] bg-[#2563EB]/15 border border-[#2563EB]/30 font-sinhala-heading" data-i18n="software.posBanner.badge">
-            FLAGSHIP PRODUCT
-          </span>
-          <h3 class="font-display text-xl sm:text-2xl text-white font-semibold font-sinhala-heading" data-i18n="software.posBanner.title">
-            Looking for a Turnkey Cloud Point of Sale?
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl font-sinhala-body" data-i18n="software.posBanner.desc">
-            Citadel POS is our flagship AI-powered cloud POS engineered for supermarkets, restaurants, pharmacies, and multi-branch retail across Sri Lanka and international markets.
-          </p>
-        </div>
-
-        <div class="lg:col-span-4 flex lg:justify-end">
-          <a href="pos.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#3B82F6] text-white text-xs font-semibold transition shadow-[0_0_20px_rgba(37,99,235,0.4)] font-sinhala-heading" data-i18n="software.posBanner.cta">
-            Explore Citadel POS →
-          </a>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ====================================================================
-         7. INTERACTIVE PROJECT SCOPING CONFIGURATOR (#soft-scope)
-         ==================================================================== -->
-    <section id="soft-scope" class="dark-section-card p-6 sm:p-10 lg:p-12">
-      <!-- Section Header -->
-      <div class="max-w-3xl space-y-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase font-semibold text-[#2563EB] bg-[#2563EB]/10 border border-[#2563EB]/25 font-sinhala-heading" data-i18n="software.scope.eyebrow">
-          04 // PROJECT SCOPING CONFIGURATOR
-        </span>
-        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl text-white font-medium tracking-tight font-sinhala-heading" data-i18n="software.scope.heading">
-          Scope Your Build &amp; Request an Engineering Quote.
-        </h2>
-        <p class="text-sm text-slate-400 leading-relaxed font-sinhala-body" data-i18n="software.scope.subheadline">
-          Select your project specifications below to outline requirements, estimate development timelines, and connect with our technical leads.
-        </p>
-      </div>
-
-      <!-- Form & WhatsApp Preview Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-start">
-
-        <!-- Form Column -->
-        <div class="lg:col-span-7 bg-[#0B111E] p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6">
-          <form id="softScopeForm" class="space-y-6" novalidate>
-
-            <!-- Project Category -->
-            <div>
-              <label for="softFormType" class="block text-xs font-mono-tech uppercase tracking-wider text-slate-300 mb-2 font-sinhala-heading" data-i18n="software.scope.typeLabel">
-                Project Category
-              </label>
-              <select id="softFormType" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#2563EB] font-sinhala-body">
-                <option value="Custom Web Application / SaaS" data-i18n="software.scope.typeSaaS">Custom Web Application / SaaS</option>
-                <option value="Mobile App (iOS &amp; Android)" data-i18n="software.scope.typeMobile">Mobile App (iOS &amp; Android)</option>
-                <option value="Internal Automation / ERP Tool" data-i18n="software.scope.typeInternal">Internal Automation / ERP Tool</option>
-                <option value="API, Microservices &amp; Integration" data-i18n="software.scope.typeApi">API, Microservices &amp; Integration</option>
-              </select>
-            </div>
-
-            <!-- Timeline & Budget -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="softFormTimeline" class="block text-xs font-mono-tech uppercase tracking-wider text-slate-300 mb-2 font-sinhala-heading" data-i18n="software.scope.timelineLabel">
-                  Expected Delivery Timeline
-                </label>
-                <select id="softFormTimeline" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#2563EB] font-sinhala-body">
-                  <option value="Rapid MVP (4 – 8 Weeks)" data-i18n="software.scope.time1">Rapid MVP (4 – 8 Weeks)</option>
-                  <option value="Standard Production (2 – 4 Months)" selected data-i18n="software.scope.time2">Standard Production (2 – 4 Months)</option>
-                  <option value="Enterprise Platform (4 – 9 Months)" data-i18n="software.scope.time3">Enterprise Platform (4 – 9 Months)</option>
-                  <option value="Ongoing Dedicated Squad (Retainer)" data-i18n="software.scope.time4">Ongoing Dedicated Squad (Retainer)</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="softFormBudget" class="block text-xs font-mono-tech uppercase tracking-wider text-slate-300 mb-2 font-sinhala-heading" data-i18n="software.scope.budgetLabel">
-                  Estimated Budget Band
-                </label>
-                <select id="softFormBudget" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#2563EB] font-sinhala-body">
-                  <option value="USD $5k – $15k (MVP / Small Scope)">USD $5k – $15k (MVP / Small Scope)</option>
-                  <option value="USD $15k – $35k (Full Production Web/Mobile)" selected>USD $15k – $35k (Full Production Web/Mobile)</option>
-                  <option value="USD $35k – $75k+ (Enterprise Multi-Module)">USD $35k – $75k+ (Enterprise Multi-Module)</option>
-                  <option value="Flexible / Retainer Squad Model">Flexible / Retainer Squad Model</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Details Textarea -->
-            <div>
-              <label for="softFormDetails" class="block text-xs font-mono-tech uppercase tracking-wider text-slate-300 mb-2 font-sinhala-heading">
-                Scope Description
-              </label>
-              <textarea id="softFormDetails" rows="3" placeholder="Briefly describe your product goals or technical requirements..." data-i18n-placeholder="software.scope.formDetails" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]"></textarea>
-            </div>
-
-            <!-- Contact Inputs -->
-            <div class="border-t border-slate-800 pt-5 space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <input type="text" id="softFormName" required placeholder="Your Full Name *" data-i18n-placeholder="software.scope.formName" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
-                </div>
-                <div>
-                  <input type="text" id="softFormCompany" required placeholder="Company / Project Name *" data-i18n-placeholder="software.scope.formCompany" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <input type="email" id="softFormEmail" required placeholder="Work Email *" data-i18n-placeholder="software.scope.formEmail" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
-                </div>
-                <div>
-                  <input type="tel" id="softFormPhone" required placeholder="WhatsApp / Mobile *" data-i18n-placeholder="software.scope.formPhone" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
-                </div>
-              </div>
-            </div>
-
-            <!-- Submit Button -->
-            <div>
-              <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-[#2563EB] hover:bg-[#3B82F6] text-white font-semibold text-sm transition shadow-[0_0_20px_rgba(37,99,235,0.4)] font-sinhala-heading" data-i18n="software.scope.btnSubmit">
-                Generate Project Brief &amp; Contact Tech Leads
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Preview Column -->
-        <div class="lg:col-span-5 space-y-6">
-
-          <!-- Hotline Callout -->
-          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs flex items-center justify-between">
-            <div>
-              <div class="text-[11px] text-slate-400 font-sinhala-body" data-i18n="software.scope.hotlineLabel">Direct Engineering Consultation Desk:</div>
-              <div class="font-mono-tech text-sm font-semibold text-white mt-0.5">+94 11 234 5678 / +94 77 123 4567</div>
-            </div>
-            <a href="tel:+94112345678" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold hover:bg-emerald-500/30 transition">
-              Call Desk
-            </a>
-          </div>
-
-          <!-- Structured Brief Preview Box (Initially Hidden) -->
-          <div id="softWhatsappPreviewBox" class="hidden p-5 rounded-2xl bg-[#0B111E] border border-blue-500/40 space-y-3 shadow-[0_0_24px_rgba(37,99,235,0.25)]">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono-tech font-semibold text-emerald-400 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                Structured Project Brief Ready
-              </span>
-              <button type="button" id="softCopyBriefBtn" class="text-xs text-[#38BDF8] hover:underline font-mono-tech" data-i18n="software.scope.copyBrief">
-                Copy Brief
-              </button>
-            </div>
-
-            <pre id="softWhatsappBriefPreview" class="text-[11px] text-slate-300 font-mono-tech bg-[#05070A] p-3 rounded-lg border border-slate-800 whitespace-pre-wrap max-h-56 overflow-y-auto leading-relaxed"></pre>
-
-            <div class="pt-1">
-              <a id="softOpenWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition shadow-[0_0_16px_rgba(16,185,129,0.35)] font-sinhala-heading" data-i18n="software.scope.openWhatsApp">
-                <span>💬 Send Project Brief via WhatsApp</span>
-                <span>→</span>
+                <svg class="roll-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+              <a href="#soft-stack" class="roll-btn roll-btn-ghost">
+                <span class="roll-btn-inner">
+                  <span class="roll-btn-label" data-i18n="software.hero.exploreStackCta">Explore Tech Stack ↓</span>
+                  <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="software.hero.exploreStackCta">Explore Tech Stack ↓</span>
+                </span>
+                <svg class="roll-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
               </a>
             </div>
-          </div>
 
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- ====================================================================
-         8. GLOBAL FOOTER (Citadel Bento Architecture)
-         ==================================================================== -->
-    <footer class="site-footer bg-[#070B14] rounded-2xl p-6 sm:p-10 lg:p-12 border border-slate-800/80">
-      <div class="max-w-7xl mx-auto space-y-10">
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-
-          <!-- Column 1: Brand & Status -->
-          <div class="space-y-4 lg:col-span-1">
-            <a href="index.html" class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center font-bold text-white text-sm">CT</span>
-              <span class="font-display font-bold text-white tracking-wider text-sm">CITADEL<span class="text-[#3B82F6]">TRIAD</span></span>
-            </a>
-            <p class="text-xs text-slate-500 leading-relaxed font-sinhala-body" data-i18n="footer.brandSummary">
-              Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.
-            </p>
-            <div class="flex items-center gap-2 text-[11px] font-mono-tech text-emerald-400">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span data-i18n="footer.statusBadge">COLOMBO HUB // 24/7 ONLINE</span>
+            <!-- Engineering Guarantees Strip -->
+            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800/80 font-mono-tech text-xs">
+              <div class="flex items-center gap-2 bg-slate-900/60 border border-slate-800 px-3 py-1.5 rounded-lg text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span data-i18n="software.hero.badgeVel">Bi-Weekly Sprint Cadence</span>
+              </div>
+              <div class="flex items-center gap-2 bg-slate-900/60 border border-slate-800 px-3 py-1.5 rounded-lg text-[#38BDF8]">
+                <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+                <span data-i18n="software.hero.badgeCode">100% IP Ownership &amp; Clean Code</span>
+              </div>
+              <div class="flex items-center gap-2 bg-slate-900/60 border border-slate-800 px-3 py-1.5 rounded-lg text-purple-400">
+                <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                <span data-i18n="software.hero.badgeSla">Post-Launch SLA Guarantee</span>
+              </div>
             </div>
           </div>
 
-          <!-- Column 2: Pillar 01 CX & BPO -->
-          <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col1Title">Pillar 01 // CX &amp; BPO</div>
-            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
-              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.0">24/7 Inbound Call Centers</a></li>
-              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.1">Outbound Sales &amp; Lead Desks</a></li>
-              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.2">Live Chat &amp; WhatsApp Support</a></li>
-              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.3">Back-Office Data Processing</a></li>
-              <li><a href="services.html#pillar-01" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.4">Document Verification Workflows</a></li>
-            </ul>
-          </div>
+          <!-- Right Column: Interactive Architecture Blueprint Card -->
+          <div class="lg:col-span-5 relative">
+            <div class="soft-blueprint-card space-y-4">
+              <!-- Header Bar -->
+              <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></span>
+                  <span class="text-xs font-mono-tech font-semibold text-white font-sinhala-heading" data-i18n="software.blueprint.title">
+                    Modern Cloud Architecture Pipeline
+                  </span>
+                </div>
+                <span class="text-[10px] font-mono-tech text-[#38BDF8] bg-[#2563EB]/15 border border-[#2563EB]/30 px-2 py-0.5 rounded" data-i18n="software.blueprint.status">
+                  SYSTEM DESIGN ARCHITECTURE
+                </span>
+              </div>
 
-          <!-- Column 3: Pillar 02 Workforce & Finance -->
-          <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col2Title">Pillar 02 // Workforce &amp; Fin</div>
-            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
-              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.0">Dedicated Manpower Staffing</a></li>
-              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.1">End-to-End HR Lifecycle</a></li>
-              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.2">Background Employee Screening</a></li>
-              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.3">AP/AR Ledger Management</a></li>
-              <li><a href="services.html#pillar-02" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.4">Daily Xero/QuickBooks Books</a></li>
-            </ul>
-          </div>
+              <!-- Flow Stages -->
+              <div class="space-y-2">
 
-          <!-- Column 4: Pillar 03 IT & Software -->
-          <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col3Title">Pillar 03 // IT &amp; Software</div>
-            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
-              <li><a href="software.html" class="hover:text-[#3B82F6] transition text-[#38BDF8]" data-i18n="footer.col3Links.0">Custom Enterprise Web Portals</a></li>
-              <li><a href="software.html#soft-mobile" class="hover:text-[#3B82F6] transition text-[#38BDF8]" data-i18n="footer.col3Links.1">Native &amp; React Native Mobile</a></li>
-              <li><a href="it-solutions.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.2">AWS, Azure &amp; GCP Cloud DevOps</a></li>
-              <li><a href="it-solutions.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.3">Managed IT Helpdesk (L1–L3)</a></li>
-              <li><a href="pos.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.4">AI-Powered Cloud POS &amp; IoT</a></li>
-            </ul>
-          </div>
+                <!-- Node 1: Legacy / Manual -->
+                <div class="soft-flow-node">
+                  <div class="w-7 h-7 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center shrink-0 text-xs font-mono-tech">01</div>
+                  <div>
+                    <div class="text-xs font-semibold text-white font-sinhala-heading" data-i18n="software.blueprint.stage1Title">Legacy &amp; Manual Ops</div>
+                    <div class="text-[10.5px] text-slate-400 font-sinhala-body" data-i18n="software.blueprint.stage1Desc">Fragmented spreadsheets, paper forms &amp; legacy databases</div>
+                  </div>
+                </div>
 
-          <!-- Column 5: Company & Legal -->
-          <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col4Title">Company &amp; Delivery</div>
-            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
-              <li><a href="about.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.0">About Citadel Triad</a></li>
-              <li><a href="services.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.1">Four Strategic Pillars</a></li>
-              <li><a href="industries.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.2">15 Industry Verticals</a></li>
-              <li><a href="contact.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.3">Consultation &amp; Brief Desk</a></li>
-              <li><a href="#siteHeader" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.4">Return to Top ↑</a></li>
-            </ul>
+                <!-- Animated Connector Line -->
+                <div class="soft-flow-connector" aria-hidden="true"></div>
+
+                <!-- Node 2: Custom API & Webhooks -->
+                <div class="soft-flow-node">
+                  <div class="w-7 h-7 rounded-lg bg-blue-500/15 text-[#38BDF8] flex items-center justify-center shrink-0 text-xs font-mono-tech">02</div>
+                  <div>
+                    <div class="text-xs font-semibold text-white font-sinhala-heading" data-i18n="software.blueprint.stage2Title">Custom API &amp; Webhooks</div>
+                    <div class="text-[10.5px] text-slate-400 font-sinhala-body" data-i18n="software.blueprint.stage2Desc">Node/Go/Python microservices &amp; secure event streaming</div>
+                  </div>
+                </div>
+
+                <!-- Animated Connector Line -->
+                <div class="soft-flow-connector" aria-hidden="true"></div>
+
+                <!-- Node 3: Next.js & Cloud SaaS -->
+                <div class="soft-flow-node">
+                  <div class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 text-xs font-mono-tech">03</div>
+                  <div>
+                    <div class="text-xs font-semibold text-white font-sinhala-heading" data-i18n="software.blueprint.stage3Title">Next.js &amp; Cloud SaaS</div>
+                    <div class="text-[10.5px] text-slate-400 font-sinhala-body" data-i18n="software.blueprint.stage3Desc">Reactive web apps, mobile apps &amp; enterprise dashboards</div>
+                  </div>
+                </div>
+
+                <!-- Animated Connector Line -->
+                <div class="soft-flow-connector" aria-hidden="true"></div>
+
+                <!-- Node 4: Real-Time Telemetry -->
+                <div class="soft-flow-node">
+                  <div class="w-7 h-7 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0 text-xs font-mono-tech">04</div>
+                  <div>
+                    <div class="text-xs font-semibold text-white font-sinhala-heading" data-i18n="software.blueprint.stage4Title">Real-Time Telemetry</div>
+                    <div class="text-[10.5px] text-slate-400 font-sinhala-body" data-i18n="software.blueprint.stage4Desc">Instant BI dashboards, analytics &amp; automated ledger sync</div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Blueprint Footer -->
+              <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono-tech text-slate-400">
+                <span>ZERO VENDOR LOCK-IN</span>
+                <span class="text-emerald-400" data-i18n="software.blueprint.pulseTag">EVENT-DRIVEN STREAMING</span>
+              </div>
+            </div>
           </div>
 
         </div>
+      </section>
 
-        <!-- Footer Bottom Bar -->
-        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-xs border-t border-slate-800/80">
-          <div data-i18n="footer.copyright" class="font-sinhala-body">
-            © 2026 Citadel Triad IT, Software &amp; BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.
+      <!-- ====================================================================
+           2. 4-PILLAR CORE ENGINEERING CAPABILITIES
+           ==================================================================== -->
+      <section id="soft-web" class="dark-section-card p-6 sm:p-10 lg:p-12 rounded-3xl bg-[var(--card-bg,#0B111E)] border border-[var(--border-subtle,rgba(255,255,255,0.08))]" data-reveal="up">
+        <!-- Section Header -->
+        <div class="max-w-3xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase font-semibold text-[#3B82F6] bg-[#2563EB]/10 border border-[#2563EB]/25 font-sinhala-heading" data-i18n="software.pillars.eyebrow">
+            01 // CORE ENGINEERING CAPABILITIES
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl text-[var(--text-primary,#F8FAFC)] font-medium tracking-tight font-sinhala-heading" data-i18n="software.pillars.heading">
+            Full-Cycle Software Delivery from Inception to Scale.
+          </h2>
+          <p class="text-sm text-[var(--text-muted,#94A3B8)] leading-relaxed font-sinhala-body" data-i18n="software.pillars.subheadline">
+            Combining product design, distributed backend architecture, and automated cloud infrastructure under dedicated agile squads.
+          </p>
+        </div>
+
+        <!-- 4 Bento Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+
+          <!-- Pillar 1: Enterprise Web & SaaS -->
+          <div class="div-capability-card it-capability-card">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="div-spec-badge it-spec-badge" data-i18n="software.pillars.p1Badge">SAAS &amp; PORTALS</span>
+                <span class="text-xs font-mono-tech text-[#38BDF8]">NEXT.JS / REACT</span>
+              </div>
+              <h3 class="font-display text-xl text-[var(--text-primary,#F8FAFC)] font-semibold font-sinhala-heading" data-i18n="software.pillars.p1Title">
+                Enterprise Web &amp; SaaS Platforms
+              </h3>
+              <p class="text-xs sm:text-sm text-[var(--text-muted,#94A3B8)] mt-2.5 leading-relaxed font-sinhala-body" data-i18n="software.pillars.p1Desc">
+                Modern single-page and server-rendered web applications built on Next.js, React, and TypeScript with enterprise multi-tenancy, RBAC, and subscription billing.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800">
+              <ul class="space-y-1.5 text-xs text-slate-300 font-sinhala-body">
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p1Specs.0">React, Next.js &amp; Tailwind Architecture</span></li>
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p1Specs.1">Multi-Tenant Architecture &amp; RBAC</span></li>
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p1Specs.2">Stripe, PayPal &amp; Local Payment Gateways</span></li>
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p1Specs.3">Zero-Downtime Blue/Green Deployments</span></li>
+              </ul>
+            </div>
           </div>
-          <div class="flex items-center gap-6 font-sinhala-body">
-            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.0">ISO/IEC 27001 Aligned</span>
-            <span>·</span>
-            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.1">GDPR Compliant</span>
-            <span>·</span>
-            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.2">Security First</span>
+
+          <!-- Pillar 2: Native & Hybrid Mobile -->
+          <div id="soft-mobile" class="div-capability-card it-capability-card">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="div-spec-badge it-spec-badge" data-i18n="software.pillars.p2Badge">CROSS-PLATFORM</span>
+                <span class="text-xs font-mono-tech text-emerald-400">FLUTTER / REACT NATIVE</span>
+              </div>
+              <h3 class="font-display text-xl text-[var(--text-primary,#F8FAFC)] font-semibold font-sinhala-heading" data-i18n="software.pillars.p2Title">
+                Native &amp; Hybrid Mobile Apps
+              </h3>
+              <p class="text-xs sm:text-sm text-[var(--text-muted,#94A3B8)] mt-2.5 leading-relaxed font-sinhala-body" data-i18n="software.pillars.p2Desc">
+                High-performance iOS and Android applications developed using Flutter and React Native, featuring offline-first data caching, biometric auth, and real-time push notifications.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800">
+              <ul class="space-y-1.5 text-xs text-slate-300 font-sinhala-body">
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p2Specs.0">iOS (Swift) &amp; Android (Kotlin)</span></li>
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p2Specs.1">React Native &amp; Flutter Cross-Platform</span></li>
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p2Specs.2">Offline SQLite / WatermelonDB Sync</span></li>
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p2Specs.3">Biometric &amp; Apple Pay / Google Pay</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Pillar 3: Legacy Modernization & APIs -->
+          <div id="soft-legacy" class="div-capability-card it-capability-card">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="div-spec-badge it-spec-badge" data-i18n="software.pillars.p3Badge">SYSTEM INTEGRATION</span>
+                <span class="text-xs font-mono-tech text-purple-400">REST / GRAPHQL / GRPC</span>
+              </div>
+              <h3 class="font-display text-xl text-[var(--text-primary,#F8FAFC)] font-semibold font-sinhala-heading" data-i18n="software.pillars.p3Title">
+                Legacy Modernization &amp; APIs
+              </h3>
+              <p class="text-xs sm:text-sm text-[var(--text-muted,#94A3B8)] mt-2.5 leading-relaxed font-sinhala-body" data-i18n="software.pillars.p3Desc">
+                Deconstruct monoliths into modular microservices. Replace repetitive manual back-office tasks with high-throughput REST/GraphQL APIs and automated ETL pipelines.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800">
+              <ul class="space-y-1.5 text-xs text-slate-300 font-sinhala-body">
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p3Specs.0">RESTful, GraphQL &amp; gRPC APIs</span></li>
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p3Specs.1">Legacy Database Migrations (SQL/NoSQL)</span></li>
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p3Specs.2">Automated RPA &amp; Cron Pipelines</span></li>
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p3Specs.3">Enterprise ERP / CRM Integrations</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Pillar 4: IoT & Real-Time Automation -->
+          <div class="div-capability-card it-capability-card">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="div-spec-badge it-spec-badge" data-i18n="software.pillars.p4Badge">CONNECTED SYSTEMS</span>
+                <span class="text-xs font-mono-tech text-cyan-400">MQTT / WEBSOCKETS</span>
+              </div>
+              <h3 class="font-display text-xl text-[var(--text-primary,#F8FAFC)] font-semibold font-sinhala-heading" data-i18n="software.pillars.p4Title">
+                IoT &amp; Real-Time Automation
+              </h3>
+              <p class="text-xs sm:text-sm text-[var(--text-muted,#94A3B8)] mt-2.5 leading-relaxed font-sinhala-body" data-i18n="software.pillars.p4Desc">
+                Telemetry ingestion engines and MQTT/WebSocket event architectures connecting sensors, hardware terminals, POS systems, and fleet logistics.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800">
+              <ul class="space-y-1.5 text-xs text-slate-300 font-sinhala-body">
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p4Specs.0">MQTT &amp; WebSockets Event Streams</span></li>
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p4Specs.1">Hardware &amp; Peripherals Integration</span></li>
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p4Specs.2">Real-Time Telemetry Dashboards</span></li>
+                <li class="flex items-center gap-2"><span class="text-[#38BDF8]">✓</span> <span data-i18n="software.pillars.p4Specs.3">Edge Computing &amp; Caching Engine</span></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           3. INTERACTIVE FILTERABLE TECH STACK MATRIX
+           ==================================================================== -->
+      <section id="soft-stack" class="dark-section-card p-6 sm:p-10 lg:p-12 rounded-3xl bg-[var(--card-bg,#0B111E)] border border-[var(--border-subtle,rgba(255,255,255,0.08))]" data-reveal="up">
+        <!-- Section Header -->
+        <div class="max-w-3xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase font-semibold text-[#06B6D4] bg-[#06B6D4]/10 border border-[#06B6D4]/25 font-sinhala-heading" data-i18n="software.stack.eyebrow">
+            02 // CERTIFIED PRODUCTION STACK
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl text-[var(--text-primary,#F8FAFC)] font-medium tracking-tight font-sinhala-heading" data-i18n="software.stack.heading">
+            Battle-Tested Technologies We Build With.
+          </h2>
+          <p class="text-sm text-[var(--text-muted,#94A3B8)] leading-relaxed font-sinhala-body" data-i18n="software.stack.subheadline">
+            We avoid hype-driven churn and engineer with proven, scalable languages, frameworks, and cloud infrastructure.
+          </p>
+        </div>
+
+        <!-- Filter Pills Navigation -->
+        <div class="mt-8">
+          <div class="soft-stack-nav" role="tablist" aria-label="Technology Stack Categories">
+            <button type="button" role="tab" class="soft-stack-btn active font-sinhala-heading" data-stack-filter="all" aria-selected="true" data-i18n="software.stack.filterAll">
+              All Technologies
+            </button>
+            <button type="button" role="tab" class="soft-stack-btn font-sinhala-heading" data-stack-filter="frontend" aria-selected="false" data-i18n="software.stack.filterFrontend">
+              Frontend &amp; Mobile
+            </button>
+            <button type="button" role="tab" class="soft-stack-btn font-sinhala-heading" data-stack-filter="backend" aria-selected="false" data-i18n="software.stack.filterBackend">
+              Backend &amp; APIs
+            </button>
+            <button type="button" role="tab" class="soft-stack-btn font-sinhala-heading" data-stack-filter="cloud" aria-selected="false" data-i18n="software.stack.filterCloud">
+              Cloud &amp; DevOps
+            </button>
+            <button type="button" role="tab" class="soft-stack-btn font-sinhala-heading" data-stack-filter="ai" aria-selected="false" data-i18n="software.stack.filterAi">
+              AI &amp; Data Engines
+            </button>
           </div>
         </div>
-      </div>
-    </footer>
 
+        <!-- Tech Cards Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mt-6">
+
+          <!-- 1. Next.js -->
+          <div class="soft-tech-card" data-tech-cat="frontend">
+            <div class="w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center font-bold text-white text-xs mb-3">
+              N
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-[var(--text-primary,#F8FAFC)]">Next.js 14+</div>
+              <div class="text-[10.5px] text-[var(--text-muted,#94A3B8)]">SSR / App Router</div>
+            </div>
+            <span class="text-[9.5px] font-mono-tech text-[#38BDF8] mt-2">FRONTEND</span>
+          </div>
+
+          <!-- 2. React -->
+          <div class="soft-tech-card" data-tech-cat="frontend">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center font-bold text-[#38BDF8] text-xs mb-3">
+              ⚛
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-[var(--text-primary,#F8FAFC)]">React &amp; TS</div>
+              <div class="text-[10.5px] text-[var(--text-muted,#94A3B8)]">SPA Architecture</div>
+            </div>
+            <span class="text-[9.5px] font-mono-tech text-[#38BDF8] mt-2">FRONTEND</span>
+          </div>
+
+          <!-- 3. Flutter -->
+          <div class="soft-tech-card" data-tech-cat="frontend">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center font-bold text-[#06B6D4] text-xs mb-3">
+              F
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-[var(--text-primary,#F8FAFC)]">Flutter / Dart</div>
+              <div class="text-[10.5px] text-[var(--text-muted,#94A3B8)]">iOS &amp; Android Native</div>
+            </div>
+            <span class="text-[9.5px] font-mono-tech text-cyan-400 mt-2">MOBILE</span>
+          </div>
+
+          <!-- 4. Node.js / NestJS -->
+          <div class="soft-tech-card" data-tech-cat="backend">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center font-bold text-emerald-400 text-xs mb-3">
+              JS
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-[var(--text-primary,#F8FAFC)]">Node / NestJS</div>
+              <div class="text-[10.5px] text-[var(--text-muted,#94A3B8)]">Modular Microservices</div>
+            </div>
+            <span class="text-[9.5px] font-mono-tech text-emerald-400 mt-2">BACKEND</span>
+          </div>
+
+          <!-- 5. Go / Golang -->
+          <div class="soft-tech-card" data-tech-cat="backend">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center font-bold text-cyan-300 text-xs mb-3">
+              GO
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-[var(--text-primary,#F8FAFC)]">Golang</div>
+              <div class="text-[10.5px] text-[var(--text-muted,#94A3B8)]">High-Throughput APIs</div>
+            </div>
+            <span class="text-[9.5px] font-mono-tech text-cyan-400 mt-2">BACKEND</span>
+          </div>
+
+          <!-- 6. Python & FastAPI -->
+          <div class="soft-tech-card" data-tech-cat="backend ai">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center font-bold text-amber-400 text-xs mb-3">
+              PY
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-[var(--text-primary,#F8FAFC)]">Python FastAPI</div>
+              <div class="text-[10.5px] text-[var(--text-muted,#94A3B8)]">Async Services &amp; AI</div>
+            </div>
+            <span class="text-[9.5px] font-mono-tech text-amber-400 mt-2">BACKEND / AI</span>
+          </div>
+
+          <!-- 7. PostgreSQL & Prisma -->
+          <div class="soft-tech-card" data-tech-cat="backend">
+            <div class="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-600/20 flex items-center justify-center font-bold text-blue-400 text-xs mb-3">
+              PG
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-[var(--text-primary,#F8FAFC)]">PostgreSQL</div>
+              <div class="text-[10.5px] text-[var(--text-muted,#94A3B8)]">Relational &amp; JSONB</div>
+            </div>
+            <span class="text-[9.5px] font-mono-tech text-blue-400 mt-2">DATABASE</span>
+          </div>
+
+          <!-- 8. Redis -->
+          <div class="soft-tech-card" data-tech-cat="backend">
+            <div class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center font-bold text-red-400 text-xs mb-3">
+              RD
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-[var(--text-primary,#F8FAFC)]">Redis &amp; BullMQ</div>
+              <div class="text-[10.5px] text-[var(--text-muted,#94A3B8)]">In-Memory Queues</div>
+            </div>
+            <span class="text-[9.5px] font-mono-tech text-red-400 mt-2">CACHING</span>
+          </div>
+
+          <!-- 9. AWS Cloud -->
+          <div class="soft-tech-card" data-tech-cat="cloud">
+            <div class="w-10 h-10 rounded-xl bg-amber-600/10 border border-amber-600/20 flex items-center justify-center font-bold text-amber-500 text-xs mb-3">
+              AWS
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-[var(--text-primary,#F8FAFC)]">AWS Ecosystem</div>
+              <div class="text-[10.5px] text-[var(--text-muted,#94A3B8)]">ECS, Lambda, RDS</div>
+            </div>
+            <span class="text-[9.5px] font-mono-tech text-amber-400 mt-2">CLOUD</span>
+          </div>
+
+          <!-- 10. Docker & Kubernetes -->
+          <div class="soft-tech-card" data-tech-cat="cloud">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center font-bold text-[#38BDF8] text-xs mb-3">
+              K8S
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-[var(--text-primary,#F8FAFC)]">Docker &amp; K8s</div>
+              <div class="text-[10.5px] text-[var(--text-muted,#94A3B8)]">Container Clusters</div>
+            </div>
+            <span class="text-[9.5px] font-mono-tech text-[#38BDF8] mt-2">DEVOPS</span>
+          </div>
+
+          <!-- 11. Cloudflare Workers -->
+          <div class="soft-tech-card" data-tech-cat="cloud">
+            <div class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center font-bold text-orange-400 text-xs mb-3">
+              CF
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-[var(--text-primary,#F8FAFC)]">Cloudflare</div>
+              <div class="text-[10.5px] text-[var(--text-muted,#94A3B8)]">Edge Compute &amp; WAF</div>
+            </div>
+            <span class="text-[9.5px] font-mono-tech text-orange-400 mt-2">EDGE</span>
+          </div>
+
+          <!-- 12. AI Models & LLM APIs -->
+          <div class="soft-tech-card" data-tech-cat="ai">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center font-bold text-purple-400 text-xs mb-3">
+              AI
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-[var(--text-primary,#F8FAFC)]">LLM / OpenAI</div>
+              <div class="text-[10.5px] text-[var(--text-muted,#94A3B8)]">RAG &amp; Vector Embeds</div>
+            </div>
+            <span class="text-[9.5px] font-mono-tech text-purple-400 mt-2">INTELLIGENCE</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. 4-STAGE AGILE DELIVERY PIPELINE
+           ==================================================================== -->
+      <section class="dark-section-card p-6 sm:p-10 lg:p-12 rounded-3xl bg-[var(--card-bg,#0B111E)] border border-[var(--border-subtle,rgba(255,255,255,0.08))]" data-reveal="up">
+        <!-- Section Header -->
+        <div class="max-w-3xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase font-semibold text-[#8B5CF6] bg-[#8B5CF6]/10 border border-[#8B5CF6]/25 font-sinhala-heading" data-i18n="software.pipeline.eyebrow">
+            03 // AGILE DELIVERY LIFECYCLE
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl text-[var(--text-primary,#F8FAFC)] font-medium tracking-tight font-sinhala-heading" data-i18n="software.pipeline.heading">
+            Transparent 4-Stage Delivery Pipeline.
+          </h2>
+          <p class="text-sm text-[var(--text-muted,#94A3B8)] leading-relaxed font-sinhala-body" data-i18n="software.pipeline.subheadline">
+            Structured sprint execution ensuring complete code ownership, weekly staging demos, and predictable shipping timelines.
+          </p>
+        </div>
+
+        <!-- 4 Stages Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+
+          <!-- Stage 1 -->
+          <div class="soft-pipeline-card">
+            <div>
+              <div class="text-3xl font-display font-bold text-[#3B82F6]/40 mb-3" data-i18n="software.pipeline.s1Num">01</div>
+              <h3 class="font-display text-base font-semibold text-[var(--text-primary,#F8FAFC)] font-sinhala-heading" data-i18n="software.pipeline.s1Title">
+                Architecture &amp; Spec
+              </h3>
+              <p class="text-xs text-[var(--text-muted,#94A3B8)] mt-2 leading-relaxed font-sinhala-body" data-i18n="software.pipeline.s1Desc">
+                Interactive wireframes, technical PRD, database schema, API contracts, and security threat models signed off before coding begins.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-[10.5px] font-mono-tech text-[#38BDF8]">
+              WEEK 1–2 // DISCOVERY
+            </div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="soft-pipeline-card">
+            <div>
+              <div class="text-3xl font-display font-bold text-[#38BDF8]/40 mb-3" data-i18n="software.pipeline.s2Num">02</div>
+              <h3 class="font-display text-base font-semibold text-[var(--text-primary,#F8FAFC)] font-sinhala-heading" data-i18n="software.pipeline.s2Title">
+                Sprint Engineering
+              </h3>
+              <p class="text-xs text-[var(--text-muted,#94A3B8)] mt-2 leading-relaxed font-sinhala-body" data-i18n="software.pipeline.s2Desc">
+                2-week agile sprints with bi-weekly staging builds, pull request code reviews, and automated CI/CD unit and integration tests.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-[10.5px] font-mono-tech text-[#38BDF8]">
+              BI-WEEKLY SPRINTS
+            </div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="soft-pipeline-card">
+            <div>
+              <div class="text-3xl font-display font-bold text-[#A78BFA]/40 mb-3" data-i18n="software.pipeline.s3Num">03</div>
+              <h3 class="font-display text-base font-semibold text-[var(--text-primary,#F8FAFC)] font-sinhala-heading" data-i18n="software.pipeline.s3Title">
+                Security &amp; QA
+              </h3>
+              <p class="text-xs text-[var(--text-muted,#94A3B8)] mt-2 leading-relaxed font-sinhala-body" data-i18n="software.pipeline.s3Desc">
+                Automated end-to-end Cypress tests, OWASP Top 10 vulnerability scans, performance budgeting, and cross-browser stress testing.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-[10.5px] font-mono-tech text-[#A78BFA]">
+              AUTOMATED TESTING
+            </div>
+          </div>
+
+          <!-- Stage 4 -->
+          <div class="soft-pipeline-card">
+            <div>
+              <div class="text-3xl font-display font-bold text-emerald-500/40 mb-3" data-i18n="software.pipeline.s4Num">04</div>
+              <h3 class="font-display text-base font-semibold text-[var(--text-primary,#F8FAFC)] font-sinhala-heading" data-i18n="software.pipeline.s4Title">
+                Cloud Deployment &amp; SLA
+              </h3>
+              <p class="text-xs text-[var(--text-muted,#94A3B8)] mt-2 leading-relaxed font-sinhala-body" data-i18n="software.pipeline.s4Desc">
+                Production rollout with automated rollback guards, full source code handover with IP transfer, and ongoing 24/7 maintenance SLAs.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-[10.5px] font-mono-tech text-emerald-400">
+              PRODUCTION RELEASE
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           5. FEATURED PRODUCT CALLOUT BANNER (CITADEL POS)
+           ==================================================================== -->
+      <section class="soft-pos-banner p-6 sm:p-8 lg:p-10" data-reveal="up">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10.5px] font-mono-tech uppercase font-semibold text-[#3B82F6] bg-[#2563EB]/15 border border-[#2563EB]/30 font-sinhala-heading" data-i18n="software.posBanner.badge">
+              FLAGSHIP PRODUCT
+            </span>
+            <h3 class="font-display text-xl sm:text-2xl text-white font-semibold font-sinhala-heading" data-i18n="software.posBanner.title">
+              Looking for a Turnkey Cloud Point of Sale?
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl font-sinhala-body" data-i18n="software.posBanner.desc">
+              Citadel POS is our flagship AI-powered cloud POS engineered for supermarkets, restaurants, pharmacies, and multi-branch retail across Sri Lanka and international markets.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <a href="pos.html" class="roll-btn roll-btn-primary">
+              <span class="roll-btn-inner">
+                <span class="roll-btn-label" data-i18n="software.posBanner.cta">Explore Citadel POS →</span>
+                <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="software.posBanner.cta">Explore Citadel POS →</span>
+              </span>
+              <svg class="roll-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           6. INTERACTIVE PROJECT SCOPING CONFIGURATOR (#soft-scope)
+           ==================================================================== -->
+      <section id="soft-scope" class="dark-section-card p-6 sm:p-10 lg:p-12 rounded-3xl bg-[var(--card-bg,#0B111E)] border border-[var(--border-subtle,rgba(255,255,255,0.08))]" data-reveal="up">
+        <!-- Section Header -->
+        <div class="max-w-3xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase font-semibold text-[#2563EB] bg-[#2563EB]/10 border border-[#2563EB]/25 font-sinhala-heading" data-i18n="software.scope.eyebrow">
+            04 // PROJECT SCOPING CONFIGURATOR
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl text-[var(--text-primary,#F8FAFC)] font-medium tracking-tight font-sinhala-heading" data-i18n="software.scope.heading">
+            Scope Your Build &amp; Request an Engineering Quote.
+          </h2>
+          <p class="text-sm text-[var(--text-muted,#94A3B8)] leading-relaxed font-sinhala-body" data-i18n="software.scope.subheadline">
+            Select your project specifications below to outline requirements, estimate development timelines, and connect with our technical leads.
+          </p>
+        </div>
+
+        <!-- Form & WhatsApp Preview Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-start">
+
+          <!-- Form Column -->
+          <div class="lg:col-span-7 bg-[var(--card-bg,#0B111E)] p-6 sm:p-8 rounded-2xl border border-[var(--border-subtle,rgba(255,255,255,0.08))] space-y-6">
+            <form id="softScopeForm" class="space-y-6" novalidate>
+
+              <!-- Project Category -->
+              <div>
+                <label for="softFormType" class="block text-xs font-mono-tech uppercase tracking-wider text-slate-300 mb-2 font-sinhala-heading" data-i18n="software.scope.typeLabel">
+                  Project Category
+                </label>
+                <select id="softFormType" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#2563EB] font-sinhala-body">
+                  <option value="Custom Web Application / SaaS" data-i18n="software.scope.typeSaaS">Custom Web Application / SaaS</option>
+                  <option value="Mobile App (iOS &amp; Android)" data-i18n="software.scope.typeMobile">Mobile App (iOS &amp; Android)</option>
+                  <option value="Internal Automation / ERP Tool" data-i18n="software.scope.typeInternal">Internal Automation / ERP Tool</option>
+                  <option value="API, Microservices &amp; Integration" data-i18n="software.scope.typeApi">API, Microservices &amp; Integration</option>
+                </select>
+              </div>
+
+              <!-- Timeline & Budget -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="softFormTimeline" class="block text-xs font-mono-tech uppercase tracking-wider text-slate-300 mb-2 font-sinhala-heading" data-i18n="software.scope.timelineLabel">
+                    Expected Delivery Timeline
+                  </label>
+                  <select id="softFormTimeline" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#2563EB] font-sinhala-body">
+                    <option value="Rapid MVP (4 – 8 Weeks)" data-i18n="software.scope.time1">Rapid MVP (4 – 8 Weeks)</option>
+                    <option value="Standard Production (2 – 4 Months)" selected data-i18n="software.scope.time2">Standard Production (2 – 4 Months)</option>
+                    <option value="Enterprise Platform (4 – 9 Months)" data-i18n="software.scope.time3">Enterprise Platform (4 – 9 Months)</option>
+                    <option value="Ongoing Dedicated Squad (Retainer)" data-i18n="software.scope.time4">Ongoing Dedicated Squad (Retainer)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="softFormBudget" class="block text-xs font-mono-tech uppercase tracking-wider text-slate-300 mb-2 font-sinhala-heading" data-i18n="software.scope.budgetLabel">
+                    Estimated Budget Band
+                  </label>
+                  <select id="softFormBudget" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#2563EB] font-sinhala-body">
+                    <option value="USD $5k – $15k (MVP / Small Scope)">USD $5k – $15k (MVP / Small Scope)</option>
+                    <option value="USD $15k – $35k (Full Production Web/Mobile)" selected>USD $15k – $35k (Full Production Web/Mobile)</option>
+                    <option value="USD $35k – $75k+ (Enterprise Multi-Module)">USD $35k – $75k+ (Enterprise Multi-Module)</option>
+                    <option value="Flexible / Retainer Squad Model">Flexible / Retainer Squad Model</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Details Textarea -->
+              <div>
+                <label for="softFormDetails" class="block text-xs font-mono-tech uppercase tracking-wider text-slate-300 mb-2 font-sinhala-heading">
+                  Scope Description
+                </label>
+                <textarea id="softFormDetails" rows="3" placeholder="Briefly describe your product goals or technical requirements..." data-i18n-placeholder="software.scope.formDetails" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]"></textarea>
+              </div>
+
+              <!-- Contact Inputs -->
+              <div class="border-t border-slate-800 pt-5 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <input type="text" id="softFormName" required placeholder="Your Full Name *" data-i18n-placeholder="software.scope.formName" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
+                  </div>
+                  <div>
+                    <input type="text" id="softFormCompany" required placeholder="Company / Project Name *" data-i18n-placeholder="software.scope.formCompany" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <input type="email" id="softFormEmail" required placeholder="Work Email *" data-i18n-placeholder="software.scope.formEmail" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
+                  </div>
+                  <div>
+                    <input type="tel" id="softFormPhone" required placeholder="WhatsApp / Mobile *" data-i18n-placeholder="software.scope.formPhone" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div>
+                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-[#2563EB] hover:bg-[#3B82F6] text-white font-semibold text-sm transition shadow-[0_0_20px_rgba(37,99,235,0.4)] font-sinhala-heading" data-i18n="software.scope.btnSubmit">
+                  Generate Project Brief &amp; Contact Tech Leads
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Preview Column -->
+          <div class="lg:col-span-5 space-y-6">
+
+            <!-- Hotline Callout -->
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs flex items-center justify-between">
+              <div>
+                <div class="text-[11px] text-slate-400 font-sinhala-body" data-i18n="software.scope.hotlineLabel">Direct Software Architect Hotline:</div>
+                <div class="font-mono-tech text-sm font-semibold text-white mt-0.5">+94 11 234 5678 / +94 77 123 4567</div>
+              </div>
+              <a href="tel:+94112345678" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold hover:bg-emerald-500/30 transition">
+                Call Leads
+              </a>
+            </div>
+
+            <!-- Structured Brief Preview Box (Initially Hidden) -->
+            <div id="softWhatsappPreviewBox" class="hidden p-5 rounded-2xl bg-[#0B111E] border border-blue-500/40 space-y-3 shadow-[0_0_24px_rgba(37,99,235,0.25)]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono-tech font-semibold text-emerald-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  Structured Project Brief Ready
+                </span>
+                <button type="button" id="softCopyBriefBtn" class="text-xs text-[#38BDF8] hover:underline font-mono-tech" data-i18n="software.scope.copyBrief">
+                  Copy Brief
+                </button>
+              </div>
+
+              <pre id="softWhatsappBriefPreview" class="text-[11px] text-slate-300 font-mono-tech bg-[#05070A] p-3 rounded-lg border border-slate-800 whitespace-pre-wrap max-h-56 overflow-y-auto leading-relaxed"></pre>
+
+              <div class="pt-1">
+                <a id="softOpenWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition shadow-[0_0_16px_rgba(16,185,129,0.35)] font-sinhala-heading" data-i18n="software.scope.openWhatsApp">
+                  <span>💬 Send Project Brief via WhatsApp</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           7. UNIFIED CROSS-DIVISION CALLOUT BANNER
+           ==================================================================== -->
+      <section class="rounded-3xl bg-[var(--card-bg,#0B111E)] border border-blue-500/30 p-8 sm:p-12 lg:p-16 text-center space-y-6 relative overflow-hidden" data-reveal="up">
+        <div class="absolute inset-0 bg-gradient-to-b from-blue-600/5 to-transparent pointer-events-none" aria-hidden="true"></div>
+        <div class="relative z-10 max-w-3xl mx-auto space-y-4">
+          <span class="font-mono-tech text-xs uppercase tracking-wider text-[#3B82F6] font-sinhala-heading" data-i18n="servicesPage.unified.kicker">UNIFIED PARTNERSHIP</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-semibold text-[var(--text-primary,#F8FAFC)] leading-tight font-sinhala-heading" data-i18n="servicesPage.unified.heading">
+            Need a multi-disciplinary pod tailored to your organization?
+          </h2>
+          <p class="text-xs sm:text-sm lg:text-base text-[var(--text-muted,#94A3B8)] max-w-2xl mx-auto leading-relaxed font-sinhala-body" data-i18n="servicesPage.unified.desc">
+            Blend Customer Support, IT Desk, and Custom Software into a single, cohesive delivery pod governed under one unified SLA.
+          </p>
+          <div class="pt-4 flex justify-center">
+            <a href="contact.html" class="roll-btn roll-btn-primary">
+              <span class="roll-btn-inner">
+                <span class="roll-btn-label" data-i18n="servicesPage.unified.cta">Generate Consultation Brief</span>
+                <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="servicesPage.unified.cta">Generate Consultation Brief</span>
+              </span>
+              <svg class="roll-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
   </div>
 
-  <!-- Core Scripts -->
+  <!-- Shared Global Footer Mount Container -->
+  <div id="siteFooterMount"></div>
+
+  <!-- Pinned Animation & Motion CDNs in Strict Sequence -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="js/translations.js"></script>
+  <script src="js/motion.js"></script>
   <script src="js/app.js"></script>
   <script src="js/software.js"></script>
 </body>

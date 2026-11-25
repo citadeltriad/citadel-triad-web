@@ -1,14 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="page-id" content="contact" />
-  <meta id="themeColorMeta" name="theme-color" content="#05070A" />
-  <title>Contact &amp; Consultation Desk — Citadel Triad</title>
+  <meta id="themeColorMeta" name="theme-color" content="#FFFFFF" />
+  <title data-i18n="pageTitles.contact">Contact Us — Citadel Triad</title>
+
+  <!-- Official CT Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
+  <link rel="apple-touch-icon" href="assets/images/CTFAVICON.png?v=2" />
+
+  <!-- Preload high-priority imagery -->
+  <link rel="preload" as="image" href="assets/images/599396.webp" type="image/webp" fetchpriority="high" />
+
   <script>
     try {
-      if (localStorage.getItem('citadel-theme') === 'light') {
+      const savedTheme = localStorage.getItem('citadel-theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      } else {
         document.documentElement.dataset.theme = 'light';
       }
       const savedLanguage = localStorage.getItem('citadel-lang');
@@ -20,356 +32,201 @@
       console.warn('Unable to read saved preferences; using the default theme and language.', error);
     }
   </script>
+
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
 </head>
-<body class="p-4 md:p-6 min-h-screen overflow-x-hidden bg-[#05070A] text-[#F8FAFC]">
+<body>
 
-  <div id="appFrame" class="obsidian-outer-frame space-y-6">
+  <!-- Shared Header Mount Container -->
+  <div id="siteHeaderMount"></div>
 
-    <div class="relative">
-
-            <header class="site-header" id="siteHeader">
-        <div class="nav-capsule">
-          <a href="index.html" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">
-            <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <path d="M16 2.5 28 9.2 16 15.8 4 9.2 16 2.5Z" fill="#F8FAFC"/>
-                <path d="m4 12.5 12 6.7 12-6.7v10L16 29 4 22.5v-10Z" fill="#2563EB"/>
-                <path d="M11 16.4v-3.1l5-2.8 5 2.8v3.1l-5 2.8-5-2.8Z" fill="#0B111E" fill-opacity=".72"/>
-              </svg>
-            </span>
-            <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
-          </a>
-
-          <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel">
-            <div class="primary-nav-links">
-              <div class="nav-dropdown">
-                <a href="services.html" data-nav="services" class="nav-pill-item nav-dropdown-trigger font-sinhala-heading">
-                  <span data-i18n="nav.solutions">Solutions</span>
-                  <svg class="nav-dropdown-caret" viewBox="0 0 10 6" fill="none" aria-hidden="true">
-                    <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </a>
-                <div class="nav-dropdown-menu" role="menu" aria-label="Solutions Divisions">
-                  <a href="bpo.html" class="nav-dropdown-item" role="menuitem">
-                    <span class="nav-dropdown-item-num">01</span>
-                    <div class="nav-dropdown-item-body">
-                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</div>
-                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.bpoDesc">Inbound, Outbound &amp; Back-Office Ops</div>
-                    </div>
-                  </a>
-                  <a href="it-solutions.html" class="nav-dropdown-item" role="menuitem">
-                    <span class="nav-dropdown-item-num">02</span>
-                    <div class="nav-dropdown-item-body">
-                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</div>
-                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.itDesc">L1–L3 Desk, Cloud &amp; Zero-Trust SecOps</div>
-                    </div>
-                  </a>
-                  <a href="software.html" class="nav-dropdown-item" role="menuitem">
-                    <span class="nav-dropdown-item-num">03</span>
-                    <div class="nav-dropdown-item-body">
-                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.software">Custom Software &amp; Cloud</div>
-                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.softwareDesc">Enterprise Web, SaaS &amp; Mobile Apps</div>
-                    </div>
-                  </a>
-                  <a href="pos.html" class="nav-dropdown-item nav-dropdown-item-highlight" role="menuitem">
-                    <span class="nav-dropdown-item-num">04</span>
-                    <div class="nav-dropdown-item-body">
-                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</div>
-                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.posDesc">Next-Gen Cloud POS &amp; Smart Terminal</div>
-                    </div>
-                  </a>
-                </div>
-              </div>
-              <a href="industries.html" data-nav="industries" data-i18n="nav.industries" class="nav-pill-item font-sinhala-heading">Industries</a>
-              <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="nav-pill-item font-sinhala-heading">Methodology</a>
-              <a href="about.html" data-nav="about" data-i18n="nav.company" class="nav-pill-item font-sinhala-heading">Company</a>
-              <a href="contact.html" data-nav="contact" data-i18n="nav.contactUs" class="nav-pill-item font-sinhala-heading active" aria-current="page">Contact us</a>
-            </div>
-          </nav>
-
-          <div class="utility-dock">
-            <div class="header-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
-              <button type="button" class="language-switch-option is-active" data-language-choice="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-              <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල" aria-pressed="false">සිං</button>
-            </div>
-            <span class="header-divider" aria-hidden="true"></span>
-            <button type="button" class="theme-toggle theme-toggle-header" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
-              <span class="sr-only">Switch to light mode</span>
-              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="m17.5 3 .55 1.45L19.5 5l-1.45.55L17.5 7l-.55-1.45L15.5 5l1.45-.55L17.5 3Z" fill="currentColor"/>
-              </svg>
-              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 3v2m6.36.64-1.42 1.42M21 12h-2M5 12H3m2.64-6.36 1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-controls="mobileNavPanel" aria-expanded="false">
-              <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <nav id="mobileNavPanel" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel" class="mobile-nav-panel" hidden>
-        <div class="mobile-nav-group">
-          <a href="services.html" data-nav="services" data-i18n="nav.solutions" class="mobile-nav-link font-sinhala-heading">Solutions</a>
-          <div class="mobile-nav-sublinks">
-            <a href="bpo.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</a>
-            <a href="it-solutions.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</a>
-            <a href="software.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.software">Custom Software &amp; Cloud</a>
-            <a href="pos.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</a>
-          </div>
-        </div>
-        <a href="industries.html" data-nav="industries" data-i18n="nav.industries" class="mobile-nav-link font-sinhala-heading">Industries</a>
-        <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="mobile-nav-link font-sinhala-heading">Methodology</a>
-        <a href="about.html" data-nav="about" data-i18n="nav.company" class="mobile-nav-link font-sinhala-heading">Company</a>
-        <a href="contact.html" data-nav="contact" data-i18n="nav.contactUs" class="mobile-nav-link font-sinhala-heading active" aria-current="page">Contact us</a>
-      </nav>
-
-      <!-- PAGE INTRO BANNER -->
-      <section class="hero-canvas-body px-6 sm:px-12 lg:px-14 py-12 md:py-16 relative overflow-hidden">
-        <div class="relative z-10 max-w-3xl">
-          <span class="font-mono-tech text-xs uppercase tracking-wider text-[#2563EB]">05 // LET'S CONNECT</span>
-          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-normal text-white mt-3 leading-tight font-sinhala-heading">
-            Start Your Triad Partnership.
-          </h1>
-          <p class="text-sm sm:text-base text-slate-400 mt-4 leading-relaxed font-sinhala-body">
-            Whether you need a dedicated 24/7 customer support pod, financial accounting, background screening, or custom software engineering, our team is ready to scope your requirements.
-          </p>
-        </div>
-
-        <div class="desktop-language-dock language-switch-dock mt-8" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
-          <span class="language-label font-sinhala-body" data-i18n="hero.langLabel">Language:</span>
-          <div class="language-switch-control">
-            <button type="button" class="language-switch-option is-active" data-language-choice="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-            <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල" aria-pressed="false">සිං</button>
-          </div>
-        </div>
-      </section>
-
-    </div>
+  <!-- Main Outer Frame -->
+  <div id="appFrame" class="site-frame space-y-12 md:space-y-16">
 
     <!-- ==================================================================== -->
-    <!-- CONTACT CHANNELS & INTERACTIVE CONSULTATION FORM                     -->
+    <!-- 1. CONTACT SECTION: Exact Flexy Screenshot 2 Layout                  -->
     <!-- ==================================================================== -->
-    <section id="section-contact" class="dark-section-card p-6 sm:p-10 lg:p-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <section id="section-contact" class="pt-6 pb-16" data-reveal="up">
+      <!-- Giant crisp left-aligned heading -->
+      <h1 class="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-medium text-[var(--text-primary,#0A0A0A)] tracking-[-0.04em] leading-[1.05] mb-8 font-sinhala-heading" data-i18n="connectSection.formHeading">
+        Contact Us
+      </h1>
 
-        <!-- Left Column: Direct Contact & Channels -->
-        <div class="lg:col-span-5 bg-[#0B111E] p-7 sm:p-8 rounded-2xl border border-blue-500/20 space-y-6">
-          <div>
-            <span class="text-[11px] font-mono-tech uppercase tracking-wider text-[#2563EB]">DIRECT CHANNELS</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-normal text-white mt-1.5 font-sinhala-heading">Colombo Operations Desk</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed font-sinhala-body">
-              Connect directly with our delivery management leads in Colombo to discuss team sizing, SLA terms, and pilot timelines.
-            </p>
-          </div>
+      <!-- 12-Column Asymmetric Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-          <div class="space-y-4 text-xs border-t border-slate-800 pt-5">
-            <div>
-              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase">Head Office &amp; Delivery Center</div>
-              <div class="text-slate-200 mt-1">Colombo Commercial Hub &amp; Regional Delivery Facility, Sri Lanka</div>
+        <!-- Left 8 Columns — Soft Gray Rounded Container -->
+        <div class="lg:col-span-8 bg-[#F6F7F8] dark:bg-[#131519] rounded-[28px] p-6 sm:p-8 border border-[var(--border-subtle,#E6E8EC)]">
+          <form id="contactForm" class="space-y-5">
+
+            <!-- Row 1: 3 Pure-White Inputs in 1 Row (h-14 / 56px, rounded-[18px]) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input
+                type="text"
+                id="formName"
+                required
+                placeholder="Your name*"
+                data-i18n-placeholder="connectSection.namePlaceholder"
+                class="w-full h-14 px-5 rounded-[18px] bg-white dark:bg-[#181B20] border border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] text-sm text-[var(--text-primary,#0A0A0A)] placeholder-[var(--text-muted,#8E929B)] focus:outline-none focus:border-[var(--accent-blue,#2563EB)] transition font-sinhala-body"
+              />
+              <input
+                type="email"
+                id="formEmail"
+                required
+                placeholder="Your email*"
+                data-i18n-placeholder="connectSection.emailPlaceholder"
+                class="w-full h-14 px-5 rounded-[18px] bg-white dark:bg-[#181B20] border border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] text-sm text-[var(--text-primary,#0A0A0A)] placeholder-[var(--text-muted,#8E929B)] focus:outline-none focus:border-[var(--accent-blue,#2563EB)] transition"
+              />
+              <input
+                type="text"
+                id="formCompany"
+                required
+                placeholder="Company / Phone*"
+                data-i18n-placeholder="connectSection.companyPlaceholder"
+                class="w-full h-14 px-5 rounded-[18px] bg-white dark:bg-[#181B20] border border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] text-sm text-[var(--text-primary,#0A0A0A)] placeholder-[var(--text-muted,#8E929B)] focus:outline-none focus:border-[var(--accent-blue,#2563EB)] transition font-sinhala-body"
+              />
             </div>
-            <div>
-              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase">Hotline / WhatsApp Desk</div>
-              <div class="text-slate-200 mt-1 font-mono-tech">+94 77 000 0000</div>
-            </div>
-            <div>
-              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase">Corporate Inquiries</div>
-              <div class="text-slate-200 mt-1 font-mono-tech">hello@citadeltriad.com</div>
-            </div>
-            <div>
-              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase">Global Time Zone Delivery</div>
-              <div class="text-slate-300 mt-1">UK/EU (GMT/BST) · US Eastern (EST) · APAC (AEST) · Colombo (GMT+5:30)</div>
-            </div>
-            <div>
-              <div class="text-slate-500 font-mono-tech text-[10.5px] uppercase">Follow &amp; Verify</div>
-              <div class="flex items-center gap-3 mt-1.5 text-slate-400 font-mono-tech text-[11px]">
-                <span class="hover:text-white cursor-pointer transition">LinkedIn</span>
-                <span>·</span>
-                <span class="hover:text-white cursor-pointer transition">GitHub</span>
-                <span>·</span>
-                <span class="hover:text-white cursor-pointer transition">WhatsApp</span>
+
+            <!-- Row 2: Inline Scope / Service Chips -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <span class="text-sm font-medium text-[var(--text-primary,#0A0A0A)] mr-1 font-sinhala-heading" data-i18n="connectSection.serviceLabel">Service</span>
+              <div class="inline-flex flex-wrap items-center gap-2" id="serviceChipGroup">
+                <button type="button" data-service="24/7 BPO" class="contact-service-chip rounded-full px-4 py-2 text-xs font-medium border border-[var(--border-subtle,#E6E8EC)] bg-white dark:bg-[#181B20] text-[var(--text-primary,#0A0A0A)] hover:border-[var(--accent-blue,#2563EB)] transition font-sinhala-heading">
+                  24/7 BPO
+                </button>
+                <button type="button" data-service="Managed IT" class="contact-service-chip rounded-full px-4 py-2 text-xs font-medium border border-[var(--border-subtle,#E6E8EC)] bg-white dark:bg-[#181B20] text-[var(--text-primary,#0A0A0A)] hover:border-[var(--accent-blue,#2563EB)] transition font-sinhala-heading">
+                  Managed IT
+                </button>
+                <button type="button" data-service="Software" class="contact-service-chip rounded-full px-4 py-2 text-xs font-medium border border-[var(--border-subtle,#E6E8EC)] bg-white dark:bg-[#181B20] text-[var(--text-primary,#0A0A0A)] hover:border-[var(--accent-blue,#2563EB)] transition font-sinhala-heading">
+                  Software
+                </button>
+                <button type="button" data-service="Cloud POS" class="contact-service-chip rounded-full px-4 py-2 text-xs font-medium border border-[var(--border-subtle,#E6E8EC)] bg-white dark:bg-[#181B20] text-[var(--text-primary,#0A0A0A)] hover:border-[var(--accent-blue,#2563EB)] transition font-sinhala-heading">
+                  Cloud POS
+                </button>
+                <button type="button" data-service="Full Triad" class="contact-service-chip active rounded-full px-4 py-2 text-xs font-medium border border-transparent bg-[#0A0A0A] dark:bg-white text-white dark:text-[#0A0A0A] transition font-sinhala-heading">
+                  Full Triad
+                </button>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column: Interactive Consultation & WhatsApp Brief Form -->
-        <div class="lg:col-span-7 bg-[#0F172A] p-7 sm:p-8 rounded-2xl border border-slate-800">
-          <h3 class="font-display text-xl font-medium text-white mb-1 font-sinhala-heading">Generate a Consultation Brief</h3>
-          <p class="text-xs text-slate-400 mb-6 font-sinhala-body">Fill in your specifications below to generate a structured brief for direct WhatsApp or email routing.</p>
-
-          <form id="contactForm" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Your Name *</label>
-                <input type="text" id="formName" required placeholder="Enter your full name" data-i18n-placeholder="connectSection.namePlaceholder" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Company Name *</label>
-                <input type="text" id="formCompany" required placeholder="Enter your company name" data-i18n-placeholder="connectSection.companyPlaceholder" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Corporate Email *</label>
-                <input type="email" id="formEmail" required placeholder="name@company.com" data-i18n-placeholder="connectSection.emailPlaceholder" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Country / Region *</label>
-                <input type="text" id="formCountry" required placeholder="e.g., United States, UK, Sri Lanka" data-i18n-placeholder="connectSection.countryPlaceholder" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Core Service Requirement *</label>
-              <select id="formService" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 focus:outline-none focus:border-[#2563EB] transition">
-                <option value="Customer Experience (24/7 Inbound, Outbound & Non-Voice)">Customer Experience (24/7 Inbound, Outbound &amp; Non-Voice)</option>
-                <option value="Back-Office Operations & Document Processing">Back-Office Operations &amp; Document Processing</option>
-                <option value="Dedicated Workforce & HR Outsourcing">Dedicated Workforce &amp; HR Outsourcing</option>
-                <option value="End-to-End Custom Software & Web/Mobile Engineering">End-to-End Custom Software &amp; Web/Mobile Engineering</option>
-                <option value="Financial Accounting, Bookkeeping & Ledger Ops">Financial Accounting, Bookkeeping &amp; Ledger Ops</option>
-                <option value="Background Verification, Screening & Trust Ops">Background Verification, Screening &amp; Trust Ops</option>
-                <option value="Managed IT Infrastructure, Cloud (AWS/Azure) & SecOps">Managed IT Infrastructure, Cloud (AWS/Azure) &amp; SecOps</option>
-                <option value="AI Cloud POS, IoT Hardware & Workflow Automation">AI Cloud POS, IoT Hardware &amp; Workflow Automation</option>
+              <select id="formService" class="hidden">
+                <option value="24/7 BPO">24/7 BPO</option>
+                <option value="Managed IT">Managed IT</option>
+                <option value="Software">Software</option>
+                <option value="Cloud POS">Cloud POS</option>
+                <option value="Full Triad" selected>Full Triad</option>
               </select>
             </div>
 
+            <!-- Row 3: Pure-White rounded-[20px] Textarea -->
             <div>
-              <label class="block text-[11px] font-mono-tech uppercase text-slate-500 mb-1">Project Scope, Pod Size or System Needs</label>
-              <textarea id="formMessage" rows="3" placeholder="Describe your required team size, shift hours, or software specifications..." data-i18n-placeholder="connectSection.scopePlaceholder" class="w-full px-3.5 py-2 rounded-xl bg-[#0B111E] border border-slate-700/60 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#2563EB] transition"></textarea>
+              <textarea
+                id="formMessage"
+                rows="4"
+                placeholder="Describe your project details so we can scope your pod"
+                data-i18n-placeholder="connectSection.scopePlaceholder"
+                class="w-full p-5 rounded-[20px] bg-white dark:bg-[#181B20] border border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] text-sm text-[var(--text-primary,#0A0A0A)] placeholder-[var(--text-muted,#8E929B)] focus:outline-none focus:border-[var(--accent-blue,#2563EB)] transition font-sinhala-body resize-y"
+              ></textarea>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <button type="submit" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white text-xs font-medium transition shadow-[0_0_24px_rgba(37,99,235,0.35)]">
-                <span class="w-5 h-5 rounded-full bg-white text-[#2563EB] flex items-center justify-center font-bold">
-                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-                  </svg>
-                </span>
-                <span>Generate Consultation Brief</span>
+            <!-- Row 4: Submit Button (Pill: Send a message →) -->
+            <div class="flex items-center justify-between gap-4 pt-1">
+              <button
+                type="submit"
+                class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#0A0A0A] dark:bg-white text-white dark:text-[#0A0A0A] hover:bg-[#2563EB] hover:text-white dark:hover:bg-[#2563EB] dark:hover:text-white text-sm font-semibold transition-all duration-300 group shadow-sm font-sinhala-heading"
+              >
+                <span data-i18n="connectSection.submitButton">Send a message</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
               </button>
-              <span id="formFeedback" class="text-xs font-mono-tech text-[#06B6D4] hidden"></span>
+              <span id="formFeedback" class="text-xs font-mono-tech text-[var(--accent-blue,#2563EB)] hidden"></span>
             </div>
 
-            <!-- WhatsApp Brief Preview Box -->
-            <div id="whatsappPreviewBox" class="hidden mt-4 p-4 rounded-xl bg-[#0B111E] border border-blue-500/30 space-y-3">
+            <!-- WhatsApp Consultation Brief Preview Box -->
+            <div id="whatsappPreviewBox" class="hidden mt-5 p-5 rounded-[20px] bg-white dark:bg-[#181B20] border border-[var(--accent-blue,#2563EB)]/30 space-y-3.5">
               <div class="flex items-center justify-between">
-                <span class="font-mono-tech text-[10.5px] uppercase text-[#06B6D4]">Consultation Brief Generated</span>
+                <span class="font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[var(--accent-blue,#2563EB)]">Consultation Brief Generated</span>
                 <div class="flex items-center gap-3">
-                  <button type="button" id="copyBriefBtn" class="text-[11px] font-mono-tech text-slate-300 hover:text-[#3B82F6] underline">Copy Brief</button>
-                  <a id="openWhatsAppBtn" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-mono-tech transition">
+                  <button type="button" id="copyBriefBtn" class="text-[11px] font-mono-tech text-[var(--text-secondary,#52525B)] hover:text-[var(--accent-blue,#2563EB)] underline">Copy Brief</button>
+                  <a id="openWhatsAppBtn" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-mono-tech transition">
                     <span>Open in WhatsApp</span>
                     <span>→</span>
                   </a>
                 </div>
               </div>
-              <p id="whatsappBriefPreview" class="text-xs text-slate-300 font-mono-tech leading-relaxed bg-[#05070A] p-3 rounded-lg border border-slate-800"></p>
+              <p id="whatsappBriefPreview" class="text-xs text-[var(--text-secondary,#52525B)] font-mono-tech leading-relaxed bg-[#F6F7F8] dark:bg-[#131519] p-4 rounded-xl border border-[var(--border-subtle,#E6E8EC)]"></p>
             </div>
+
           </form>
+        </div>
+
+        <!-- Right 4 Columns — 3 Clean Stacked Pure-White Bordered Cards -->
+        <div class="lg:col-span-4 space-y-4">
+          <!-- Card 1: Delivery Desk -->
+          <div class="rounded-[24px] bg-white dark:bg-[#181B20] border border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] p-6 transition-all duration-300 hover:shadow-md">
+            <div class="flex items-center gap-3.5 pb-5">
+              <div class="w-12 h-12 rounded-full bg-[#0A0A0A] p-2 flex items-center justify-center shrink-0 overflow-hidden">
+                <img src="assets/images/CTWH1.png" alt="Citadel Triad" class="w-full h-full object-contain" decoding="async" />
+              </div>
+              <div>
+                <div class="font-display font-medium text-base text-[var(--text-primary,#0A0A0A)] font-sinhala-heading" data-i18n="connectSection.hqTitle">Colombo Delivery Desk</div>
+                <div class="text-xs text-[var(--text-muted,#8E929B)] font-sinhala-body" data-i18n="connectSection.hqSub">24/7 Operations HQ</div>
+              </div>
+            </div>
+            <div class="border-t border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] pt-4 flex items-center justify-between">
+              <a href="#contactForm" class="text-sm font-medium text-[var(--text-primary,#0A0A0A)] hover:text-[var(--accent-blue,#2563EB)] transition font-sinhala-heading" data-i18n="connectSection.meetingCta">
+                Book a meeting
+              </a>
+              <span class="text-base text-[var(--text-secondary,#52525B)]">↗</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Email Card -->
+          <a href="mailto:hello@citadeltriad.com" class="block rounded-[24px] bg-white dark:bg-[#181B20] border border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] p-6 transition-all duration-300 hover:shadow-md hover:border-[var(--accent-blue,#2563EB)] group">
+            <div class="w-10 h-10 rounded-full bg-[#2563EB]/10 text-[#2563EB] flex items-center justify-center mb-4 text-base font-semibold">
+              @
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-display font-medium text-base sm:text-lg text-[var(--text-primary,#0A0A0A)] group-hover:text-[var(--accent-blue,#2563EB)] transition">
+                hello@citadeltriad.com
+              </span>
+              <span class="text-base text-[var(--text-secondary,#52525B)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+            </div>
+          </a>
+
+          <!-- Card 3: WhatsApp Card -->
+          <a href="https://wa.me/94770000000" target="_blank" rel="noopener noreferrer" class="block rounded-[24px] bg-white dark:bg-[#181B20] border border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] p-6 transition-all duration-300 hover:shadow-md hover:border-emerald-500 group">
+            <div class="w-10 h-10 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+              </svg>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-display font-medium text-base sm:text-lg text-[var(--text-primary,#0A0A0A)] group-hover:text-emerald-600 transition">
+                +94 77 000 0000
+              </span>
+              <span class="text-base text-[var(--text-secondary,#52525B)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+            </div>
+          </a>
         </div>
 
       </div>
     </section>
 
-    <!-- FOOTER -->
-        <footer class="site-footer bg-[#070B14] rounded-2xl p-6 sm:p-10 lg:p-12 border border-slate-800/80">
-      <div class="max-w-7xl mx-auto space-y-10">
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-
-          <!-- Column 1: Brand & Status -->
-          <div class="space-y-4 lg:col-span-1">
-            <a href="index.html" class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center font-bold text-white text-sm">CT</span>
-              <span class="font-display font-bold text-white tracking-wider text-sm">CITADEL<span class="text-[#3B82F6]">TRIAD</span></span>
-            </a>
-            <p class="text-xs text-slate-500 leading-relaxed font-sinhala-body" data-i18n="footer.brandSummary">
-              Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.
-            </p>
-            <div class="flex items-center gap-2 text-[11px] font-mono-tech text-emerald-400">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span data-i18n="footer.statusBadge">COLOMBO HUB // 24/7 ONLINE</span>
-            </div>
-          </div>
-
-          <!-- Column 2: Pillar 01 CX & BPO -->
-          <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col1Title">Pillar 01 // CX &amp; BPO</div>
-            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
-              <li><a href="bpo.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.0">24/7 Inbound Call Centers</a></li>
-              <li><a href="bpo.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.1">Outbound Sales &amp; Lead Desks</a></li>
-              <li><a href="bpo.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.2">Live Chat &amp; WhatsApp Support</a></li>
-              <li><a href="bpo.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.3">Back-Office Data Processing</a></li>
-              <li><a href="bpo.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.4">Document Verification Workflows</a></li>
-            </ul>
-          </div>
-
-          <!-- Column 3: Pillar 02 Workforce & Finance -->
-          <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col2Title">Pillar 02 // Workforce &amp; Fin</div>
-            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
-              <li><a href="bpo.html#workforce-finance" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.0">Dedicated Manpower Staffing</a></li>
-              <li><a href="bpo.html#workforce-finance" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.1">End-to-End HR Lifecycle</a></li>
-              <li><a href="bpo.html#workforce-finance" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.2">Background Employee Screening</a></li>
-              <li><a href="bpo.html#workforce-finance" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.3">AP/AR Ledger Management</a></li>
-              <li><a href="bpo.html#workforce-finance" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.4">Daily Xero/QuickBooks Books</a></li>
-            </ul>
-          </div>
-
-          <!-- Column 4: Pillar 03 IT & Software -->
-          <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col3Title">Pillar 03 // IT &amp; Software</div>
-            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
-              <li><a href="software.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.0">Custom Enterprise Web Portals</a></li>
-              <li><a href="software.html#soft-mobile" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.1">Native &amp; React Native Mobile</a></li>
-              <li><a href="it-solutions.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.2">AWS, Azure &amp; GCP Cloud DevOps</a></li>
-              <li><a href="it-solutions.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.3">Managed IT Helpdesk (L1–L3)</a></li>
-              <li><a href="pos.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.4">AI-Powered Cloud POS &amp; IoT</a></li>
-            </ul>
-          </div>
-
-          <!-- Column 5: Company & Legal -->
-          <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col4Title">Company &amp; Delivery</div>
-            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
-              <li><a href="about.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.0">About Citadel Triad</a></li>
-              <li><a href="services.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.1">Four Strategic Pillars</a></li>
-              <li><a href="industries.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.2">15 Industry Verticals</a></li>
-              <li><a href="contact.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.3">Consultation &amp; Brief Desk</a></li>
-              <li><a href="#siteHeader" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.4">Return to Top ↑</a></li>
-            </ul>
-          </div>
-
-        </div>
-
-        <!-- Footer Bottom Bar -->
-        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-xs border-t border-slate-800/80">
-          <div data-i18n="footer.copyright" class="font-sinhala-body">
-            © 2026 Citadel Triad IT, Software &amp; BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.
-          </div>
-          <div class="flex items-center gap-6 font-sinhala-body">
-            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.0">ISO/IEC 27001 Aligned</span>
-            <span>·</span>
-            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.1">GDPR Compliant</span>
-            <span>·</span>
-            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.2">Security First</span>
-          </div>
-        </div>
-      </div>
-    </footer>
-
   </div>
 
+  <!-- Shared Global Footer Mount Container -->
+  <div id="siteFooterMount"></div>
+
+  <!-- Pinned Animation & Motion CDNs in Strict Sequence -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="js/translations.js"></script>
+  <script src="js/motion.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

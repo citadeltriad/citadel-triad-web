@@ -1,14 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-lang="en">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="page-id" content="about" />
-  <meta id="themeColorMeta" name="theme-color" content="#05070A" />
-  <title>Company &amp; About Us — Citadel Triad</title>
+  <meta id="themeColorMeta" name="theme-color" content="#FFFFFF" />
+  <title data-i18n="pageTitles.about">Company &amp; About Us — Citadel Triad</title>
+
+  <!-- Official CT Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
+  <link rel="apple-touch-icon" href="assets/images/CTFAVICON.png?v=2" />
+
+  <!-- Preload high-priority imagery -->
+  <link rel="preload" as="image" href="assets/images/590915.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/images/599396.webp" type="image/webp" fetchpriority="high" />
+
   <script>
     try {
-      if (localStorage.getItem('citadel-theme') === 'light') {
+      if (localStorage.getItem('citadel-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      } else {
         document.documentElement.dataset.theme = 'light';
       }
       const savedLanguage = localStorage.getItem('citadel-lang');
@@ -20,149 +32,99 @@
       console.warn('Unable to read saved preferences; using the default theme and language.', error);
     }
   </script>
+
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
 </head>
-<body class="p-4 md:p-6 min-h-screen overflow-x-hidden bg-[#05070A] text-[#F8FAFC]">
+<body>
 
-  <div id="appFrame" class="obsidian-outer-frame space-y-6">
+  <!-- Grain Overlay for Editorial Depth -->
+  <div class="grain-overlay" aria-hidden="true"></div>
 
-    <div class="relative">
+  <!-- Shared Header Mount Container -->
+  <div id="siteHeaderMount"></div>
 
-            <header class="site-header" id="siteHeader">
-        <div class="nav-capsule">
-          <a href="index.html" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">
-            <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <path d="M16 2.5 28 9.2 16 15.8 4 9.2 16 2.5Z" fill="#F8FAFC"/>
-                <path d="m4 12.5 12 6.7 12-6.7v10L16 29 4 22.5v-10Z" fill="#2563EB"/>
-                <path d="M11 16.4v-3.1l5-2.8 5 2.8v3.1l-5 2.8-5-2.8Z" fill="#0B111E" fill-opacity=".72"/>
-              </svg>
-            </span>
-            <span class="brand-wordmark">CITADEL<span>TRIAD</span></span>
-          </a>
+  <!-- Obsidian Outer Frame -->
+  <div id="appFrame" class="site-frame space-y-8 md:space-y-12">
 
-          <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel">
-            <div class="primary-nav-links">
-              <div class="nav-dropdown">
-                <a href="services.html" data-nav="services" class="nav-pill-item nav-dropdown-trigger font-sinhala-heading">
-                  <span data-i18n="nav.solutions">Solutions</span>
-                  <svg class="nav-dropdown-caret" viewBox="0 0 10 6" fill="none" aria-hidden="true">
-                    <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </a>
-                <div class="nav-dropdown-menu" role="menu" aria-label="Solutions Divisions">
-                  <a href="bpo.html" class="nav-dropdown-item" role="menuitem">
-                    <span class="nav-dropdown-item-num">01</span>
-                    <div class="nav-dropdown-item-body">
-                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</div>
-                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.bpoDesc">Inbound, Outbound &amp; Back-Office Ops</div>
-                    </div>
-                  </a>
-                  <a href="it-solutions.html" class="nav-dropdown-item" role="menuitem">
-                    <span class="nav-dropdown-item-num">02</span>
-                    <div class="nav-dropdown-item-body">
-                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</div>
-                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.itDesc">L1–L3 Desk, Cloud &amp; Zero-Trust SecOps</div>
-                    </div>
-                  </a>
-                  <a href="software.html" class="nav-dropdown-item" role="menuitem">
-                    <span class="nav-dropdown-item-num">03</span>
-                    <div class="nav-dropdown-item-body">
-                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.software">Custom Software &amp; Cloud</div>
-                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.softwareDesc">Enterprise Web, SaaS &amp; Mobile Apps</div>
-                    </div>
-                  </a>
-                  <a href="pos.html" class="nav-dropdown-item nav-dropdown-item-highlight" role="menuitem">
-                    <span class="nav-dropdown-item-num">04</span>
-                    <div class="nav-dropdown-item-body">
-                      <div class="nav-dropdown-item-title font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</div>
-                      <div class="nav-dropdown-item-desc font-sinhala-body" data-i18n="nav.divisions.posDesc">Next-Gen Cloud POS &amp; Smart Terminal</div>
-                    </div>
-                  </a>
-                </div>
-              </div>
-              <a href="industries.html" data-nav="industries" data-i18n="nav.industries" class="nav-pill-item font-sinhala-heading">Industries</a>
-              <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="nav-pill-item font-sinhala-heading">Methodology</a>
-              <a href="about.html" data-nav="about" data-i18n="nav.company" class="nav-pill-item font-sinhala-heading active" aria-current="page">Company</a>
-              <a href="contact.html" data-nav="contact" data-i18n="nav.contactUs" class="nav-pill-item font-sinhala-heading">Contact us</a>
-            </div>
-          </nav>
+    <!-- ==================================================================== -->
+    <!-- 1. HERO CANVAS: About Intro Banner                                    -->
+    <!-- ==================================================================== -->
+    <main id="hero" class="hero-canvas-body relative overflow-hidden px-6 sm:px-12 lg:px-16 py-12 md:py-16 rounded-3xl border border-[var(--border-subtle,#1E293B)] bg-[var(--canvas-bg,#0B111E)]">
 
-          <div class="utility-dock">
-            <div class="header-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
-              <button type="button" class="language-switch-option is-active" data-language-choice="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-              <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල" aria-pressed="false">සිං</button>
-            </div>
-            <span class="header-divider" aria-hidden="true"></span>
-            <button type="button" class="theme-toggle theme-toggle-header" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
-              <span class="sr-only">Switch to light mode</span>
-              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="m17.5 3 .55 1.45L19.5 5l-1.45.55L17.5 7l-.55-1.45L15.5 5l1.45-.55L17.5 3Z" fill="currentColor"/>
-              </svg>
-              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 3v2m6.36.64-1.42 1.42M21 12h-2M5 12H3m2.64-6.36 1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-controls="mobileNavPanel" aria-expanded="false">
-              <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-            </button>
-          </div>
+      <!-- Background Stack -->
+      <div class="hero-background-stack" aria-hidden="true">
+        <div id="heroBackgroundFrame" class="hero-background-frame">
+          <picture class="hero-picture-dark">
+            <source srcset="assets/images/590915.webp" type="image/webp">
+            <img class="hero-background-image hero-background-image-dark" src="assets/images/590915.webp" alt="" decoding="async" fetchpriority="high" width="1920" height="1080">
+          </picture>
+          <picture class="hero-picture-light">
+            <source srcset="assets/images/599396.webp" type="image/webp">
+            <img class="hero-background-image hero-background-image-light" src="assets/images/599396.webp" alt="" decoding="async" fetchpriority="high" width="1920" height="1080">
+          </picture>
         </div>
-      </header>
-
-      <nav id="mobileNavPanel" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel" class="mobile-nav-panel" hidden>
-        <div class="mobile-nav-group">
-          <a href="services.html" data-nav="services" data-i18n="nav.solutions" class="mobile-nav-link font-sinhala-heading">Solutions</a>
-          <div class="mobile-nav-sublinks">
-            <a href="bpo.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</a>
-            <a href="it-solutions.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</a>
-            <a href="software.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.software">Custom Software &amp; Cloud</a>
-            <a href="pos.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</a>
-          </div>
+        <div class="hero-background-grade">
+          <div class="hero-background-left-grade"></div>
+          <div class="hero-background-atmosphere"></div>
+          <div class="hero-background-bottom-fade"></div>
+          <div class="hero-background-vignette"></div>
         </div>
-        <a href="industries.html" data-nav="industries" data-i18n="nav.industries" class="mobile-nav-link font-sinhala-heading">Industries</a>
-        <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="mobile-nav-link font-sinhala-heading">Methodology</a>
-        <a href="about.html" data-nav="about" data-i18n="nav.company" class="mobile-nav-link font-sinhala-heading active" aria-current="page">Company</a>
-        <a href="contact.html" data-nav="contact" data-i18n="nav.contactUs" class="mobile-nav-link font-sinhala-heading">Contact us</a>
-      </nav>
+      </div>
 
-      <!-- PAGE INTRO BANNER -->
-      <section class="hero-canvas-body px-6 sm:px-12 lg:px-14 py-12 md:py-16 relative overflow-hidden">
-        <div class="relative z-10 max-w-3xl">
-          <span class="font-mono-tech text-xs uppercase tracking-wider text-[#3B82F6]">04 // ABOUT CITADEL TRIAD</span>
-          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-normal text-white mt-3 leading-tight font-sinhala-heading">
-            Colombo Delivery Center, Global Standards.
+      <!-- Hex Grid Layer -->
+      <div id="hexGridOverlay" class="hex-grid-overlay" aria-hidden="true">
+        <svg class="hex-base-layer" preserveAspectRatio="none">
+          <defs>
+            <pattern id="micro-hex-base" width="24" height="41.57" patternUnits="userSpaceOnUse">
+              <path d="M12 0 L24 6.93 L24 20.78 L12 27.71 L0 20.78 L0 6.93 Z M0 20.78 L12 27.71 L12 41.57 M24 20.78 L12 27.71 L12 0 L12 -13.86"
+                    fill="none" stroke="var(--hex-base-stroke, rgba(148, 163, 184, 0.12))" stroke-width="0.75"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#micro-hex-base)"/>
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-4xl space-y-6">
+        <!-- Status Pill -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-raised,#0F172A)] border border-[var(--border-blue,rgba(59,130,246,0.25))] backdrop-blur-md w-fit">
+          <span class="live-dot"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span>
+          <span class="text-xs font-mono-tech tracking-wider uppercase text-[var(--accent-cyan,#06B6D4)] font-sinhala-heading" data-i18n="aboutSection.eyebrow">04 // ABOUT CITADEL TRIAD</span>
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-normal text-[var(--text-primary,#F8FAFC)] leading-[1.1] tracking-tight font-sinhala-heading" data-i18n="aboutSection.heading">
+            Colombo Delivery Center, Global Enterprise Standards.
           </h1>
-          <p class="text-sm sm:text-base text-slate-400 mt-4 leading-relaxed font-sinhala-body">
-            Bridging timezone gaps and delivering relentless operational resilience for fast-moving businesses across the globe.
+          <p class="text-sm sm:text-base lg:text-lg text-[var(--text-muted,#94A3B8)] max-w-3xl leading-relaxed font-sinhala-body" data-i18n="aboutSection.subheadline">
+            Bridging timezone gaps and delivering relentless operational resilience for businesses across the globe.
           </p>
         </div>
 
-        <div class="desktop-language-dock language-switch-dock mt-8" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
-          <span class="language-label font-sinhala-body" data-i18n="hero.langLabel">Language:</span>
-          <div class="language-switch-control">
-            <button type="button" class="language-switch-option is-active" data-language-choice="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-            <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල" aria-pressed="false">සිං</button>
-          </div>
+        <!-- Pillar Alignment Bar -->
+        <div class="pt-2 flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono-tech text-slate-300">
+          <span class="chip">24/7 SL DELIVERY HUB</span>
+          <span class="chip">CIMA &amp; ACCA ACCREDITED</span>
+          <span class="chip">ISO/IEC 27001 ALIGNED</span>
+          <span class="chip">ZERO-TRUST SECURITY</span>
         </div>
-      </section>
-
-    </div>
+      </div>
+    </main>
 
     <!-- ==================================================================== -->
-    <!-- 4-METRIC TECHNICAL PROOF STRIP                                       -->
+    <!-- 2. 4-METRIC TECHNICAL PROOF STRIP                                    -->
     <!-- ==================================================================== -->
-    <div id="metricsGrid" class="metrics-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-slate-800 bg-[#0B111E] divide-y sm:divide-y-0 sm:divide-x divide-slate-800/80 overflow-hidden shadow-lg">
+    <div id="metricsGrid" class="metrics-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-3xl border border-[var(--border-subtle,#1E293B)] bg-[var(--card-bg,#0B111E)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle,#1E293B)] overflow-hidden shadow-xl" data-reveal="up">
+      <!-- Metric 01 -->
       <div class="metric-card p-6 sm:p-7 flex flex-col justify-between" data-start-delay="0">
         <div>
           <div class="flex items-center justify-between text-xs font-mono-tech text-[#2563EB] mb-2">
-            <span class="metric-index" data-count-value="1" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
+            <span class="metric-index" data-count-value="1" data-count-format="metric-index" aria-hidden="true">METRIC 01</span>
             <span class="sr-only" data-i18n="runtime.metrics.m1BadgeAccessible">Metric 01</span>
             <span class="metric-status-dot w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
           </div>
@@ -177,10 +139,11 @@
         </p>
       </div>
 
+      <!-- Metric 02 -->
       <div class="metric-card p-6 sm:p-7 flex flex-col justify-between" data-start-delay="80">
         <div>
           <div class="flex items-center justify-between text-xs font-mono-tech text-[#06B6D4] mb-2">
-            <span class="metric-index" data-count-value="2" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
+            <span class="metric-index" data-count-value="2" data-count-format="metric-index" aria-hidden="true">METRIC 02</span>
             <span class="sr-only" data-i18n="runtime.metrics.m2BadgeAccessible">Metric 02</span>
             <span class="metric-status-dot w-2 h-2 rounded-full bg-[#06B6D4]" aria-hidden="true"></span>
           </div>
@@ -195,10 +158,11 @@
         </p>
       </div>
 
+      <!-- Metric 03 -->
       <div class="metric-card p-6 sm:p-7 flex flex-col justify-between" data-start-delay="160">
         <div>
           <div class="flex items-center justify-between text-xs font-mono-tech text-[#3B82F6] mb-2">
-            <span class="metric-index" data-count-value="3" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
+            <span class="metric-index" data-count-value="3" data-count-format="metric-index" aria-hidden="true">METRIC 03</span>
             <span class="sr-only" data-i18n="runtime.metrics.m3BadgeAccessible">Metric 03</span>
             <span class="metric-status-dot w-2 h-2 rounded-full bg-[#3B82F6]" aria-hidden="true"></span>
           </div>
@@ -213,10 +177,11 @@
         </p>
       </div>
 
+      <!-- Metric 04 -->
       <div class="metric-card p-6 sm:p-7 flex flex-col justify-between" data-start-delay="240">
         <div>
           <div class="flex items-center justify-between text-xs font-mono-tech text-emerald-400 mb-2">
-            <span class="metric-index" data-count-value="4" data-count-format="metric-index" aria-hidden="true">METRIC 00</span>
+            <span class="metric-index" data-count-value="4" data-count-format="metric-index" aria-hidden="true">METRIC 04</span>
             <span class="sr-only" data-i18n="runtime.metrics.m4BadgeAccessible">Metric 04</span>
             <span class="metric-status-dot w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
           </div>
@@ -233,55 +198,62 @@
     </div>
 
     <!-- ==================================================================== -->
-    <!-- COMPANY STORY & COLOMBO ADVANTAGE                                    -->
+    <!-- 3. COMPANY STORY & COLOMBO ADVANTAGE                                 -->
     <!-- ==================================================================== -->
-    <section class="dark-section-card p-6 sm:p-10 lg:p-12 space-y-8">
+    <section class="dark-section-card p-6 sm:p-10 lg:p-12 space-y-8" data-reveal="up">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-5 space-y-4">
-          <span class="font-mono-tech text-xs uppercase tracking-wider text-[#2563EB]">WHY CITADEL TRIAD</span>
-          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-normal text-white">
+          <span class="font-mono-tech text-xs uppercase tracking-wider text-[#2563EB] font-sinhala-heading" data-i18n="aboutSection.storyKicker">WHY CITADEL TRIAD</span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-[var(--text-primary,#F8FAFC)] font-sinhala-heading" data-i18n="aboutSection.storyTitle">
             Engineered as One Unified Partner.
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-sinhala-body">
+          <p class="text-xs sm:text-sm text-[var(--text-muted,#94A3B8)] leading-relaxed font-sinhala-body" data-i18n="aboutSection.storyText">
             Headquartered in Colombo, Sri Lanka, Citadel Triad was founded on a simple truth: scaling businesses should not have to juggle disparate vendors for customer service, staffing, accounting, and software development. We unite all three disciplines under one roof, one SLA, and one culture of engineering rigor.
           </p>
           <div class="pt-2">
-            <a href="contact.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white text-xs font-medium transition shadow-[0_0_20px_rgba(37,99,235,0.3)]">
-              <span>Start Your Partnership</span>
-              <span>→</span>
+            <a href="contact.html" class="roll-btn roll-btn-primary roll-btn-sm">
+              <span class="roll-btn-inner">
+                <span class="roll-btn-label">Start Your Partnership</span>
+                <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true">Start Your Partnership</span>
+              </span>
+              <svg class="roll-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>
           </div>
         </div>
 
         <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-          <div class="p-5 rounded-2xl bg-[#0F172A] border border-slate-800 space-y-2">
-            <div class="font-mono-tech text-[#2563EB] text-[11px] uppercase">Strategic Delivery Hub</div>
-            <div class="font-display text-base font-medium text-white">GMT+5:30 Colombo Timezone</div>
-            <p class="text-slate-400 leading-relaxed">
+          <!-- Advantage 1 -->
+          <div class="p-5 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-2">
+            <div class="font-mono-tech text-[#2563EB] text-[11px] uppercase font-sinhala-heading" data-i18n="aboutSection.adv1Title">Strategic Delivery Hub</div>
+            <div class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.adv1Sub">GMT+5:30 Colombo Timezone</div>
+            <p class="text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.adv1Desc">
               Seamlessly covers US Eastern (morning overlap), UK &amp; European business hours (full daylight overlap), and APAC/Australian shifts with zero lag.
             </p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-[#0F172A] border border-slate-800 space-y-2">
-            <div class="font-mono-tech text-[#06B6D4] text-[11px] uppercase">Elite Talent Density</div>
-            <div class="font-display text-base font-medium text-white">English Fluency &amp; Certifications</div>
-            <p class="text-slate-400 leading-relaxed">
+          <!-- Advantage 2 -->
+          <div class="p-5 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-2">
+            <div class="font-mono-tech text-[#06B6D4] text-[11px] uppercase font-sinhala-heading" data-i18n="aboutSection.adv2Title">Elite Talent Density</div>
+            <div class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.adv2Sub">English Fluency &amp; Certifications</div>
+            <p class="text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.adv2Desc">
               Sri Lanka is globally recognized for high-density software engineering graduates, CIMA/ACCA finance professionals, and customer experience fluency.
             </p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-[#0F172A] border border-slate-800 space-y-2">
-            <div class="font-mono-tech text-[#3B82F6] text-[11px] uppercase">Contractual Governance</div>
-            <div class="font-display text-base font-medium text-white">Transparent SLAs &amp; KPIs</div>
-            <p class="text-slate-400 leading-relaxed">
+          <!-- Advantage 3 -->
+          <div class="p-5 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-2">
+            <div class="font-mono-tech text-[#3B82F6] text-[11px] uppercase font-sinhala-heading" data-i18n="aboutSection.adv3Title">Contractual Governance</div>
+            <div class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.adv3Sub">Transparent SLAs &amp; KPIs</div>
+            <p class="text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.adv3Desc">
               Clear commitments on first-contact resolution, uptime, sprint velocity, and ledger accuracy backed by named pod leads and weekly executive reviews.
             </p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-[#0F172A] border border-slate-800 space-y-2">
-            <div class="font-mono-tech text-emerald-400 text-[11px] uppercase">Zero-Trust Security</div>
-            <div class="font-display text-base font-medium text-white">ISO 27001 &amp; GDPR Aligned</div>
-            <p class="text-slate-400 leading-relaxed">
+          <!-- Advantage 4 -->
+          <div class="p-5 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-2">
+            <div class="font-mono-tech text-emerald-400 text-[11px] uppercase font-sinhala-heading" data-i18n="aboutSection.adv4Title">Zero-Trust Security</div>
+            <div class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.adv4Sub">ISO 27001 &amp; GDPR Aligned</div>
+            <p class="text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.adv4Desc">
               Rigorous background screening, encrypted workstation environments, identity and access controls, and strict compliance protocols.
             </p>
           </div>
@@ -289,9 +261,65 @@
       </div>
     </section>
 
-    <!-- TRUST STRIP & STATEMENT -->
-    <div id="section-about" class="trust-statement-section">
-      <ul class="trust-strip" aria-label="Operational standards and capabilities" data-i18n-aria-label="runtime.trustStripLabel">
+    <!-- ==================================================================== -->
+    <!-- 4. OPERATIONAL CULTURE & PRINCIPLES                                  -->
+    <!-- ==================================================================== -->
+    <section class="space-y-6" data-reveal="up">
+      <div>
+        <span class="text-xs font-mono-tech uppercase tracking-widest text-[#2563EB] block font-sinhala-heading" data-i18n="aboutSection.valuesKicker">OPERATIONAL CULTURE</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-[var(--text-primary,#F8FAFC)] mt-1 font-sinhala-heading" data-i18n="aboutSection.valuesTitle">
+          Principles That Guide Every Shift
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 font-bold font-mono-tech">
+            01
+          </div>
+          <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.v1Title">Engineering-First Discipline</h3>
+          <p class="text-xs text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.v1Desc">
+            We treat business processes, customer service queues, and accounting ledgers with the same precision as software architecture.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold font-mono-tech">
+            02
+          </div>
+          <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.v2Title">Zero-Downtime Culture</h3>
+          <p class="text-xs text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.v2Desc">
+            Redundant power, multi-provider network links, and cross-trained backup pods ensure uninterrupted operations 24 hours a day.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold font-mono-tech">
+            03
+          </div>
+          <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.v3Title">Radical Transparency</h3>
+          <p class="text-xs text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.v3Desc">
+            Real-time access to tickets, call recordings, sprint boards, and financial ledgers. No obfuscated metrics or hidden markups.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold font-mono-tech">
+            04
+          </div>
+          <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.v4Title">Dedicated Ownership</h3>
+          <p class="text-xs text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.v4Desc">
+            Named leads who deeply care about your business outcomes and embed directly into your company culture.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- 5. TRUST STRIP & MONUMENTAL STATEMENT CARD                          -->
+    <!-- ==================================================================== -->
+    <div id="section-about" class="trust-statement-section" data-reveal="up">
+      <ul class="trust-strip font-mono-tech" aria-label="Operational standards and capabilities" data-i18n-aria-label="runtime.trustStripLabel">
         <li><span class="trust-strip-mark" aria-hidden="true"></span>24/7 SL DELIVERY HQ</li>
         <li><span class="trust-strip-mark" aria-hidden="true"></span>ISO/IEC 27001 ALIGNED</li>
         <li><span class="trust-strip-mark" aria-hidden="true"></span>99.8% SLA ADHERENCE</li>
@@ -300,104 +328,35 @@
         <li><span class="trust-strip-mark" aria-hidden="true"></span>FULL-STACK &amp; CLOUD</li>
       </ul>
 
-      <div class="statement-card">
-        <h2 class="statement-copy">
+      <div class="statement-card text-center p-8 sm:p-12 lg:p-16">
+        <h2 class="statement-copy font-display text-xl sm:text-2xl lg:text-3xl font-medium leading-relaxed max-w-4xl mx-auto font-sinhala-heading" data-i18n="aboutSection.statement">
           With a track record of resilient operations and zero-downtime delivery across industries, we turn complex workflows into dependable, high-performing systems.
         </h2>
-        <p class="statement-punchline">24/7 coverage. 15+ industries. One unified partner.</p>
+        <p class="statement-punchline text-xs sm:text-sm font-mono-tech uppercase tracking-widest text-[#06B6D4] mt-4 font-sinhala-heading" data-i18n="aboutSection.punchline">
+          24/7 coverage. 15+ industries. One unified partner.
+        </p>
+        <div class="pt-6 flex justify-center">
+          <a href="contact.html" class="roll-btn roll-btn-primary">
+            <span class="roll-btn-inner">
+              <span class="roll-btn-label">Start Your Partnership</span>
+              <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true">Start Your Partnership</span>
+            </span>
+            <svg class="roll-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
       </div>
     </div>
-
-    <!-- FOOTER -->
-        <footer class="site-footer bg-[#070B14] rounded-2xl p-6 sm:p-10 lg:p-12 border border-slate-800/80">
-      <div class="max-w-7xl mx-auto space-y-10">
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-
-          <!-- Column 1: Brand & Status -->
-          <div class="space-y-4 lg:col-span-1">
-            <a href="index.html" class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center font-bold text-white text-sm">CT</span>
-              <span class="font-display font-bold text-white tracking-wider text-sm">CITADEL<span class="text-[#3B82F6]">TRIAD</span></span>
-            </a>
-            <p class="text-xs text-slate-500 leading-relaxed font-sinhala-body" data-i18n="footer.brandSummary">
-              Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.
-            </p>
-            <div class="flex items-center gap-2 text-[11px] font-mono-tech text-emerald-400">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span data-i18n="footer.statusBadge">COLOMBO HUB // 24/7 ONLINE</span>
-            </div>
-          </div>
-
-          <!-- Column 2: Pillar 01 CX & BPO -->
-          <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col1Title">Pillar 01 // CX &amp; BPO</div>
-            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
-              <li><a href="bpo.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.0">24/7 Inbound Call Centers</a></li>
-              <li><a href="bpo.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.1">Outbound Sales &amp; Lead Desks</a></li>
-              <li><a href="bpo.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.2">Live Chat &amp; WhatsApp Support</a></li>
-              <li><a href="bpo.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.3">Back-Office Data Processing</a></li>
-              <li><a href="bpo.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col1Links.4">Document Verification Workflows</a></li>
-            </ul>
-          </div>
-
-          <!-- Column 3: Pillar 02 Workforce & Finance -->
-          <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col2Title">Pillar 02 // Workforce &amp; Fin</div>
-            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
-              <li><a href="bpo.html#workforce-finance" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.0">Dedicated Manpower Staffing</a></li>
-              <li><a href="bpo.html#workforce-finance" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.1">End-to-End HR Lifecycle</a></li>
-              <li><a href="bpo.html#workforce-finance" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.2">Background Employee Screening</a></li>
-              <li><a href="bpo.html#workforce-finance" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.3">AP/AR Ledger Management</a></li>
-              <li><a href="bpo.html#workforce-finance" class="hover:text-[#3B82F6] transition" data-i18n="footer.col2Links.4">Daily Xero/QuickBooks Books</a></li>
-            </ul>
-          </div>
-
-          <!-- Column 4: Pillar 03 IT & Software -->
-          <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col3Title">Pillar 03 // IT &amp; Software</div>
-            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
-              <li><a href="software.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.0">Custom Enterprise Web Portals</a></li>
-              <li><a href="software.html#soft-mobile" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.1">Native &amp; React Native Mobile</a></li>
-              <li><a href="it-solutions.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.2">AWS, Azure &amp; GCP Cloud DevOps</a></li>
-              <li><a href="it-solutions.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.3">Managed IT Helpdesk (L1–L3)</a></li>
-              <li><a href="pos.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col3Links.4">AI-Powered Cloud POS &amp; IoT</a></li>
-            </ul>
-          </div>
-
-          <!-- Column 5: Company & Legal -->
-          <div class="space-y-3">
-            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-white font-medium font-sinhala-heading" data-i18n="footer.col4Title">Company &amp; Delivery</div>
-            <ul class="space-y-2 text-slate-400 text-xs font-sinhala-body">
-              <li><a href="about.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.0">About Citadel Triad</a></li>
-              <li><a href="services.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.1">Four Strategic Pillars</a></li>
-              <li><a href="industries.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.2">15 Industry Verticals</a></li>
-              <li><a href="contact.html" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.3">Consultation &amp; Brief Desk</a></li>
-              <li><a href="#siteHeader" class="hover:text-[#3B82F6] transition" data-i18n="footer.col4Links.4">Return to Top ↑</a></li>
-            </ul>
-          </div>
-
-        </div>
-
-        <!-- Footer Bottom Bar -->
-        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-xs border-t border-slate-800/80">
-          <div data-i18n="footer.copyright" class="font-sinhala-body">
-            © 2026 Citadel Triad IT, Software &amp; BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.
-          </div>
-          <div class="flex items-center gap-6 font-sinhala-body">
-            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.0">ISO/IEC 27001 Aligned</span>
-            <span>·</span>
-            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.1">GDPR Compliant</span>
-            <span>·</span>
-            <span class="hover:text-slate-300 cursor-pointer" data-i18n="footer.complianceBadges.2">Security First</span>
-          </div>
-        </div>
-      </div>
-    </footer>
-
   </div>
 
+  <!-- Shared Global Footer Mount Container -->
+  <div id="siteFooterMount"></div>
+
+  <!-- Pinned Animation & Motion CDNs in Strict Sequence -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="js/translations.js"></script>
+  <script src="js/motion.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
