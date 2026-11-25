@@ -2,6 +2,51 @@ const THEME_STORAGE_KEY = 'citadel-theme';
 const LANGUAGE_STORAGE_KEY = 'citadel-lang';
 const pageId = document.querySelector('meta[name="page-id"]')?.content || 'home';
 
+function debounce(fn, ms) {
+  let timer;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), ms);
+  };
+}
+
+function initPerfHUD() {
+  if (!document.documentElement.classList.contains('perf-hud')) return;
+  if (document.getElementById('ctPerfHud')) return;
+  const hud = document.createElement('div');
+  hud.id = 'ctPerfHud';
+  hud.className = 'perf-hud-box';
+  hud.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(hud);
+
+  let frames = 0;
+  let last = performance.now();
+  let fps = 60;
+  let longTasks = 0;
+
+  if ('PerformanceObserver' in window) {
+    try {
+      const po = new PerformanceObserver((list) => {
+        longTasks += list.getEntries().length;
+      });
+      po.observe({ type: 'longtask', buffered: true });
+    } catch (e) {}
+  }
+
+  function tick(now) {
+    frames += 1;
+    if (now - last >= 500) {
+      fps = Math.round((frames * 1000) / (now - last));
+      frames = 0;
+      last = now;
+      const mode = document.documentElement.classList.contains('perf-lite') ? 'LITE' : (document.documentElement.classList.contains('vanta-active') ? 'VANTA' : 'STD');
+      hud.textContent = `${fps} FPS | LT:${longTasks} | ${mode}`;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
 const EXACT_SITE_TRANSLATIONS = window.EXACT_SITE_TRANSLATIONS || { en: {}, si: {} };
 
 const LANGUAGE_OPTIONS = ['en', 'si'];
@@ -199,39 +244,27 @@ const i18nDataKeys = {
 };
 
 function translateDocumentText(language) {
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  let node;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    if (el.closest('[data-count-value]')) return;
+    const key = el.dataset.i18n;
+    if (!key) return;
 
-  while ((node = walker.nextNode())) {
-    const parent = node.parentElement;
-    if (!parent || parent.closest('script, style, svg, [data-count-value]')) continue;
-
-    if (!originalTextNodeValues.has(node)) {
-      originalTextNodeValues.set(node, node.nodeValue);
+    if (!originalTextNodeValues.has(el)) {
+      originalTextNodeValues.set(el, el.textContent);
     }
 
-    const original = originalTextNodeValues.get(node);
-    const match = original.match(/^(\s*)([\s\S]*?)(\s*)$/);
-    const englishText = match[2];
-    if (!englishText) continue;
+    const translated = getTranslation(language, key);
+    const nextValue = typeof translated === 'string'
+      ? translated
+      : (language === 'en' ? originalTextNodeValues.get(el) : null);
 
-    const translationKey = parent.closest('[data-i18n]')?.dataset.i18n;
-    const keyedTranslation = translationKey ? getTranslation(language, translationKey) : null;
-    const translatedText = language === 'en'
-      ? (typeof keyedTranslation === 'string' ? keyedTranslation : englishText)
-      : (typeof keyedTranslation === 'string' ? keyedTranslation : ENGLISH_TO_SINHALA.get(englishText));
+    if (typeof nextValue !== 'string') return;
 
-    if (typeof translatedText === 'string') {
-      node.nodeValue = `${match[1]}${translatedText}${match[3]}`;
-    }
-  }
-
-  // Explicitly hydrate all select options with data-i18n
-  document.querySelectorAll('option[data-i18n]').forEach(opt => {
-    const key = opt.dataset.i18n;
-    const translation = getTranslation(language, key);
-    if (typeof translation === 'string') {
-      opt.textContent = translation;
+    if (el.children.length === 0) {
+      el.textContent = nextValue;
+    } else {
+      const textNode = Array.from(el.childNodes).find(n => n.nodeType === Node.TEXT_NODE && n.nodeValue.trim());
+      if (textNode) textNode.nodeValue = nextValue;
     }
   });
 }
@@ -280,6 +313,20 @@ function initializeLanguage() {
 
     root.dataset.lang = language;
     root.lang = language;
+
+    // On-demand Sinhala fonts injection
+    if (language === 'si' && !document.getElementById('sinhala-fonts')) {
+      const lk = document.createElement('link');
+      lk.rel = 'stylesheet';
+      lk.id = 'sinhala-fonts';
+      lk.href = 'https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap';
+      lk.onload = () => {
+        if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === 'function') {
+          window.ScrollTrigger.refresh();
+        }
+      };
+      document.head.appendChild(lk);
+    }
 
     // Restore plain text on split headings BEFORE text is rewritten.
     if (window.Motion && typeof window.Motion.unsplitAll === 'function') {
@@ -643,20 +690,6 @@ function renderIndustries(query = '') {
       </button>
     </article>
   `).join('');
-
-  grid.querySelectorAll('.industry-inquire-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const sectorIndex = Number(btn.getAttribute('data-industry-index'));
-      const sector = industries[sectorIndex]?.title || englishIndustries[sectorIndex]?.title;
-      const msg = document.getElementById('formMessage');
-      if (msg && sector) {
-        msg.value = EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.inquiryMessage.replace('{sector}', sector);
-        scrollToSection('section-contact');
-      } else if (sector) {
-        window.location.href = `contact.html?sector=${encodeURIComponent(sector)}`;
-      }
-    });
-  });
 }
 
 function initializeIndustries() {
@@ -665,11 +698,28 @@ function initializeIndustries() {
 
   renderIndustries('');
 
+  // Single delegated click listener for all industry inquiry buttons
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('.industry-inquire-btn');
+    if (!btn) return;
+    const sectorIndex = Number(btn.getAttribute('data-industry-index'));
+    const industries = EXACT_SITE_TRANSLATIONS[currentLanguage].industriesSection.sectors;
+    const englishIndustries = EXACT_SITE_TRANSLATIONS.en.industriesSection.sectors;
+    const sector = industries[sectorIndex]?.title || englishIndustries[sectorIndex]?.title;
+    const msg = document.getElementById('formMessage');
+    if (msg && sector) {
+      msg.value = EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.inquiryMessage.replace('{sector}', sector);
+      scrollToSection('section-contact');
+    } else if (sector) {
+      window.location.href = `contact.html?sector=${encodeURIComponent(sector)}`;
+    }
+  });
+
   const industrySearch = document.getElementById('industrySearchInput');
   if (industrySearch) {
-    industrySearch.addEventListener('input', (e) => {
+    industrySearch.addEventListener('input', debounce((e) => {
       renderIndustries(e.target.value);
-    });
+    }, 150));
   }
 }
 
@@ -997,14 +1047,16 @@ function renderChrome(pageId) {
   }
 
   const brandLogoHtml = () => `
-  <img class="brand-logo brand-logo-hrz brand-logo-blue" src="assets/images/logo-citadel-blue.png" alt="Citadel Triad" width="4029" height="858" decoding="async">
-  <img class="brand-logo brand-logo-hrz brand-logo-white" src="assets/images/logo-citadel-white.png" alt="Citadel Triad" width="4029" height="858" decoding="async">`;
+  <img class="brand-logo brand-logo-hrz brand-logo-blue" src="assets/images/CTBL-HRZ.png" alt="Citadel Triad" width="4029" height="858" decoding="async">
+  <img class="brand-logo brand-logo-hrz brand-logo-white" src="assets/images/CTWH-HRZ.png" alt="Citadel Triad" width="4029" height="858" decoding="async">`;
 
   const arrowSvg = `
     <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 
   if (headerMount) {
+    const skipTarget = document.getElementById('main') ? '#main' : (document.getElementById('hero') ? '#hero' : '#appFrame');
     headerMount.innerHTML = `
+      <a href="${skipTarget}" class="skip-to-content" data-i18n="runtime.skipToContent">Skip to main content</a>
       <header class="site-header" id="siteHeader">
         <div class="nav-capsule">
           <a href="index.html" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">
@@ -1274,6 +1326,7 @@ function renderChrome(pageId) {
               <span data-i18n="footer.complianceBadges.1">GDPR Compliant</span>
               <span aria-hidden="true">·</span>
               <span data-i18n="footer.complianceBadges.2">Security First</span>
+              <button type="button" id="reduceMotionToggle" class="footer-reduce-motion-btn" aria-pressed="false" data-i18n="runtime.reduceMotion">Reduce motion</button>
             </div>
           </div>
         </div>
@@ -1282,34 +1335,96 @@ function renderChrome(pageId) {
   }
 }
 
-// Initialize All Listeners on DOM Load with Strict Boot Sequence
+function initializeMarquees() {
+  const tracks = document.querySelectorAll('.marquee-track');
+  if (!tracks.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+    });
+  }, { rootMargin: '50px 0px' });
+  tracks.forEach((track) => io.observe(track));
+}
+
+function initializeReduceMotionToggle() {
+  const btn = document.getElementById('reduceMotionToggle');
+  if (!btn) return;
+  const syncLabel = () => {
+    const isLite = document.documentElement.classList.contains('perf-lite');
+    btn.setAttribute('aria-pressed', String(isLite));
+    const key = isLite ? 'runtime.motionEnabled' : 'runtime.reduceMotion';
+    const label = getTranslation(currentLanguage, key) || (isLite ? 'Motion enabled' : 'Reduce motion');
+    btn.textContent = label;
+    btn.dataset.i18n = key;
+  };
+  syncLabel();
+  btn.addEventListener('click', () => {
+    const nextLite = !document.documentElement.classList.contains('perf-lite');
+    document.documentElement.classList.toggle('perf-lite', nextLite);
+    try {
+      localStorage.setItem('citadel-motion', nextLite ? 'off' : 'on');
+    } catch (e) {}
+    if (nextLite && window.Motion && typeof window.Motion.lock === 'function') {
+      window.Motion.lock();
+    } else if (!nextLite && window.Motion && typeof window.Motion.unlock === 'function') {
+      window.Motion.unlock();
+    }
+    syncLabel();
+  });
+}
+
+// Initialize All Listeners on DOM Load with Critical / Deferred Boot Split
 window.addEventListener('DOMContentLoaded', () => {
   const resolvedPageId = document.querySelector('meta[name="page-id"]')?.content || getResolvedPageKey() || 'home';
   document.body.dataset.skin = resolvedPageId;
 
-  // 1. Strict boot order step 1: renderChrome(pageId)
+  // Critical path: chrome, theme, language, navigation, hero, marquees
   renderChrome(resolvedPageId);
-
-  // Initialize theme state
   initializeThemeToggle();
-
-  // 2. Strict boot order step 2: applyLanguage() (invoked via initializeLanguage)
   initializeLanguage();
-
-  // Initialize page-specific features and listeners
   initializeSmartNavigation();
-  initializeSolutionsDropdown();
-  initializeSolutionCards();
   highlightCurrentNav();
-  initializeSmoothScroll();
   initializeHeroBackground();
   initializeHeroFeatures();
-  initializeIndustries();
-  initializeMetricsAnimation();
-  initializeContactForm();
+  initializeMarquees();
+  initializeReduceMotionToggle();
+  initPerfHUD();
 
-  // 3. Strict boot order step 3: Motion.init(pageId)
-  if (typeof Motion !== 'undefined' && typeof Motion.init === 'function') {
-    Motion.init(resolvedPageId);
+  // Deferred non-critical initialization
+  const runDeferred = () => {
+    initializeSolutionsDropdown();
+    initializeSolutionCards();
+    initializeSmoothScroll();
+    initializeIndustries();
+    initializeMetricsAnimation();
+    initializeContactForm();
+
+    if (typeof Motion !== 'undefined' && typeof Motion.init === 'function') {
+      Motion.init(resolvedPageId);
+    }
+  };
+
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(runDeferred, { timeout: 300 });
+  } else {
+    setTimeout(runDeferred, 300);
+  }
+});
+
+// bfcache restore handler
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted) return;
+  const root = document.documentElement;
+  try {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    root.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+  } catch (e) {}
+  try {
+    const savedMotion = localStorage.getItem('citadel-motion');
+    if (savedMotion === 'off') root.classList.add('perf-lite');
+    else if (savedMotion === 'on') root.classList.remove('perf-lite');
+  } catch (e) {}
+  if (window.Motion && typeof window.Motion.unlock === 'function' && !root.classList.contains('perf-lite')) {
+    window.Motion.unlock();
   }
 });

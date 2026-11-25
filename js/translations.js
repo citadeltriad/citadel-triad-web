@@ -632,6 +632,9 @@ window.EXACT_SITE_TRANSLATIONS = {
       "copyBrief": "Copy Brief",
       "copiedBrief": "✓ Copied",
       "openInWhatsApp": "Open in WhatsApp",
+      "skipToContent": "Skip to main content",
+      "reduceMotion": "Reduce motion",
+      "motionEnabled": "Motion enabled",
       "solutionCapabilityLabels": [
         "Customer experience capabilities",
         "Workforce and finance capabilities",
@@ -2098,6 +2101,9 @@ window.EXACT_SITE_TRANSLATIONS = {
       "copyBrief": "සාරාංශය පිටපත් කරන්න",
       "copiedBrief": "✓ පිටපත් කරන ලදී",
       "openInWhatsApp": "WhatsApp තුළ විවෘත කරන්න",
+      "skipToContent": "ප්‍රධාන අන්තර්ගතයට යන්න",
+      "reduceMotion": "චලන අඩු කරන්න",
+      "motionEnabled": "චලන සක්‍රිය කරන්න",
       "solutionCapabilityLabels": [
         "පාරිභෝගික අත්දැකීම් හැකියාවන්",
         "කාර්ය මණ්ඩල සහ මූල්‍ය හැකියාවන්",
