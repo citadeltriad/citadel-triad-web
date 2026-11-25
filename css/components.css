@@ -57,7 +57,6 @@
   display: block;
   transform: translateY(0);
   transition: transform var(--duration-fast, 0.35s) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
-  will-change: transform;
 }
 
 .roll-btn-duplicate {
@@ -189,7 +188,6 @@ html[data-theme="dark"] .roll-btn-outline:hover {
 
 .split-word {
   display: inline-block;
-  will-change: transform, opacity;
   transform: translateY(0);
   opacity: 1;
 }
@@ -212,7 +210,6 @@ html[data-lang="si"] .split-word {
   transform: none;
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
 }
 
 html.motion-ready [data-reveal] {
@@ -268,9 +265,10 @@ html.motion-ready [data-reveal].is-revealed {
 .marquee-track {
   display: flex;
   width: max-content;
-  will-change: transform;
   animation: marqueeRoll 32s linear infinite;
 }
+
+.marquee-track.is-offscreen { animation-play-state: paused; }
 
 .marquee:hover .marquee-track { animation-play-state: paused; }
 
@@ -380,12 +378,9 @@ html.motion-ready [data-reveal].is-revealed {
   background: var(--nav-capsule-bg, rgba(255, 255, 255, 0.82));
   border: 1px solid var(--nav-capsule-border, rgba(10, 10, 10, 0.08));
   box-shadow: var(--nav-capsule-shadow, 0 8px 30px rgba(10, 10, 10, 0.07));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  transition: max-width 0.45s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
-              padding 0.5s var(--ease-agency, cubic-bezier(0.65, 0, 0.35, 1)),
-              height 0.45s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
-              background-color 0.3s ease,
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.3s ease,
               border-color 0.3s ease,
               box-shadow 0.3s ease;
 }
@@ -440,7 +435,6 @@ html[data-theme="dark"] .brand-logo-white { display: block; }
 .site-header .brand-logo,
 .site-header .brand-logo-hrz {
   height: 35px;
-  transition: height 0.45s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .site-header.is-scrolled .brand-logo,
@@ -673,9 +667,11 @@ html[data-theme="dark"] .mega-item:hover {
   transition: background-color 0.2s, transform 0.2s;
 }
 
-.mega-card:hover {
-  background: var(--surface-strong, #E7E7E9);
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .mega-card:hover {
+    background: var(--surface-strong, #E7E7E9);
+    transform: translateY(-1px);
+  }
 }
 
 html[data-theme="dark"] .mega-card {
@@ -1628,4 +1624,67 @@ html[data-theme="dark"] .card--bento {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   12. ACCESSIBILITY & REDUCED MOTION (Phases 5 & 8)
+   -------------------------------------------------------------------------- */
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 9999;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  background: var(--btn-bg, #0A0A0A);
+  color: var(--btn-fg, #FFFFFF);
+  font-family: var(--font-heading, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: top 0.15s ease;
+}
+.skip-to-content:focus {
+  top: 16px;
+  outline: 2px solid var(--accent-blue-bright, #3B82F6);
+  outline-offset: 2px;
+}
+
+.footer-reduce-motion-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #CBD5E1;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.footer-reduce-motion-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+.footer-reduce-motion-btn[aria-pressed="true"] {
+  background: rgba(37, 99, 235, 0.22);
+  border-color: rgba(59, 130, 246, 0.5);
+  color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-reveal].is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .marquee-track { animation: none !important; }
+  .live-dot-ping { animation: none !important; }
+  .split-word { transition: none !important; }
+  .roll-btn { transition: none !important; }
 }

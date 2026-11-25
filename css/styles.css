@@ -24,7 +24,7 @@
   --text-primary: #0A0A0A;
   --text-secondary: #3F3F46;
   --text-body: #52525B;
-  --text-muted: #85858C;
+  --text-muted: #6B6B72;
 
   /* Lines */
   --border-subtle: rgba(10, 10, 10, 0.09);
@@ -94,7 +94,7 @@
   /* Type */
   --font-heading: 'Inter Tight', 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
   --font-sinhala-heading: 'Gemunu Libre', 'Noto Sans Sinhala', sans-serif;
   --font-sinhala-body: 'Yaldevi', 'Noto Sans Sinhala', sans-serif;
   --type-h1: clamp(2.6rem, 5.4vw, 5.25rem);
@@ -337,29 +337,40 @@ html[data-lang="si"] footer a {
 .is-language-fading.is-language-hidden { opacity: 0; }
 
 /* ==========================================================================
-   VANTA FOG 3D BACKGROUND (HOME ONLY)
+   VANTA FOG 3D BACKGROUND (HERO-SCOPED, HOME ONLY)
    ========================================================================== */
-.vanta-bg {
-  position: fixed;
+.vanta-hero-bg {
+  position: absolute;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  contain: layout paint;
   opacity: 0;
-  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1);
-  contain: strict;
-  will-change: opacity;
+  background:
+    radial-gradient(ellipse at 75% 25%, rgba(232, 189, 139, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse at 25% 75%, rgba(255, 0, 106, 0.14) 0%, transparent 65%);
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.vanta-bg.is-ready {
-  opacity: 0.48; /* Light mode: airy editorial tint, preserves text legibility */
+html[data-theme="dark"] .vanta-hero-bg {
+  background:
+    radial-gradient(ellipse at 75% 25%, rgba(27, 22, 54, 0.55) 0%, transparent 60%),
+    radial-gradient(ellipse at 25% 75%, rgba(255, 0, 106, 0.14) 0%, transparent 65%);
 }
-html[data-theme="dark"] .vanta-bg.is-ready {
-  opacity: 0.38; /* Dark mode: atmospheric dusk glow without washing out cards */
+.vanta-hero-bg.is-ready {
+  opacity: 0.52;
 }
+html[data-theme="dark"] .vanta-hero-bg.is-ready {
+  opacity: 0.42;
+}
+.vanta-hero-bg canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+html.novanta .vanta-hero-bg { display: none !important; }
 
-/* Ensure app frame and site footer sit cleanly above the vanta backdrop */
+/* Ensure app frame and site footer sit cleanly */
 #appFrame,
 .site-frame {
   position: relative;
@@ -373,10 +384,9 @@ html[data-theme="dark"] .vanta-bg.is-ready {
   display: block;
 }
 
-/* Disable grain-overlay on index.html or when vanta is active */
-body[data-skin="home"] .grain-overlay,
-.vanta-bg ~ .grain-overlay,
-.vanta-bg.is-ready ~ .grain-overlay {
+/* Disable grain-overlay when vanta is active */
+html.vanta-active .grain-overlay,
+body[data-skin="home"] .grain-overlay {
   display: none !important;
 }
 
@@ -421,6 +431,9 @@ body[data-skin="home"] .grain-overlay,
 }
 
 /* ---------- HERO ---------- */
+#hero { position: relative; isolation: isolate; }
+#hero .hero-grid,
+#hero .hero-media { position: relative; z-index: 1; }
 .hero { padding-top: clamp(5.5rem, 7.5vw, 6.75rem); }
 
 .hero-grid {
@@ -472,7 +485,7 @@ html[data-lang="si"] .hero-headline { font-size: clamp(2.1rem, 4.2vw, 3.9rem); f
 .orb-btn:hover { transform: scale(1.08) rotate(14deg); box-shadow: inset 0 0 0.4em rgba(255, 255, 255, 0.5), 0 0.25em 0.8em rgba(6, 182, 212, 0.5); }
 .orb-btn:focus-visible { outline: 2px solid var(--accent-blue-bright); outline-offset: 4px; }
 
-.orb-spark { width: 46%; height: 46%; color: #FFFFFF; will-change: transform; transition: transform 0.9s var(--ease-agency); }
+.orb-spark { width: 46%; height: 46%; color: #FFFFFF; transition: transform 0.9s var(--ease-agency); }
 .orb-btn:hover .orb-spark { transform: rotate(90deg) scale(1.1); }
 
 .hero-cta { font-size: clamp(0.8125rem, 0.5vw + 0.7rem, 1rem); margin-left: 0.15em; }
@@ -526,7 +539,6 @@ html[data-lang="si"] .hero-headline { font-size: clamp(2.1rem, 4.2vw, 3.9rem); f
   right: 0;
   top: -10%;
   height: 120%;
-  will-change: transform;
 }
 .hero-media-parallax picture {
   position: absolute;
@@ -545,7 +557,6 @@ html[data-lang="si"] .hero-headline { font-size: clamp(2.1rem, 4.2vw, 3.9rem); f
   object-fit: cover;
   object-position: 30% center;
   transform: scaleX(-1);
-  will-change: opacity;
   transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -781,7 +792,11 @@ a.glass-pill:hover { background: rgba(255, 255, 255, 0.22); }
 @media (min-width: 1024px) {
   .industry-card { min-height: 185px; }
 }
-.industry-card:hover { background: var(--ink-surface-hover); border-color: rgba(255, 255, 255, 0.28); transform: translateY(-5px); }
+@media (hover: hover) {
+  .industry-card:hover { background: var(--ink-surface-hover); border-color: rgba(255, 255, 255, 0.28); transform: translateY(-5px); }
+  .industry-card:hover .industry-inquire-btn::after { transform: translate(3px, -3px); }
+}
+.industry-card:active { transform: scale(0.99); }
 
 .industry-badge { color: var(--ink-muted); font-family: var(--font-heading); font-size: 0.8125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .industry-title { margin: 0.4rem 0 0; color: var(--ink-text); font-family: var(--font-heading); font-size: 1.2rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
@@ -804,7 +819,6 @@ a.glass-pill:hover { background: rgba(255, 255, 255, 0.22); }
   cursor: pointer;
 }
 .industry-inquire-btn::after { content: "↗"; transition: transform 0.5s var(--ease-agency); }
-.industry-card:hover .industry-inquire-btn::after { transform: translate(3px, -3px); }
 .industry-empty { grid-column: 1 / -1; padding: 1.5rem 0; color: var(--ink-muted); font-size: 0.875rem; }
 
 .tech-marquee { margin-top: clamp(3rem, 6vw, 5rem); padding-top: 2rem; border-top: 1px solid var(--ink-border); }
@@ -1020,3 +1034,124 @@ html[data-theme="light"] #appFrame select,
 html[data-theme="light"] #appFrame textarea { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
 html[data-theme="light"] #appFrame input::placeholder,
 html[data-theme="light"] #appFrame textarea::placeholder { color: #64748B; opacity: 1; }
+
+/* ==========================================================================
+   PERFORMANCE ARCHITECTURE (Phases 0, 2, 5, 8)
+   ========================================================================== */
+
+/* Card containment */
+.industry-card,
+.methodology-step-card,
+.mega-card {
+  contain: content;
+}
+
+/* Content visibility for below-the-fold sections */
+#methodology,
+#section-contact,
+#siteFooter,
+#industriesGrid {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* GPU overdraw reduction when Vanta WebGL is active */
+html.vanta-active .nav-capsule {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html.vanta-active .glass-pill {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* Hero anti-flicker & failsafe */
+html.hero-anim-pending .hero-headline {
+  visibility: visible;
+  opacity: 1;
+}
+@keyframes ct-headline-failsafe {
+  to { visibility: visible; opacity: 1; }
+}
+html.hero-anim-pending .hero-headline {
+  animation: ct-headline-failsafe 0s 2.5s forwards;
+}
+
+/* Touch action optimization */
+button, a, [role="button"], .pillar-chip, .chip-budget, .industry-inquire-btn,
+[data-theme-toggle], [data-language-choice], .pillar-tab {
+  touch-action: manipulation;
+}
+
+/* Minimum 44px touch targets for interactive controls */
+.pillar-chip,
+.language-switch-option,
+.text-btn,
+.industry-inquire-btn,
+.footer-reduce-motion-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Global Perf-Lite switch */
+html.perf-lite .vanta-bg,
+html.perf-lite .vanta-hero-bg { display: none !important; }
+html.perf-lite .grain-overlay { display: none !important; }
+html.perf-lite .marquee-track { animation: none !important; }
+html.perf-lite [data-parallax] { transform: none !important; }
+html.perf-lite .hero-media-parallax { top: 0 !important; height: 100% !important; transform: none !important; }
+html.perf-lite [data-reveal],
+html.perf-lite [data-reveal].is-revealed { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.perf-lite .nav-capsule { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.perf-lite .glass-pill { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(0,0,0,0.65) !important; }
+html.perf-lite * { transition-duration: 0.1s !important; animation-duration: 0.1s !important; }
+
+/* View Transitions */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
+.site-header { view-transition-name: site-header; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Accessibility media queries */
+@media (prefers-reduced-transparency: reduce) {
+  .nav-capsule, .glass-pill, .mobile-nav-panel {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .nav-capsule { background: var(--card-bg) !important; }
+  .glass-pill { background: rgba(0, 0, 0, 0.78) !important; }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text-muted: #52525B;
+    --border-subtle: rgba(10, 10, 10, 0.28);
+    --border-strong: rgba(10, 10, 10, 0.5);
+  }
+  html[data-theme="dark"] {
+    --text-muted: #CBD5E1;
+    --border-subtle: rgba(255, 255, 255, 0.28);
+    --border-strong: rgba(255, 255, 255, 0.5);
+  }
+}
+
+[aria-hidden="true"] { user-select: none; }
+
+/* Optional Perf HUD (?perf) */
+.perf-hud-box {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  z-index: 9999;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(5, 7, 10, 0.88);
+  color: #34D399;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  pointer-events: none;
+}
