@@ -160,9 +160,9 @@ window.EXACT_SITE_TRANSLATIONS = {
         }
       },
       "allTriad": "All Triad",
-      "p1Filter": "01 · CX &amp; Support",
-      "p2Filter": "02 · Workforce &amp; Finance",
-      "p3Filter": "03 · IT &amp; Software",
+      "p1Filter": "01 · CX & Support",
+      "p2Filter": "02 · Workforce & Finance",
+      "p3Filter": "03 · IT & Software",
       "statsStrip": {
         "s1Num": "03",
         "s1Label": "Integrated Pillars",
@@ -187,13 +187,13 @@ window.EXACT_SITE_TRANSLATIONS = {
       "m1Desc": "Colombo delivery center (GMT+5:30) delivering zero-downtime voice, back-office, and SecOps coverage across US, UK/EU, and APAC shifts.",
       "m2Suffix": "Pillars",
       "m2Title": "Unified Under One SLA",
-      "m2Desc": "Customer Experience, Workforce &amp; Finance, and Custom Software &amp; IT infrastructure engineered as a single, coordinated growth engine.",
+      "m2Desc": "Customer Experience, Workforce & Finance, and Custom Software & IT infrastructure engineered as a single, coordinated growth engine.",
       "m3Title": "Contractual SLA Adherence",
       "m3Desc": "Dedicated pods with named leads, weekly KPI reporting, and direct Slack/Teams integration into your organization's daily rhythm.",
       "m4Value": "Zero-Trust",
       "m4Title": "Security-First Delivery",
       "m4DescPrefix": "ISO/IEC",
-      "m4DescSuffix": "&amp; GDPR aligned protocols, comprehensive employee background verification, and encrypted cloud workspaces."
+      "m4DescSuffix": "& GDPR aligned protocols, comprehensive employee background verification, and encrypted cloud workspaces."
     },
     "tickerAndIntro": {
       "tickerItems": [
@@ -220,7 +220,7 @@ window.EXACT_SITE_TRANSLATIONS = {
             "Inbound/Outbound",
             "Tier-1/2 Helpdesk",
             "Back-Office",
-            "Back-Office &amp; CRM"
+            "Back-Office & CRM"
           ]
         },
         {
@@ -244,7 +244,7 @@ window.EXACT_SITE_TRANSLATIONS = {
             "Cloud DevOps",
             "Endpoint Security",
             "Zero-Trust",
-            "Cloud &amp; DevOps"
+            "Cloud & DevOps"
           ]
         },
         {
@@ -256,7 +256,7 @@ window.EXACT_SITE_TRANSLATIONS = {
             "Custom SaaS",
             "AI Cloud POS",
             "API Systems",
-            "IoT &amp; API Systems"
+            "IoT & API Systems"
           ]
         }
       ]
@@ -355,12 +355,12 @@ window.EXACT_SITE_TRANSLATIONS = {
       "hqTitle": "Colombo Delivery Desk",
       "hqSub": "24/7 Operations HQ",
       "meetingCta": "Book a meeting",
-      "hqValue": "Colombo Commercial Hub &amp; Regional Delivery Facility, Sri Lanka",
+      "hqValue": "Colombo Commercial Hub & Regional Delivery Facility, Sri Lanka",
       "hotlineTitle": "Hotline / WhatsApp Desk",
       "emailTitle": "Corporate Inquiries",
       "timezoneTitle": "Global Time Zone Delivery",
       "timezoneValue": "UK/EU (GMT/BST) · US Eastern (EST) · APAC (AEST) · Colombo (GMT+5:30)",
-      "followTitle": "Follow &amp; Verify",
+      "followTitle": "Follow & Verify",
       "formSub": "Fill in your specifications below to generate a structured brief for direct WhatsApp or email routing.",
       "nameLabel": "Your Name *",
       "companyLabel": "Company Name *",
@@ -368,14 +368,14 @@ window.EXACT_SITE_TRANSLATIONS = {
       "countryLabel": "Country / Region *",
       "countryPlaceholder": "e.g., United States, UK, Sri Lanka",
       "serviceOptions": [
-        "Customer Experience (24/7 Inbound, Outbound &amp; Non-Voice)",
-        "Back-Office Operations &amp; Document Processing",
-        "Dedicated Workforce &amp; HR Outsourcing",
-        "End-to-End Custom Software &amp; Web/Mobile Engineering",
-        "Financial Accounting, Bookkeeping &amp; Ledger Ops",
-        "Background Verification, Screening &amp; Trust Ops",
-        "Managed IT Infrastructure, Cloud (AWS/Azure) &amp; SecOps",
-        "AI Cloud POS, IoT Hardware &amp; Workflow Automation"
+        "Customer Experience (24/7 Inbound, Outbound & Non-Voice)",
+        "Back-Office Operations & Document Processing",
+        "Dedicated Workforce & HR Outsourcing",
+        "End-to-End Custom Software & Web/Mobile Engineering",
+        "Financial Accounting, Bookkeeping & Ledger Ops",
+        "Background Verification, Screening & Trust Ops",
+        "Managed IT Infrastructure, Cloud (AWS/Azure) & SecOps",
+        "AI Cloud POS, IoT Hardware & Workflow Automation"
       ],
       "scopeLabel": "Project Scope, Pod Size or System Needs"
     },
@@ -412,16 +412,16 @@ window.EXACT_SITE_TRANSLATIONS = {
       "stackTitle": "THE DELIVERY ENGINE",
       "stackSub": "How We Assemble, Embed, Govern, and Scale Your Pods",
       "step1": {
-        "kicker": "STEP 01 // REQUIREMENTS SCOPING &amp; BLUEPRINT",
+        "kicker": "STEP 01 // REQUIREMENTS SCOPING & BLUEPRINT",
         "title": "01. Build",
-        "tagline": "Requirements Scoping, KPI Contract &amp; Pod Assembly",
+        "tagline": "Requirements Scoping, KPI Contract & Pod Assembly",
         "desc": "We map your existing processes, define contractual KPIs and SLAs, assemble vetted domain specialists, and provision encrypted zero-trust cloud workspaces.",
         "tag1": "Process Mapping",
         "tag2": "Contractual SLAs",
         "tag3": "Pod Assembly",
         "tag4": "Zero-Trust Workspaces",
         "duration": "Phase duration: 3–7 Days",
-        "mockupTitle": "Pod Scoping &amp; Blueprint Engine",
+        "mockupTitle": "Pod Scoping & Blueprint Engine",
         "mockupStatus": "CONFIGURING",
         "p1Label": "Target SLA",
         "p1Val": "99.8% Uptime",
@@ -434,16 +434,16 @@ window.EXACT_SITE_TRANSLATIONS = {
         "mockupFooter": "Colombo Hub (GMT+5:30) · Provisioning Workstation IAM"
       },
       "step2": {
-        "kicker": "STEP 02 // EMBEDDED SHADOW SPRINTS &amp; SOP CALIBRATION",
+        "kicker": "STEP 02 // EMBEDDED SHADOW SPRINTS & SOP CALIBRATION",
         "title": "02. Assist",
-        "tagline": "Shadow Sprints, Knowledge Transfer &amp; SOP Codification",
+        "tagline": "Shadow Sprints, Knowledge Transfer & SOP Codification",
         "desc": "Our pod works alongside your core stakeholders, shadowing daily workflows, codifying standard operating procedures, embedding directly into Slack/Teams, and conducting dry runs.",
         "tag1": "SOP Codification",
         "tag2": "Shadow Sprints",
         "tag3": "Slack/Teams Integration",
         "tag4": "Dry Run Testing",
         "duration": "Phase duration: 1–2 Weeks",
-        "mockupTitle": "Knowledge Transfer &amp; SOP Calibration",
+        "mockupTitle": "Knowledge Transfer & SOP Calibration",
         "mockupStatus": "SHADOW SPRINTS",
         "p1Label": "SOP Adherence",
         "p1Val": "100% Codified",
@@ -458,7 +458,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "step3": {
         "kicker": "STEP 03 // 24/7 AUTONOMOUS SHIFT GOVERNANCE",
         "title": "03. Manage",
-        "tagline": "24/7 SLA Governance, Real-Time Dashboards &amp; Quality Audits",
+        "tagline": "24/7 SLA Governance, Real-Time Dashboards & Quality Audits",
         "desc": "Continuous shift execution from our Colombo operations hub with dedicated named leads, daily KPI dashboards, weekly executive scorecards, and continuous QA scoring.",
         "tag1": "24/7 Shift Coverage",
         "tag2": "Sub-60s FRT",
@@ -472,19 +472,19 @@ window.EXACT_SITE_TRANSLATIONS = {
         "p2Label": "SLA Attainment",
         "p2Val": "99.8% Verified",
         "p3Label": "Incident MTTR",
-        "p3Val": "&lt; 15m P1",
+        "p3Val": "< 15m P1",
         "p4Label": "QA Rating",
         "p4Val": "98.8% CSAT",
         "mockupFooter": "Colombo Hub Operations · Live Multi-Timezone Handover"
       },
       "step4": {
-        "kicker": "STEP 04 // ELASTIC CAPACITY &amp; WORKFLOW AUTOMATION",
+        "kicker": "STEP 04 // ELASTIC CAPACITY & WORKFLOW AUTOMATION",
         "title": "04. Scale",
-        "tagline": "Capacity Bursting, API Automation &amp; Multi-Pod Expansion",
+        "tagline": "Capacity Bursting, API Automation & Multi-Pod Expansion",
         "desc": "Burst capacity on demand for seasonal surges, inject automated AI workflows into recurring bottlenecks, and seamlessly expand pods across adjacent operations without disruption.",
         "tag1": "On-Demand Bursting",
         "tag2": "API Automation",
-        "tag3": "AI POS &amp; Bot Pipelines",
+        "tag3": "AI POS & Bot Pipelines",
         "tag4": "Multi-Pod Clusters",
         "duration": "Zero Disruption Scaling",
         "mockupTitle": "Elastic Auto-Scaling Pipeline",
@@ -504,20 +504,20 @@ window.EXACT_SITE_TRANSLATIONS = {
         "title": "Dedicated Pods vs Traditional Outsourcing",
         "desc": "Unlike fragmented, multi-tenant BPO call centers where agents juggle dozens of unrelated clients, Citadel Triad deploys dedicated pods",
         "triadTitle": "Citadel Triad Pods",
-        "triadPoint1": "100% Dedicated to your brand &amp; workflows",
-        "triadPoint2": "Named leads &amp; Slack/Teams integration",
-        "triadPoint3": "Audit-grade KPI reporting &amp; daily dashboards",
-        "triadPoint4": "ISO/IEC 27001 zero-trust workstations &amp; MDM",
-        "triadPoint5": "Continuous cross-skilling &amp; QA audit reviews",
+        "triadPoint1": "100% Dedicated to your brand & workflows",
+        "triadPoint2": "Named leads & Slack/Teams integration",
+        "triadPoint3": "Audit-grade KPI reporting & daily dashboards",
+        "triadPoint4": "ISO/IEC 27001 zero-trust workstations & MDM",
+        "triadPoint5": "Continuous cross-skilling & QA audit reviews",
         "genericTitle": "Generic Outsourcing",
         "genericPoint1": "Shared pool with multiple unrelated clients",
-        "genericPoint2": "High turnover &amp; ticket fragmentation",
+        "genericPoint2": "High turnover & ticket fragmentation",
         "genericPoint3": "Black-box metrics without visibility",
         "genericPoint4": "Lax workstation security protocols",
         "genericPoint5": "Disjointed, siloed communication"
       },
       "governance": {
-        "kicker": "SECURITY &amp; CONTINUITY",
+        "kicker": "SECURITY & CONTINUITY",
         "title": "Built for High-Assurance Operations",
         "card1Title": "Zero-Trust Workstations",
         "card1Desc": "Role-based IAM, MDM controls, encrypted laptops, and zero local data storage.",

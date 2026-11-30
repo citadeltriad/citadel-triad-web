@@ -102,7 +102,7 @@
       if (previewPre) previewPre.textContent = briefText;
       if (previewBox) previewBox.classList.remove('hidden');
       if (whatsappBtn) {
-        whatsappBtn.href = `https://wa.me/94770000000?text=${encodeURIComponent(briefText)}`;
+        whatsappBtn.href = citadelWhatsAppUrl(briefText);
       }
 
       previewBox?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
