@@ -1318,22 +1318,22 @@ function renderChrome(pageId) {
 
           <div class="footer-grid">
             <div>
-              <p class="footer-brand-summary font-sinhala-body" data-i18n="footer.brandSummary">Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.</p>
+              <p class="footer-brand-summary font-sinhala-body" data-i18n="footer.brandSummary">Citadel Triad is a group of specialist companies from Colombo, Sri Lanka, including Citadel IT Solutions.</p>
             </div>
 
             <div>
-              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col1Title">Pillar 01 // CX &amp; BPO</div>
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col1Title">Customer Ops &amp; BPO</div>
               <ul class="footer-links-list font-sinhala-body">
-                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.0">24/7 Inbound Call Centers</a></li>
-                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.1">Outbound Sales &amp; Lead Desks</a></li>
-                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.2">Live Chat &amp; WhatsApp Support</a></li>
-                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.3">Back-Office Data Processing</a></li>
-                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.4">Document Verification Workflows</a></li>
+                <li><a href="bpo.html" data-i18n="footer.col1Links.0">24/7 Inbound Call Centers</a></li>
+                <li><a href="bpo.html" data-i18n="footer.col1Links.1">Outbound Sales &amp; Lead Desks</a></li>
+                <li><a href="bpo.html" data-i18n="footer.col1Links.2">Live Chat &amp; WhatsApp Support</a></li>
+                <li><a href="bpo.html" data-i18n="footer.col1Links.3">Back-Office Data Processing</a></li>
+                <li><a href="bpo.html" data-i18n="footer.col1Links.4">Document Verification Workflows</a></li>
               </ul>
             </div>
 
             <div>
-              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col2Title">Pillar 02 // Workforce &amp; Fin</div>
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col2Title">Workforce &amp; Finance</div>
               <ul class="footer-links-list font-sinhala-body">
                 <li><a href="services.html#pillar-02" data-i18n="footer.col2Links.0">Dedicated Manpower Staffing</a></li>
                 <li><a href="services.html#pillar-02" data-i18n="footer.col2Links.1">End-to-End HR Lifecycle</a></li>
@@ -1344,30 +1344,30 @@ function renderChrome(pageId) {
             </div>
 
             <div>
-              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col3Title">Pillar 03 // IT &amp; Software</div>
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col3Title">Citadel IT Solutions</div>
               <ul class="footer-links-list font-sinhala-body">
-                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.0">Custom Enterprise Web Portals</a></li>
-                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.1">Native &amp; React Native Mobile</a></li>
-                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.2">AWS, Azure &amp; GCP Cloud DevOps</a></li>
-                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.3">Managed IT Helpdesk (L1–L3)</a></li>
-                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.4">AI-Powered Cloud POS &amp; IoT</a></li>
+                <li><a href="citadel-it-solutions.html" data-i18n="footer.col3Links.0">Company overview</a></li>
+                <li><a href="it-solutions.html" data-i18n="footer.col3Links.1">Managed IT &amp; SecOps</a></li>
+                <li><a href="software.html" data-i18n="footer.col3Links.2">Custom Software &amp; Cloud</a></li>
+                <li><a href="pos.html" data-i18n="footer.col3Links.3">Citadel POS</a></li>
+                <li><a href="industries.html" data-i18n="footer.col3Links.4">Industries we serve</a></li>
               </ul>
             </div>
 
             <div>
-              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col4Title">Company &amp; Delivery</div>
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col4Title">The Group</div>
               <ul class="footer-links-list font-sinhala-body">
                 <li><a href="about.html" data-i18n="footer.col4Links.0">About Citadel Triad</a></li>
-                <li><a href="services.html" data-i18n="footer.col4Links.1">Four Strategic Pillars</a></li>
-                <li><a href="industries.html" data-i18n="footer.col4Links.2">15 Industry Verticals</a></li>
-                <li><a href="contact.html" data-i18n="footer.col4Links.3">Consultation &amp; Brief Desk</a></li>
+                <li><a href="companies.html" data-i18n="footer.col4Links.1">Our Companies</a></li>
+                <li><a href="methodology.html" data-i18n="footer.col4Links.2">How we work</a></li>
+                <li><a href="contact.html" data-i18n="footer.col4Links.3">Contact the group</a></li>
                 <li><a href="#siteHeader" data-i18n="footer.col4Links.4">Return to Top ↑</a></li>
               </ul>
             </div>
           </div>
 
           <div class="footer-bottom-bar">
-            <div class="font-sinhala-body" data-i18n="footer.copyright">© 2026 Citadel Triad IT, Software &amp; BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.</div>
+            <div class="font-sinhala-body" data-i18n="footer.copyright">© 2026 Citadel Triad. All rights reserved. Colombo, Sri Lanka.</div>
             <div class="footer-badges font-sinhala-body">
               <span data-i18n="footer.complianceBadges.0">ISO/IEC 27001 Aligned</span>
               <span aria-hidden="true">·</span>

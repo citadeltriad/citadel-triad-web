@@ -1,16 +1,19 @@
 window.EXACT_SITE_TRANSLATIONS = {
   "en": {
     "pageTitles": {
-      "home": "Citadel Triad — Operations, IT & Software",
+      "home": "Citadel Triad — Group of Companies, Sri Lanka",
       "services": "Services — Citadel Triad",
       "industries": "Industries — Citadel Triad",
-      "methodology": "Methodology — Citadel Triad",
-      "about": "About — Citadel Triad",
-      "contact": "Contact Us — Citadel Triad",
-      "pos": "Citadel POS — AI Cloud POS & Smart Terminal",
-      "it-solutions": "Managed IT & SecOps — Citadel Triad",
-      "software": "Custom Software & Cloud — Citadel Triad",
-      "bpo": "Customer Ops & 24/7 BPO — Citadel Triad"
+      "methodology": "How We Work — Citadel Triad",
+      "about": "About Citadel Triad",
+      "contact": "Contact Citadel Triad",
+      "pos": "Citadel POS — Cloud Point of Sale by Citadel IT Solutions",
+      "it-solutions": "Managed IT & SecOps — Citadel IT Solutions",
+      "software": "Custom Software & Cloud — Citadel IT Solutions",
+      "bpo": "Customer Ops & 24/7 BPO — Citadel Triad",
+      "companies": "Our Companies — Citadel Triad Group",
+      "citadel-it-solutions": "Citadel IT Solutions — A Citadel Triad Company",
+      "404": "Page not found — Citadel Triad"
     },
     "nav": {
       "brandName": "CITADEL TRIAD",
@@ -33,8 +36,18 @@ window.EXACT_SITE_TRANSLATIONS = {
         "software": "Custom Software & Cloud",
         "softwareDesc": "Enterprise Web, SaaS & Mobile Apps",
         "pos": "Citadel POS (AI Cloud POS)",
-        "posDesc": "Next-Gen Cloud POS & Smart Terminal"
-      }
+        "posDesc": "Next-Gen Cloud POS & Smart Terminal",
+        "itCompany": "Citadel IT Solutions overview",
+        "itCompanyDesc": "The group's technology company"
+      },
+      "companies": "Our Companies",
+      "groupItCompany": "Citadel IT Solutions",
+      "groupServices": "Group services",
+      "allServices": "All services",
+      "allServicesDesc": "Every capability across the group",
+      "featuredGroupHead": "Our group",
+      "featuredGroupTitle": "The Citadel Triad Group",
+      "featuredGroupDesc": "See how our companies fit together, and what is coming next."
     },
     "home": {
       "eyebrow": "COLOMBO HUB // 24/7 OPERATIONAL PODS",
@@ -574,9 +587,9 @@ window.EXACT_SITE_TRANSLATIONS = {
         "security": "ZERO-TRUST ARCHITECTURE",
         "tech": "MANAGED IT & SOFTWARE"
       },
-      "brandSummary": "Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.",
+      "brandSummary": "Citadel Triad is a group of specialist companies from Colombo, Sri Lanka, including Citadel IT Solutions.",
       "statusBadge": "COLOMBO HUB // 24/7 ONLINE",
-      "col1Title": "Pillar 01 // CX & BPO",
+      "col1Title": "Customer Ops & BPO",
       "col1Links": [
         "24/7 Inbound Call Centers",
         "Outbound Sales & Lead Desks",
@@ -584,7 +597,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "Back-Office Data Processing",
         "Document Verification Workflows"
       ],
-      "col2Title": "Pillar 02 // Workforce & Fin",
+      "col2Title": "Workforce & Finance",
       "col2Links": [
         "Dedicated Manpower Staffing",
         "End-to-End HR Lifecycle",
@@ -592,23 +605,23 @@ window.EXACT_SITE_TRANSLATIONS = {
         "AP/AR Ledger Management",
         "Daily Xero/QuickBooks Books"
       ],
-      "col3Title": "Pillar 03 // IT & Software",
+      "col3Title": "Citadel IT Solutions",
       "col3Links": [
-        "Custom Enterprise Web Portals",
-        "Native & React Native Mobile",
-        "AWS, Azure & GCP Cloud DevOps",
-        "Managed IT Helpdesk (L1–L3)",
-        "AI-Powered Cloud POS & IoT"
+        "Company overview",
+        "Managed IT & SecOps",
+        "Custom Software & Cloud",
+        "Citadel POS",
+        "Industries we serve"
       ],
-      "col4Title": "Company & Delivery",
+      "col4Title": "The Group",
       "col4Links": [
         "About Citadel Triad",
-        "Four Strategic Pillars",
-        "15 Industry Verticals",
-        "Consultation & Brief Desk",
+        "Our Companies",
+        "How we work",
+        "Contact the group",
         "Return to Top ↑"
       ],
-      "copyright": "© 2026 Citadel Triad IT, Software & BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.",
+      "copyright": "© 2026 Citadel Triad. All rights reserved. Colombo, Sri Lanka.",
       "complianceBadges": [
         "ISO/IEC 27001 Aligned",
         "GDPR Compliant",
@@ -1466,11 +1479,93 @@ window.EXACT_SITE_TRANSLATIONS = {
         "desc": "Blend Customer Support, IT Desk, and Custom Software into a single, cohesive delivery pod governed under one unified SLA.",
         "cta": "Generate Consultation Brief"
       }
+    },
+    "group": {
+      "kicker": "THE CITADEL TRIAD GROUP",
+      "homeTitle": "One group. Specialist companies.",
+      "homeLead": "Citadel Triad is the parent company of a growing group based in Colombo, Sri Lanka. Each company focuses on one field and shares the group's standards for quality, security and service.",
+      "parentLabel": "Parent company",
+      "parentName": "Citadel Triad",
+      "parentDesc": "Sets group strategy, brand and standards, and supports every company in the group.",
+      "statusLive": "Operating",
+      "statusSoon": "Coming soon",
+      "statusGroup": "Group service",
+      "itName": "Citadel IT Solutions",
+      "itDesc": "The group's technology company: managed IT, custom software and Citadel POS, our cloud point-of-sale platform.",
+      "itTags": [
+        "Managed IT",
+        "Custom software",
+        "Citadel POS"
+      ],
+      "bpoName": "Customer Ops & Workforce",
+      "bpoDesc": "24/7 customer support, back-office operations and workforce services, delivered by the group from Colombo.",
+      "bpoTags": [
+        "Customer support",
+        "Back office",
+        "Workforce & finance"
+      ],
+      "nextName": "Next Citadel company",
+      "nextDesc": "The group is expanding. New companies will appear here as they launch.",
+      "visit": "Visit company",
+      "explore": "Explore",
+      "allCompanies": "View all companies",
+      "pageEyebrow": "OUR COMPANIES",
+      "pageTitle": "The Citadel Triad Group",
+      "pageLead": "A Sri Lankan group of specialist companies, built to grow. Each company has its own focus. All of them share one standard of quality, security and service.",
+      "structureKicker": "GROUP STRUCTURE",
+      "structureTitle": "How the group is organised",
+      "principlesKicker": "HOW WE WORK",
+      "principlesTitle": "What every Citadel company shares",
+      "p1Title": "Specialist focus",
+      "p1Desc": "Each company concentrates on one field, so clients work with people who know their area deeply.",
+      "p2Title": "Shared standards",
+      "p2Desc": "Security, quality and service standards are set by the group and applied in every company.",
+      "p3Title": "One point of contact",
+      "p3Desc": "Clients who use more than one Citadel company still deal with one accountable team.",
+      "ctaTitle": "Talk to the Citadel Triad Group",
+      "ctaLead": "Tell us what you need and we will connect you with the right company.",
+      "ctaButton": "Contact us",
+      "itEyebrow": "A CITADEL TRIAD COMPANY",
+      "itTitle": "Citadel IT Solutions",
+      "itLead": "Technology for growing businesses: managed IT, custom software, and Citadel POS, a cloud point-of-sale platform tailored to your industry.",
+      "itPrimaryCta": "Discuss your project",
+      "itSecondaryCta": "See Citadel POS",
+      "linesKicker": "WHAT WE DO",
+      "linesTitle": "Three service lines, one technology partner",
+      "line1Title": "Managed IT & SecOps",
+      "line1Desc": "Service desk, cloud and infrastructure management, and security operations for your team.",
+      "line2Title": "Custom Software & Cloud",
+      "line2Desc": "Web platforms, SaaS products, mobile apps and integrations built around your processes.",
+      "line3Title": "Citadel POS",
+      "line3Desc": "A cloud point-of-sale system for retail, restaurants, pharmacies and more.",
+      "learnMore": "Learn more",
+      "posKicker": "CITADEL POS",
+      "posTitle": "One proven platform, set up for your industry",
+      "posLead": "Every Citadel POS runs on the same core system. Our team configures it for your type of business and manages every installation centrally, so updates, support and security stay consistent.",
+      "posStep1Title": "One core platform",
+      "posStep1Desc": "All clients run on the same tested system, so improvements reach everyone.",
+      "posStep2Title": "Tailored by our team",
+      "posStep2Desc": "We configure screens, workflows and reports for your industry. Only Citadel staff make these changes, so quality stays under control.",
+      "posStep3Title": "Managed centrally",
+      "posStep3Desc": "Citadel monitors and supports every installation from one control panel.",
+      "posIndustries": [
+        "Retail",
+        "Restaurants",
+        "Pharmacies",
+        "More on request"
+      ],
+      "posCta": "Explore Citadel POS",
+      "groupNoteTitle": "Part of the Citadel Triad Group",
+      "groupNoteDesc": "Citadel IT Solutions works alongside the group's other companies and services, so clients can grow with one trusted partner.",
+      "notFoundTitle": "We couldn't find that page",
+      "notFoundLead": "The link may be broken or the page may have moved.",
+      "notFoundHome": "Go to the home page",
+      "notFoundContact": "Contact us"
     }
   },
   "si": {
     "pageTitles": {
-      "home": "Citadel Triad — මෙහෙයුම්, තොරතුරු තාක්ෂණය සහ මෘදුකාංග",
+      "home": "Citadel Triad — සමාගම් සමූහය, ශ්‍රී ලංකාව",
       "services": "සේවා — Citadel Triad",
       "industries": "ක්ෂේත්‍ර — Citadel Triad",
       "methodology": "ක්‍රමවේදය — Citadel Triad",
@@ -1479,7 +1574,10 @@ window.EXACT_SITE_TRANSLATIONS = {
       "pos": "Citadel POS — AI Cloud POS සහ ස්මාර්ට් පද්ධති",
       "it-solutions": "කළමනාකරණය කළ IT සහ SecOps — Citadel Triad",
       "software": "අභිරුචි මෘදුකාංග සහ Cloud — Citadel Triad",
-      "bpo": "පාරිභෝගික මෙහෙයුම් සහ 24/7 BPO — Citadel Triad"
+      "bpo": "පාරිභෝගික මෙහෙයුම් සහ 24/7 BPO — Citadel Triad",
+      "companies": "අපගේ සමාගම් — Citadel Triad සමූහය",
+      "citadel-it-solutions": "Citadel IT Solutions — Citadel Triad සමාගමක්",
+      "404": "පිටුව හමු නොවීය — Citadel Triad"
     },
     "nav": {
       "brandName": "CITADEL TRIAD",
@@ -1502,8 +1600,18 @@ window.EXACT_SITE_TRANSLATIONS = {
         "software": "අභිරුචි මෘදුකාංග සහ Cloud",
         "softwareDesc": "වෙබ්, SaaS සහ ජංගම යෙදුම් ඉංජිනේරුකරණය",
         "pos": "Citadel POS (AI Cloud POS)",
-        "posDesc": "නවීන ක්ලවුඩ් POS සහ ස්මාර්ට් පද්ධති"
-      }
+        "posDesc": "නවීන ක්ලවුඩ් POS සහ ස්මාර්ට් පද්ධති",
+        "itCompany": "Citadel IT Solutions දළ විශ්ලේෂණය",
+        "itCompanyDesc": "සමූහයේ තාක්ෂණ සමාගම"
+      },
+      "companies": "අපගේ සමාගම්",
+      "groupItCompany": "Citadel IT Solutions",
+      "groupServices": "සමූහ සේවා",
+      "allServices": "සියලු සේවා",
+      "allServicesDesc": "සමූහය පුරා ඇති සියලු හැකියාවන්",
+      "featuredGroupHead": "අපගේ සමූහය",
+      "featuredGroupTitle": "Citadel Triad සමූහය",
+      "featuredGroupDesc": "අපගේ සමාගම් එකට ගැලපෙන ආකාරය සහ ඉදිරියට එන දේ බලන්න."
     },
     "home": {
       "eyebrow": "කොළඹ මධ්‍යස්ථානය // 24/7 සක්‍රීය මෙහෙයුම් කණ්ඩායම්",
@@ -2043,9 +2151,9 @@ window.EXACT_SITE_TRANSLATIONS = {
         "security": "ZERO-TRUST තාක්ෂණික පද්ධති",
         "tech": "කළමනාකරණය කළ IT සහ මෘදුකාංග"
       },
-      "brandSummary": "ශ්‍රී ලංකාවේ සිට ක්‍රියාත්මක වන ඒකාබද්ධ පාරිභෝගික සහාය මෙහෙයුම්, කළමනාකරණය කළ තොරතුරු තාක්ෂණ යටිතල පහසුකම් සහ විශේෂිත මෘදුකාංග ඉංජිනේරු සේවාවන්.",
+      "brandSummary": "Citadel Triad යනු Citadel IT Solutions ඇතුළු, ශ්‍රී ලංකාවේ කොළඹ පිහිටි විශේෂඥ සමාගම් සමූහයකි.",
       "statusBadge": "කොළඹ මධ්‍යස්ථානය // 24/7 සජීවී",
-      "col1Title": "අංශය 01 // CX සහ BPO",
+      "col1Title": "පාරිභෝගික මෙහෙයුම් සහ BPO",
       "col1Links": [
         "24/7 පැමිණෙන ඇමතුම් මධ්‍යස්ථාන",
         "විකුණුම් සහ ගනුදෙනුකරුවන් හඳුනාගැනීමේ අංශ",
@@ -2053,7 +2161,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "කාර්යාලයීය දත්ත සැකසීම",
         "ලේඛන තහවුරු කිරීමේ ක්‍රියාවලීන්"
       ],
-      "col2Title": "අංශය 02 // මානව සම්පත් සහ මූල්‍ය",
+      "col2Title": "කාර්ය මණ්ඩල සහ මූල්‍ය",
       "col2Links": [
         "කැපවූ කාර්ය මණ්ඩල සැපයුම",
         "පූර්ණ මානව සම්පත් කළමනාකරණය",
@@ -2061,23 +2169,23 @@ window.EXACT_SITE_TRANSLATIONS = {
         "AP/AR ලෙජර කළමනාකරණය",
         "දෛනික Xero/QuickBooks ගිණුම්කරණය"
       ],
-      "col3Title": "අංශය 03 // IT සහ මෘදුකාංග",
+      "col3Title": "Citadel IT Solutions",
       "col3Links": [
-        "ආයතනික වෙබ් පද්ධති නිර්මාණය",
-        "Native සහ React Native ජංගම යෙදුම්",
-        "AWS, Azure සහ GCP Cloud DevOps",
-        "කළමනාකරණය කළ IT උපකාරක සේවා (L1–L3)",
-        "AI බලගැන්වූ Cloud POS සහ IoT පද්ධති"
+        "සමාගම් දළ විශ්ලේෂණය",
+        "කළමනාකරණය කළ IT සහ SecOps",
+        "අභිරුචි මෘදුකාංග සහ Cloud",
+        "Citadel POS",
+        "අප සේවය කරන ක්ෂේත්‍ර"
       ],
-      "col4Title": "ආයතනය සහ සේවා",
+      "col4Title": "සමූහය",
       "col4Links": [
-        "Citadel Triad පිළිබඳව",
-        "උපායමාර්ගික ප්‍රධාන අංශ 4",
-        "ව්‍යාපාරික ක්ෂේත්‍ර 15",
-        "උපදේශන සහ විමසීම් කවුළුව",
-        "ඉහළට යන්න ↑"
+        "Citadel Triad ගැන",
+        "අපගේ සමාගම්",
+        "අප වැඩ කරන ආකාරය",
+        "සමූහය හා සම්බන්ධ වන්න",
+        "ඉහළට ↑"
       ],
-      "copyright": "© 2026 Citadel Triad තොරතුරු තාක්ෂණ, මෘදුකාංග සහ BPO විසඳුම්. ශ්‍රී ලංකාවේ කොළඹ සිට 24/7 ක්‍රියාත්මක වේ.",
+      "copyright": "© 2026 Citadel Triad. සියලු හිමිකම් ඇවිරිණි. කොළඹ, ශ්‍රී ලංකාව.",
       "complianceBadges": [
         "ISO/IEC 27001 අනුකූල",
         "GDPR ප්‍රමිතිගත",
@@ -2935,6 +3043,88 @@ window.EXACT_SITE_TRANSLATIONS = {
         "desc": "පාරිභෝගික සහාය, තොරතුරු තාක්ෂණ කවුළුව සහ මෘදුකාංග ඉංජිනේරුකරණය තනි ඒකාබද්ධ SLA ගිවිසුමක් යටතට ගෙන එන්න.",
         "cta": "උපදේශන සාරාංශයක් සකසන්න"
       }
+    },
+    "group": {
+      "kicker": "CITADEL TRIAD සමූහය",
+      "homeTitle": "එක් සමූහයක්. විශේෂඥ සමාගම්.",
+      "homeLead": "Citadel Triad යනු ශ්‍රී ලංකාවේ කොළඹ පිහිටි, වර්ධනය වන සමූහයක මව් සමාගමයි. සෑම සමාගමක්ම එක් ක්ෂේත්‍රයක් කෙරෙහි අවධානය යොමු කරන අතර සමූහයේ ගුණාත්මකභාවය, ආරක්ෂාව සහ සේවා ප්‍රමිතීන් බෙදා ගනී.",
+      "parentLabel": "මව් සමාගම",
+      "parentName": "Citadel Triad",
+      "parentDesc": "සමූහ උපාය මාර්ගය, සන්නාමය සහ ප්‍රමිතීන් සකසන අතර සමූහයේ සෑම සමාගමකටම සහාය දක්වයි.",
+      "statusLive": "ක්‍රියාත්මකයි",
+      "statusSoon": "ළඟදීම",
+      "statusGroup": "සමූහ සේවාව",
+      "itName": "Citadel IT Solutions",
+      "itDesc": "සමූහයේ තාක්ෂණ සමාගම: කළමනාකරණය කළ IT, අභිරුචි මෘදුකාංග සහ අපගේ cloud POS වේදිකාව වන Citadel POS.",
+      "itTags": [
+        "කළමනාකරණය කළ IT",
+        "අභිරුචි මෘදුකාංග",
+        "Citadel POS"
+      ],
+      "bpoName": "පාරිභෝගික මෙහෙයුම් සහ කාර්ය මණ්ඩල සේවා",
+      "bpoDesc": "කොළඹ සිට සමූහය විසින් සපයන 24/7 පාරිභෝගික සහාය, පසුපෙළ මෙහෙයුම් සහ කාර්ය මණ්ඩල සේවා.",
+      "bpoTags": [
+        "පාරිභෝගික සහාය",
+        "පසුපෙළ මෙහෙයුම්",
+        "කාර්ය මණ්ඩල සහ මූල්‍ය"
+      ],
+      "nextName": "ඊළඟ Citadel සමාගම",
+      "nextDesc": "සමූහය ව්‍යාප්ත වෙමින් පවතී. නව සමාගම් ආරම්භ වන විට මෙහි දිස්වනු ඇත.",
+      "visit": "සමාගමට පිවිසෙන්න",
+      "explore": "ගවේෂණය කරන්න",
+      "allCompanies": "සියලු සමාගම් බලන්න",
+      "pageEyebrow": "අපගේ සමාගම්",
+      "pageTitle": "Citadel Triad සමූහය",
+      "pageLead": "වර්ධනය සඳහා ගොඩනගා ඇති ශ්‍රී ලාංකීය විශේෂඥ සමාගම් සමූහයකි. සෑම සමාගමකටම තමන්ගේම අවධානයක් ඇත. ඒ සියල්ල ගුණාත්මකභාවය, ආරක්ෂාව සහ සේවාව පිළිබඳ එකම ප්‍රමිතියක් බෙදා ගනී.",
+      "structureKicker": "සමූහ ව්‍යුහය",
+      "structureTitle": "සමූහය සංවිධානය වී ඇති ආකාරය",
+      "principlesKicker": "අප වැඩ කරන ආකාරය",
+      "principlesTitle": "සෑම Citadel සමාගමක්ම බෙදා ගන්නා දේ",
+      "p1Title": "විශේෂඥ අවධානය",
+      "p1Desc": "සෑම සමාගමක්ම එක් ක්ෂේත්‍රයක් කෙරෙහි අවධානය යොමු කරයි, එබැවින් ගනුදෙනුකරුවන් තම ක්ෂේත්‍රය හොඳින් දන්නා අය සමඟ වැඩ කරයි.",
+      "p2Title": "පොදු ප්‍රමිතීන්",
+      "p2Desc": "ආරක්ෂාව, ගුණාත්මකභාවය සහ සේවා ප්‍රමිතීන් සමූහය විසින් සකසා සෑම සමාගමකම ක්‍රියාත්මක කරයි.",
+      "p3Title": "එක් සම්බන්ධතා ස්ථානයක්",
+      "p3Desc": "Citadel සමාගම් කිහිපයක් භාවිත කරන ගනුදෙනුකරුවන් තවමත් වගකිව යුතු එක් කණ්ඩායමක් සමඟ කටයුතු කරයි.",
+      "ctaTitle": "Citadel Triad සමූහය සමඟ කතා කරන්න",
+      "ctaLead": "ඔබට අවශ්‍ය දේ අපට කියන්න, අපි ඔබව නිවැරදි සමාගම හා සම්බන්ධ කරන්නෙමු.",
+      "ctaButton": "අප හා සම්බන්ධ වන්න",
+      "itEyebrow": "CITADEL TRIAD සමාගමක්",
+      "itTitle": "Citadel IT Solutions",
+      "itLead": "වර්ධනය වන ව්‍යාපාර සඳහා තාක්ෂණය: කළමනාකරණය කළ IT, අභිරුචි මෘදුකාංග, සහ ඔබේ ක්ෂේත්‍රයට ගැලපෙන ලෙස සකස් කළ cloud POS වේදිකාවක් වන Citadel POS.",
+      "itPrimaryCta": "ඔබේ ව්‍යාපෘතිය ගැන කතා කරන්න",
+      "itSecondaryCta": "Citadel POS බලන්න",
+      "linesKicker": "අප කරන දේ",
+      "linesTitle": "සේවා අංශ තුනක්, එක් තාක්ෂණ හවුල්කරුවෙක්",
+      "line1Title": "කළමනාකරණය කළ IT සහ SecOps",
+      "line1Desc": "ඔබේ කණ්ඩායම සඳහා සේවා මේසය, cloud සහ යටිතල පහසුකම් කළමනාකරණය සහ ආරක්ෂක මෙහෙයුම්.",
+      "line2Title": "අභිරුචි මෘදුකාංග සහ Cloud",
+      "line2Desc": "ඔබේ ක්‍රියාවලීන් වටා ගොඩනගන වෙබ් වේදිකා, SaaS නිෂ්පාදන, ජංගම යෙදුම් සහ ඒකාබද්ධ කිරීම්.",
+      "line3Title": "Citadel POS",
+      "line3Desc": "සිල්ලර වෙළඳසැල්, අවන්හල්, ෆාමසි සහ තවත් බොහෝ දේ සඳහා cloud POS පද්ධතියක්.",
+      "learnMore": "තව දැනගන්න",
+      "posKicker": "CITADEL POS",
+      "posTitle": "ඔබේ ක්ෂේත්‍රයට සකස් කළ, ඔප්පු කළ එක් වේදිකාවක්",
+      "posLead": "සෑම Citadel POS එකක්ම එකම මූලික පද්ධතිය මත ක්‍රියා කරයි. අපගේ කණ්ඩායම එය ඔබේ ව්‍යාපාර වර්ගයට සකසා සෑම ස්ථාපනයක්ම මධ්‍යගතව කළමනාකරණය කරයි, එබැවින් යාවත්කාලීන, සහාය සහ ආරක්ෂාව ස්ථාවරව පවතී.",
+      "posStep1Title": "එක් මූලික වේදිකාවක්",
+      "posStep1Desc": "සියලු ගනුදෙනුකරුවන් එකම පරීක්ෂා කළ පද්ධතිය භාවිත කරයි, එබැවින් වැඩිදියුණු කිරීම් සැමට ලැබේ.",
+      "posStep2Title": "අපගේ කණ්ඩායම විසින් සකසයි",
+      "posStep2Desc": "අපි ඔබේ ක්ෂේත්‍රයට තිර, කාර්ය ප්‍රවාහ සහ වාර්තා සකසන්නෙමු. මෙම වෙනස්කම් කරන්නේ Citadel කාර්ය මණ්ඩලය පමණි, එබැවින් ගුණාත්මකභාවය පාලනය වේ.",
+      "posStep3Title": "මධ්‍යගතව කළමනාකරණය",
+      "posStep3Desc": "Citadel එක් පාලක පුවරුවක සිට සෑම ස්ථාපනයක්ම නිරීක්ෂණය කර සහාය දක්වයි.",
+      "posIndustries": [
+        "සිල්ලර",
+        "අවන්හල්",
+        "ෆාමසි",
+        "ඉල්ලීම මත තවත්"
+      ],
+      "posCta": "Citadel POS ගවේෂණය කරන්න",
+      "groupNoteTitle": "Citadel Triad සමූහයේ කොටසක්",
+      "groupNoteDesc": "Citadel IT Solutions සමූහයේ අනෙකුත් සමාගම් සහ සේවා සමඟ එක්ව කටයුතු කරයි, එබැවින් ගනුදෙනුකරුවන්ට එක් විශ්වාසනීය හවුල්කරුවෙකු සමඟ වර්ධනය විය හැක.",
+      "notFoundTitle": "අපට එම පිටුව සොයාගත නොහැකි විය",
+      "notFoundLead": "සබැඳිය කැඩී තිබිය හැක, නැතහොත් පිටුව වෙනත් තැනකට ගෙන ගොස් තිබිය හැක.",
+      "notFoundHome": "මුල් පිටුවට යන්න",
+      "notFoundContact": "අප හා සම්බන්ධ වන්න"
     }
   }
 };
