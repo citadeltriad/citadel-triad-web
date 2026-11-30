@@ -12,78 +12,78 @@
   const SECTOR_METADATA = [
     {
       category: 'finance-legal',
-      compliance: ['ISO 27001', 'SOC 2', 'CIMA/ACCA'],
+      compliance: [],
       opsCoverage: 'AP/AR Bookkeeping, Daily Ledger Recs, Statutory Filings'
     },
     {
       category: 'ops-health',
-      compliance: ['HIPAA-Aligned', 'ISO 27001', 'GDPR'],
+      compliance: [],
       opsCoverage: 'Medical Billing Desks, Patient Care Coordination, EHR Audits'
     },
     {
       category: 'retail-consumer',
-      compliance: ['PCI-DSS', 'ISO 27001', 'SSL 256'],
+      compliance: ['SSL 256'],
       opsCoverage: 'Omnichannel CX, Order Dispute Mediation, Catalog Cleansing',
       hasPosLink: true
     },
     {
       category: 'tech-media',
-      compliance: ['ISO 27001', 'ITIL v4', 'NOC 24/7'],
+      compliance: ['NOC 24/7'],
       opsCoverage: 'L1–L3 Subscriber Helpdesk, Network Telemetry, SIM Onboarding'
     },
     {
       category: 'tech-media',
-      compliance: ['SOC 2', 'ISO 27001', 'AWS/Azure'],
+      compliance: ['AWS/Azure'],
       opsCoverage: 'Managed IT Helpdesk, Cloud DevOps, Zero-Trust SecOps'
     },
     {
       category: 'ops-health',
-      compliance: ['ISO 9001', 'GPS Telemetry', 'EDI'],
+      compliance: ['GPS Telemetry', 'EDI'],
       opsCoverage: 'Fleet Dispatch Desks, Real-Time Tracking, Inventory Reconciliations'
     },
     {
       category: 'finance-legal',
-      compliance: ['ISO 27001', 'GDPR', 'Fraud Shield'],
+      compliance: ['Fraud Shield'],
       opsCoverage: 'Claims Triage, Policy Administration, First Notice of Loss'
     },
     {
       category: 'retail-consumer',
-      compliance: ['AML/KYC', 'ISO 27001'],
+      compliance: ['AML/KYC'],
       opsCoverage: 'Tenant Inquiries, Lease Audits, Property Management Back-Office'
     },
     {
       category: 'tech-media',
-      compliance: ['FERPA-Aligned', 'COPPA', 'GDPR'],
+      compliance: ['FERPA-Aligned', 'COPPA'],
       opsCoverage: 'Admissions Helpdesk, Student Query Mediation, LMS Support'
     },
     {
       category: 'retail-consumer',
-      compliance: ['PCI-DSS', 'IATA-Aligned'],
+      compliance: ['IATA-Aligned'],
       opsCoverage: '24/7 Flight/Hotel Reservations, Itinerary Changes, VIP Concierge'
     },
     {
       category: 'finance-legal',
-      compliance: ['PCI-DSS', 'AML/KYC', 'ISO 27001'],
+      compliance: ['AML/KYC'],
       opsCoverage: 'Card Fraud Triage, Account Verification, Tier-1 Inbound Calls'
     },
     {
       category: 'finance-legal',
-      compliance: ['Attorney-Client Priv', 'ISO 27001'],
+      compliance: ['Attorney-Client Priv'],
       opsCoverage: 'Legal Document Scrubbing, Case Filing Support, Transcription'
     },
     {
       category: 'retail-consumer',
-      compliance: ['ISO 9001', 'Dealer CRM'],
+      compliance: ['Dealer CRM'],
       opsCoverage: 'Dealership Lead Follow-up, Service Appointments, Warranty Claims'
     },
     {
       category: 'ops-health',
-      compliance: ['Critical Infra', 'ISO 27001'],
+      compliance: ['Critical Infra'],
       opsCoverage: 'Smart Meter Ingestion, Emergency Dispatch Desks, Ledger Recs'
     },
     {
       category: 'tech-media',
-      compliance: ['DMCA', 'Trust & Safety', 'GDPR'],
+      compliance: ['DMCA', 'Trust & Safety'],
       opsCoverage: '24/7 Live Content Moderation, Copyright Tagging, Audience Desk'
     }
   ];

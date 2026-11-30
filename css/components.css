@@ -849,6 +849,10 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
   overflow-y: auto;
 }
 
+.mobile-nav-panel[hidden] {
+  display: none;
+}
+
 html[data-theme="dark"] .mobile-nav-panel {
   background: var(--mobile-menu-bg, rgba(5, 7, 10, 0.98));
 }

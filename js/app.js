@@ -1,3 +1,37 @@
+/* ------------------------------------------------------------------
+ * CONTACT DETAILS — single source of truth. Every page reads from here.
+ * ------------------------------------------------------------------ */
+window.CITADEL_CONTACT = window.CITADEL_CONTACT || {
+  email: 'hello@citadeltriad.com',
+  whatsapp: '94762441238',            // international format, digits only
+  phone: '+94762441238',              // used for tel: links
+  phoneDisplay: '076 244 1238'        // shown on the page
+};
+
+function citadelWhatsAppUrl(text) {
+  const base = `https://wa.me/${window.CITADEL_CONTACT.whatsapp}`;
+  return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+}
+
+function applyContactConfig(root = document) {
+  const c = window.CITADEL_CONTACT;
+  root.querySelectorAll('[data-contact-href]').forEach(el => {
+    const kind = el.dataset.contactHref;
+    if (kind === 'whatsapp') {
+      const q = (el.getAttribute('href') || '').split('?')[1];
+      el.href = `https://wa.me/${c.whatsapp}${q ? `?${q}` : ''}`;
+    } else if (kind === 'phone') {
+      el.href = `tel:${c.phone}`;
+    } else if (kind === 'email') {
+      el.href = `mailto:${c.email}`;
+    }
+  });
+  root.querySelectorAll('[data-contact-text]').forEach(el => {
+    const value = c[el.dataset.contactText];
+    if (value) el.textContent = value;
+  });
+}
+
 const THEME_STORAGE_KEY = 'citadel-theme';
 const LANGUAGE_STORAGE_KEY = 'citadel-lang';
 const pageId = document.querySelector('meta[name="page-id"]')?.content || 'home';
@@ -114,7 +148,7 @@ function formatMetricCount(value, format) {
     const metricNumber = Math.round(value);
     const metrics = EXACT_SITE_TRANSLATIONS[currentLanguage].metrics;
     const badge = metrics[`m${metricNumber}Badge`];
-    const prefix = metrics.m1Badge.replace(/\s+01$/, '');
+    const prefix = (metrics.m1Badge || 'METRIC 01').replace(/\s+01$/, '');
     return badge || `${prefix} ${String(metricNumber).padStart(2, '0')}`;
   }
   return String(Math.floor(value));
@@ -496,7 +530,7 @@ function initializeSmartNavigation() {
 
 function highlightCurrentNav() {
   const pageKey = getResolvedPageKey();
-  const solutionSubpages = ['services', 'bpo', 'it-solutions', 'software', 'pos'];
+  const solutionSubpages = ['services', 'bpo', 'it-solutions', 'software', 'pos', 'companies', 'citadel-it-solutions'];
   const navItems = document.querySelectorAll('.primary-nav .nav-pill-item, .mobile-nav-panel .mobile-nav-link');
 
   navItems.forEach(item => {
@@ -506,7 +540,7 @@ function highlightCurrentNav() {
 
     if (navKey === pageKey) {
       isCurrent = true;
-    } else if (navKey === 'services' && solutionSubpages.includes(pageKey)) {
+    } else if (navKey === 'companies' && solutionSubpages.includes(pageKey)) {
       isCurrent = true;
     } else if (pageKey !== 'home' && href.includes(`${pageKey}.html`)) {
       isCurrent = true;
@@ -785,10 +819,10 @@ function renderConsultationBrief(data) {
   }
   if (preview) preview.textContent = briefText;
   if (previewBox) previewBox.classList.remove('hidden');
-  if (whatsappLink) whatsappLink.href = `https://wa.me/94770000000?text=${encodeURIComponent(briefText)}`;
+  if (whatsappLink) whatsappLink.href = citadelWhatsAppUrl(briefText);
   if (emailButton) {
     const subject = encodeURIComponent(`Consultation Brief: ${data.company || 'New Inquiry'} (${selectedService})`);
-    emailButton.href = `mailto:hello@citadeltriad.com?subject=${subject}&body=${encodeURIComponent(briefText)}`;
+    emailButton.href = `mailto:${window.CITADEL_CONTACT.email}?subject=${subject}&body=${encodeURIComponent(briefText)}`;
   }
   if (copyButton) copyButton.textContent = isBriefCopied ? translation.runtime.copiedBrief : translation.runtime.copyBrief;
 }
@@ -1067,16 +1101,17 @@ function renderChrome(pageId) {
             <div class="primary-nav-links">
 
               <div class="nav-dropdown">
-                <a href="services.html" data-nav="services" id="navSolutionsTrigger" class="nav-pill-item nav-dropdown-trigger font-sinhala-heading" aria-haspopup="true" aria-expanded="false" aria-controls="solutionsMegaMenu">
-                  <span data-i18n="nav.solutions">Solutions</span>
+                <a href="companies.html" data-nav="companies" id="navSolutionsTrigger" class="nav-pill-item nav-dropdown-trigger font-sinhala-heading" aria-haspopup="true" aria-expanded="false" aria-controls="solutionsMegaMenu">
+                  <span data-i18n="nav.companies">Our Companies</span>
                   <svg class="nav-dropdown-caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 1v8M1 5h8"/></svg>
                 </a>
 
-                <div class="nav-mega-menu" id="solutionsMegaMenu" role="menu" aria-label="Solutions Divisions" aria-hidden="true" data-lenis-prevent>
+                <div class="nav-mega-menu" id="solutionsMegaMenu" role="menu" aria-label="Citadel Triad group companies" aria-hidden="true" data-lenis-prevent>
                   <div class="mega-list" role="none">
-                    <a href="bpo.html" class="mega-item" role="menuitem">
-                      <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</div>
-                      <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.bpoDesc">Inbound, Outbound &amp; Back-Office Ops</div>
+                    <div class="mega-group-label font-sinhala-heading" role="none" data-i18n="nav.groupItCompany">Citadel IT Solutions</div>
+                    <a href="citadel-it-solutions.html" class="mega-item mega-item-company" role="menuitem">
+                      <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.itCompany">Citadel IT Solutions overview</div>
+                      <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.itCompanyDesc">The group's technology company</div>
                     </a>
                     <a href="it-solutions.html" class="mega-item" role="menuitem">
                       <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</div>
@@ -1090,18 +1125,27 @@ function renderChrome(pageId) {
                       <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</div>
                       <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.posDesc">Next-Gen Cloud POS &amp; Smart Terminal</div>
                     </a>
+                    <div class="mega-group-label font-sinhala-heading" role="none" data-i18n="nav.groupServices">Citadel Customer Operations</div>
+                    <a href="bpo.html" class="mega-item" role="menuitem">
+                      <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</div>
+                      <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.bpoDesc">Inbound, Outbound &amp; Back-Office Ops</div>
+                    </a>
+                    <a href="services.html" class="mega-item" role="menuitem">
+                      <div class="mega-item-title font-sinhala-heading" data-i18n="nav.allServices">All services</div>
+                      <div class="mega-item-desc font-sinhala-body" data-i18n="nav.allServicesDesc">Every capability across the group</div>
+                    </a>
                   </div>
 
                   <div>
                     <div class="mega-feature-head">
-                      <span class="font-sinhala-heading" data-i18n="nav.featuredTitle">24/7 Dedicated Pods</span>
+                      <span class="font-sinhala-heading" data-i18n="nav.featuredGroupHead">Our group</span>
                       <span class="badge-hot font-sinhala-heading" data-i18n="nav.featuredBadge">FEATURED</span>
                     </div>
                     <div class="mega-cards">
-                      <a href="contact.html" class="mega-card" role="menuitem">
+                      <a href="companies.html" class="mega-card" role="menuitem">
                         <div>
-                          <div class="mega-card-title font-sinhala-heading" data-i18n="nav.featuredCta">Scope Your Pod</div>
-                          <div class="mega-card-desc font-sinhala-body" data-i18n="nav.featuredDesc">Engineered SLA delivery, zero-trust cloud security, and bilingual technical teams.</div>
+                          <div class="mega-card-title font-sinhala-heading" data-i18n="nav.featuredGroupTitle">The Citadel Triad Group</div>
+                          <div class="mega-card-desc font-sinhala-body" data-i18n="nav.featuredGroupDesc">See how our companies fit together, and what is coming next.</div>
                         </div>
                         <div class="mega-card-visual stage-0" aria-hidden="true"></div>
                       </a>
@@ -1181,12 +1225,14 @@ function renderChrome(pageId) {
 
         <div class="mobile-nav-links-wrap">
           <div>
-            <a href="services.html" data-nav="services" data-i18n="nav.solutions" class="mobile-nav-link font-sinhala-heading">Solutions</a>
+            <a href="companies.html" data-nav="companies" data-i18n="nav.companies" class="mobile-nav-link font-sinhala-heading">Our Companies</a>
             <div class="mobile-nav-sublinks">
-              <a href="bpo.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</a>
+              <a href="citadel-it-solutions.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.groupItCompany">Citadel IT Solutions</a>
               <a href="it-solutions.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.it">Managed IT &amp; SecOps</a>
               <a href="software.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.software">Custom Software &amp; Cloud</a>
               <a href="pos.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</a>
+              <a href="bpo.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</a>
+              <a href="services.html" class="mobile-nav-sublink font-sinhala-heading" data-i18n="nav.allServices">All services</a>
             </div>
           </div>
           <a href="industries.html" data-nav="industries" data-i18n="nav.industries" class="mobile-nav-link font-sinhala-heading">Industries</a>
@@ -1270,22 +1316,22 @@ function renderChrome(pageId) {
 
           <div class="footer-grid">
             <div>
-              <p class="footer-brand-summary font-sinhala-body" data-i18n="footer.brandSummary">Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.</p>
+              <p class="footer-brand-summary font-sinhala-body" data-i18n="footer.brandSummary">Citadel Triad is a group of specialist companies from Colombo, Sri Lanka: Citadel IT Solutions and Citadel Customer Operations.</p>
             </div>
 
             <div>
-              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col1Title">Pillar 01 // CX &amp; BPO</div>
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col1Title">Citadel Customer Operations</div>
               <ul class="footer-links-list font-sinhala-body">
-                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.0">24/7 Inbound Call Centers</a></li>
-                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.1">Outbound Sales &amp; Lead Desks</a></li>
-                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.2">Live Chat &amp; WhatsApp Support</a></li>
-                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.3">Back-Office Data Processing</a></li>
-                <li><a href="services.html#pillar-01" data-i18n="footer.col1Links.4">Document Verification Workflows</a></li>
+                <li><a href="bpo.html" data-i18n="footer.col1Links.0">24/7 Inbound Call Centers</a></li>
+                <li><a href="bpo.html" data-i18n="footer.col1Links.1">Outbound Sales &amp; Lead Desks</a></li>
+                <li><a href="bpo.html" data-i18n="footer.col1Links.2">Live Chat &amp; WhatsApp Support</a></li>
+                <li><a href="bpo.html" data-i18n="footer.col1Links.3">Back-Office Data Processing</a></li>
+                <li><a href="bpo.html" data-i18n="footer.col1Links.4">Document Verification Workflows</a></li>
               </ul>
             </div>
 
             <div>
-              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col2Title">Pillar 02 // Workforce &amp; Fin</div>
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col2Title">Workforce &amp; Finance</div>
               <ul class="footer-links-list font-sinhala-body">
                 <li><a href="services.html#pillar-02" data-i18n="footer.col2Links.0">Dedicated Manpower Staffing</a></li>
                 <li><a href="services.html#pillar-02" data-i18n="footer.col2Links.1">End-to-End HR Lifecycle</a></li>
@@ -1296,36 +1342,34 @@ function renderChrome(pageId) {
             </div>
 
             <div>
-              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col3Title">Pillar 03 // IT &amp; Software</div>
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col3Title">Citadel IT Solutions</div>
               <ul class="footer-links-list font-sinhala-body">
-                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.0">Custom Enterprise Web Portals</a></li>
-                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.1">Native &amp; React Native Mobile</a></li>
-                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.2">AWS, Azure &amp; GCP Cloud DevOps</a></li>
-                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.3">Managed IT Helpdesk (L1–L3)</a></li>
-                <li><a href="services.html#pillar-03" data-i18n="footer.col3Links.4">AI-Powered Cloud POS &amp; IoT</a></li>
+                <li><a href="citadel-it-solutions.html" data-i18n="footer.col3Links.0">Company overview</a></li>
+                <li><a href="it-solutions.html" data-i18n="footer.col3Links.1">Managed IT &amp; SecOps</a></li>
+                <li><a href="software.html" data-i18n="footer.col3Links.2">Custom Software &amp; Cloud</a></li>
+                <li><a href="pos.html" data-i18n="footer.col3Links.3">Citadel POS</a></li>
+                <li><a href="industries.html" data-i18n="footer.col3Links.4">Industries we serve</a></li>
               </ul>
             </div>
 
             <div>
-              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col4Title">Company &amp; Delivery</div>
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col4Title">The Group</div>
               <ul class="footer-links-list font-sinhala-body">
                 <li><a href="about.html" data-i18n="footer.col4Links.0">About Citadel Triad</a></li>
-                <li><a href="services.html" data-i18n="footer.col4Links.1">Four Strategic Pillars</a></li>
-                <li><a href="industries.html" data-i18n="footer.col4Links.2">15 Industry Verticals</a></li>
-                <li><a href="contact.html" data-i18n="footer.col4Links.3">Consultation &amp; Brief Desk</a></li>
+                <li><a href="companies.html" data-i18n="footer.col4Links.1">Our Companies</a></li>
+                <li><a href="methodology.html" data-i18n="footer.col4Links.2">How we work</a></li>
+                <li><a href="contact.html" data-i18n="footer.col4Links.3">Contact the group</a></li>
                 <li><a href="#siteHeader" data-i18n="footer.col4Links.4">Return to Top ↑</a></li>
               </ul>
             </div>
           </div>
 
           <div class="footer-bottom-bar">
-            <div class="font-sinhala-body" data-i18n="footer.copyright">© 2026 Citadel Triad IT, Software &amp; BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.</div>
+            <div class="font-sinhala-body" data-i18n="footer.copyright">© 2026 Citadel Triad. All rights reserved. Colombo, Sri Lanka.</div>
             <div class="footer-badges font-sinhala-body">
-              <span data-i18n="footer.complianceBadges.0">ISO/IEC 27001 Aligned</span>
+              <span data-i18n="footer.complianceBadges.0">Security First</span>
               <span aria-hidden="true">·</span>
-              <span data-i18n="footer.complianceBadges.1">GDPR Compliant</span>
-              <span aria-hidden="true">·</span>
-              <span data-i18n="footer.complianceBadges.2">Security First</span>
+              <span data-i18n="footer.complianceBadges.1">Data Privacy Focused</span>
               <button type="button" id="reduceMotionToggle" class="footer-reduce-motion-btn" aria-pressed="false" data-i18n="runtime.reduceMotion">Reduce motion</button>
             </div>
           </div>
@@ -1380,6 +1424,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // Critical path: chrome, theme, language, navigation, hero, marquees
   renderChrome(resolvedPageId);
+  applyContactConfig();
   initializeThemeToggle();
   initializeLanguage();
   initializeSmartNavigation();

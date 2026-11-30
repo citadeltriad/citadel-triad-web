@@ -1,16 +1,19 @@
 window.EXACT_SITE_TRANSLATIONS = {
   "en": {
     "pageTitles": {
-      "home": "Citadel Triad — Operations, IT & Software",
+      "home": "Citadel Triad — Group of Companies, Sri Lanka",
       "services": "Services — Citadel Triad",
       "industries": "Industries — Citadel Triad",
-      "methodology": "Methodology — Citadel Triad",
-      "about": "About — Citadel Triad",
-      "contact": "Contact Us — Citadel Triad",
-      "pos": "Citadel POS — AI Cloud POS & Smart Terminal",
-      "it-solutions": "Managed IT & SecOps — Citadel Triad",
-      "software": "Custom Software & Cloud — Citadel Triad",
-      "bpo": "Customer Ops & 24/7 BPO — Citadel Triad"
+      "methodology": "How We Work — Citadel Triad",
+      "about": "About Citadel Triad",
+      "contact": "Contact Citadel Triad",
+      "pos": "Citadel POS — Cloud Point of Sale by Citadel IT Solutions",
+      "it-solutions": "Managed IT & SecOps — Citadel IT Solutions",
+      "software": "Custom Software & Cloud — Citadel IT Solutions",
+      "bpo": "Citadel Customer Operations — 24/7 Customer Support & BPO",
+      "companies": "Our Companies — Citadel Triad Group",
+      "citadel-it-solutions": "Citadel IT Solutions — A Citadel Triad Company",
+      "404": "Page not found — Citadel Triad"
     },
     "nav": {
       "brandName": "CITADEL TRIAD",
@@ -33,12 +36,22 @@ window.EXACT_SITE_TRANSLATIONS = {
         "software": "Custom Software & Cloud",
         "softwareDesc": "Enterprise Web, SaaS & Mobile Apps",
         "pos": "Citadel POS (AI Cloud POS)",
-        "posDesc": "Next-Gen Cloud POS & Smart Terminal"
-      }
+        "posDesc": "Next-Gen Cloud POS & Smart Terminal",
+        "itCompany": "Citadel IT Solutions overview",
+        "itCompanyDesc": "The group's technology company"
+      },
+      "companies": "Our Companies",
+      "groupItCompany": "Citadel IT Solutions",
+      "groupServices": "Citadel Customer Operations",
+      "allServices": "All services",
+      "allServicesDesc": "Every capability across the group",
+      "featuredGroupHead": "Our group",
+      "featuredGroupTitle": "The Citadel Triad Group",
+      "featuredGroupDesc": "See how our companies fit together, and what is coming next."
     },
     "home": {
       "eyebrow": "COLOMBO HUB // 24/7 OPERATIONAL PODS",
-      "subheadline2": "Unified under single-SLA accountability, ISO/IEC 27001-aligned governance, and zero-trust SecOps.",
+      "subheadline2": "Unified under single-SLA accountability, security-first governance, and zero-trust SecOps.",
       "consultCta": "Schedule Consultation",
       "consultBand": {
         "badge": "DIRECT WHATSAPP DESK",
@@ -136,7 +149,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "tagIt": "Managed IT",
       "tagSoftware": "Custom Software",
       "tagPos": "Cloud POS",
-      "tagIso": "ISO 27001",
+      "tagIso": "Security First",
       "pillarContent": {
         "all": {
           "verb": "Engineered as One.",
@@ -151,7 +164,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "workforce": {
           "verb": "to Staff & Scale.",
           "cta": "Scope Workforce Pod",
-          "desc": "Dedicated manpower outsourcing, certified payroll specialists, UK-accredited CIMA/ACCA bookkeepers, and employee background verification workflows."
+          "desc": "Dedicated manpower outsourcing, payroll specialists, qualified bookkeepers, and employee background verification workflows."
         },
         "software": {
           "verb": "to Engineer & Secure.",
@@ -160,9 +173,9 @@ window.EXACT_SITE_TRANSLATIONS = {
         }
       },
       "allTriad": "All Triad",
-      "p1Filter": "01 · CX &amp; Support",
-      "p2Filter": "02 · Workforce &amp; Finance",
-      "p3Filter": "03 · IT &amp; Software",
+      "p1Filter": "01 · CX & Support",
+      "p2Filter": "02 · Workforce & Finance",
+      "p3Filter": "03 · IT & Software",
       "statsStrip": {
         "s1Num": "03",
         "s1Label": "Integrated Pillars",
@@ -179,7 +192,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "m1Label": "Global Coverage",
       "m2Num": "04",
       "m2Label": "Core Pillars",
-      "m3Num": "99.8%",
+      "m3Num": "2",
       "m3Label": "SLA Adherence",
       "m4Num": "15",
       "m4Label": "Industries Served",
@@ -187,19 +200,20 @@ window.EXACT_SITE_TRANSLATIONS = {
       "m1Desc": "Colombo delivery center (GMT+5:30) delivering zero-downtime voice, back-office, and SecOps coverage across US, UK/EU, and APAC shifts.",
       "m2Suffix": "Pillars",
       "m2Title": "Unified Under One SLA",
-      "m2Desc": "Customer Experience, Workforce &amp; Finance, and Custom Software &amp; IT infrastructure engineered as a single, coordinated growth engine.",
-      "m3Title": "Contractual SLA Adherence",
-      "m3Desc": "Dedicated pods with named leads, weekly KPI reporting, and direct Slack/Teams integration into your organization's daily rhythm.",
+      "m2Desc": "Customer Experience, Workforce & Finance, and Custom Software & IT infrastructure engineered as a single, coordinated growth engine.",
+      "m3Title": "Specialist Companies",
+      "m3Desc": "Citadel IT Solutions and Citadel Customer Operations, with more companies on the way as the group expands.",
       "m4Value": "Zero-Trust",
       "m4Title": "Security-First Delivery",
       "m4DescPrefix": "ISO/IEC",
-      "m4DescSuffix": "&amp; GDPR aligned protocols, comprehensive employee background verification, and encrypted cloud workspaces."
+      "m4DescSuffix": "& GDPR aligned protocols, comprehensive employee background verification, and encrypted cloud workspaces.",
+      "m4Desc": "Background-verified staff, encrypted cloud workspaces, and strict access controls on every engagement."
     },
     "tickerAndIntro": {
       "tickerItems": [
         "24/7 SL DELIVERY HQ",
-        "ISO/IEC 27001 ALIGNED",
-        "99.8% SLA ADHERENCE",
+        "SECURITY FIRST",
+        "CLEAR SLA COMMITMENTS",
         "DEDICATED PODS",
         "ZERO-TRUST OPS",
         "FULL-STACK & CLOUD"
@@ -220,7 +234,7 @@ window.EXACT_SITE_TRANSLATIONS = {
             "Inbound/Outbound",
             "Tier-1/2 Helpdesk",
             "Back-Office",
-            "Back-Office &amp; CRM"
+            "Back-Office & CRM"
           ]
         },
         {
@@ -244,7 +258,7 @@ window.EXACT_SITE_TRANSLATIONS = {
             "Cloud DevOps",
             "Endpoint Security",
             "Zero-Trust",
-            "Cloud &amp; DevOps"
+            "Cloud & DevOps"
           ]
         },
         {
@@ -256,7 +270,7 @@ window.EXACT_SITE_TRANSLATIONS = {
             "Custom SaaS",
             "AI Cloud POS",
             "API Systems",
-            "IoT &amp; API Systems"
+            "IoT & API Systems"
           ]
         }
       ]
@@ -275,7 +289,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         {
           "badge": "SECTOR 02",
           "title": "Healthcare",
-          "desc": "Patient scheduling, medical billing support, and HIPAA-aligned IT infrastructure."
+          "desc": "Patient scheduling, medical billing support, and privacy-focused IT infrastructure."
         },
         {
           "badge": "SECTOR 03",
@@ -355,12 +369,12 @@ window.EXACT_SITE_TRANSLATIONS = {
       "hqTitle": "Colombo Delivery Desk",
       "hqSub": "24/7 Operations HQ",
       "meetingCta": "Book a meeting",
-      "hqValue": "Colombo Commercial Hub &amp; Regional Delivery Facility, Sri Lanka",
+      "hqValue": "Colombo Commercial Hub & Regional Delivery Facility, Sri Lanka",
       "hotlineTitle": "Hotline / WhatsApp Desk",
       "emailTitle": "Corporate Inquiries",
       "timezoneTitle": "Global Time Zone Delivery",
       "timezoneValue": "UK/EU (GMT/BST) · US Eastern (EST) · APAC (AEST) · Colombo (GMT+5:30)",
-      "followTitle": "Follow &amp; Verify",
+      "followTitle": "Follow & Verify",
       "formSub": "Fill in your specifications below to generate a structured brief for direct WhatsApp or email routing.",
       "nameLabel": "Your Name *",
       "companyLabel": "Company Name *",
@@ -368,14 +382,14 @@ window.EXACT_SITE_TRANSLATIONS = {
       "countryLabel": "Country / Region *",
       "countryPlaceholder": "e.g., United States, UK, Sri Lanka",
       "serviceOptions": [
-        "Customer Experience (24/7 Inbound, Outbound &amp; Non-Voice)",
-        "Back-Office Operations &amp; Document Processing",
-        "Dedicated Workforce &amp; HR Outsourcing",
-        "End-to-End Custom Software &amp; Web/Mobile Engineering",
-        "Financial Accounting, Bookkeeping &amp; Ledger Ops",
-        "Background Verification, Screening &amp; Trust Ops",
-        "Managed IT Infrastructure, Cloud (AWS/Azure) &amp; SecOps",
-        "AI Cloud POS, IoT Hardware &amp; Workflow Automation"
+        "Customer Experience (24/7 Inbound, Outbound & Non-Voice)",
+        "Back-Office Operations & Document Processing",
+        "Dedicated Workforce & HR Outsourcing",
+        "End-to-End Custom Software & Web/Mobile Engineering",
+        "Financial Accounting, Bookkeeping & Ledger Ops",
+        "Background Verification, Screening & Trust Ops",
+        "Managed IT Infrastructure, Cloud (AWS/Azure) & SecOps",
+        "AI Cloud POS, IoT Hardware & Workflow Automation"
       ],
       "scopeLabel": "Project Scope, Pod Size or System Needs"
     },
@@ -412,19 +426,19 @@ window.EXACT_SITE_TRANSLATIONS = {
       "stackTitle": "THE DELIVERY ENGINE",
       "stackSub": "How We Assemble, Embed, Govern, and Scale Your Pods",
       "step1": {
-        "kicker": "STEP 01 // REQUIREMENTS SCOPING &amp; BLUEPRINT",
+        "kicker": "STEP 01 // REQUIREMENTS SCOPING & BLUEPRINT",
         "title": "01. Build",
-        "tagline": "Requirements Scoping, KPI Contract &amp; Pod Assembly",
+        "tagline": "Requirements Scoping, KPI Contract & Pod Assembly",
         "desc": "We map your existing processes, define contractual KPIs and SLAs, assemble vetted domain specialists, and provision encrypted zero-trust cloud workspaces.",
         "tag1": "Process Mapping",
         "tag2": "Contractual SLAs",
         "tag3": "Pod Assembly",
         "tag4": "Zero-Trust Workspaces",
         "duration": "Phase duration: 3–7 Days",
-        "mockupTitle": "Pod Scoping &amp; Blueprint Engine",
+        "mockupTitle": "Pod Scoping & Blueprint Engine",
         "mockupStatus": "CONFIGURING",
         "p1Label": "Target SLA",
-        "p1Val": "99.8% Uptime",
+        "p1Val": "High availability",
         "p2Label": "Pod Roster",
         "p2Val": "Named Leads",
         "p3Label": "IAM Security",
@@ -434,16 +448,16 @@ window.EXACT_SITE_TRANSLATIONS = {
         "mockupFooter": "Colombo Hub (GMT+5:30) · Provisioning Workstation IAM"
       },
       "step2": {
-        "kicker": "STEP 02 // EMBEDDED SHADOW SPRINTS &amp; SOP CALIBRATION",
+        "kicker": "STEP 02 // EMBEDDED SHADOW SPRINTS & SOP CALIBRATION",
         "title": "02. Assist",
-        "tagline": "Shadow Sprints, Knowledge Transfer &amp; SOP Codification",
+        "tagline": "Shadow Sprints, Knowledge Transfer & SOP Codification",
         "desc": "Our pod works alongside your core stakeholders, shadowing daily workflows, codifying standard operating procedures, embedding directly into Slack/Teams, and conducting dry runs.",
         "tag1": "SOP Codification",
         "tag2": "Shadow Sprints",
         "tag3": "Slack/Teams Integration",
         "tag4": "Dry Run Testing",
         "duration": "Phase duration: 1–2 Weeks",
-        "mockupTitle": "Knowledge Transfer &amp; SOP Calibration",
+        "mockupTitle": "Knowledge Transfer & SOP Calibration",
         "mockupStatus": "SHADOW SPRINTS",
         "p1Label": "SOP Adherence",
         "p1Val": "100% Codified",
@@ -458,33 +472,33 @@ window.EXACT_SITE_TRANSLATIONS = {
       "step3": {
         "kicker": "STEP 03 // 24/7 AUTONOMOUS SHIFT GOVERNANCE",
         "title": "03. Manage",
-        "tagline": "24/7 SLA Governance, Real-Time Dashboards &amp; Quality Audits",
+        "tagline": "24/7 SLA Governance, Real-Time Dashboards & Quality Audits",
         "desc": "Continuous shift execution from our Colombo operations hub with dedicated named leads, daily KPI dashboards, weekly executive scorecards, and continuous QA scoring.",
         "tag1": "24/7 Shift Coverage",
         "tag2": "Sub-60s FRT",
         "tag3": "Daily CSAT Audits",
         "tag4": "Executive Scorecards",
-        "duration": "Contractual SLA: 99.8% Adherence",
+        "duration": "Contractual SLA commitments",
         "mockupTitle": "24/7 Operations Hub Telemetry",
         "mockupStatus": "POD ONLINE",
         "p1Label": "Shift Coverage",
         "p1Val": "24/7/365 Live",
         "p2Label": "SLA Attainment",
-        "p2Val": "99.8% Verified",
+        "p2Val": "Verified",
         "p3Label": "Incident MTTR",
-        "p3Val": "&lt; 15m P1",
+        "p3Val": "< 15m P1",
         "p4Label": "QA Rating",
         "p4Val": "98.8% CSAT",
         "mockupFooter": "Colombo Hub Operations · Live Multi-Timezone Handover"
       },
       "step4": {
-        "kicker": "STEP 04 // ELASTIC CAPACITY &amp; WORKFLOW AUTOMATION",
+        "kicker": "STEP 04 // ELASTIC CAPACITY & WORKFLOW AUTOMATION",
         "title": "04. Scale",
-        "tagline": "Capacity Bursting, API Automation &amp; Multi-Pod Expansion",
+        "tagline": "Capacity Bursting, API Automation & Multi-Pod Expansion",
         "desc": "Burst capacity on demand for seasonal surges, inject automated AI workflows into recurring bottlenecks, and seamlessly expand pods across adjacent operations without disruption.",
         "tag1": "On-Demand Bursting",
         "tag2": "API Automation",
-        "tag3": "AI POS &amp; Bot Pipelines",
+        "tag3": "AI POS & Bot Pipelines",
         "tag4": "Multi-Pod Clusters",
         "duration": "Zero Disruption Scaling",
         "mockupTitle": "Elastic Auto-Scaling Pipeline",
@@ -504,20 +518,20 @@ window.EXACT_SITE_TRANSLATIONS = {
         "title": "Dedicated Pods vs Traditional Outsourcing",
         "desc": "Unlike fragmented, multi-tenant BPO call centers where agents juggle dozens of unrelated clients, Citadel Triad deploys dedicated pods",
         "triadTitle": "Citadel Triad Pods",
-        "triadPoint1": "100% Dedicated to your brand &amp; workflows",
-        "triadPoint2": "Named leads &amp; Slack/Teams integration",
-        "triadPoint3": "Audit-grade KPI reporting &amp; daily dashboards",
-        "triadPoint4": "ISO/IEC 27001 zero-trust workstations &amp; MDM",
-        "triadPoint5": "Continuous cross-skilling &amp; QA audit reviews",
+        "triadPoint1": "100% Dedicated to your brand & workflows",
+        "triadPoint2": "Named leads & Slack/Teams integration",
+        "triadPoint3": "Audit-grade KPI reporting & daily dashboards",
+        "triadPoint4": "Zero-trust workstations & MDM",
+        "triadPoint5": "Continuous cross-skilling & QA audit reviews",
         "genericTitle": "Generic Outsourcing",
         "genericPoint1": "Shared pool with multiple unrelated clients",
-        "genericPoint2": "High turnover &amp; ticket fragmentation",
+        "genericPoint2": "High turnover & ticket fragmentation",
         "genericPoint3": "Black-box metrics without visibility",
         "genericPoint4": "Lax workstation security protocols",
         "genericPoint5": "Disjointed, siloed communication"
       },
       "governance": {
-        "kicker": "SECURITY &amp; CONTINUITY",
+        "kicker": "SECURITY & CONTINUITY",
         "title": "Built for High-Assurance Operations",
         "card1Title": "Zero-Trust Workstations",
         "card1Desc": "Role-based IAM, MDM controls, encrypted laptops, and zero local data storage.",
@@ -537,7 +551,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "locationTitle": "Strategic Colombo Delivery Hub (GMT+5:30)",
       "locationDesc": "Sri Lanka offers an optimal geographic and cultural crossroads, delivering seamless timezone coverage across US Eastern, UK/EU BST/GMT, and APAC/AEST shifts with fluent English-speaking talent.",
       "talentTitle": "Top-Tier Technical & Professional Talent",
-      "talentDesc": "Access Sri Lanka’s premier software engineers, CIMA/ACCA certified accountants, and dedicated customer experience teams trained to enterprise standards.",
+      "talentDesc": "Access Sri Lanka’s software engineers, qualified accountants, and dedicated customer experience teams trained to enterprise standards.",
       "metricsTitle": "OPERATIONAL STANDARDS BY THE NUMBERS",
       "storyKicker": "WHY CITADEL TRIAD",
       "colomboKicker": "COLOMBO STRATEGIC ADVANTAGE",
@@ -551,7 +565,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "adv3Sub": "Transparent SLAs & KPIs",
       "adv3Desc": "Clear commitments on first-contact resolution, uptime, sprint velocity, and ledger accuracy backed by named pod leads and weekly executive reviews.",
       "adv4Title": "Zero-Trust Security",
-      "adv4Sub": "ISO 27001 & GDPR Aligned",
+      "adv4Sub": "Security & Privacy First",
       "adv4Desc": "Rigorous background screening, encrypted workstation environments, identity and access controls, and strict compliance protocols.",
       "valuesKicker": "OPERATIONAL CULTURE",
       "valuesTitle": "Principles That Guide Every Shift",
@@ -574,9 +588,9 @@ window.EXACT_SITE_TRANSLATIONS = {
         "security": "ZERO-TRUST ARCHITECTURE",
         "tech": "MANAGED IT & SOFTWARE"
       },
-      "brandSummary": "Integrated Support Operations, Managed IT Infrastructure, and Bespoke Software Engineering from Sri Lanka.",
+      "brandSummary": "Citadel Triad is a group of specialist companies from Colombo, Sri Lanka: Citadel IT Solutions and Citadel Customer Operations.",
       "statusBadge": "COLOMBO HUB // 24/7 ONLINE",
-      "col1Title": "Pillar 01 // CX & BPO",
+      "col1Title": "Citadel Customer Operations",
       "col1Links": [
         "24/7 Inbound Call Centers",
         "Outbound Sales & Lead Desks",
@@ -584,7 +598,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "Back-Office Data Processing",
         "Document Verification Workflows"
       ],
-      "col2Title": "Pillar 02 // Workforce & Fin",
+      "col2Title": "Workforce & Finance",
       "col2Links": [
         "Dedicated Manpower Staffing",
         "End-to-End HR Lifecycle",
@@ -592,26 +606,26 @@ window.EXACT_SITE_TRANSLATIONS = {
         "AP/AR Ledger Management",
         "Daily Xero/QuickBooks Books"
       ],
-      "col3Title": "Pillar 03 // IT & Software",
+      "col3Title": "Citadel IT Solutions",
       "col3Links": [
-        "Custom Enterprise Web Portals",
-        "Native & React Native Mobile",
-        "AWS, Azure & GCP Cloud DevOps",
-        "Managed IT Helpdesk (L1–L3)",
-        "AI-Powered Cloud POS & IoT"
+        "Company overview",
+        "Managed IT & SecOps",
+        "Custom Software & Cloud",
+        "Citadel POS",
+        "Industries we serve"
       ],
-      "col4Title": "Company & Delivery",
+      "col4Title": "The Group",
       "col4Links": [
         "About Citadel Triad",
-        "Four Strategic Pillars",
-        "15 Industry Verticals",
-        "Consultation & Brief Desk",
+        "Our Companies",
+        "How we work",
+        "Contact the group",
         "Return to Top ↑"
       ],
-      "copyright": "© 2026 Citadel Triad IT, Software & BPO Solutions. Operating 24/7 from Colombo, Sri Lanka.",
+      "copyright": "© 2026 Citadel Triad. All rights reserved. Colombo, Sri Lanka.",
       "complianceBadges": [
-        "ISO/IEC 27001 Aligned",
-        "GDPR Compliant",
+        "Security First",
+        "Data Privacy Focused",
         "Security First"
       ]
     },
@@ -653,7 +667,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "m3BadgeAccessible": "Metric 03",
         "m4BadgeAccessible": "Metric 04",
         "m2ValueAccessible": "3 Pillars",
-        "m3ValueAccessible": "99.8%",
+        "m3ValueAccessible": "2 companies",
         "m4ValueAccessible": "Zero-Trust"
       },
       "brief": {
@@ -827,7 +841,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "f6Desc": "Granular permissions, biometric/PIN shift logins, void authorizations, drawer cash audits, and anti-theft anomaly detection."
       },
       "hardware": {
-        "eyebrow": "03 // CERTIFIED HARDWARE ECOSYSTEM",
+        "eyebrow": "03 // SUPPORTED HARDWARE ECOSYSTEM",
         "heading": "Commercial-Grade POS Hardware & Peripherals.",
         "subheadline": "Engineered for continuous 24/7 duty cycles with heavy dust/splash resistance and 1-year replacement warranties.",
         "h1Title": "Dual-Screen Touch Terminal",
@@ -980,7 +994,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           "24/7 SOC Telemetry & Log Ingestion",
           "Wazuh, Splunk & Datadog Stacks",
           "Automated Threat Isolation Playbooks",
-          "ISO 27001 & SOC 2 Continuous Auditing"
+          "Continuous Security Monitoring"
         ]
       },
       "sla": {
@@ -1022,7 +1036,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "tier3F2": "24/7 Managed SIEM & Threat Hunting",
         "tier3F3": "Zero-Trust Network Access (ZTNA / SASE)",
         "tier3F4": "Ransomware Containment & Incident Response",
-        "tier3F5": "ISO 27001, GDPR & HIPAA Audit Logs",
+        "tier3F5": "Full Audit Logs",
         "tier3F6": "Bi-Annual Penetration Testing Assistance",
         "tier3Cta": "Request Fortress Defense"
       },
@@ -1134,7 +1148,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         ]
       },
       "stack": {
-        "eyebrow": "02 // CERTIFIED PRODUCTION STACK",
+        "eyebrow": "02 // PRODUCTION STACK",
         "heading": "Battle-Tested Technologies We Build With.",
         "subheadline": "We avoid hype-driven churn and engineer with proven, scalable languages, frameworks, and cloud infrastructure.",
         "filterAll": "All Technologies",
@@ -1213,7 +1227,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "exploreCxCta": "Explore CX Capabilities ↓",
         "badgeSavings": "Up to 60% Overhead Reduction",
         "badgeSla": "99.2% First-Contact Resolution SLA",
-        "badgeTalent": "CIMA, ACCA & ITIL Certified Pods"
+        "badgeTalent": "Qualified, Trained Pods"
       },
       "shifts": {
         "title": "Follow-the-Sun Global Coverage Window",
@@ -1252,7 +1266,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         ],
         "c3Badge": "BACK-OFFICE DATA",
         "c3Title": "Document & Back-Office Processing",
-        "c3Desc": "Data scrubbing, digital transcription, invoice validation, merchant onboarding, and catalog data entry with 99.8% data accuracy.",
+        "c3Desc": "Data scrubbing, digital transcription, invoice validation, merchant onboarding, and catalog data entry with multi-step accuracy checks.",
         "c3Specs": [
           "OCR & Manual Dual-Key Verification",
           "KYC & Merchant Identity Screening",
@@ -1272,7 +1286,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "wfSection": {
         "eyebrow": "02 // WORKFORCE STAFFING & FINANCE OPERATIONS",
         "heading": "Turnkey Dedicated Staffing & Finance Ledgers.",
-        "subheadline": "Eliminate local hiring bottlenecks. Access certified accountants, HR specialists, and dedicated remote staff managed under ISO 27001 security.",
+        "subheadline": "Eliminate local hiring bottlenecks. Access qualified accountants, HR specialists, and dedicated remote staff managed under strict security controls.",
         "w1Badge": "TALENT ON DEMAND",
         "w1Title": "Dedicated Remote Manpower",
         "w1Desc": "Pre-vetted professionals assigned exclusively to your company—from executive virtual assistants to QA engineers and technical researchers.",
@@ -1293,16 +1307,16 @@ window.EXACT_SITE_TRANSLATIONS = {
         ],
         "w3Badge": "FINANCIAL LEDGERS",
         "w3Title": "AP / AR & General Bookkeeping",
-        "w3Desc": "Daily accounts payable/receivable reconciliation, bank feeds, vendor invoice matching, and aged debtor collections by accredited bookkeepers.",
+        "w3Desc": "Daily accounts payable/receivable reconciliation, bank feeds, vendor invoice matching, and aged debtor collections by experienced bookkeepers.",
         "w3Specs": [
-          "Xero, QuickBooks & NetSuite Certified",
+          "Xero, QuickBooks & NetSuite",
           "Daily Multi-Currency Bank Recs",
           "Aged Debtors Collection Workflows",
           "Vendor Payment Batch Preparation"
         ],
         "w4Badge": "ADVISORY & AUDIT",
         "w4Title": "Financial Reporting & Payroll Pods",
-        "w4Desc": "Month-end ledger close, profit & loss statements, balance sheet prep, cash flow forecasting, and statutory payroll filings by CIMA/ACCA accountants.",
+        "w4Desc": "Month-end ledger close, profit & loss statements, balance sheet prep, cash flow forecasting, and statutory payroll filings by qualified accountants.",
         "w4Specs": [
           "Monthly Management Accounts",
           "Cash Burn & Runway Forecasting",
@@ -1362,16 +1376,16 @@ window.EXACT_SITE_TRANSLATIONS = {
       "complianceHeading": "Enterprise Compliance Frameworks & Protocols",
       "complianceSub": "All Citadel Triad domain pods operate within verified regulatory guardrails.",
       "c1Title": "Data Protection & Security",
-      "c1Desc": "Standardized DPAs, encrypted virtual desktop enclaves, and strict zero-trust access controls aligned with ISO/IEC 27001 and GDPR standards.",
+      "c1Desc": "Standardized DPAs, encrypted virtual desktop enclaves, and strict zero-trust access controls designed to protect client data.",
       "c2Title": "Domain Credentials",
-      "c2Desc": "Pods staff verified specialists including UK-accredited CIMA/ACCA bookkeepers, certified cloud architects, and HIPAA-trained coordinators.",
+      "c2Desc": "Pods staff verified specialists including qualified bookkeepers, experienced cloud architects, and healthcare-trained coordinators.",
       "c3Title": "Rapid Pod Onboarding",
       "c3Desc": "Pre-built standard operating procedures (SOPs) and sector workflow playbooks enable domain pods to achieve full velocity in days."
     },
     "servicesPage": {
       "eyebrow": "02 // STRATEGIC SOLUTIONS",
       "heading": "Four Core Pillars. One Contractual SLA.",
-      "subheadline": "Deploy dedicated 24/7 customer support pods, accredited finance specialists, zero-trust cloud infrastructure, and bespoke enterprise software — all engineered from Colombo, Sri Lanka.",
+      "subheadline": "Deploy dedicated 24/7 customer support pods, finance specialists, zero-trust cloud infrastructure, and bespoke enterprise software — all engineered from Colombo, Sri Lanka.",
       "statusBadge": "COLOMBO DELIVERY HUB // 24/7 ACTIVE",
       "navPills": {
         "pillar1": "01 // Customer Ops & 24/7 BPO",
@@ -1393,17 +1407,17 @@ window.EXACT_SITE_TRANSLATIONS = {
         "c3Desc": "Technical troubleshooting, account resolution, ticket routing, and escalation management.",
         "c4Title": "Back-Office & CRM Processing",
         "c4Desc": "Order fulfillment, KYC document indexing, CRM data sanitization, and manual verification tasks.",
-        "sla1": "99.8% SLA Adherence",
+        "sla1": "Clear SLA Commitments",
         "sla2": "Named Pod Leads",
         "sla3": "Daily CSAT / QA Audits",
         "subpageCta": "Explore CX & BPO Operations",
         "scopeCta": "Scope Customer Ops Pod"
       },
       "p2": {
-        "kicker": "PILLAR 02 // HUMAN CAPITAL & ACCREDITED FINANCE",
+        "kicker": "PILLAR 02 // HUMAN CAPITAL & FINANCE",
         "title": "Workforce & Finance Ops",
         "tagline": "Deploy vetted domain pods and audit-grade back-office ledgers.",
-        "desc": "Scale your operations with certified talent. We recruit, onboard, manage, and verify dedicated offshore talent pods, while our accredited finance specialists manage your accounts payable, receivables, and general ledgers with audit-grade precision.",
+        "desc": "Scale your operations with vetted talent. We recruit, onboard, manage, and verify dedicated offshore talent pods, while our finance specialists manage your accounts payable, receivables, and general ledgers with audit-grade precision.",
         "capabilitiesTitle": "Core Capabilities & Workflows",
         "c1Title": "Dedicated Pod Staffing",
         "c1Desc": "Exclusive domain-trained talent dedicated 100% to your workflows, operating within your toolchains.",
@@ -1412,8 +1426,8 @@ window.EXACT_SITE_TRANSLATIONS = {
         "c3Title": "AP/AR Ledger Management",
         "c3Desc": "Vendor invoice processing, reconciliation, billing schedules, and client receivables tracking.",
         "c4Title": "Daily Xero & QuickBooks Books",
-        "c4Desc": "CIMA/ACCA-supervised daily reconciliations, closing statements, and audit-ready reporting.",
-        "sla1": "CIMA / ACCA Supervision",
+        "c4Desc": "Accountant-supervised daily reconciliations, closing statements, and audit-ready reporting.",
+        "sla1": "Accountant Supervision",
         "sla2": "Comprehensive Background Screening",
         "sla3": "Encrypted Workspaces",
         "subpageCta": "Explore Workforce & Finance",
@@ -1433,7 +1447,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "c3Desc": "Continuous telemetry across servers, databases, and microservices with rapid MTTR incident response.",
         "c4Title": "Multi-Cloud DevOps",
         "c4Desc": "Infrastructure-as-Code (Terraform), CI/CD pipelines, container orchestration (Docker/K8s), and cloud optimization.",
-        "sla1": "ISO/IEC 27001 Aligned",
+        "sla1": "Security First",
         "sla2": "Zero-Trust Architecture",
         "sla3": "24/7 SecOps Desk",
         "subpageCta": "Explore Managed IT & SecOps",
@@ -1466,11 +1480,94 @@ window.EXACT_SITE_TRANSLATIONS = {
         "desc": "Blend Customer Support, IT Desk, and Custom Software into a single, cohesive delivery pod governed under one unified SLA.",
         "cta": "Generate Consultation Brief"
       }
+    },
+    "group": {
+      "kicker": "THE CITADEL TRIAD GROUP",
+      "homeTitle": "One group. Specialist companies.",
+      "homeLead": "Citadel Triad is the parent company of a growing group based in Colombo, Sri Lanka. Each company focuses on one field and shares the group's standards for quality, security and service.",
+      "parentLabel": "Parent company",
+      "parentName": "Citadel Triad",
+      "parentDesc": "Sets group strategy, brand and standards, and supports every company in the group.",
+      "statusLive": "Operating",
+      "statusSoon": "Coming soon",
+      "statusGroup": "New company",
+      "itName": "Citadel IT Solutions",
+      "itDesc": "The group's technology company: managed IT, custom software and Citadel POS, our cloud point-of-sale platform.",
+      "itTags": [
+        "Managed IT",
+        "Custom software",
+        "Citadel POS"
+      ],
+      "bpoName": "Citadel Customer Operations",
+      "bpoDesc": "The group's customer operations company: 24/7 customer support, back-office and workforce services from Colombo.",
+      "bpoTags": [
+        "Customer support",
+        "Back office",
+        "Workforce & finance"
+      ],
+      "nextName": "Next Citadel company",
+      "nextDesc": "The group is expanding. New companies will appear here as they launch.",
+      "visit": "Visit company",
+      "explore": "Explore",
+      "allCompanies": "View all companies",
+      "pageEyebrow": "OUR COMPANIES",
+      "pageTitle": "The Citadel Triad Group",
+      "pageLead": "A Sri Lankan group of specialist companies, built to grow. Each company has its own focus. All of them share one standard of quality, security and service.",
+      "structureKicker": "GROUP STRUCTURE",
+      "structureTitle": "How the group is organised",
+      "principlesKicker": "HOW WE WORK",
+      "principlesTitle": "What every Citadel company shares",
+      "p1Title": "Specialist focus",
+      "p1Desc": "Each company concentrates on one field, so clients work with people who know their area deeply.",
+      "p2Title": "Shared standards",
+      "p2Desc": "Security, quality and service standards are set by the group and applied in every company.",
+      "p3Title": "One point of contact",
+      "p3Desc": "Clients who use more than one Citadel company still deal with one accountable team.",
+      "ctaTitle": "Talk to the Citadel Triad Group",
+      "ctaLead": "Tell us what you need and we will connect you with the right company.",
+      "ctaButton": "Contact us",
+      "itEyebrow": "A CITADEL TRIAD COMPANY",
+      "itTitle": "Citadel IT Solutions",
+      "itLead": "Technology for growing businesses: managed IT, custom software, and Citadel POS, a cloud point-of-sale platform tailored to your industry.",
+      "itPrimaryCta": "Discuss your project",
+      "itSecondaryCta": "See Citadel POS",
+      "linesKicker": "WHAT WE DO",
+      "linesTitle": "Three service lines, one technology partner",
+      "line1Title": "Managed IT & SecOps",
+      "line1Desc": "Service desk, cloud and infrastructure management, and security operations for your team.",
+      "line2Title": "Custom Software & Cloud",
+      "line2Desc": "Web platforms, SaaS products, mobile apps and integrations built around your processes.",
+      "line3Title": "Citadel POS",
+      "line3Desc": "A cloud point-of-sale system for retail, restaurants, pharmacies and more.",
+      "learnMore": "Learn more",
+      "posKicker": "CITADEL POS",
+      "posTitle": "One proven platform, set up for your industry",
+      "posLead": "Every Citadel POS runs on the same core system. Our team configures it for your type of business and manages every installation centrally, so updates, support and security stay consistent.",
+      "posStep1Title": "One core platform",
+      "posStep1Desc": "All clients run on the same tested system, so improvements reach everyone.",
+      "posStep2Title": "Tailored by our team",
+      "posStep2Desc": "We configure screens, workflows and reports for your industry. Only Citadel staff make these changes, so quality stays under control.",
+      "posStep3Title": "Managed centrally",
+      "posStep3Desc": "Citadel monitors and supports every installation from one control panel.",
+      "posIndustries": [
+        "Retail",
+        "Restaurants",
+        "Pharmacies",
+        "More on request"
+      ],
+      "posCta": "Explore Citadel POS",
+      "groupNoteTitle": "Part of the Citadel Triad Group",
+      "groupNoteDesc": "Citadel IT Solutions works alongside the group's other companies and services, so clients can grow with one trusted partner.",
+      "notFoundTitle": "We couldn't find that page",
+      "notFoundLead": "The link may be broken or the page may have moved.",
+      "notFoundHome": "Go to the home page",
+      "notFoundContact": "Contact us",
+      "companiesWord": "Companies"
     }
   },
   "si": {
     "pageTitles": {
-      "home": "Citadel Triad — මෙහෙයුම්, තොරතුරු තාක්ෂණය සහ මෘදුකාංග",
+      "home": "Citadel Triad — සමාගම් සමූහය, ශ්‍රී ලංකාව",
       "services": "සේවා — Citadel Triad",
       "industries": "ක්ෂේත්‍ර — Citadel Triad",
       "methodology": "ක්‍රමවේදය — Citadel Triad",
@@ -1479,7 +1576,10 @@ window.EXACT_SITE_TRANSLATIONS = {
       "pos": "Citadel POS — AI Cloud POS සහ ස්මාර්ට් පද්ධති",
       "it-solutions": "කළමනාකරණය කළ IT සහ SecOps — Citadel Triad",
       "software": "අභිරුචි මෘදුකාංග සහ Cloud — Citadel Triad",
-      "bpo": "පාරිභෝගික මෙහෙයුම් සහ 24/7 BPO — Citadel Triad"
+      "bpo": "Citadel Customer Operations — 24/7 පාරිභෝගික සහාය සහ BPO",
+      "companies": "අපගේ සමාගම් — Citadel Triad සමූහය",
+      "citadel-it-solutions": "Citadel IT Solutions — Citadel Triad සමාගමක්",
+      "404": "පිටුව හමු නොවීය — Citadel Triad"
     },
     "nav": {
       "brandName": "CITADEL TRIAD",
@@ -1502,12 +1602,22 @@ window.EXACT_SITE_TRANSLATIONS = {
         "software": "අභිරුචි මෘදුකාංග සහ Cloud",
         "softwareDesc": "වෙබ්, SaaS සහ ජංගම යෙදුම් ඉංජිනේරුකරණය",
         "pos": "Citadel POS (AI Cloud POS)",
-        "posDesc": "නවීන ක්ලවුඩ් POS සහ ස්මාර්ට් පද්ධති"
-      }
+        "posDesc": "නවීන ක්ලවුඩ් POS සහ ස්මාර්ට් පද්ධති",
+        "itCompany": "Citadel IT Solutions දළ විශ්ලේෂණය",
+        "itCompanyDesc": "සමූහයේ තාක්ෂණ සමාගම"
+      },
+      "companies": "අපගේ සමාගම්",
+      "groupItCompany": "Citadel IT Solutions",
+      "groupServices": "Citadel Customer Operations",
+      "allServices": "සියලු සේවා",
+      "allServicesDesc": "සමූහය පුරා ඇති සියලු හැකියාවන්",
+      "featuredGroupHead": "අපගේ සමූහය",
+      "featuredGroupTitle": "Citadel Triad සමූහය",
+      "featuredGroupDesc": "අපගේ සමාගම් එකට ගැලපෙන ආකාරය සහ ඉදිරියට එන දේ බලන්න."
     },
     "home": {
       "eyebrow": "කොළඹ මධ්‍යස්ථානය // 24/7 සක්‍රීය මෙහෙයුම් කණ්ඩායම්",
-      "subheadline2": "තනි SLA වගකීමක්, ISO/IEC 27001 ප්‍රමිතිගත පාලනය සහ zero-trust SecOps ආරක්ෂාව යටතේ ඒකාබද්ධ කර ඇත.",
+      "subheadline2": "තනි SLA වගකීමක්, ආරක්ෂාවට මුල්තැන දෙන පාලනය සහ zero-trust SecOps ආරක්ෂාව යටතේ ඒකාබද්ධ කර ඇත.",
       "consultCta": "උපදේශනයක් වෙන්කරවා ගන්න",
       "consultBand": {
         "badge": "සෘජු WHATSAPP සේවාව",
@@ -1605,7 +1715,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "tagIt": "කළමනාකරිත IT",
       "tagSoftware": "අභිරුචි මෘදුකාංග",
       "tagPos": "ක්ලවුඩ් POS",
-      "tagIso": "ISO 27001",
+      "tagIso": "ආරක්ෂාවට මුල්තැන",
       "pillarContent": {
         "all": {
           "verb": "එක්ව ඉංජිනේරුකරණය කරන ලදී.",
@@ -1620,7 +1730,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "workforce": {
           "verb": "කාර්ය මණ්ඩලය හා ව්‍යාප්තිය සඳහා.",
           "cta": "ඔබේ කණ්ඩායම ව්‍යාප්ත කරන්න",
-          "desc": "විශේෂිත කාර්ය මණ්ඩල බඳවාගැනීම, සහතිකලත් වැටුප් ගෙවීම් විශේෂඥයන්, CIMA/ACCA ගණකාධිකාරීවරුන් සහ සේවක පසුබිම් පරීක්ෂණ සේවා."
+          "desc": "විශේෂිත කාර්ය මණ්ඩල බඳවාගැනීම, වැටුප් ගෙවීම් විශේෂඥයන්, සුදුසුකම්ලත් ගණකාධිකාරීවරුන් සහ සේවක පසුබිම් පරීක්ෂණ සේවා."
         },
         "software": {
           "verb": "ඉංජිනේරුකරණය සහ ආරක්ෂාව සඳහා.",
@@ -1648,7 +1758,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "m1Label": "ගෝලීය ආවරණය",
       "m2Num": "04",
       "m2Label": "ප්‍රධාන කුළුණු",
-      "m3Num": "99.8%",
+      "m3Num": "2",
       "m3Label": "SLA ප්‍රතිඥාව",
       "m4Num": "15",
       "m4Label": "සේවා සපයන ක්ෂේත්‍ර",
@@ -1657,18 +1767,19 @@ window.EXACT_SITE_TRANSLATIONS = {
       "m2Suffix": "ප්‍රධාන කුළුණු",
       "m2Title": "තනි SLA එකක් යටතේ ඒකාබද්ධයි",
       "m2Desc": "පාරිභෝගික අත්දැකීම්, කාර්ය මණ්ඩල හා මූල්‍ය, සහ මෘදුකාංග හා තොරතුරු තාක්ෂණ යටිතල පහසුකම් තනි සංවිධානාත්මක වර්ධන යාන්ත්‍රණයක් ලෙස.",
-      "m3Title": "ගිවිසුම්ගත SLA අනුකූලතාව",
-      "m3Desc": "නම් කළ කණ්ඩායම් නායකයින්, සතිපතා KPI වාර්තා, සහ Slack/Teams සෘජු ඒකාබද්ධතාව සහිත විශේෂිත කණ්ඩායම්.",
+      "m3Title": "විශේෂඥ සමාගම්",
+      "m3Desc": "Citadel IT Solutions සහ Citadel Customer Operations, සමූහය ව්‍යාප්ත වන විට තවත් සමාගම් එක් වේ.",
       "m4Value": "Zero-Trust",
       "m4Title": "ආරක්ෂාවට මුල්තැන දෙන සේවාව",
       "m4DescPrefix": "ISO/IEC",
-      "m4DescSuffix": "සහ GDPR අනුකූල ප්‍රමිතීන්, සේවක පසුබිම් සත්‍යාපනය සහ සංකේතාත්මක ක්ලවුඩ් පරිසරයන්."
+      "m4DescSuffix": "සහ GDPR අනුකූල ප්‍රමිතීන්, සේවක පසුබිම් සත්‍යාපනය සහ සංකේතාත්මක ක්ලවුඩ් පරිසරයන්.",
+      "m4Desc": "සේවක පසුබිම් සත්‍යාපනය, සංකේතනය කළ cloud පරිසරයන් සහ සෑම ව්‍යාපෘතියකම දැඩි ප්‍රවේශ පාලනය."
     },
     "tickerAndIntro": {
       "tickerItems": [
         "24/7 ශ්‍රී ලංකා මෙහෙයුම් මූලස්ථානය",
-        "ISO/IEC 27001 ප්‍රමිතිගත",
-        "99.8% SLA අනුකූලතාව",
+        "ආරක්ෂාවට මුල්තැන",
+        "පැහැදිලි SLA බැඳීම්",
         "විශේෂිත කණ්ඩායම් (PODS)",
         "ZERO-TRUST ආරක්ෂාව",
         "පූර්ණ මෘදුකාංග සහ ක්ලවුඩ්"
@@ -1744,7 +1855,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         {
           "badge": "ක්ෂේත්‍රය 02",
           "title": "සෞඛ්‍ය සේවා (Healthcare)",
-          "desc": "රෝගීන්ගේ වේලාවන් වෙන් කිරීම, වෛද්‍ය බිල්පත් සහාය සහ HIPAA ප්‍රමිතීන්ට අනුකූල IT පද්ධති."
+          "desc": "රෝගීන්ගේ වේලාවන් වෙන් කිරීම, වෛද්‍ය බිල්පත් සහාය සහ පෞද්ගලිකත්වය ආරක්ෂා කරන IT පද්ධති."
         },
         {
           "badge": "ක්ෂේත්‍රය 03",
@@ -1893,7 +2004,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "mockupTitle": "Pod Scoping & Blueprint Engine",
         "mockupStatus": "සකස් කරමින්",
         "p1Label": "ඉලක්කගත SLA",
-        "p1Val": "99.8% Uptime",
+        "p1Val": "ඉහළ ලබාගත හැකියාව",
         "p2Label": "කණ්ඩායම් ලැයිස්තුව",
         "p2Val": "නම් කළ නායකයින්",
         "p3Label": "IAM ආරක්ෂාව",
@@ -1933,13 +2044,13 @@ window.EXACT_SITE_TRANSLATIONS = {
         "tag2": "තත්පර 60ට අඩු FRT",
         "tag3": "දෛනික CSAT විගණන",
         "tag4": "විධායක ලකුණු පුවරු",
-        "duration": "ගිවිසුම්ගත SLA: 99.8% අනුකූලතාව",
+        "duration": "ගිවිසුම්ගත SLA බැඳීම්",
         "mockupTitle": "24/7 මෙහෙයුම් කේන්ද්‍රීය දත්ත",
         "mockupStatus": "POD සක්‍රියයි",
         "p1Label": "මෙහෙයුම් ආවරණය",
         "p1Val": "24/7/365 සක්‍රියයි",
         "p2Label": "SLA ළඟා වීම",
-        "p2Val": "99.8% තහවුරු කර ඇත",
+        "p2Val": "තහවුරු කර ඇත",
         "p3Label": "සිදුවීම් MTTR",
         "p3Val": "< 15m P1",
         "p4Label": "QA ශ්‍රේණිගත කිරීම",
@@ -1976,7 +2087,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "triadPoint1": "ඔබගේ සන්නාමයට සහ කාර්ය ප්‍රවාහයන්ට 100% කැපවූ",
         "triadPoint2": "නම් කළ නායකයින් සහ Slack/Teams ඒකාබද්ධතාව",
         "triadPoint3": "විගණන මට්ටමේ KPI වාර්තාකරණය සහ දෛනික පුවරු",
-        "triadPoint4": "ISO/IEC 27001 zero-trust පරිගණක සහ MDM පාලනය",
+        "triadPoint4": "Zero-trust පරිගණක සහ MDM පාලනය",
         "triadPoint5": "අඛණ්ඩ කුසලතා වර්ධනය සහ QA විගණන සමාලෝචන",
         "genericTitle": "සාමාන්‍ය බාහිරකරණය",
         "genericPoint1": "අසම්බන්ධ සේවාදායකයින් සමඟ බෙදාගත් සේවක එකතුව",
@@ -2006,7 +2117,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "locationTitle": "උපායමාර්ගික කොළඹ මෙහෙයුම් මධ්‍යස්ථානය (GMT+5:30)",
       "locationDesc": "ශ්‍රී ලංකාව භූගෝලීයව ඉතා වැදගත් ස්ථානයක පිහිටා ඇති අතර ඇමරිකානු, බ්‍රිතාන්‍ය/යුරෝපීය සහ ආසියා පැසිෆික් කාල කලාප සඳහා චතුර ඉංග්‍රීසි භාෂා ප්‍රවීණතාවය ඇති වෘත්තිකයන් සමඟ සේවා සපයයි.",
       "talentTitle": "විශිෂ්ට තාක්ෂණික සහ වෘත්තීය කුසලතා",
-      "talentDesc": "ශ්‍රී ලංකාවේ ප්‍රමුඛ පෙළේ මෘදුකාංග ඉංජිනේරුවන්, CIMA/ACCA වරලත් ගණකාධිකාරීවරුන් සහ ජාත්‍යන්තර ප්‍රමිතීන්ට අනුව පුහුණු වූ පාරිභෝගික සහායක කණ්ඩායම් ලබාගන්න.",
+      "talentDesc": "ශ්‍රී ලංකාවේ මෘදුකාංග ඉංජිනේරුවන්, සුදුසුකම්ලත් ගණකාධිකාරීවරුන් සහ ජාත්‍යන්තර ප්‍රමිතීන්ට අනුව පුහුණු වූ පාරිභෝගික සහායක කණ්ඩායම් ලබාගන්න.",
       "metricsTitle": "සංඛ්‍යාත්මක මෙහෙයුම් ප්‍රමිති",
       "storyKicker": "CITADEL TRIAD ඇයි?",
       "colomboKicker": "කොළඹ උපායමාර්ගික වාසිය",
@@ -2020,7 +2131,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "adv3Sub": "විනිවිද පෙනෙන SLA සහ KPI ප්‍රමිති",
       "adv3Desc": "නම් කරන ලද කණ්ඩායම් නායකයින් සහ සතිපතා සමාලෝචන සමඟ පළමු ඇමතුම් නිරාකරණය, uptime සහ නිරවද්‍යතාවය පිළිබඳ පැහැදිලි කැපවීම්.",
       "adv4Title": "Zero-Trust ආරක්ෂාව",
-      "adv4Sub": "ISO 27001 සහ GDPR ප්‍රමිතීන්ට අනුකූලයි",
+      "adv4Sub": "ආරක්ෂාවට සහ පෞද්ගලිකත්වයට මුල්තැන",
       "adv4Desc": "දැඩි සේවක පසුබිම් පරීක්ෂාවන්, සංකේතනය කළ පරිගණක පරිසරයන්, අනන්‍යතා පාලනයන් සහ දැඩි අනුකූලතා ප්‍රොටෝකෝල.",
       "valuesKicker": "මෙහෙයුම් සංස්කෘතිය",
       "valuesTitle": "සෑම සේවා මුරයක්ම මෙහෙයවන මූලධර්ම",
@@ -2043,9 +2154,9 @@ window.EXACT_SITE_TRANSLATIONS = {
         "security": "ZERO-TRUST තාක්ෂණික පද්ධති",
         "tech": "කළමනාකරණය කළ IT සහ මෘදුකාංග"
       },
-      "brandSummary": "ශ්‍රී ලංකාවේ සිට ක්‍රියාත්මක වන ඒකාබද්ධ පාරිභෝගික සහාය මෙහෙයුම්, කළමනාකරණය කළ තොරතුරු තාක්ෂණ යටිතල පහසුකම් සහ විශේෂිත මෘදුකාංග ඉංජිනේරු සේවාවන්.",
+      "brandSummary": "Citadel Triad යනු ශ්‍රී ලංකාවේ කොළඹ පිහිටි විශේෂඥ සමාගම් සමූහයකි: Citadel IT Solutions සහ Citadel Customer Operations.",
       "statusBadge": "කොළඹ මධ්‍යස්ථානය // 24/7 සජීවී",
-      "col1Title": "අංශය 01 // CX සහ BPO",
+      "col1Title": "Citadel Customer Operations",
       "col1Links": [
         "24/7 පැමිණෙන ඇමතුම් මධ්‍යස්ථාන",
         "විකුණුම් සහ ගනුදෙනුකරුවන් හඳුනාගැනීමේ අංශ",
@@ -2053,7 +2164,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "කාර්යාලයීය දත්ත සැකසීම",
         "ලේඛන තහවුරු කිරීමේ ක්‍රියාවලීන්"
       ],
-      "col2Title": "අංශය 02 // මානව සම්පත් සහ මූල්‍ය",
+      "col2Title": "කාර්ය මණ්ඩල සහ මූල්‍ය",
       "col2Links": [
         "කැපවූ කාර්ය මණ්ඩල සැපයුම",
         "පූර්ණ මානව සම්පත් කළමනාකරණය",
@@ -2061,26 +2172,26 @@ window.EXACT_SITE_TRANSLATIONS = {
         "AP/AR ලෙජර කළමනාකරණය",
         "දෛනික Xero/QuickBooks ගිණුම්කරණය"
       ],
-      "col3Title": "අංශය 03 // IT සහ මෘදුකාංග",
+      "col3Title": "Citadel IT Solutions",
       "col3Links": [
-        "ආයතනික වෙබ් පද්ධති නිර්මාණය",
-        "Native සහ React Native ජංගම යෙදුම්",
-        "AWS, Azure සහ GCP Cloud DevOps",
-        "කළමනාකරණය කළ IT උපකාරක සේවා (L1–L3)",
-        "AI බලගැන්වූ Cloud POS සහ IoT පද්ධති"
+        "සමාගම් දළ විශ්ලේෂණය",
+        "කළමනාකරණය කළ IT සහ SecOps",
+        "අභිරුචි මෘදුකාංග සහ Cloud",
+        "Citadel POS",
+        "අප සේවය කරන ක්ෂේත්‍ර"
       ],
-      "col4Title": "ආයතනය සහ සේවා",
+      "col4Title": "සමූහය",
       "col4Links": [
-        "Citadel Triad පිළිබඳව",
-        "උපායමාර්ගික ප්‍රධාන අංශ 4",
-        "ව්‍යාපාරික ක්ෂේත්‍ර 15",
-        "උපදේශන සහ විමසීම් කවුළුව",
-        "ඉහළට යන්න ↑"
+        "Citadel Triad ගැන",
+        "අපගේ සමාගම්",
+        "අප වැඩ කරන ආකාරය",
+        "සමූහය හා සම්බන්ධ වන්න",
+        "ඉහළට ↑"
       ],
-      "copyright": "© 2026 Citadel Triad තොරතුරු තාක්ෂණ, මෘදුකාංග සහ BPO විසඳුම්. ශ්‍රී ලංකාවේ කොළඹ සිට 24/7 ක්‍රියාත්මක වේ.",
+      "copyright": "© 2026 Citadel Triad. සියලු හිමිකම් ඇවිරිණි. කොළඹ, ශ්‍රී ලංකාව.",
       "complianceBadges": [
-        "ISO/IEC 27001 අනුකූල",
-        "GDPR ප්‍රමිතිගත",
+        "ආරක්ෂාවට මුල්තැන",
+        "දත්ත පෞද්ගලිකත්වය කෙරෙහි අවධානය",
         "ආරක්ෂාවට මුල්තැන"
       ]
     },
@@ -2122,7 +2233,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "m3BadgeAccessible": "මිනුම 03",
         "m4BadgeAccessible": "මිනුම 04",
         "m2ValueAccessible": "3 ප්‍රධාන අංශ",
-        "m3ValueAccessible": "99.8%",
+        "m3ValueAccessible": "සමාගම් 2",
         "m4ValueAccessible": "පූර්ණ-ආරක්ෂිත"
       },
       "brief": {
@@ -2449,7 +2560,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           "24/7 SOC ටෙලිමෙට්‍රි සහ දත්ත ලබාගැනීම",
           "Wazuh, Splunk සහ Datadog පද්ධති",
           "ස්වයංක්‍රීය තර්ජන හුදකලා කිරීමේ ක්‍රමවේද",
-          "ISO 27001 සහ SOC 2 අඛණ්ඩ විගණනය"
+          "අඛණ්ඩ ආරක්ෂක නිරීක්ෂණය"
         ]
       },
       "sla": {
@@ -2491,7 +2602,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "tier3F2": "24/7 කළමනාකරණය කළ SIEM සහ තර්ජන දඩයම් කිරීම",
         "tier3F3": "Zero-Trust Network Access (ZTNA / SASE)",
         "tier3F4": "Ransomware පාලනය සහ සිදුවීම් ප්‍රතිචාරය",
-        "tier3F5": "ISO 27001, GDPR සහ HIPAA විගණන ලොග්",
+        "tier3F5": "සම්පූර්ණ විගණන ලොග්",
         "tier3F6": "වසරකට දෙවරක් සිදුකරන විනිවිදීමේ පරීක්ෂණ සහාය",
         "tier3Cta": "Fortress ආරක්ෂාව ඉල්ලන්න"
       },
@@ -2682,7 +2793,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "exploreCxCta": "CX සේවාවන් බලන්න ↓",
         "badgeSavings": "60% දක්වා පිරිවැය ඉතිරියක්",
         "badgeSla": "99.2% පළමු ඇමතුමේදීම ගැටලු විසඳීමේ SLA",
-        "badgeTalent": "CIMA, ACCA සහ ITIL සුදුසුකම්ලත් කණ්ඩායම්"
+        "badgeTalent": "සුදුසුකම්ලත්, පුහුණු කණ්ඩායම්"
       },
       "shifts": {
         "title": "Follow-the-Sun ගෝලීය සේවා කාල කවුළුව",
@@ -2721,7 +2832,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         ],
         "c3Badge": "පසුබිම් දත්ත සැකසුම්",
         "c3Title": "ලේඛන සහ කාර්යාලීය පසුබිම් මෙහෙයුම්",
-        "c3Desc": "දත්ත පිරිසිදු කිරීම, ඩිජිටල් පිටපත් කිරීම, ඉන්වොයිස් පරීක්ෂාව, වෙළඳුන් ලියාපදිංචිය සහ 99.8% නිරවද්‍යතාවයකින් යුතු භාණ්ඩ නාමාවලි ඇතුළත් කිරීම.",
+        "c3Desc": "දත්ත පිරිසිදු කිරීම, ඩිජිටල් පිටපත් කිරීම, ඉන්වොයිස් පරීක්ෂාව, වෙළඳුන් ලියාපදිංචිය සහ පියවර කිහිපයක නිරවද්‍යතා පරීක්ෂාවන් සහිත භාණ්ඩ නාමාවලි ඇතුළත් කිරීම.",
         "c3Specs": [
           "OCR සහ ද්විත්ව අතින් සත්‍යාපනය",
           "KYC සහ වෙළඳ අනන්‍යතා තහවුරු කිරීම",
@@ -2741,7 +2852,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "wfSection": {
         "eyebrow": "02 // මානව සම්පත් බඳවාගැනීම් සහ මූල්‍ය මෙහෙයුම්",
         "heading": "කැපවූ දුරස්ථ කාර්ය මණ්ඩලය සහ මූල්‍ය කළමනාකරණය.",
-        "subheadline": "දේශීය බඳවාගැනීම් අපහසුතා මඟහරවා ගන්න. ISO 27001 ආරක්ෂාව යටතේ ක්‍රියාත්මක වන සහතිකලත් ගණකාධිකාරීවරුන් සහ HR විශේෂඥයින් ලබාගන්න.",
+        "subheadline": "දේශීය බඳවාගැනීම් අපහසුතා මඟහරවා ගන්න. දැඩි ආරක්ෂක පාලනය යටතේ ක්‍රියාත්මක වන සුදුසුකම්ලත් ගණකාධිකාරීවරුන් සහ HR විශේෂඥයින් ලබාගන්න.",
         "w1Badge": "අවශ්‍යතාව අනුව දක්ෂතා",
         "w1Title": "කැපවූ දුරස්ථ මානව සම්පත්",
         "w1Desc": "ඔබේ සමාගම වෙනුවෙන්ම පමණක් සේවය කරන පූර්ව-පරීක්ෂා කළ විශේෂඥයින්—විධායක සහායකයින්ගේ සිට QA ඉංජිනේරුවන් දක්වා.",
@@ -2771,7 +2882,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         ],
         "w4Badge": "උපදේශන සහ විගණන",
         "w4Title": "මූල්‍ය වාර්තාකරණය සහ වැටුප් පාලනය",
-        "w4Desc": "CIMA/ACCA ගණකාධිකාරීවරුන් විසින් මාසාන්ත ගිණුම් පියවීම, ලාභ අලාභ වාර්තා, ශේෂ පත්‍ර, මුදල් ප්‍රවාහ පුරෝකථන සහ වැටුප් වාර්තා සකස් කිරීම.",
+        "w4Desc": "සුදුසුකම්ලත් ගණකාධිකාරීවරුන් විසින් මාසාන්ත ගිණුම් පියවීම, ලාභ අලාභ වාර්තා, ශේෂ පත්‍ර, මුදල් ප්‍රවාහ පුරෝකථන සහ වැටුප් වාර්තා සකස් කිරීම.",
         "w4Specs": [
           "මාසික කළමනාකරණ මූල්‍ය වාර්තා",
           "මුදල් ප්‍රවාහ සහ වියදම් පුරෝකථන",
@@ -2831,9 +2942,9 @@ window.EXACT_SITE_TRANSLATIONS = {
       "complianceHeading": "ව්‍යවසාය අනුකූලතා රාමු සහ ආරක්ෂණ ක්‍රමවේද",
       "complianceSub": "Citadel Triad හි සියලුම කණ්ඩායම් ජාත්‍යන්තර නීතිමය හා නියාමන රාමුවක් තුළ ක්‍රියාත්මක වේ.",
       "c1Title": "දත්ත ආරක්ෂණය සහ රහස්‍යභාවය",
-      "c1Desc": "ISO/IEC 27001 සහ GDPR ප්‍රමිතීන්ට අනුකූල සම්මත DPA ගිවිසුම්, සංකේතනය කළ අථත්‍ය පරිගණක සහ Zero-Trust ආරක්ෂණ පද්ධති.",
+      "c1Desc": "සේවාලාභී දත්ත ආරක්ෂා කිරීමට සැලසුම් කළ සම්මත DPA ගිවිසුම්, සංකේතනය කළ අථත්‍ය පරිගණක සහ Zero-Trust ආරක්ෂණ පද්ධති.",
       "c2Title": "ක්ෂේත්‍ර සහතික සහ සුදුසුකම්",
-      "c2Desc": "UK-අනුමත CIMA/ACCA ගණකාධිකාරීවරුන්, සහතිකලත් Cloud ඉංජිනේරුවන් සහ HIPAA පුහුණුව ලත් වෛද්‍ය සහායකයින්ගෙන් සමන්විත කාර්ය මණ්ඩලය.",
+      "c2Desc": "සුදුසුකම්ලත් ගණකාධිකාරීවරුන්, පළපුරුදු Cloud ඉංජිනේරුවන් සහ සෞඛ්‍ය ක්ෂේත්‍රයට පුහුණු සහායකයින්ගෙන් සමන්විත කාර්ය මණ්ඩලය.",
       "c3Title": "කඩිනම් කාර්ය ආරම්භය",
       "c3Desc": "පෙර-සකස් කළ සම්මත මෙහෙයුම් ක්‍රියා පටිපාටි (SOPs) මඟින් ක්ෂේත්‍ර කණ්ඩායම් දින කිහිපයක් තුළ උපරිම කාර්යක්ෂමතාවයට ළඟා වේ."
     },
@@ -2862,7 +2973,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "c3Desc": "තාක්ෂණික ගැටලු නිරාකරණය, ගිණුම් කළමනාකරණය සහ ගැටලු නිසි අංශ වෙත යොමු කිරීම.",
         "c4Title": "කාර්යාලයීය සහ CRM දත්ත මෙහෙයුම්",
         "c4Desc": "ඇණවුම් සැකසීම, KYC ලේඛන සුචිගත කිරීම, CRM දත්ත පිරිසිදු කිරීම සහ තහවුරු කිරීමේ කාර්යයන්.",
-        "sla1": "99.8% SLA ගිවිසුම් අනුකූලතාව",
+        "sla1": "පැහැදිලි SLA බැඳීම්",
         "sla2": "නම් කරන ලද කණ්ඩායම් නායකයින්",
         "sla3": "දෛනික CSAT / QA තත්ත්ව විගණන",
         "subpageCta": "CX & BPO මෙහෙයුම් පිළිබඳ ගවේෂණය කරන්න",
@@ -2881,8 +2992,8 @@ window.EXACT_SITE_TRANSLATIONS = {
         "c3Title": "AP/AR ලෙජර කළමනාකරණය",
         "c3Desc": "විකුණුම්කරුවන්ගේ ඉන්වොයිසි සැකසීම, ගිණුම් සංසන්දනය, බිල්පත් කාලසටහන් සහ ලැබීම් ලුහුබැඳීම.",
         "c4Title": "දෛනික Xero සහ QuickBooks පොත් තැබීම",
-        "c4Desc": "CIMA/ACCA සුපරීක්ෂණය යටතේ දෛනික ගිණුම් සැසඳීම්, අවසන් ප්‍රකාශන සහ විගණන වාර්තා.",
-        "sla1": "CIMA / ACCA අධීක්ෂණය",
+        "c4Desc": "ගණකාධිකාරී අධීක්ෂණය යටතේ දෛනික ගිණුම් සැසඳීම්, අවසන් ප්‍රකාශන සහ විගණන වාර්තා.",
+        "sla1": "ගණකාධිකාරී අධීක්ෂණය",
         "sla2": "පූර්ණ සේවක පසුබිම් පරීක්ෂාව",
         "sla3": "සංකේතනය කළ ආරක්ෂිත සේවා පරිසරය",
         "subpageCta": "කාර්ය මණ්ඩල සහ මූල්‍ය මෙහෙයුම් ගවේෂණය කරන්න",
@@ -2902,7 +3013,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "c3Desc": "සේවාදායක, දත්ත සමුදා සහ ක්ෂුද්‍ර සේවා පිළිබඳ අඛණ්ඩ අධීක්ෂණය සහ කඩිනම් MTTR ප්‍රතිචාර දැක්වීම.",
         "c4Title": "Multi-Cloud DevOps මෙහෙයුම්",
         "c4Desc": "Infrastructure-as-Code (Terraform), CI/CD නල මාර්ග, බහාලුම් කළමනාකරණය (Docker/K8s) සහ Cloud ප්‍රශස්තිකරණය.",
-        "sla1": "ISO/IEC 27001 ප්‍රමිතිගත",
+        "sla1": "ආරක්ෂාවට මුල්තැන",
         "sla2": "Zero-Trust ආරක්ෂණ පද්ධතිය",
         "sla3": "24/7 SecOps ආරක්ෂක කවුළුව",
         "subpageCta": "කළමනාකරණය කළ IT සහ SecOps ගවේෂණය කරන්න",
@@ -2935,6 +3046,89 @@ window.EXACT_SITE_TRANSLATIONS = {
         "desc": "පාරිභෝගික සහාය, තොරතුරු තාක්ෂණ කවුළුව සහ මෘදුකාංග ඉංජිනේරුකරණය තනි ඒකාබද්ධ SLA ගිවිසුමක් යටතට ගෙන එන්න.",
         "cta": "උපදේශන සාරාංශයක් සකසන්න"
       }
+    },
+    "group": {
+      "kicker": "CITADEL TRIAD සමූහය",
+      "homeTitle": "එක් සමූහයක්. විශේෂඥ සමාගම්.",
+      "homeLead": "Citadel Triad යනු ශ්‍රී ලංකාවේ කොළඹ පිහිටි, වර්ධනය වන සමූහයක මව් සමාගමයි. සෑම සමාගමක්ම එක් ක්ෂේත්‍රයක් කෙරෙහි අවධානය යොමු කරන අතර සමූහයේ ගුණාත්මකභාවය, ආරක්ෂාව සහ සේවා ප්‍රමිතීන් බෙදා ගනී.",
+      "parentLabel": "මව් සමාගම",
+      "parentName": "Citadel Triad",
+      "parentDesc": "සමූහ උපාය මාර්ගය, සන්නාමය සහ ප්‍රමිතීන් සකසන අතර සමූහයේ සෑම සමාගමකටම සහාය දක්වයි.",
+      "statusLive": "ක්‍රියාත්මකයි",
+      "statusSoon": "ළඟදීම",
+      "statusGroup": "නව සමාගම",
+      "itName": "Citadel IT Solutions",
+      "itDesc": "සමූහයේ තාක්ෂණ සමාගම: කළමනාකරණය කළ IT, අභිරුචි මෘදුකාංග සහ අපගේ cloud POS වේදිකාව වන Citadel POS.",
+      "itTags": [
+        "කළමනාකරණය කළ IT",
+        "අභිරුචි මෘදුකාංග",
+        "Citadel POS"
+      ],
+      "bpoName": "Citadel Customer Operations",
+      "bpoDesc": "සමූහයේ පාරිභෝගික මෙහෙයුම් සමාගම: කොළඹ සිට 24/7 පාරිභෝගික සහාය, පසුපෙළ මෙහෙයුම් සහ කාර්ය මණ්ඩල සේවා.",
+      "bpoTags": [
+        "පාරිභෝගික සහාය",
+        "පසුපෙළ මෙහෙයුම්",
+        "කාර්ය මණ්ඩල සහ මූල්‍ය"
+      ],
+      "nextName": "ඊළඟ Citadel සමාගම",
+      "nextDesc": "සමූහය ව්‍යාප්ත වෙමින් පවතී. නව සමාගම් ආරම්භ වන විට මෙහි දිස්වනු ඇත.",
+      "visit": "සමාගමට පිවිසෙන්න",
+      "explore": "ගවේෂණය කරන්න",
+      "allCompanies": "සියලු සමාගම් බලන්න",
+      "pageEyebrow": "අපගේ සමාගම්",
+      "pageTitle": "Citadel Triad සමූහය",
+      "pageLead": "වර්ධනය සඳහා ගොඩනගා ඇති ශ්‍රී ලාංකීය විශේෂඥ සමාගම් සමූහයකි. සෑම සමාගමකටම තමන්ගේම අවධානයක් ඇත. ඒ සියල්ල ගුණාත්මකභාවය, ආරක්ෂාව සහ සේවාව පිළිබඳ එකම ප්‍රමිතියක් බෙදා ගනී.",
+      "structureKicker": "සමූහ ව්‍යුහය",
+      "structureTitle": "සමූහය සංවිධානය වී ඇති ආකාරය",
+      "principlesKicker": "අප වැඩ කරන ආකාරය",
+      "principlesTitle": "සෑම Citadel සමාගමක්ම බෙදා ගන්නා දේ",
+      "p1Title": "විශේෂඥ අවධානය",
+      "p1Desc": "සෑම සමාගමක්ම එක් ක්ෂේත්‍රයක් කෙරෙහි අවධානය යොමු කරයි, එබැවින් ගනුදෙනුකරුවන් තම ක්ෂේත්‍රය හොඳින් දන්නා අය සමඟ වැඩ කරයි.",
+      "p2Title": "පොදු ප්‍රමිතීන්",
+      "p2Desc": "ආරක්ෂාව, ගුණාත්මකභාවය සහ සේවා ප්‍රමිතීන් සමූහය විසින් සකසා සෑම සමාගමකම ක්‍රියාත්මක කරයි.",
+      "p3Title": "එක් සම්බන්ධතා ස්ථානයක්",
+      "p3Desc": "Citadel සමාගම් කිහිපයක් භාවිත කරන ගනුදෙනුකරුවන් තවමත් වගකිව යුතු එක් කණ්ඩායමක් සමඟ කටයුතු කරයි.",
+      "ctaTitle": "Citadel Triad සමූහය සමඟ කතා කරන්න",
+      "ctaLead": "ඔබට අවශ්‍ය දේ අපට කියන්න, අපි ඔබව නිවැරදි සමාගම හා සම්බන්ධ කරන්නෙමු.",
+      "ctaButton": "අප හා සම්බන්ධ වන්න",
+      "itEyebrow": "CITADEL TRIAD සමාගමක්",
+      "itTitle": "Citadel IT Solutions",
+      "itLead": "වර්ධනය වන ව්‍යාපාර සඳහා තාක්ෂණය: කළමනාකරණය කළ IT, අභිරුචි මෘදුකාංග, සහ ඔබේ ක්ෂේත්‍රයට ගැලපෙන ලෙස සකස් කළ cloud POS වේදිකාවක් වන Citadel POS.",
+      "itPrimaryCta": "ඔබේ ව්‍යාපෘතිය ගැන කතා කරන්න",
+      "itSecondaryCta": "Citadel POS බලන්න",
+      "linesKicker": "අප කරන දේ",
+      "linesTitle": "සේවා අංශ තුනක්, එක් තාක්ෂණ හවුල්කරුවෙක්",
+      "line1Title": "කළමනාකරණය කළ IT සහ SecOps",
+      "line1Desc": "ඔබේ කණ්ඩායම සඳහා සේවා මේසය, cloud සහ යටිතල පහසුකම් කළමනාකරණය සහ ආරක්ෂක මෙහෙයුම්.",
+      "line2Title": "අභිරුචි මෘදුකාංග සහ Cloud",
+      "line2Desc": "ඔබේ ක්‍රියාවලීන් වටා ගොඩනගන වෙබ් වේදිකා, SaaS නිෂ්පාදන, ජංගම යෙදුම් සහ ඒකාබද්ධ කිරීම්.",
+      "line3Title": "Citadel POS",
+      "line3Desc": "සිල්ලර වෙළඳසැල්, අවන්හල්, ෆාමසි සහ තවත් බොහෝ දේ සඳහා cloud POS පද්ධතියක්.",
+      "learnMore": "තව දැනගන්න",
+      "posKicker": "CITADEL POS",
+      "posTitle": "ඔබේ ක්ෂේත්‍රයට සකස් කළ, ඔප්පු කළ එක් වේදිකාවක්",
+      "posLead": "සෑම Citadel POS එකක්ම එකම මූලික පද්ධතිය මත ක්‍රියා කරයි. අපගේ කණ්ඩායම එය ඔබේ ව්‍යාපාර වර්ගයට සකසා සෑම ස්ථාපනයක්ම මධ්‍යගතව කළමනාකරණය කරයි, එබැවින් යාවත්කාලීන, සහාය සහ ආරක්ෂාව ස්ථාවරව පවතී.",
+      "posStep1Title": "එක් මූලික වේදිකාවක්",
+      "posStep1Desc": "සියලු ගනුදෙනුකරුවන් එකම පරීක්ෂා කළ පද්ධතිය භාවිත කරයි, එබැවින් වැඩිදියුණු කිරීම් සැමට ලැබේ.",
+      "posStep2Title": "අපගේ කණ්ඩායම විසින් සකසයි",
+      "posStep2Desc": "අපි ඔබේ ක්ෂේත්‍රයට තිර, කාර්ය ප්‍රවාහ සහ වාර්තා සකසන්නෙමු. මෙම වෙනස්කම් කරන්නේ Citadel කාර්ය මණ්ඩලය පමණි, එබැවින් ගුණාත්මකභාවය පාලනය වේ.",
+      "posStep3Title": "මධ්‍යගතව කළමනාකරණය",
+      "posStep3Desc": "Citadel එක් පාලක පුවරුවක සිට සෑම ස්ථාපනයක්ම නිරීක්ෂණය කර සහාය දක්වයි.",
+      "posIndustries": [
+        "සිල්ලර",
+        "අවන්හල්",
+        "ෆාමසි",
+        "ඉල්ලීම මත තවත්"
+      ],
+      "posCta": "Citadel POS ගවේෂණය කරන්න",
+      "groupNoteTitle": "Citadel Triad සමූහයේ කොටසක්",
+      "groupNoteDesc": "Citadel IT Solutions සමූහයේ අනෙකුත් සමාගම් සහ සේවා සමඟ එක්ව කටයුතු කරයි, එබැවින් ගනුදෙනුකරුවන්ට එක් විශ්වාසනීය හවුල්කරුවෙකු සමඟ වර්ධනය විය හැක.",
+      "notFoundTitle": "අපට එම පිටුව සොයාගත නොහැකි විය",
+      "notFoundLead": "සබැඳිය කැඩී තිබිය හැක, නැතහොත් පිටුව වෙනත් තැනකට ගෙන ගොස් තිබිය හැක.",
+      "notFoundHome": "මුල් පිටුවට යන්න",
+      "notFoundContact": "අප හා සම්බන්ධ වන්න",
+      "companiesWord": "සමාගම්"
     }
   }
 };
