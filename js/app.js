@@ -1163,9 +1163,8 @@ function renderChrome(pageId) {
 
               <a href="industries.html" data-nav="industries" class="nav-pill-item font-sinhala-heading">
                 <span data-i18n="nav.industries">Industries</span>
-                <span class="nav-count" aria-hidden="true">15</span>
               </a>
-              <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="nav-pill-item font-sinhala-heading">Methodology</a>
+              <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="nav-pill-item font-sinhala-heading">How We Work</a>
               <a href="about.html" data-nav="about" data-i18n="nav.company" class="nav-pill-item font-sinhala-heading">Company</a>
             </div>
           </nav>
@@ -1236,7 +1235,7 @@ function renderChrome(pageId) {
             </div>
           </div>
           <a href="industries.html" data-nav="industries" data-i18n="nav.industries" class="mobile-nav-link font-sinhala-heading">Industries</a>
-          <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="mobile-nav-link font-sinhala-heading">Methodology</a>
+          <a href="methodology.html" data-nav="methodology" data-i18n="nav.methodology" class="mobile-nav-link font-sinhala-heading">How We Work</a>
           <a href="about.html" data-nav="about" data-i18n="nav.company" class="mobile-nav-link font-sinhala-heading">Company</a>
         </div>
 
@@ -1258,18 +1257,6 @@ function renderChrome(pageId) {
   }
 
   if (footerMount) {
-    const marqueeItems = `
-      <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.build">LET'S BUILD TOGETHER</span>
-      <span class="footer-marquee-dot" aria-hidden="true">•</span>
-      <span class="footer-marquee-item is-outline font-sinhala-heading" data-i18n="footer.marquee.scale">SCALE YOUR OPERATIONS</span>
-      <span class="footer-marquee-dot" aria-hidden="true">•</span>
-      <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.pods">24/7 DEDICATED PODS</span>
-      <span class="footer-marquee-dot" aria-hidden="true">•</span>
-      <span class="footer-marquee-item is-outline font-sinhala-heading" data-i18n="footer.marquee.security">ZERO-TRUST ARCHITECTURE</span>
-      <span class="footer-marquee-dot" aria-hidden="true">•</span>
-      <span class="footer-marquee-item font-sinhala-heading" data-i18n="footer.marquee.tech">MANAGED IT &amp; SOFTWARE</span>
-      <span class="footer-marquee-dot" aria-hidden="true">•</span>`;
-
     footerMount.innerHTML = `
       <footer class="site-footer" id="siteFooter">
         <div class="footer-bg-stack" aria-hidden="true">
@@ -1290,21 +1277,9 @@ function renderChrome(pageId) {
           </a>
         </div>
 
-        <div class="footer-marquee-band" role="region" aria-label="Citadel Marquee">
-          <div class="marquee marquee-slow">
-            <div class="marquee-track">
-              <div class="marquee-content">${marqueeItems}</div>
-              <div class="marquee-content" aria-hidden="true">${marqueeItems}</div>
-            </div>
-          </div>
-        </div>
-
         <div class="footer-main-container">
           <div class="footer-cta-row">
-            <span class="footer-status font-sinhala-body">
-              <span class="live-dot"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span>
-              <span data-i18n="footer.statusBadge">COLOMBO HUB // 24/7 ONLINE</span>
-            </span>
+            <span class="footer-tagline font-sinhala-heading" data-i18n="footer.tagline">Specialist companies. One trusted group.</span>
             <a href="contact.html" class="roll-btn roll-btn-light">
               <span class="roll-btn-inner">
                 <span class="roll-btn-label font-sinhala-heading" data-i18n="nav.contactUs">Contact us</span>
