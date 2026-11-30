@@ -1,13 +1,11 @@
 /* ------------------------------------------------------------------
- * CONTACT DETAILS — single source of truth.
- * TODO(owner): replace the placeholder phone and WhatsApp numbers below
- * with the real Citadel Triad numbers. Every page reads from here.
+ * CONTACT DETAILS — single source of truth. Every page reads from here.
  * ------------------------------------------------------------------ */
 window.CITADEL_CONTACT = window.CITADEL_CONTACT || {
   email: 'hello@citadeltriad.com',
-  whatsapp: '94770000000',            // international format, digits only
-  phone: '+94112345678',              // used for tel: links
-  phoneDisplay: '+94 11 234 5678'     // shown on the page
+  whatsapp: '94762441238',            // international format, digits only
+  phone: '+94762441238',              // used for tel: links
+  phoneDisplay: '076 244 1238'        // shown on the page
 };
 
 function citadelWhatsAppUrl(text) {
@@ -1127,7 +1125,7 @@ function renderChrome(pageId) {
                       <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</div>
                       <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.posDesc">Next-Gen Cloud POS &amp; Smart Terminal</div>
                     </a>
-                    <div class="mega-group-label font-sinhala-heading" role="none" data-i18n="nav.groupServices">Group services</div>
+                    <div class="mega-group-label font-sinhala-heading" role="none" data-i18n="nav.groupServices">Citadel Customer Operations</div>
                     <a href="bpo.html" class="mega-item" role="menuitem">
                       <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</div>
                       <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.bpoDesc">Inbound, Outbound &amp; Back-Office Ops</div>
@@ -1318,11 +1316,11 @@ function renderChrome(pageId) {
 
           <div class="footer-grid">
             <div>
-              <p class="footer-brand-summary font-sinhala-body" data-i18n="footer.brandSummary">Citadel Triad is a group of specialist companies from Colombo, Sri Lanka, including Citadel IT Solutions.</p>
+              <p class="footer-brand-summary font-sinhala-body" data-i18n="footer.brandSummary">Citadel Triad is a group of specialist companies from Colombo, Sri Lanka: Citadel IT Solutions and Citadel Customer Operations.</p>
             </div>
 
             <div>
-              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col1Title">Customer Ops &amp; BPO</div>
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col1Title">Citadel Customer Operations</div>
               <ul class="footer-links-list font-sinhala-body">
                 <li><a href="bpo.html" data-i18n="footer.col1Links.0">24/7 Inbound Call Centers</a></li>
                 <li><a href="bpo.html" data-i18n="footer.col1Links.1">Outbound Sales &amp; Lead Desks</a></li>
@@ -1369,11 +1367,9 @@ function renderChrome(pageId) {
           <div class="footer-bottom-bar">
             <div class="font-sinhala-body" data-i18n="footer.copyright">© 2026 Citadel Triad. All rights reserved. Colombo, Sri Lanka.</div>
             <div class="footer-badges font-sinhala-body">
-              <span data-i18n="footer.complianceBadges.0">ISO/IEC 27001 Aligned</span>
+              <span data-i18n="footer.complianceBadges.0">Security First</span>
               <span aria-hidden="true">·</span>
-              <span data-i18n="footer.complianceBadges.1">GDPR Compliant</span>
-              <span aria-hidden="true">·</span>
-              <span data-i18n="footer.complianceBadges.2">Security First</span>
+              <span data-i18n="footer.complianceBadges.1">Data Privacy Focused</span>
               <button type="button" id="reduceMotionToggle" class="footer-reduce-motion-btn" aria-pressed="false" data-i18n="runtime.reduceMotion">Reduce motion</button>
             </div>
           </div>
