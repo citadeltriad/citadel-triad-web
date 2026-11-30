@@ -3,27 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="site" content="group" />
   <meta name="page-id" content="contact" />
   <meta id="themeColorMeta" name="theme-color" content="#FFFFFF" />
   <title data-i18n="pageTitles.contact">Contact Citadel Triad</title>
 
-  <!-- SEO -->
-  <meta name="description" content="Contact the Citadel Triad Group in Colombo, Sri Lanka, by email or WhatsApp, and we will connect you with the right Citadel company." />
+  <meta name="description" content="Contact the Citadel Triad Group in Colombo, Sri Lanka, by WhatsApp, phone or email." />
   <link rel="canonical" href="https://citadeltriad.com/contact.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Citadel Triad" />
   <meta property="og:title" content="Contact Citadel Triad" />
-  <meta property="og:description" content="Contact the Citadel Triad Group in Colombo, Sri Lanka, by email or WhatsApp, and we will connect you with the right Citadel company." />
+  <meta property="og:description" content="Contact the Citadel Triad Group in Colombo, Sri Lanka, by WhatsApp, phone or email." />
   <meta property="og:url" content="https://citadeltriad.com/contact.html" />
   <meta property="og:image" content="https://citadeltriad.com/assets/images/599396.webp" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Citadel Triad", "url": "https://citadeltriad.com/", "logo": "https://citadeltriad.com/assets/images/CTBL1.png", "email": "hello@citadeltriad.com", "telephone": "+94762441238", "address": {"@type": "PostalAddress", "addressLocality": "Colombo", "addressCountry": "LK"}, "subOrganization": [{"@type": "Organization", "name": "Citadel IT Solutions", "url": "https://it.citadeltriad.com/"}]}</script>
 
-  <!-- Official CT Favicon -->
   <link rel="icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
-  <link rel="shortcut icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
   <link rel="apple-touch-icon" href="assets/images/CTFAVICON.png?v=2" />
-
-  <!-- Preload high-priority imagery -->
   <link rel="preload" as="image" href="assets/images/599396.webp" type="image/webp" fetchpriority="high" />
 
   <script>
@@ -66,202 +63,42 @@
   <link rel="stylesheet" href="css/tailwind.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/group.css" />
-  <script type="speculationrules">
-  {"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}
-  </script>
+  <link rel="stylesheet" href="css/site.css" />
 </head>
 <body>
-
-  <!-- Shared Header Mount Container -->
   <div id="siteHeaderMount"></div>
 
-  <!-- Main Outer Frame -->
-  <div id="appFrame" class="site-frame space-y-12 md:space-y-16">
-
-    <!-- ==================================================================== -->
-    <!-- 1. CONTACT SECTION: Exact Flexy Screenshot 2 Layout                  -->
-    <!-- ==================================================================== -->
-    <section id="section-contact" class="pt-6 pb-16" data-reveal="up">
-      <!-- Giant crisp left-aligned heading -->
-      <h1 class="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-medium text-[var(--text-primary,#0A0A0A)] tracking-[-0.04em] leading-[1.05] mb-8 font-sinhala-heading" data-i18n="connectSection.formHeading">
-        Contact Us
-      </h1>
-
-      <!-- 12-Column Asymmetric Split -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-        <!-- Left 8 Columns — Soft Gray Rounded Container -->
-        <div class="lg:col-span-8 bg-[#F6F7F8] dark:bg-[#131519] rounded-[28px] p-6 sm:p-8 border border-[var(--border-subtle,#E6E8EC)]">
-          <form id="contactForm" class="space-y-5">
-
-            <!-- Row 1: 3 Pure-White Inputs in 1 Row (h-14 / 56px, rounded-[18px]) -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input
-                type="text"
-                id="formName"
-                required
-                placeholder="Your name*"
-                data-i18n-placeholder="connectSection.namePlaceholder"
-                class="w-full h-14 px-5 rounded-[18px] bg-white dark:bg-[#181B20] border border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] text-sm text-[var(--text-primary,#0A0A0A)] placeholder-[var(--text-muted,#8E929B)] focus:outline-none focus:border-[var(--accent-blue,#2563EB)] transition font-sinhala-body"
-              />
-              <input
-                type="email"
-                id="formEmail"
-                required
-                placeholder="Your email*"
-                data-i18n-placeholder="connectSection.emailPlaceholder"
-                class="w-full h-14 px-5 rounded-[18px] bg-white dark:bg-[#181B20] border border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] text-sm text-[var(--text-primary,#0A0A0A)] placeholder-[var(--text-muted,#8E929B)] focus:outline-none focus:border-[var(--accent-blue,#2563EB)] transition"
-              />
-              <input
-                type="text"
-                id="formCompany"
-                required
-                placeholder="Company / Phone*"
-                data-i18n-placeholder="connectSection.companyPlaceholder"
-                class="w-full h-14 px-5 rounded-[18px] bg-white dark:bg-[#181B20] border border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] text-sm text-[var(--text-primary,#0A0A0A)] placeholder-[var(--text-muted,#8E929B)] focus:outline-none focus:border-[var(--accent-blue,#2563EB)] transition font-sinhala-body"
-              />
-            </div>
-
-            <!-- Row 2: Inline Scope / Service Chips -->
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <span class="text-sm font-medium text-[var(--text-primary,#0A0A0A)] mr-1 font-sinhala-heading" data-i18n="connectSection.serviceLabel">Service</span>
-              <div class="inline-flex flex-wrap items-center gap-2" id="serviceChipGroup">
-                <button type="button" data-service="24/7 BPO" class="contact-service-chip rounded-full px-4 py-2 text-xs font-medium border border-[var(--border-subtle,#E6E8EC)] bg-white dark:bg-[#181B20] text-[var(--text-primary,#0A0A0A)] hover:border-[var(--accent-blue,#2563EB)] transition font-sinhala-heading">
-                  24/7 BPO
-                </button>
-                <button type="button" data-service="Managed IT" class="contact-service-chip rounded-full px-4 py-2 text-xs font-medium border border-[var(--border-subtle,#E6E8EC)] bg-white dark:bg-[#181B20] text-[var(--text-primary,#0A0A0A)] hover:border-[var(--accent-blue,#2563EB)] transition font-sinhala-heading">
-                  Managed IT
-                </button>
-                <button type="button" data-service="Software" class="contact-service-chip rounded-full px-4 py-2 text-xs font-medium border border-[var(--border-subtle,#E6E8EC)] bg-white dark:bg-[#181B20] text-[var(--text-primary,#0A0A0A)] hover:border-[var(--accent-blue,#2563EB)] transition font-sinhala-heading">
-                  Software
-                </button>
-                <button type="button" data-service="Cloud POS" class="contact-service-chip rounded-full px-4 py-2 text-xs font-medium border border-[var(--border-subtle,#E6E8EC)] bg-white dark:bg-[#181B20] text-[var(--text-primary,#0A0A0A)] hover:border-[var(--accent-blue,#2563EB)] transition font-sinhala-heading">
-                  Cloud POS
-                </button>
-                <button type="button" data-service="Full Triad" class="contact-service-chip active rounded-full px-4 py-2 text-xs font-medium border border-transparent bg-[#0A0A0A] dark:bg-white text-white dark:text-[#0A0A0A] transition font-sinhala-heading">
-                  Full Triad
-                </button>
-              </div>
-              <select id="formService" class="hidden">
-                <option value="24/7 BPO">24/7 BPO</option>
-                <option value="Managed IT">Managed IT</option>
-                <option value="Software">Software</option>
-                <option value="Cloud POS">Cloud POS</option>
-                <option value="Full Triad" selected>Full Triad</option>
-              </select>
-            </div>
-
-            <!-- Row 3: Pure-White rounded-[20px] Textarea -->
-            <div>
-              <textarea
-                id="formMessage"
-                rows="4"
-                placeholder="Describe your project details so we can scope your pod"
-                data-i18n-placeholder="connectSection.scopePlaceholder"
-                class="w-full p-5 rounded-[20px] bg-white dark:bg-[#181B20] border border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] text-sm text-[var(--text-primary,#0A0A0A)] placeholder-[var(--text-muted,#8E929B)] focus:outline-none focus:border-[var(--accent-blue,#2563EB)] transition font-sinhala-body resize-y"
-              ></textarea>
-            </div>
-
-            <!-- Row 4: Submit Button (Pill: Send a message →) -->
-            <div class="flex items-center justify-between gap-4 pt-1">
-              <button
-                type="submit"
-                class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#0A0A0A] dark:bg-white text-white dark:text-[#0A0A0A] hover:bg-[#2563EB] hover:text-white dark:hover:bg-[#2563EB] dark:hover:text-white text-sm font-semibold transition-all duration-300 group shadow-sm font-sinhala-heading"
-              >
-                <span data-i18n="connectSection.submitButton">Send a message</span>
-                <span class="group-hover:translate-x-1 transition-transform">→</span>
-              </button>
-              <span id="formFeedback" class="text-xs font-mono-tech text-[var(--accent-blue,#2563EB)] hidden"></span>
-            </div>
-
-            <!-- WhatsApp Consultation Brief Preview Box -->
-            <div id="whatsappPreviewBox" class="hidden mt-5 p-5 rounded-[20px] bg-white dark:bg-[#181B20] border border-[var(--accent-blue,#2563EB)]/30 space-y-3.5">
-              <div class="flex items-center justify-between">
-                <span class="font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[var(--accent-blue,#2563EB)]">Consultation Brief Generated</span>
-                <div class="flex items-center gap-3">
-                  <button type="button" id="copyBriefBtn" class="text-[11px] font-mono-tech text-[var(--text-secondary,#52525B)] hover:text-[var(--accent-blue,#2563EB)] underline">Copy Brief</button>
-                  <a id="openWhatsAppBtn" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-mono-tech transition">
-                    <span>Open in WhatsApp</span>
-                    <span>→</span>
-                  </a>
-                </div>
-              </div>
-              <p id="whatsappBriefPreview" class="text-xs text-[var(--text-secondary,#52525B)] font-mono-tech leading-relaxed bg-[#F6F7F8] dark:bg-[#131519] p-4 rounded-xl border border-[var(--border-subtle,#E6E8EC)]"></p>
-            </div>
-
-          </form>
-        </div>
-
-        <!-- Right 4 Columns — 3 Clean Stacked Pure-White Bordered Cards -->
-        <div class="lg:col-span-4 space-y-4">
-          <!-- Card 1: Delivery Desk -->
-          <div class="rounded-[24px] bg-white dark:bg-[#181B20] border border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] p-6 transition-all duration-300 hover:shadow-md">
-            <div class="flex items-center gap-3.5 pb-5">
-              <div class="w-12 h-12 rounded-full bg-[#0A0A0A] p-2 flex items-center justify-center shrink-0 overflow-hidden">
-                <img src="assets/images/CTWH1.png" alt="Citadel Triad" class="w-full h-full object-contain" decoding="async" />
-              </div>
-              <div>
-                <div class="font-display font-medium text-base text-[var(--text-primary,#0A0A0A)] font-sinhala-heading" data-i18n="connectSection.hqTitle">Colombo Delivery Desk</div>
-                <div class="text-xs text-[var(--text-muted,#8E929B)] font-sinhala-body" data-i18n="connectSection.hqSub">24/7 Operations HQ</div>
-              </div>
-            </div>
-            <div class="border-t border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] pt-4 flex items-center justify-between">
-              <a href="#contactForm" class="text-sm font-medium text-[var(--text-primary,#0A0A0A)] hover:text-[var(--accent-blue,#2563EB)] transition font-sinhala-heading" data-i18n="connectSection.meetingCta">
-                Book a meeting
-              </a>
-              <span class="text-base text-[var(--text-secondary,#52525B)]">↗</span>
-            </div>
+  <div id="appFrame" class="site-frame">
+    <main id="main" class="grp-page">
+      <section class="grp-section contact-intro"><span class="grp-kicker font-sinhala-heading" data-i18n="g.contact.kicker">CONTACT</span><h1 class="grp-title font-sinhala-heading" data-i18n="g.contact.title">Contact Citadel Triad</h1><p class="grp-lead font-sinhala-body" data-i18n="g.contact.lead">Send us a message and we will pass it to the right Citadel company.</p></section><section class="grp-section"><div class="contact-layout"><div class="contact-form-wrap"><form id="enquiryForm" class="contact-form" novalidate data-site="group">
+          <div class="contact-row">
+            <label class="contact-field"><span data-i18n="chrome.contact.name">Your name</span><input id="enqName" name="name" type="text" autocomplete="name" required></label>
+            <label class="contact-field"><span data-i18n="chrome.contact.company">Business name (optional)</span><input id="enqCompany" name="company" type="text" autocomplete="organization"></label>
           </div>
-
-          <!-- Card 2: Email Card -->
-          <a data-contact-href="email" href="mailto:hello@citadeltriad.com" class="block rounded-[24px] bg-white dark:bg-[#181B20] border border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] p-6 transition-all duration-300 hover:shadow-md hover:border-[var(--accent-blue,#2563EB)] group">
-            <div class="w-10 h-10 rounded-full bg-[#2563EB]/10 text-[#2563EB] flex items-center justify-center mb-4 text-base font-semibold">
-              @
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="font-display font-medium text-base sm:text-lg text-[var(--text-primary,#0A0A0A)] group-hover:text-[var(--accent-blue,#2563EB)] transition">
-                hello@citadeltriad.com
-              </span>
-              <span class="text-base text-[var(--text-secondary,#52525B)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
-            </div>
-          </a>
-
-          <!-- Card 3: WhatsApp Card -->
-          <a data-contact-href="whatsapp" href="https://wa.me/94762441238" target="_blank" rel="noopener noreferrer" class="block rounded-[24px] bg-white dark:bg-[#181B20] border border-[var(--border-subtle,#E6E8EC)] dark:border-[rgba(255,255,255,0.09)] p-6 transition-all duration-300 hover:shadow-md hover:border-emerald-500 group">
-            <div class="w-10 h-10 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
-              </svg>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="font-display font-medium text-base sm:text-lg text-[var(--text-primary,#0A0A0A)] group-hover:text-emerald-600 transition">
-                +94 77 000 0000
-              </span>
-              <span class="text-base text-[var(--text-secondary,#52525B)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
-            </div>
-          </a>
-        </div>
-
-      </div>
-    </section>
-
+          <label class="contact-field"><span data-i18n="chrome.contact.topic">What is it about?</span><select id="enqTopic" name="topic"><option value="Citadel IT Solutions" data-i18n="g.contact.topics.0">Citadel IT Solutions</option><option value="Citadel Real Estate" data-i18n="g.contact.topics.1">Citadel Real Estate</option><option value="Partnerships and investment" data-i18n="g.contact.topics.2">Partnerships and investment</option><option value="Careers" data-i18n="g.contact.topics.3">Careers</option><option value="Something else" data-i18n="g.contact.topics.4">Something else</option></select></label>
+          <label class="contact-field"><span data-i18n="chrome.contact.message">Message</span><textarea id="enqMessage" name="message" rows="5" required></textarea></label>
+          <p id="enqError" class="contact-error" hidden data-i18n="chrome.contact.error">Please add your name and a short message.</p>
+          <div class="contact-actions">
+            <button type="submit" class="grp-btn grp-btn-primary" data-send="whatsapp"><span data-i18n="chrome.contact.sendWhatsapp">Send on WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button type="button" class="grp-btn grp-btn-outline" data-send="email"><span data-i18n="chrome.contact.sendEmail">Send by email</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="contact-hint" data-i18n="chrome.contact.hint">Your message opens in WhatsApp or your email app, ready to send. Nothing is stored on this website.</p>
+        </form></div><div class="contact-cards"><a class="contact-card" data-contact-href="whatsapp" href="https://wa.me/94762441238" target="_blank" rel="noopener noreferrer"><span class="contact-card-label" data-i18n="chrome.contact.whatsapp">WhatsApp</span><span class="contact-card-value" data-contact-text="phoneDisplay">076 244 1238</span></a><a class="contact-card" data-contact-href="phone" href="tel:+94762441238"><span class="contact-card-label" data-i18n="chrome.contact.phone">Phone</span><span class="contact-card-value" data-contact-text="phoneDisplay">076 244 1238</span></a><a class="contact-card" data-contact-href="email" href="mailto:hello@citadeltriad.com"><span class="contact-card-label" data-i18n="chrome.contact.email">Email</span><span class="contact-card-value" data-contact-text="email">hello@citadeltriad.com</span></a><div class="contact-card"><span class="contact-card-label" data-i18n="chrome.contact.office">Office</span><span class="contact-card-value" data-i18n="chrome.contact.city">Colombo, Sri Lanka</span></div></div></div></section>
+    </main>
   </div>
 
-  <!-- Shared Global Footer Mount Container -->
   <div id="siteFooterMount"></div>
 
-  <!-- Pinned Animation & Motion CDNs in Strict Sequence -->
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
   <script src="js/translations.js" defer></script>
   <script src="js/motion.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/contact.js" defer></script>
 </body>
 </html>

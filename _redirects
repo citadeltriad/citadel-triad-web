@@ -1,0 +1,10 @@
+# Old group-site URLs now live on the Citadel IT Solutions site.
+# When it.citadeltriad.com is live, change the targets to https://it.citadeltriad.com/... (see README).
+/pos.html                    /it/pos.html                 301
+/it-solutions.html           /it/it-infrastructure.html   301
+/software.html               /it/                         301
+/services.html               /it/                         301
+/industries.html             /it/industries.html          301
+/methodology.html            /it/how-we-work.html         301
+/citadel-it-solutions.html   /it/                         301
+/bpo.html                    /companies.html              301

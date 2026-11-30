@@ -3,28 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="site" content="group" />
   <meta name="page-id" content="about" />
   <meta id="themeColorMeta" name="theme-color" content="#FFFFFF" />
-  <title data-i18n="pageTitles.about">About Citadel Triad</title>
+  <title data-i18n="pageTitles.about">About | Citadel Triad</title>
 
-  <!-- SEO -->
-  <meta name="description" content="About Citadel Triad, a group of specialist companies headquartered in Colombo, Sri Lanka, and the principles every Citadel company shares." />
+  <meta name="description" content="About Citadel Triad, a Sri Lankan group of companies headquartered in Colombo, and the principles every Citadel company shares." />
   <link rel="canonical" href="https://citadeltriad.com/about.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Citadel Triad" />
-  <meta property="og:title" content="About Citadel Triad" />
-  <meta property="og:description" content="About Citadel Triad, a group of specialist companies headquartered in Colombo, Sri Lanka, and the principles every Citadel company shares." />
+  <meta property="og:title" content="About | Citadel Triad" />
+  <meta property="og:description" content="About Citadel Triad, a Sri Lankan group of companies headquartered in Colombo, and the principles every Citadel company shares." />
   <meta property="og:url" content="https://citadeltriad.com/about.html" />
   <meta property="og:image" content="https://citadeltriad.com/assets/images/599396.webp" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Citadel Triad", "url": "https://citadeltriad.com/", "logo": "https://citadeltriad.com/assets/images/CTBL1.png", "email": "hello@citadeltriad.com", "telephone": "+94762441238", "address": {"@type": "PostalAddress", "addressLocality": "Colombo", "addressCountry": "LK"}, "subOrganization": [{"@type": "Organization", "name": "Citadel IT Solutions", "url": "https://it.citadeltriad.com/"}]}</script>
 
-  <!-- Official CT Favicon -->
   <link rel="icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
-  <link rel="shortcut icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
   <link rel="apple-touch-icon" href="assets/images/CTFAVICON.png?v=2" />
-
-  <!-- Preload high-priority imagery -->
-  <link rel="preload" as="image" href="assets/images/590915.webp" type="image/webp" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/images/599396.webp" type="image/webp" fetchpriority="high" />
 
   <script>
@@ -67,324 +63,23 @@
   <link rel="stylesheet" href="css/tailwind.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/group.css" />
-  <script type="speculationrules">
-  {"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}
-  </script>
+  <link rel="stylesheet" href="css/site.css" />
 </head>
 <body>
-
-  <!-- Grain Overlay for Editorial Depth -->
-  <div class="grain-overlay" aria-hidden="true"></div>
-
-  <!-- Shared Header Mount Container -->
   <div id="siteHeaderMount"></div>
 
-  <!-- Obsidian Outer Frame -->
-  <div id="appFrame" class="site-frame space-y-8 md:space-y-12">
-
-    <!-- ==================================================================== -->
-    <!-- 1. HERO CANVAS: About Intro Banner                                    -->
-    <!-- ==================================================================== -->
-    <main id="hero" class="hero-canvas-body relative overflow-hidden px-6 sm:px-12 lg:px-16 py-12 md:py-16 rounded-3xl border border-[var(--border-subtle,#1E293B)] bg-[var(--canvas-bg,#0B111E)]">
-
-      <!-- Background Stack -->
-      <div class="hero-background-stack" aria-hidden="true">
-        <div id="heroBackgroundFrame" class="hero-background-frame">
-          <picture class="hero-picture-dark">
-            <source srcset="assets/images/590915.webp" type="image/webp">
-            <img class="hero-background-image hero-background-image-dark" src="assets/images/590915.webp" alt="" decoding="async" fetchpriority="high" width="1920" height="1080">
-          </picture>
-          <picture class="hero-picture-light">
-            <source srcset="assets/images/599396.webp" type="image/webp">
-            <img class="hero-background-image hero-background-image-light" src="assets/images/599396.webp" alt="" decoding="async" fetchpriority="high" width="1920" height="1080">
-          </picture>
-        </div>
-        <div class="hero-background-grade">
-          <div class="hero-background-left-grade"></div>
-          <div class="hero-background-atmosphere"></div>
-          <div class="hero-background-bottom-fade"></div>
-          <div class="hero-background-vignette"></div>
-        </div>
-      </div>
-
-      <!-- Hex Grid Layer -->
-      <div id="hexGridOverlay" class="hex-grid-overlay" aria-hidden="true">
-        <svg class="hex-base-layer" preserveAspectRatio="none">
-          <defs>
-            <pattern id="micro-hex-base" width="24" height="41.57" patternUnits="userSpaceOnUse">
-              <path d="M12 0 L24 6.93 L24 20.78 L12 27.71 L0 20.78 L0 6.93 Z M0 20.78 L12 27.71 L12 41.57 M24 20.78 L12 27.71 L12 0 L12 -13.86"
-                    fill="none" stroke="var(--hex-base-stroke, rgba(148, 163, 184, 0.12))" stroke-width="0.75"/>
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#micro-hex-base)"/>
-        </svg>
-      </div>
-
-      <div class="relative z-10 max-w-4xl space-y-6">
-        <!-- Status Pill -->
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-raised,#0F172A)] border border-[var(--border-blue,rgba(59,130,246,0.25))] backdrop-blur-md w-fit">
-          <span class="live-dot"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span>
-          <span class="text-xs font-mono-tech tracking-wider uppercase text-[var(--accent-cyan,#06B6D4)] font-sinhala-heading" data-i18n="aboutSection.eyebrow">ABOUT CITADEL TRIAD</span>
-        </div>
-
-        <div class="space-y-3">
-          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-normal text-[var(--text-primary,#F8FAFC)] leading-[1.1] tracking-tight font-sinhala-heading" data-i18n="aboutSection.heading">
-            Colombo Delivery Center, Global Enterprise Standards.
-          </h1>
-          <p class="text-sm sm:text-base lg:text-lg text-[var(--text-muted,#94A3B8)] max-w-3xl leading-relaxed font-sinhala-body" data-i18n="aboutSection.subheadline">
-            Bridging timezone gaps and delivering relentless operational resilience for businesses across the globe.
-          </p>
-        </div>
-
-        <!-- Pillar Alignment Bar -->
-        <div class="pt-2 flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono-tech text-slate-300">
-          <span class="chip">24/7 SL DELIVERY HUB</span>
-          <span class="chip">SPECIALIST COMPANIES</span>
-          <span class="chip">SECURITY FIRST</span>
-          <span class="chip">ZERO-TRUST SECURITY</span>
-        </div>
-      </div>
+  <div id="appFrame" class="site-frame">
+    <main id="main" class="grp-page">
+      <section class="grp-hero" aria-labelledby="pageHeading"><div class="grp-hero-media" aria-hidden="true"><img src="assets/images/590915.webp" alt="" width="1920" height="1080" decoding="async" fetchpriority="high"></div><div class="grp-hero-inner"><span class="grp-kicker font-sinhala-heading" data-i18n="g.about.hero.kicker">ABOUT THE GROUP</span><h1 class="font-sinhala-heading" id="pageHeading" data-i18n="g.about.hero.title">About Citadel Triad</h1><p class="font-sinhala-body" data-i18n="g.about.hero.lead">A group of companies headquartered in Colombo, Sri Lanka, building specialist businesses one field at a time.</p></div></section><section class="grp-section" data-reveal="up"><div class="grp-head"><span class="grp-kicker font-sinhala-heading" data-i18n="g.about.who.kicker">WHO WE ARE</span><h2 class="grp-title font-sinhala-heading" data-i18n="g.about.who.title">A parent company for specialist businesses</h2><p class="grp-lead font-sinhala-body" data-i18n="g.about.who.lead">Citadel Triad does not sell services under its own name. It builds and owns separate companies, each run by people who know that field, and gives them the backing of a group.</p></div></section><section class="grp-section" data-reveal="up"><div class="grp-head"><span class="grp-kicker font-sinhala-heading" data-i18n="g.about.role.kicker">WHAT THE GROUP DOES</span><h2 class="grp-title font-sinhala-heading" data-i18n="g.about.role.title">The role of Citadel Triad</h2></div><div class="grp-features"><article class="grp-feature"><span class="grp-feature-num">01</span><h3 class="font-sinhala-heading" data-i18n="g.about.roles.0.t">Starts new companies</h3><p class="font-sinhala-body" data-i18n="g.about.roles.0.d">Chooses the fields the group enters and sets up a company for each one.</p></article><article class="grp-feature"><span class="grp-feature-num">02</span><h3 class="font-sinhala-heading" data-i18n="g.about.roles.1.t">Sets standards</h3><p class="font-sinhala-body" data-i18n="g.about.roles.1.d">Defines how every company works with clients, protects information and delivers.</p></article><article class="grp-feature"><span class="grp-feature-num">03</span><h3 class="font-sinhala-heading" data-i18n="g.about.roles.2.t">Supports each company</h3><p class="font-sinhala-body" data-i18n="g.about.roles.2.d">Shares brand, leadership and resources so each company can focus on its clients.</p></article></div></section><section class="grp-section" data-reveal="up"><div class="grp-head"><span class="grp-kicker font-sinhala-heading" data-i18n="g.about.shared.kicker">OUR PRINCIPLES</span><h2 class="grp-title font-sinhala-heading" data-i18n="g.about.shared.title">What every Citadel company shares</h2></div><div class="grp-features"><article class="grp-feature"><span class="grp-feature-num">01</span><h3 class="font-sinhala-heading" data-i18n="g.shared.0.t">Each company stands on its own</h3><p class="font-sinhala-body" data-i18n="g.shared.0.d">Every Citadel company has its own focus, its own team and its own website, so clients deal with specialists.</p></article><article class="grp-feature"><span class="grp-feature-num">02</span><h3 class="font-sinhala-heading" data-i18n="g.shared.1.t">One standard across the group</h3><p class="font-sinhala-body" data-i18n="g.shared.1.d">The group sets how its companies treat clients, handle information and deliver their work.</p></article><article class="grp-feature"><span class="grp-feature-num">03</span><h3 class="font-sinhala-heading" data-i18n="g.shared.2.t">Built in Sri Lanka, built to grow</h3><p class="font-sinhala-body" data-i18n="g.shared.2.d">Citadel Triad is headquartered in Colombo and adds new companies step by step, one field at a time.</p></article></div></section><section class="grp-cta" data-reveal="up"><div><h2 class="font-sinhala-heading" data-i18n="g.cta.title">Talk to Citadel Triad</h2><p class="font-sinhala-body" data-i18n="g.cta.lead">Tell us what you need and we will connect you with the right Citadel company.</p></div><a href="contact.html" class="grp-btn grp-btn-primary"><span data-i18n="g.cta.button">Contact us</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></section>
     </main>
-
-    <!-- ==================================================================== -->
-    <!-- 2. 4-METRIC TECHNICAL PROOF STRIP                                    -->
-    <!-- ==================================================================== -->
-    <div id="metricsGrid" class="metrics-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-3xl border border-[var(--border-subtle,#1E293B)] bg-[var(--card-bg,#0B111E)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle,#1E293B)] overflow-hidden shadow-xl" data-reveal="up">
-      <!-- Metric 01 -->
-      <div class="metric-card p-6 sm:p-7 flex flex-col justify-between" data-start-delay="0">
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono-tech text-[#2563EB] mb-2">
-            <span class="metric-index" data-count-value="1" data-count-format="metric-index" aria-hidden="true">METRIC 01</span>
-            <span class="sr-only" data-i18n="runtime.metrics.m1BadgeAccessible">Metric 01</span>
-            <span class="metric-status-dot w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
-          </div>
-          <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
-            <span class="sr-only">24/7/365</span>
-            <span class="metric-count-composite" aria-hidden="true"><span data-count-value="24">0</span>/<span data-count-value="7">0</span>/<span data-count-value="365">0</span></span>
-          </div>
-          <div class="text-sm font-medium text-slate-200 mt-1 font-sinhala-heading" data-i18n="metrics.m1Title">Continuous Operational Coverage</div>
-        </div>
-        <p class="text-xs text-slate-400 mt-3 leading-relaxed font-sinhala-body" data-i18n="metrics.m1Desc">
-          Colombo delivery center (GMT+5:30) delivering zero-downtime voice, back-office, and SecOps coverage across US, UK/EU, and APAC shifts.
-        </p>
-      </div>
-
-      <!-- Metric 02 -->
-      <div class="metric-card p-6 sm:p-7 flex flex-col justify-between" data-start-delay="80">
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono-tech text-[#06B6D4] mb-2">
-            <span class="metric-index" data-count-value="2" data-count-format="metric-index" aria-hidden="true">METRIC 02</span>
-            <span class="sr-only" data-i18n="runtime.metrics.m2BadgeAccessible">Metric 02</span>
-            <span class="metric-status-dot w-2 h-2 rounded-full bg-[#06B6D4]" aria-hidden="true"></span>
-          </div>
-          <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
-            <span class="sr-only" data-i18n="runtime.metrics.m2ValueAccessible">3 Pillars</span>
-            <span aria-hidden="true"><span data-count-value="3">0</span> <span class="font-sinhala-heading" data-i18n="metrics.m2Suffix">Pillars</span></span>
-          </div>
-          <div class="text-sm font-medium text-slate-200 mt-1 font-sinhala-heading" data-i18n="metrics.m2Title">Unified Under One SLA</div>
-        </div>
-        <p class="text-xs text-slate-400 mt-3 leading-relaxed font-sinhala-body" data-i18n="metrics.m2Desc">
-          Customer Experience, Workforce &amp; Finance, and Custom Software &amp; IT infrastructure engineered as a single, coordinated growth engine.
-        </p>
-      </div>
-
-      <!-- Metric 03 -->
-      <div class="metric-card p-6 sm:p-7 flex flex-col justify-between" data-start-delay="160">
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono-tech text-[#3B82F6] mb-2">
-            <span class="metric-index" data-count-value="3" data-count-format="metric-index" aria-hidden="true">METRIC 03</span>
-            <span class="sr-only" data-i18n="runtime.metrics.m3BadgeAccessible">Metric 03</span>
-            <span class="metric-status-dot w-2 h-2 rounded-full bg-[#3B82F6]" aria-hidden="true"></span>
-          </div>
-          <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
-            <span class="sr-only" data-i18n="runtime.metrics.m3ValueAccessible">2 companies</span>
-            <span aria-hidden="true"><span data-count-value="2">0</span> <span class="font-sinhala-heading" style="font-size:0.45em;letter-spacing:-0.02em" data-i18n="group.companiesWord">Companies</span></span>
-          </div>
-          <div class="text-sm font-medium text-slate-200 mt-1 font-sinhala-heading" data-i18n="metrics.m3Title">Specialist Companies</div>
-        </div>
-        <p class="text-xs text-slate-400 mt-3 leading-relaxed font-sinhala-body" data-i18n="metrics.m3Desc">Citadel IT Solutions and Citadel BPO, with more companies on the way as the group expands.
-        </p>
-      </div>
-
-      <!-- Metric 04 -->
-      <div class="metric-card p-6 sm:p-7 flex flex-col justify-between" data-start-delay="240">
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono-tech text-emerald-400 mb-2">
-            <span class="metric-index" data-count-value="4" data-count-format="metric-index" aria-hidden="true">METRIC 04</span>
-            <span class="sr-only" data-i18n="runtime.metrics.m4BadgeAccessible">Metric 04</span>
-            <span class="metric-status-dot w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
-          </div>
-          <div class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight metric-number-run">
-            <span class="sr-only" data-i18n="runtime.metrics.m4ValueAccessible">Zero-Trust</span>
-            <span id="metricDecodedValue" class="metric-decode-text font-sinhala-heading" aria-hidden="true" data-i18n="metrics.m4Value">Zero-Trust</span>
-          </div>
-          <div class="text-sm font-medium text-slate-200 mt-1 font-sinhala-heading" data-i18n="metrics.m4Title">Security-First Delivery</div>
-        </div>
-        <p class="text-xs text-slate-400 mt-3 leading-relaxed font-sinhala-body" data-i18n="metrics.m4Desc">Background-verified staff, encrypted cloud workspaces, and strict access controls on every engagement.</p>
-      </div>
-    </div>
-
-    <!-- ==================================================================== -->
-    <!-- 3. COMPANY STORY & COLOMBO ADVANTAGE                                 -->
-    <!-- ==================================================================== -->
-    <section class="dark-section-card p-6 sm:p-10 lg:p-12 space-y-8" data-reveal="up">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-5 space-y-4">
-          <span class="font-mono-tech text-xs uppercase tracking-wider text-[#2563EB] font-sinhala-heading" data-i18n="aboutSection.storyKicker">WHY CITADEL TRIAD</span>
-          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-[var(--text-primary,#F8FAFC)] font-sinhala-heading" data-i18n="aboutSection.storyTitle">
-            Engineered as One Unified Partner.
-          </h2>
-          <p class="text-xs sm:text-sm text-[var(--text-muted,#94A3B8)] leading-relaxed font-sinhala-body" data-i18n="aboutSection.storyText">
-            Headquartered in Colombo, Sri Lanka, Citadel Triad was founded on a simple truth: scaling businesses should not have to juggle disparate vendors for customer service, staffing, accounting, and software development. We unite all three disciplines under one roof, one SLA, and one culture of engineering rigor.
-          </p>
-          <div class="pt-2">
-            <a href="contact.html" class="roll-btn roll-btn-primary roll-btn-sm">
-              <span class="roll-btn-inner">
-                <span class="roll-btn-label">Start Your Partnership</span>
-                <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true">Start Your Partnership</span>
-              </span>
-              <svg class="roll-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-          <!-- Advantage 1 -->
-          <div class="p-5 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-2">
-            <div class="font-mono-tech text-[#2563EB] text-[11px] uppercase font-sinhala-heading" data-i18n="aboutSection.adv1Title">Strategic Delivery Hub</div>
-            <div class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.adv1Sub">GMT+5:30 Colombo Timezone</div>
-            <p class="text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.adv1Desc">
-              Seamlessly covers US Eastern (morning overlap), UK &amp; European business hours (full daylight overlap), and APAC/Australian shifts with zero lag.
-            </p>
-          </div>
-
-          <!-- Advantage 2 -->
-          <div class="p-5 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-2">
-            <div class="font-mono-tech text-[#06B6D4] text-[11px] uppercase font-sinhala-heading" data-i18n="aboutSection.adv2Title">Elite Talent Density</div>
-            <div class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.adv2Sub">English Fluency &amp; Certifications</div>
-            <p class="text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.adv2Desc">
-              Sri Lanka is globally recognized for high-density software engineering graduates, CIMA/ACCA finance professionals, and customer experience fluency.
-            </p>
-          </div>
-
-          <!-- Advantage 3 -->
-          <div class="p-5 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-2">
-            <div class="font-mono-tech text-[#3B82F6] text-[11px] uppercase font-sinhala-heading" data-i18n="aboutSection.adv3Title">Contractual Governance</div>
-            <div class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.adv3Sub">Transparent SLAs &amp; KPIs</div>
-            <p class="text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.adv3Desc">
-              Clear commitments on first-contact resolution, uptime, sprint velocity, and ledger accuracy backed by named pod leads and weekly executive reviews.
-            </p>
-          </div>
-
-          <!-- Advantage 4 -->
-          <div class="p-5 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-2">
-            <div class="font-mono-tech text-emerald-400 text-[11px] uppercase font-sinhala-heading" data-i18n="aboutSection.adv4Title">Zero-Trust Security</div>
-            <div class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.adv4Sub">Security &amp; Privacy First</div>
-            <p class="text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.adv4Desc">
-              Rigorous background screening, encrypted workstation environments, identity and access controls, and strict compliance protocols.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================== -->
-    <!-- 4. OPERATIONAL CULTURE & PRINCIPLES                                  -->
-    <!-- ==================================================================== -->
-    <section class="space-y-6" data-reveal="up">
-      <div>
-        <span class="text-xs font-mono-tech uppercase tracking-widest text-[#2563EB] block font-sinhala-heading" data-i18n="aboutSection.valuesKicker">OPERATIONAL CULTURE</span>
-        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-[var(--text-primary,#F8FAFC)] mt-1 font-sinhala-heading" data-i18n="aboutSection.valuesTitle">
-          Principles That Guide Every Shift
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="p-6 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-3">
-          <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 font-bold font-mono-tech">
-            01
-          </div>
-          <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.v1Title">Engineering-First Discipline</h3>
-          <p class="text-xs text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.v1Desc">
-            We treat business processes, customer service queues, and accounting ledgers with the same precision as software architecture.
-          </p>
-        </div>
-
-        <div class="p-6 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-3">
-          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold font-mono-tech">
-            02
-          </div>
-          <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.v2Title">Zero-Downtime Culture</h3>
-          <p class="text-xs text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.v2Desc">
-            Redundant power, multi-provider network links, and cross-trained backup pods ensure uninterrupted operations 24 hours a day.
-          </p>
-        </div>
-
-        <div class="p-6 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-3">
-          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold font-mono-tech">
-            03
-          </div>
-          <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.v3Title">Radical Transparency</h3>
-          <p class="text-xs text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.v3Desc">
-            Real-time access to tickets, call recordings, sprint boards, and financial ledgers. No obfuscated metrics or hidden markups.
-          </p>
-        </div>
-
-        <div class="p-6 rounded-2xl bg-[var(--surface-raised,#0F172A)] border border-[var(--border-subtle,#1E293B)] space-y-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold font-mono-tech">
-            04
-          </div>
-          <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="aboutSection.v4Title">Dedicated Ownership</h3>
-          <p class="text-xs text-slate-400 leading-relaxed font-sinhala-body" data-i18n="aboutSection.v4Desc">
-            Named leads who deeply care about your business outcomes and embed directly into your company culture.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================== -->
-    <!-- 5. TRUST STRIP & MONUMENTAL STATEMENT CARD                          -->
-    <!-- ==================================================================== -->
-    <div id="section-about" class="trust-statement-section" data-reveal="up">
-      <ul class="trust-strip font-mono-tech" aria-label="Operational standards and capabilities" data-i18n-aria-label="runtime.trustStripLabel">
-        <li><span class="trust-strip-mark" aria-hidden="true"></span>24/7 SL DELIVERY HQ</li>
-        <li><span class="trust-strip-mark" aria-hidden="true"></span>SECURITY FIRST</li>
-        <li><span class="trust-strip-mark" aria-hidden="true"></span>CLEAR SLA COMMITMENTS</li>
-        <li><span class="trust-strip-mark" aria-hidden="true"></span>DEDICATED PODS</li>
-        <li><span class="trust-strip-mark" aria-hidden="true"></span>ZERO-TRUST OPS</li>
-        <li><span class="trust-strip-mark" aria-hidden="true"></span>FULL-STACK &amp; CLOUD</li>
-      </ul>
-
-      <div class="statement-card text-center p-8 sm:p-12 lg:p-16">
-        <h2 class="statement-copy font-display text-xl sm:text-2xl lg:text-3xl font-medium leading-relaxed max-w-4xl mx-auto font-sinhala-heading" data-i18n="aboutSection.statement">
-          With a track record of resilient operations and zero-downtime delivery across industries, we turn complex workflows into dependable, high-performing systems.
-        </h2>
-        <p class="statement-punchline text-xs sm:text-sm font-mono-tech uppercase tracking-widest text-[#06B6D4] mt-4 font-sinhala-heading" data-i18n="aboutSection.punchline">
-          24/7 coverage. 15+ industries. One unified partner.
-        </p>
-        <div class="pt-6 flex justify-center">
-          <a href="contact.html" class="roll-btn roll-btn-primary">
-            <span class="roll-btn-inner">
-              <span class="roll-btn-label">Start Your Partnership</span>
-              <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true">Start Your Partnership</span>
-            </span>
-            <svg class="roll-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
   </div>
 
-  <!-- Shared Global Footer Mount Container -->
   <div id="siteFooterMount"></div>
 
-  <!-- Pinned Animation & Motion CDNs in Strict Sequence -->
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
