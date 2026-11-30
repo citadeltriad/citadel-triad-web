@@ -1125,7 +1125,7 @@ function renderChrome(pageId) {
                       <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.pos">Citadel POS (AI Cloud POS)</div>
                       <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.posDesc">Next-Gen Cloud POS &amp; Smart Terminal</div>
                     </a>
-                    <div class="mega-group-label font-sinhala-heading" role="none" data-i18n="nav.groupServices">Citadel Customer Operations</div>
+                    <div class="mega-group-label font-sinhala-heading" role="none" data-i18n="nav.groupServices">Citadel BPO</div>
                     <a href="bpo.html" class="mega-item" role="menuitem">
                       <div class="mega-item-title font-sinhala-heading" data-i18n="nav.divisions.bpo">Customer Ops &amp; 24/7 BPO</div>
                       <div class="mega-item-desc font-sinhala-body" data-i18n="nav.divisions.bpoDesc">Inbound, Outbound &amp; Back-Office Ops</div>
@@ -1316,11 +1316,11 @@ function renderChrome(pageId) {
 
           <div class="footer-grid">
             <div>
-              <p class="footer-brand-summary font-sinhala-body" data-i18n="footer.brandSummary">Citadel Triad is a group of specialist companies from Colombo, Sri Lanka: Citadel IT Solutions and Citadel Customer Operations.</p>
+              <p class="footer-brand-summary font-sinhala-body" data-i18n="footer.brandSummary">Citadel Triad is a group of specialist companies from Colombo, Sri Lanka: Citadel IT Solutions and Citadel BPO.</p>
             </div>
 
             <div>
-              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col1Title">Citadel Customer Operations</div>
+              <div class="footer-col-title font-sinhala-heading" data-i18n="footer.col1Title">Citadel BPO</div>
               <ul class="footer-links-list font-sinhala-body">
                 <li><a href="bpo.html" data-i18n="footer.col1Links.0">24/7 Inbound Call Centers</a></li>
                 <li><a href="bpo.html" data-i18n="footer.col1Links.1">Outbound Sales &amp; Lead Desks</a></li>
