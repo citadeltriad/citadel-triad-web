@@ -10,7 +10,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "pos": "Citadel POS — Cloud Point of Sale by Citadel IT Solutions",
       "it-solutions": "Managed IT & SecOps — Citadel IT Solutions",
       "software": "Custom Software & Cloud — Citadel IT Solutions",
-      "bpo": "Citadel Customer Operations — 24/7 Customer Support & BPO",
+      "bpo": "Citadel BPO — 24/7 Customer Support & BPO",
       "companies": "Our Companies — Citadel Triad Group",
       "citadel-it-solutions": "Citadel IT Solutions — A Citadel Triad Company",
       "404": "Page not found — Citadel Triad"
@@ -42,7 +42,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       },
       "companies": "Our Companies",
       "groupItCompany": "Citadel IT Solutions",
-      "groupServices": "Citadel Customer Operations",
+      "groupServices": "Citadel BPO",
       "allServices": "All services",
       "allServicesDesc": "Every capability across the group",
       "featuredGroupHead": "Our group",
@@ -202,7 +202,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "m2Title": "Unified Under One SLA",
       "m2Desc": "Customer Experience, Workforce & Finance, and Custom Software & IT infrastructure engineered as a single, coordinated growth engine.",
       "m3Title": "Specialist Companies",
-      "m3Desc": "Citadel IT Solutions and Citadel Customer Operations, with more companies on the way as the group expands.",
+      "m3Desc": "Citadel IT Solutions and Citadel BPO, with more companies on the way as the group expands.",
       "m4Value": "Zero-Trust",
       "m4Title": "Security-First Delivery",
       "m4DescPrefix": "ISO/IEC",
@@ -588,9 +588,9 @@ window.EXACT_SITE_TRANSLATIONS = {
         "security": "ZERO-TRUST ARCHITECTURE",
         "tech": "MANAGED IT & SOFTWARE"
       },
-      "brandSummary": "Citadel Triad is a group of specialist companies from Colombo, Sri Lanka: Citadel IT Solutions and Citadel Customer Operations.",
+      "brandSummary": "Citadel Triad is a group of specialist companies from Colombo, Sri Lanka: Citadel IT Solutions and Citadel BPO.",
       "statusBadge": "COLOMBO HUB // 24/7 ONLINE",
-      "col1Title": "Citadel Customer Operations",
+      "col1Title": "Citadel BPO",
       "col1Links": [
         "24/7 Inbound Call Centers",
         "Outbound Sales & Lead Desks",
@@ -1498,7 +1498,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "Custom software",
         "Citadel POS"
       ],
-      "bpoName": "Citadel Customer Operations",
+      "bpoName": "Citadel BPO",
       "bpoDesc": "The group's customer operations company: 24/7 customer support, back-office and workforce services from Colombo.",
       "bpoTags": [
         "Customer support",
@@ -1576,7 +1576,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "pos": "Citadel POS — AI Cloud POS සහ ස්මාර්ට් පද්ධති",
       "it-solutions": "කළමනාකරණය කළ IT සහ SecOps — Citadel Triad",
       "software": "අභිරුචි මෘදුකාංග සහ Cloud — Citadel Triad",
-      "bpo": "Citadel Customer Operations — 24/7 පාරිභෝගික සහාය සහ BPO",
+      "bpo": "Citadel BPO — 24/7 පාරිභෝගික සහාය සහ BPO",
       "companies": "අපගේ සමාගම් — Citadel Triad සමූහය",
       "citadel-it-solutions": "Citadel IT Solutions — Citadel Triad සමාගමක්",
       "404": "පිටුව හමු නොවීය — Citadel Triad"
@@ -1608,7 +1608,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       },
       "companies": "අපගේ සමාගම්",
       "groupItCompany": "Citadel IT Solutions",
-      "groupServices": "Citadel Customer Operations",
+      "groupServices": "Citadel BPO",
       "allServices": "සියලු සේවා",
       "allServicesDesc": "සමූහය පුරා ඇති සියලු හැකියාවන්",
       "featuredGroupHead": "අපගේ සමූහය",
@@ -1768,7 +1768,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "m2Title": "තනි SLA එකක් යටතේ ඒකාබද්ධයි",
       "m2Desc": "පාරිභෝගික අත්දැකීම්, කාර්ය මණ්ඩල හා මූල්‍ය, සහ මෘදුකාංග හා තොරතුරු තාක්ෂණ යටිතල පහසුකම් තනි සංවිධානාත්මක වර්ධන යාන්ත්‍රණයක් ලෙස.",
       "m3Title": "විශේෂඥ සමාගම්",
-      "m3Desc": "Citadel IT Solutions සහ Citadel Customer Operations, සමූහය ව්‍යාප්ත වන විට තවත් සමාගම් එක් වේ.",
+      "m3Desc": "Citadel IT Solutions සහ Citadel BPO, සමූහය ව්‍යාප්ත වන විට තවත් සමාගම් එක් වේ.",
       "m4Value": "Zero-Trust",
       "m4Title": "ආරක්ෂාවට මුල්තැන දෙන සේවාව",
       "m4DescPrefix": "ISO/IEC",
@@ -2154,9 +2154,9 @@ window.EXACT_SITE_TRANSLATIONS = {
         "security": "ZERO-TRUST තාක්ෂණික පද්ධති",
         "tech": "කළමනාකරණය කළ IT සහ මෘදුකාංග"
       },
-      "brandSummary": "Citadel Triad යනු ශ්‍රී ලංකාවේ කොළඹ පිහිටි විශේෂඥ සමාගම් සමූහයකි: Citadel IT Solutions සහ Citadel Customer Operations.",
+      "brandSummary": "Citadel Triad යනු ශ්‍රී ලංකාවේ කොළඹ පිහිටි විශේෂඥ සමාගම් සමූහයකි: Citadel IT Solutions සහ Citadel BPO.",
       "statusBadge": "කොළඹ මධ්‍යස්ථානය // 24/7 සජීවී",
-      "col1Title": "Citadel Customer Operations",
+      "col1Title": "Citadel BPO",
       "col1Links": [
         "24/7 පැමිණෙන ඇමතුම් මධ්‍යස්ථාන",
         "විකුණුම් සහ ගනුදෙනුකරුවන් හඳුනාගැනීමේ අංශ",
@@ -3064,7 +3064,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "අභිරුචි මෘදුකාංග",
         "Citadel POS"
       ],
-      "bpoName": "Citadel Customer Operations",
+      "bpoName": "Citadel BPO",
       "bpoDesc": "සමූහයේ පාරිභෝගික මෙහෙයුම් සමාගම: කොළඹ සිට 24/7 පාරිභෝගික සහාය, පසුපෙළ මෙහෙයුම් සහ කාර්ය මණ්ඩල සේවා.",
       "bpoTags": [
         "පාරිභෝගික සහාය",
