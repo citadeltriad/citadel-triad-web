@@ -19,7 +19,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "brandName": "CITADEL TRIAD",
       "solutions": "Services",
       "industries": "Industries",
-      "methodology": "Methodology",
+      "methodology": "How We Work",
       "company": "About",
       "contactUs": "Contact Us",
       "switchToLight": "Switch to light mode",
@@ -50,7 +50,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "featuredGroupDesc": "See how our companies fit together, and what is coming next."
     },
     "home": {
-      "eyebrow": "COLOMBO HUB // 24/7 OPERATIONAL PODS",
+      "eyebrow": "COLOMBO HUB · 24/7 OPERATIONAL PODS",
       "subheadline2": "Unified under single-SLA accountability, security-first governance, and zero-trust SecOps.",
       "consultCta": "Schedule Consultation",
       "consultBand": {
@@ -65,7 +65,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "viewWorkforce": "Explore Workforce & Finance",
         "viewIt": "Explore Managed IT & SecOps",
         "viewSoftware": "Explore Software Engineering",
-        "viewPos": "⚡ Citadel POS (AI Cloud POS)"
+        "viewPos": "Citadel POS (AI Cloud POS)"
       },
       "marquee": {
         "title": "TRUSTED TECHNOLOGIES & COMPLIANCE FRAMEWORKS"
@@ -125,7 +125,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         }
       },
       "methodology": {
-        "eyebrow": "05 // THE METHODOLOGY",
+        "eyebrow": "THE METHODOLOGY",
         "heading": "Engineered Delivery in Four Continuous Steps",
         "subheadline": "A disciplined, engineering-first delivery model designed for zero downtime and rapid scaling.",
         "cta": "Explore Our Full 4-Step Methodology"
@@ -139,7 +139,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       }
     },
     "hero": {
-      "eyebrow": "COLOMBO HUB // 24/7 OPERATIONS",
+      "eyebrow": "COLOMBO HUB · 24/7 OPERATIONS",
       "headlineLine1": "Operations, IT & Software.",
       "headlineLine2": "Built as One.",
       "subcopy": "Dedicated 24/7 teams, resilient IT, and custom software from Colombo.",
@@ -394,7 +394,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "scopeLabel": "Project Scope, Pod Size or System Needs"
     },
     "methodologySection": {
-      "eyebrow": "05 // THE METHODOLOGY",
+      "eyebrow": "THE METHODOLOGY",
       "heading": "How We Deliver.",
       "subheadline": "Disciplined execution in four continuous steps.",
       "steps": [
@@ -426,7 +426,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "stackTitle": "THE DELIVERY ENGINE",
       "stackSub": "How We Assemble, Embed, Govern, and Scale Your Pods",
       "step1": {
-        "kicker": "STEP 01 // REQUIREMENTS SCOPING & BLUEPRINT",
+        "kicker": "STEP 01 · REQUIREMENTS SCOPING & BLUEPRINT",
         "title": "01. Build",
         "tagline": "Requirements Scoping, KPI Contract & Pod Assembly",
         "desc": "We map your existing processes, define contractual KPIs and SLAs, assemble vetted domain specialists, and provision encrypted zero-trust cloud workspaces.",
@@ -448,7 +448,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "mockupFooter": "Colombo Hub (GMT+5:30) · Provisioning Workstation IAM"
       },
       "step2": {
-        "kicker": "STEP 02 // EMBEDDED SHADOW SPRINTS & SOP CALIBRATION",
+        "kicker": "STEP 02 · EMBEDDED SHADOW SPRINTS & SOP CALIBRATION",
         "title": "02. Assist",
         "tagline": "Shadow Sprints, Knowledge Transfer & SOP Codification",
         "desc": "Our pod works alongside your core stakeholders, shadowing daily workflows, codifying standard operating procedures, embedding directly into Slack/Teams, and conducting dry runs.",
@@ -470,7 +470,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "mockupFooter": "Dry Run Telemetry · Sub-60s Initial Calibration"
       },
       "step3": {
-        "kicker": "STEP 03 // 24/7 AUTONOMOUS SHIFT GOVERNANCE",
+        "kicker": "STEP 03 · 24/7 AUTONOMOUS SHIFT GOVERNANCE",
         "title": "03. Manage",
         "tagline": "24/7 SLA Governance, Real-Time Dashboards & Quality Audits",
         "desc": "Continuous shift execution from our Colombo operations hub with dedicated named leads, daily KPI dashboards, weekly executive scorecards, and continuous QA scoring.",
@@ -492,7 +492,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "mockupFooter": "Colombo Hub Operations · Live Multi-Timezone Handover"
       },
       "step4": {
-        "kicker": "STEP 04 // ELASTIC CAPACITY & WORKFLOW AUTOMATION",
+        "kicker": "STEP 04 · ELASTIC CAPACITY & WORKFLOW AUTOMATION",
         "title": "04. Scale",
         "tagline": "Capacity Bursting, API Automation & Multi-Pod Expansion",
         "desc": "Burst capacity on demand for seasonal surges, inject automated AI workflows into recurring bottlenecks, and seamlessly expand pods across adjacent operations without disruption.",
@@ -543,7 +543,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "ctaButton": "Scope Your Pod Framework"
     },
     "aboutSection": {
-      "eyebrow": "04 // ABOUT CITADEL TRIAD",
+      "eyebrow": "ABOUT CITADEL TRIAD",
       "heading": "Colombo Delivery Center, Global Enterprise Standards.",
       "subheadline": "Bridging timezone gaps and delivering relentless operational resilience for businesses across the globe.",
       "storyTitle": "Engineered as One Unified Partner",
@@ -589,7 +589,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "tech": "MANAGED IT & SOFTWARE"
       },
       "brandSummary": "Citadel Triad is a group of specialist companies from Colombo, Sri Lanka: Citadel IT Solutions and Citadel BPO.",
-      "statusBadge": "COLOMBO HUB // 24/7 ONLINE",
+      "statusBadge": "COLOMBO HUB · 24/7 ONLINE",
       "col1Title": "Citadel BPO",
       "col1Links": [
         "24/7 Inbound Call Centers",
@@ -627,7 +627,8 @@ window.EXACT_SITE_TRANSLATIONS = {
         "Security First",
         "Data Privacy Focused",
         "Security First"
-      ]
+      ],
+      "tagline": "Specialist companies. One trusted group."
     },
     "runtime": {
       "pageTitle": "Citadel Triad — Support Operations, Managed IT & Custom Software",
@@ -718,10 +719,10 @@ window.EXACT_SITE_TRANSLATIONS = {
       },
       "hero": {
         "eyebrow": "24/7 SUPPORT · LIFETIME CLOUD UPDATES",
-        "headlinePrefix": "The Best ",
-        "headlineGradient": "AI-Powered POS",
-        "headlineSuffix": " for Modern Businesses.",
-        "subheadline": "Citadel POS, by Citadel Triad, is a 100% customizable AI-powered cloud point of sale built for retail, restaurants, pharmacies, and supermarkets across Sri Lanka and global markets.",
+        "headlinePrefix": "",
+        "headlineGradient": "Citadel POS.",
+        "headlineSuffix": " Cloud point of sale, set up for your business.",
+        "subheadline": "Citadel POS, from Citadel IT Solutions, is a cloud point-of-sale system that our team configures for retail stores, restaurants, pharmacies and supermarkets.",
         "primaryCta": "Get a Free Quote →",
         "watchDemoCta": "▷ Watch Demo",
         "trust1": "No Hidden Charges",
@@ -730,7 +731,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "trust2Sub": "Cloud feature rollouts",
         "trust3": "Multi-Branch Discounts",
         "trust3Sub": "Scale up seamlessly",
-        "badgeUptime": "Uptime 99.9%",
+        "badgeUptime": "Cloud-hosted & always updated",
         "badgeSync": "Offline-First Sync · Multi-Branch"
       },
       "mockup": {
@@ -751,7 +752,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "tax": "VAT (0%)",
         "total": "Total Due",
         "totalVal": "Rs. 4,630",
-        "chargeBtn": "⚡ Charge · Split / Cash / Card",
+        "chargeBtn": "Charge · Split / Cash / Card",
         "aiForecast": "AI Stock Alert: Restock Highland Honey within 36 hours",
         "branchSupermarket": "Supermarkets",
         "branchSupermarketDesc": "Fast barcode & weighing scale",
@@ -763,7 +764,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "branchRetailDesc": "Matrix inventory & size variants"
       },
       "modules": {
-        "eyebrow": "01 // SPECIALIZED INDUSTRY MODULES",
+        "eyebrow": "SPECIALIZED INDUSTRY MODULES",
         "heading": "Tailored for Every Retail & Hospitality Vertical.",
         "subheadline": "Citadel POS adapts its core engine to fit your exact workflow—whether you scan 1,000 items an hour in a supermarket or route multi-course orders in a fine dining restaurant.",
         "tabSupermarket": "Supermarkets",
@@ -824,7 +825,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         }
       },
       "features": {
-        "eyebrow": "02 // AI & CLOUD ARCHITECTURE",
+        "eyebrow": "AI & CLOUD ARCHITECTURE",
         "heading": "Engineered for Unstoppable Enterprise Scale.",
         "subheadline": "Built with modern cloud-native resilience, offline redundancy, and machine intelligence to automate daily manager headaches.",
         "f1Title": "AI Demand Forecasting",
@@ -841,7 +842,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "f6Desc": "Granular permissions, biometric/PIN shift logins, void authorizations, drawer cash audits, and anti-theft anomaly detection."
       },
       "hardware": {
-        "eyebrow": "03 // SUPPORTED HARDWARE ECOSYSTEM",
+        "eyebrow": "SUPPORTED HARDWARE ECOSYSTEM",
         "heading": "Commercial-Grade POS Hardware & Peripherals.",
         "subheadline": "Engineered for continuous 24/7 duty cycles with heavy dust/splash resistance and 1-year replacement warranties.",
         "h1Title": "Dual-Screen Touch Terminal",
@@ -882,7 +883,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         ]
       },
       "quote": {
-        "eyebrow": "04 // INSTANT QUOTE CONFIGURATOR",
+        "eyebrow": "INSTANT QUOTE CONFIGURATOR",
         "heading": "Configure Your POS & Get an Instant Brief.",
         "subheadline": "Select your business profile below to estimate hardware and cloud software needs, then generate a direct WhatsApp consultation brief.",
         "businessTypeLabel": "Select Business Vertical",
@@ -908,10 +909,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "formPhone": "WhatsApp / Mobile Number *",
         "formCity": "City / District *",
         "btnGenerate": "Generate POS Brief & Contact Specialist",
-        "callNow": "Or call our POS solutions desk directly:",
-        "testimonialQuote": "Switching our 12-branch retail network to Citadel POS eliminated daily inventory discrepancy by 98% and reduced register queue times to under 15 seconds per transaction.",
-        "testimonialAuthor": "Duminda Alwis",
-        "testimonialRole": "Operations Director, Ceylon Retail Holdings"
+        "callNow": "Or call our POS solutions desk directly:"
       },
       "demoModal": {
         "title": "Citadel POS Interactive Demo Tour",
@@ -938,7 +936,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "body": "Managed L1–L3 service desks, AWS/Azure/GCP cloud engineering, endpoint IAM hardening, and 24/7 SIEM threat monitoring—backed by strict contractual SLAs.",
         "viewSlaCta": "View SLA Tiers ↓",
         "bookAuditCta": "Book Security Audit →",
-        "badgeUptime": "99.99% Uptime SLA",
+        "badgeUptime": "24/7 monitoring",
         "badgeMttr": "MTTR < 15 Min",
         "badgeNoc": "24/7 Active SOC / SIEM"
       },
@@ -957,7 +955,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "ticketMetrics": "Ticket Resolution Rate: 99.4% on first touch"
       },
       "pillars": {
-        "eyebrow": "01 // ENTERPRISE INFRASTRUCTURE PILLARS",
+        "eyebrow": "ENTERPRISE INFRASTRUCTURE PILLARS",
         "heading": "Engineered for High Availability & Zero Compromise.",
         "subheadline": "Four specialized technical pods deliver complete infrastructure coverage from end-user desktop support to multi-region cloud orchestrations.",
         "p1Badge": "L1–L3 PODS",
@@ -998,7 +996,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         ]
       },
       "sla": {
-        "eyebrow": "02 // CONTRACTUAL PERFORMANCE GUARANTEES",
+        "eyebrow": "CONTRACTUAL PERFORMANCE GUARANTEES",
         "heading": "Transparent, Tiered SLAs Backed by Contract.",
         "subheadline": "Choose the level of coverage that matches your risk profile. Every tier includes dedicated escalation channels and guaranteed response windows.",
         "tier1Name": "Essential Desk",
@@ -1041,7 +1039,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "tier3Cta": "Request Fortress Defense"
       },
       "audit": {
-        "eyebrow": "03 // INFRASTRUCTURE READINESS CHECKLIST",
+        "eyebrow": "INFRASTRUCTURE READINESS CHECKLIST",
         "heading": "Assess Your Stack & Request an Audit Brief.",
         "subheadline": "Select your current infrastructure profile to receive a tailored SecOps & IT readiness assessment from our senior architects.",
         "envTitle": "Primary Infrastructure Environment",
@@ -1067,7 +1065,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "btnGenerate": "Generate IT Audit Brief & Contact Team",
         "copyBrief": "Copy Brief",
         "copiedBrief": "✓ Copied",
-        "openWhatsApp": "💬 Send Audit Brief via WhatsApp",
+        "openWhatsApp": "Send Audit Brief via WhatsApp",
         "hotlineLabel": "Direct Engineering Desk Hotline:"
       }
     },
@@ -1107,7 +1105,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "pulseTag": "EVENT-DRIVEN STREAMING"
       },
       "pillars": {
-        "eyebrow": "01 // CORE ENGINEERING CAPABILITIES",
+        "eyebrow": "CORE ENGINEERING CAPABILITIES",
         "heading": "Full-Cycle Software Delivery from Inception to Scale.",
         "subheadline": "Combining product design, distributed backend architecture, and automated cloud infrastructure under dedicated agile squads.",
         "p1Badge": "SAAS & PORTALS",
@@ -1148,7 +1146,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         ]
       },
       "stack": {
-        "eyebrow": "02 // PRODUCTION STACK",
+        "eyebrow": "PRODUCTION STACK",
         "heading": "Battle-Tested Technologies We Build With.",
         "subheadline": "We avoid hype-driven churn and engineer with proven, scalable languages, frameworks, and cloud infrastructure.",
         "filterAll": "All Technologies",
@@ -1158,7 +1156,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "filterAi": "AI & Data Engines"
       },
       "pipeline": {
-        "eyebrow": "03 // AGILE DELIVERY LIFECYCLE",
+        "eyebrow": "AGILE DELIVERY LIFECYCLE",
         "heading": "Transparent 4-Stage Delivery Pipeline.",
         "subheadline": "Structured sprint execution ensuring complete code ownership, weekly staging demos, and predictable shipping timelines.",
         "s1Num": "01",
@@ -1181,7 +1179,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "cta": "Explore Citadel POS →"
       },
       "scope": {
-        "eyebrow": "04 // PROJECT SCOPING CONFIGURATOR",
+        "eyebrow": "PROJECT SCOPING CONFIGURATOR",
         "heading": "Scope Your Build & Request an Engineering Quote.",
         "subheadline": "Select your project specifications below to outline requirements, estimate development timelines, and connect with our technical leads.",
         "typeLabel": "Project Category",
@@ -1203,7 +1201,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "btnSubmit": "Generate Project Brief & Contact Tech Leads",
         "copyBrief": "Copy Brief",
         "copiedBrief": "✓ Copied",
-        "openWhatsApp": "💬 Send Project Brief via WhatsApp",
+        "openWhatsApp": "Send Project Brief via WhatsApp",
         "hotlineLabel": "Direct Engineering Consultation Desk:"
       }
     },
@@ -1243,7 +1241,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "handoffTag": "ZERO-GAP SHIFT HANDOFF"
       },
       "cxSection": {
-        "eyebrow": "01 // CUSTOMER EXPERIENCE & 24/7 OMNICHANNEL DESKS",
+        "eyebrow": "CUSTOMER EXPERIENCE & 24/7 OMNICHANNEL DESKS",
         "heading": "High-Touch, SLA-Driven Frontline Customer Operations.",
         "subheadline": "Trained in native neutral English, brand tone, and conflict resolution across voice, chat, email, and social messaging.",
         "c1Badge": "OMNICHANNEL DESK",
@@ -1284,7 +1282,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         ]
       },
       "wfSection": {
-        "eyebrow": "02 // WORKFORCE STAFFING & FINANCE OPERATIONS",
+        "eyebrow": "WORKFORCE STAFFING & FINANCE OPERATIONS",
         "heading": "Turnkey Dedicated Staffing & Finance Ledgers.",
         "subheadline": "Eliminate local hiring bottlenecks. Access qualified accountants, HR specialists, and dedicated remote staff managed under strict security controls.",
         "w1Badge": "TALENT ON DEMAND",
@@ -1325,7 +1323,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         ]
       },
       "calculator": {
-        "eyebrow": "03 // POD CONFIGURATOR & INSTANT QUOTE",
+        "eyebrow": "POD CONFIGURATOR & INSTANT QUOTE",
         "heading": "Build Your Dedicated Pod & Request a Brief.",
         "subheadline": "Customize your team size, coverage window, and operational domain below to generate an immediate consultation brief.",
         "roleLabel": "Select Operational Pod Focus",
@@ -1354,13 +1352,13 @@ window.EXACT_SITE_TRANSLATIONS = {
         "btnGenerate": "Generate Pod Brief & Contact Specialist",
         "copyBrief": "Copy Brief",
         "copiedBrief": "✓ Copied",
-        "openWhatsApp": "💬 Send Pod Brief via WhatsApp",
+        "openWhatsApp": "Send Pod Brief via WhatsApp",
         "hotlineLabel": "Direct BPO & Workforce Hotline:"
       }
     },
     "industriesPage": {
       "hero": {
-        "eyebrow": "04 // INDUSTRY SPECIALIZATION",
+        "eyebrow": "INDUSTRY SPECIALIZATION",
         "headlinePrefix": "Domain-Ready Execution Across ",
         "headlineGradient": "15 Global Verticals.",
         "subheadline": "Pre-built compliance frameworks, workflow templates, and trained specialist pods across global industries. Filter below or search by keyword to explore specialized capabilities.",
@@ -1383,18 +1381,18 @@ window.EXACT_SITE_TRANSLATIONS = {
       "c3Desc": "Pre-built standard operating procedures (SOPs) and sector workflow playbooks enable domain pods to achieve full velocity in days."
     },
     "servicesPage": {
-      "eyebrow": "02 // STRATEGIC SOLUTIONS",
+      "eyebrow": "STRATEGIC SOLUTIONS",
       "heading": "Four Core Pillars. One Contractual SLA.",
       "subheadline": "Deploy dedicated 24/7 customer support pods, finance specialists, zero-trust cloud infrastructure, and bespoke enterprise software — all engineered from Colombo, Sri Lanka.",
-      "statusBadge": "COLOMBO DELIVERY HUB // 24/7 ACTIVE",
+      "statusBadge": "COLOMBO DELIVERY HUB · 24/7 ACTIVE",
       "navPills": {
-        "pillar1": "01 // Customer Ops & 24/7 BPO",
-        "pillar2": "02 // Workforce & Finance Ops",
-        "pillar3": "03 // Managed IT & Cloud Infra",
-        "pillar4": "04 // Custom Software & Automation"
+        "pillar1": "Customer Ops & 24/7 BPO",
+        "pillar2": "Workforce & Finance Ops",
+        "pillar3": "Managed IT & Cloud Infra",
+        "pillar4": "Custom Software & Automation"
       },
       "p1": {
-        "kicker": "PILLAR 01 // 24/7 SRI LANKA DELIVERY HUB",
+        "kicker": "24/7 SRI LANKA DELIVERY HUB",
         "title": "Customer Ops & 24/7 BPO",
         "tagline": "Scale 24/7 omnichannel support in days, not months.",
         "desc": "Deliver seamless, enterprise-grade customer experience across every channel. Operating round-the-clock from our Colombo operations hub, our dedicated pods cover US Eastern, UK/EU, and APAC business hours with native English fluency and rigorous quality assurance.",
@@ -1414,7 +1412,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "scopeCta": "Scope Customer Ops Pod"
       },
       "p2": {
-        "kicker": "PILLAR 02 // HUMAN CAPITAL & FINANCE",
+        "kicker": "HUMAN CAPITAL & FINANCE",
         "title": "Workforce & Finance Ops",
         "tagline": "Deploy vetted domain pods and audit-grade back-office ledgers.",
         "desc": "Scale your operations with vetted talent. We recruit, onboard, manage, and verify dedicated offshore talent pods, while our finance specialists manage your accounts payable, receivables, and general ledgers with audit-grade precision.",
@@ -1434,7 +1432,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "scopeCta": "Scope Workforce Pod"
       },
       "p3": {
-        "kicker": "PILLAR 03 // INFRASTRUCTURE & ZERO-TRUST SECURITY",
+        "kicker": "INFRASTRUCTURE & ZERO-TRUST SECURITY",
         "title": "Managed IT & Cloud Infra",
         "tagline": "Resilient, zero-trust infrastructure and L1–L3 technical desks.",
         "desc": "Ensure uninterrupted operational continuity and bulletproof security. From 24/7 server and network monitoring to cloud migration (AWS, Azure, GCP) and endpoint management, our certified SecOps engineers safeguard your core systems.",
@@ -1454,7 +1452,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "scopeCta": "Scope Managed IT Pod"
       },
       "p4": {
-        "kicker": "PILLAR 04 // SOFTWARE ENGINEERING & AUTOMATION",
+        "kicker": "SOFTWARE ENGINEERING & AUTOMATION",
         "title": "Custom Software & Automation",
         "tagline": "Modernize legacy codebases and ship scalable web & cloud products.",
         "desc": "Turn complex operational workflows into dependable digital products. Our engineers design, build, and maintain high-performance enterprise web apps, mobile apps, workflow automation pipelines, IoT hardware bridges, and modern AI Cloud POS platforms.",
@@ -1563,6 +1561,52 @@ window.EXACT_SITE_TRANSLATIONS = {
       "notFoundHome": "Go to the home page",
       "notFoundContact": "Contact us",
       "companiesWord": "Companies"
+    },
+    "home2": {
+      "heroKicker": "CITADEL TRIAD GROUP · COLOMBO, SRI LANKA",
+      "heroTitle": "Specialist companies. One trusted group.",
+      "heroLead": "Citadel Triad brings together companies in technology and business services, each focused on doing one thing well for clients in Sri Lanka and abroad.",
+      "heroCta1": "Explore our companies",
+      "heroCta2": "Contact us",
+      "capKicker": "WHAT WE DO",
+      "capTitle": "Services across the group",
+      "cap1Title": "Managed IT & Security",
+      "cap1Desc": "Service desk, cloud and infrastructure management, and security monitoring.",
+      "cap1By": "Citadel IT Solutions",
+      "cap2Title": "Custom Software",
+      "cap2Desc": "Web platforms, mobile apps and integrations built around how you work.",
+      "cap2By": "Citadel IT Solutions",
+      "cap3Title": "Citadel POS",
+      "cap3Desc": "Cloud point of sale for retail, restaurants, pharmacies and more.",
+      "cap3By": "Citadel IT Solutions",
+      "cap4Title": "Customer Support & BPO",
+      "cap4Desc": "Customer support, back-office processing and workforce services.",
+      "cap4By": "Citadel BPO",
+      "indKicker": "INDUSTRIES",
+      "indTitle": "Who we work with",
+      "indLead": "Our companies serve businesses of every size across these sectors.",
+      "indList": [
+        "Retail & e-commerce",
+        "Restaurants & hospitality",
+        "Pharmacy & healthcare",
+        "Finance & accounting",
+        "Logistics & supply chain",
+        "Education",
+        "Real estate",
+        "Technology"
+      ],
+      "indAll": "All industries",
+      "howKicker": "HOW WE WORK",
+      "howTitle": "A clear process from first call to long-term support",
+      "how1Title": "Understand",
+      "how1Desc": "We learn your business, your goals and what success looks like.",
+      "how2Title": "Plan",
+      "how2Desc": "You get a clear scope, timeline and price before work begins.",
+      "how3Title": "Deliver",
+      "how3Desc": "A named team delivers the work and keeps you updated at every step.",
+      "how4Title": "Support",
+      "how4Desc": "We stay with you after launch with ongoing support and improvements.",
+      "howMore": "Our approach"
     }
   },
   "si": {
@@ -1585,7 +1629,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "brandName": "CITADEL TRIAD",
       "solutions": "සේවා",
       "industries": "ක්ෂේත්‍ර",
-      "methodology": "ක්‍රමවේදය",
+      "methodology": "අප වැඩ කරන ආකාරය",
       "company": "අප ගැන",
       "contactUs": "අප හා සම්බන්ධ වන්න",
       "switchToLight": "දීප්තිමත් තේමාවට මාරු වන්න",
@@ -1616,7 +1660,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "featuredGroupDesc": "අපගේ සමාගම් එකට ගැලපෙන ආකාරය සහ ඉදිරියට එන දේ බලන්න."
     },
     "home": {
-      "eyebrow": "කොළඹ මධ්‍යස්ථානය // 24/7 සක්‍රීය මෙහෙයුම් කණ්ඩායම්",
+      "eyebrow": "කොළඹ මධ්‍යස්ථානය · 24/7 සක්‍රීය මෙහෙයුම් කණ්ඩායම්",
       "subheadline2": "තනි SLA වගකීමක්, ආරක්ෂාවට මුල්තැන දෙන පාලනය සහ zero-trust SecOps ආරක්ෂාව යටතේ ඒකාබද්ධ කර ඇත.",
       "consultCta": "උපදේශනයක් වෙන්කරවා ගන්න",
       "consultBand": {
@@ -1631,7 +1675,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "viewWorkforce": "මානව සම්පත් හා මූල්‍ය සේවා බලන්න",
         "viewIt": "කළමනාකරණය කළ IT සේවා බලන්න",
         "viewSoftware": "මෘදුකාංග ඉංජිනේරු සේවා බලන්න",
-        "viewPos": "⚡ Citadel POS පද්ධතිය"
+        "viewPos": "Citadel POS පද්ධතිය"
       },
       "marquee": {
         "title": "විශ්වාසනීය තාක්ෂණයන් සහ ප්‍රමිති රාමු"
@@ -1691,7 +1735,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         }
       },
       "methodology": {
-        "eyebrow": "05 // ක්‍රමවේදය",
+        "eyebrow": "ක්‍රමවේදය",
         "heading": "පියවර 4ක අඛණ්ඩ ක්‍රියාත්මක කිරීමේ රාමුව",
         "subheadline": "කිසිදු බාධාවකින් තොර මෙහෙයුම් සහ කඩිනම් ව්‍යාප්තිය සඳහා සැලසුම් කළ ඉංජිනේරු ක්‍රමවේදයකි.",
         "cta": "අපගේ සම්පූර්ණ පියවර 4ක ක්‍රමවේදය බලන්න"
@@ -1705,7 +1749,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       }
     },
     "hero": {
-      "eyebrow": "කොළඹ මධ්‍යස්ථානය // 24/7 මෙහෙයුම්",
+      "eyebrow": "කොළඹ මධ්‍යස්ථානය · 24/7 මෙහෙයුම්",
       "headlineLine1": "මෙහෙයුම්, තාක්ෂණය සහ මෘදුකාංග.",
       "headlineLine2": "එකමුතුව ගොඩනැඟූ.",
       "subcopy": "කොළඹ සිට ක්‍රියාත්මක වන 24/7 කැපවූ කණ්ඩායම්, තොරතුරු තාක්ෂණය සහ මෘදුකාංග.",
@@ -1960,7 +2004,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "scopeLabel": "ව්‍යාපෘති විෂය පථය, කණ්ඩායම් ප්‍රමාණය හෝ පද්ධති අවශ්‍යතා"
     },
     "methodologySection": {
-      "eyebrow": "05 // ක්‍රමවේදය",
+      "eyebrow": "ක්‍රමවේදය",
       "heading": "අප බෙදාහරින ආකාරය.",
       "subheadline": "අඛණ්ඩ පියවර හතරකින් යුතු ක්‍රමවේදය.",
       "steps": [
@@ -1992,7 +2036,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "stackTitle": "මෙහෙයුම් සැපයුම් යාන්ත්‍රණය",
       "stackSub": "අප කණ්ඩායම් ගොඩනැගීම, ඒකාබද්ධ කිරීම, පාලනය කිරීම සහ ව්‍යාප්ත කරන ආකාරය",
       "step1": {
-        "kicker": "පියවර 01 // අවශ්‍යතා විෂය පථය සහ සැලැස්ම",
+        "kicker": "පියවර 01 · අවශ්‍යතා විෂය පථය සහ සැලැස්ම",
         "title": "01. Build",
         "tagline": "අවශ්‍යතා විෂය පථය, KPI ගිවිසුම සහ කණ්ඩායම් එකලස් කිරීම",
         "desc": "අප ඔබගේ පවතින ක්‍රියාවලීන් සිතියම්ගත කර, ගිවිසුම්ගත KPI සහ SLA නිර්වචනය කර, විශේෂඥයින් එක්රැස් කර, සංකේතාත්මක zero-trust ක්ලවුඩ් පරිසර සකස් කරමු.",
@@ -2014,7 +2058,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "mockupFooter": "කොළඹ කේන්ද්‍රය (GMT+5:30) · Workstation IAM සැකසීම"
       },
       "step2": {
-        "kicker": "පියවර 02 // සහසම්බන්ධ ධාවන සහ SOP ක්‍රමාංකනය",
+        "kicker": "පියවර 02 · සහසම්බන්ධ ධාවන සහ SOP ක්‍රමාංකනය",
         "title": "02. Assist",
         "tagline": "සහසම්බන්ධ ධාවන, දැනුම හුවමාරුව සහ SOP සම්පාදනය",
         "desc": "අපගේ කණ්ඩායම ඔබගේ ප්‍රධාන පාර්ශ්වකරුවන් සමඟ එක්ව දෛනික කාර්ය ප්‍රවාහයන් අධ්‍යයනය කර, සම්මත මෙහෙයුම් ක්‍රියා පටිපාටි සකස් කර, Slack/Teams සමඟ සෘජුව සම්බන්ධ වී අත්හදා බැලීම් සිදු කරයි.",
@@ -2036,7 +2080,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "mockupFooter": "අත්හදා බැලීම් දත්ත · තත්පර 60ට අඩු මූලික ක්‍රමාංකනය"
       },
       "step3": {
-        "kicker": "පියවර 03 // 24/7 ස්වාධීන මෙහෙයුම් පාලනය",
+        "kicker": "පියවර 03 · 24/7 ස්වාධීන මෙහෙයුම් පාලනය",
         "title": "03. Manage",
         "tagline": "24/7 SLA පාලනය, සජීවී උපකරණ පුවරු සහ තත්ත්ව විගණන",
         "desc": "නම් කළ නායකයින්, දෛනික KPI පුවරු, සතිපතා ප්‍රධාන වාර්තා සහ අඛණ්ඩ QA ලකුණු සමඟ කොළඹ කේන්ද්‍රයෙන් අඛණ්ඩ මෙහෙයුම් ක්‍රියාත්මක කිරීම.",
@@ -2058,7 +2102,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "mockupFooter": "කොළඹ කේන්ද්‍රීය මෙහෙයුම් · සජීවී බහු-කාල කලාප හුවමාරුව"
       },
       "step4": {
-        "kicker": "පියවර 04 // නම්‍යශීලී ධාරිතාව සහ ස්වයංක්‍රීයකරණය",
+        "kicker": "පියවර 04 · නම්‍යශීලී ධාරිතාව සහ ස්වයංක්‍රීයකරණය",
         "title": "04. Scale",
         "tagline": "ධාරිතා වර්ධනය, API ස්වයංක්‍රීයකරණය සහ බහු-කණ්ඩායම් ව්‍යාප්තිය",
         "desc": "කාලීන අවශ්‍යතා සඳහා ධාරිතාව ක්ෂණිකව පුළුල් කිරීම, පුනරාවර්තී බාධාවන්ට AI ස්වයංක්‍රීයකරණය එක් කිරීම සහ බාධාවකින් තොරව කණ්ඩායම් ව්‍යාප්ත කිරීම.",
@@ -2109,7 +2153,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "ctaButton": "ඔබේ කණ්ඩායම් රාමුව සකසා ගන්න"
     },
     "aboutSection": {
-      "eyebrow": "04 // CITADEL TRIAD පිළිබඳව",
+      "eyebrow": "CITADEL TRIAD පිළිබඳව",
       "heading": "කොළඹ මධ්‍යස්ථානය, ගෝලීය ව්‍යාපාරික ප්‍රමිතීන්.",
       "subheadline": "ලොව පුරා ව්‍යාපාර සඳහා කාල කලාප පරතරයන් අවම කරමින් විශ්වාසනීය මෙහෙයුම් විශිෂ්ටත්වයක් ලබාදෙයි.",
       "storyTitle": "ඒකාබද්ධ තනි සහකරුවෙකු ලෙස ක්‍රියාත්මක වීම",
@@ -2155,7 +2199,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "tech": "කළමනාකරණය කළ IT සහ මෘදුකාංග"
       },
       "brandSummary": "Citadel Triad යනු ශ්‍රී ලංකාවේ කොළඹ පිහිටි විශේෂඥ සමාගම් සමූහයකි: Citadel IT Solutions සහ Citadel BPO.",
-      "statusBadge": "කොළඹ මධ්‍යස්ථානය // 24/7 සජීවී",
+      "statusBadge": "කොළඹ මධ්‍යස්ථානය · 24/7 සජීවී",
       "col1Title": "Citadel BPO",
       "col1Links": [
         "24/7 පැමිණෙන ඇමතුම් මධ්‍යස්ථාන",
@@ -2193,7 +2237,8 @@ window.EXACT_SITE_TRANSLATIONS = {
         "ආරක්ෂාවට මුල්තැන",
         "දත්ත පෞද්ගලිකත්වය කෙරෙහි අවධානය",
         "ආරක්ෂාවට මුල්තැන"
-      ]
+      ],
+      "tagline": "විශේෂඥ සමාගම්. එක් විශ්වාසනීය සමූහයක්."
     },
     "runtime": {
       "pageTitle": "Citadel Triad — සහාය මෙහෙයුම්, කළමනාකරණය කළ IT සහ මෘදුකාංග",
@@ -2284,10 +2329,10 @@ window.EXACT_SITE_TRANSLATIONS = {
       },
       "hero": {
         "eyebrow": "24/7 සහාය · ජීවිත කාලයටම නොමිලේ CLOUD යාවත්කාලීන",
-        "headlinePrefix": "නවීන ව්‍යාපාර සඳහා ",
-        "headlineGradient": "විශිෂ්ටතම AI-Cloud POS",
-        "headlineSuffix": " පද්ධතිය.",
-        "subheadline": "Citadel Triad හි Citadel POS යනු ශ්‍රී ලංකාවේ සහ ගෝලීය වෙළඳපොළේ සිල්ලර වෙළඳසැල්, ආපනශාලා, ෆාමසි සහ සුපිරි වෙළඳසැල් සඳහා විශේෂයෙන් නිර්මාණය කරන ලද 100% අභිරුචිකරණය කළ හැකි AI බලගැන්වූ Cloud විකුණුම් පද්ධතියකි.",
+        "headlinePrefix": "",
+        "headlineGradient": "Citadel POS.",
+        "headlineSuffix": " ඔබේ ව්‍යාපාරයට සකස් කළ cloud POS.",
+        "subheadline": "Citadel IT Solutions හි Citadel POS යනු සිල්ලර වෙළඳසැල්, අවන්හල්, ෆාමසි සහ සුපිරි වෙළඳසැල් සඳහා අපගේ කණ්ඩායම විසින් සකසනු ලබන cloud POS පද්ධතියකි.",
         "primaryCta": "නොමිලේ ඇස්තමේන්තුවක් ලබාගන්න →",
         "watchDemoCta": "▷ සජීවී ආදර්ශනය නරඹන්න",
         "trust1": "සැඟවුණු ගාස්තු නැත",
@@ -2296,7 +2341,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "trust2Sub": "නිරන්තර නව විශේෂාංග",
         "trust3": "ශාඛා කිහිපයක් සඳහා වට්ටම්",
         "trust3Sub": "පහසුවෙන් ව්‍යාපාරය පුළුල් කරන්න",
-        "badgeUptime": "99.9% අඛණ්ඩ සක්‍රීයතාව",
+        "badgeUptime": "Cloud මත ක්‍රියාත්මක, සැමවිට යාවත්කාලීන",
         "badgeSync": "Offline ක්‍රියාකාරීත්වය · ශාඛා ඒකාබද්ධතාව"
       },
       "mockup": {
@@ -2317,7 +2362,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "tax": "වැට් (0%)",
         "total": "මුළු එකතුව",
         "totalVal": "රු. 4,630",
-        "chargeBtn": "⚡ ගෙවීම් භාරගන්න · මුදල් / කාඩ්පත්",
+        "chargeBtn": "ගෙවීම් භාරගන්න · මුදල් / කාඩ්පත්",
         "aiForecast": "AI තොග අනතුරු ඇඟවීම: මී පැණි තොග පැය 36ක් තුළ නැවත ඇණවුම් කරන්න",
         "branchSupermarket": "සුපිරි වෙළඳසැල්",
         "branchSupermarketDesc": "වේගවත් බාර්කෝඩ් & තරාදි පද්ධති",
@@ -2329,7 +2374,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "branchRetailDesc": "ප්‍රමාණ & වර්ණ ප්‍රභේද තොග"
       },
       "modules": {
-        "eyebrow": "01 // විශේෂිත ක්ෂේත්‍ර මොඩියුලයන්",
+        "eyebrow": "විශේෂිත ක්ෂේත්‍ර මොඩියුලයන්",
         "heading": "සෑම සිල්ලර සහ ආගන්තුක සත්කාරක ක්ෂේත්‍රයක් සඳහාම ගැළපෙන විසඳුම්.",
         "subheadline": "ඔබ සුපිරි වෙළඳසැලක පැයකට භාණ්ඩ 1,000ක් ස්කෑන් කළද, නැතහොත් ආපනශාලාවක මේස ඇණවුම් කළමනාකරණය කළද, Citadel POS ඔබේ නිශ්චිත කාර්ය ප්‍රවාහයට පරිපූර්ණව අනුවර්තනය වේ.",
         "tabSupermarket": "සුපිරි වෙළඳසැල්",
@@ -2390,7 +2435,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         }
       },
       "features": {
-        "eyebrow": "02 // AI සහ CLOUD ගෘහ නිර්මාණ ශිල්පය",
+        "eyebrow": "AI සහ CLOUD ගෘහ නිර්මාණ ශිල්පය",
         "heading": "නොනවතින ආයතනික වර්ධනයක් සඳහා නිර්මාණය කරන ලද්දකි.",
         "subheadline": "නූතන cloud තාක්ෂණය, අන්තර්ජාලය නොමැතිව ක්‍රියා කිරීමේ හැකියාව සහ කළමනාකාරීත්ව ගැටලු ස්වයංක්‍රීයව විසඳන කෘතිම බුද්ධියෙන් සමන්විතය.",
         "f1Title": "AI තොග ඉල්ලුම පුරෝකථනය",
@@ -2407,7 +2452,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "f6Desc": "PIN / Biometric මගින් සේවක ලොග් වීම්, බිල් අවලංගු කිරීම් අනුමැතිය සහ සොරකම් වැළැක්වීමේ ආරක්ෂිත පද්ධති."
       },
       "hardware": {
-        "eyebrow": "03 // සහතිකලත් දෘඪාංග එකතුව",
+        "eyebrow": "සහතිකලත් දෘඪාංග එකතුව",
         "heading": "ව්‍යාපාරික මට්ටමේ කල්පවතින POS දෘඪාංග සහ උපාංග.",
         "subheadline": "වසරක පූර්ණ වගකීමක් සහිතව, දූවිලි හා ජලයට ඔරොත්තු දෙන පරිදි පැය 24 පුරා අඛණ්ඩව ක්‍රියාත්මක වීම සඳහා නිපදවා ඇත.",
         "h1Title": "ද්විත්ව තිර ස්පර්ශක POS Terminal",
@@ -2448,7 +2493,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         ]
       },
       "quote": {
-        "eyebrow": "04 // ක්ෂණික මිල ගණන් ඇස්තමේන්තුව",
+        "eyebrow": "ක්ෂණික මිල ගණන් ඇස්තමේන්තුව",
         "heading": "ඔබේ අවශ්‍යතාවය අනුව මිල ගණන් ගණනය කරගන්න.",
         "subheadline": "ඔබේ ව්‍යාපාරයේ ස්වභාවය තෝරා ක්ෂණික WhatsApp උපදේශන සාරාංශයක් ලබාගන්න.",
         "businessTypeLabel": "ව්‍යාපාරික ක්ෂේත්‍රය තෝරන්න",
@@ -2474,10 +2519,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "formPhone": "WhatsApp / දුරකථන අංකය *",
         "formCity": "නගරය / දිස්ත්‍රික්කය *",
         "btnGenerate": "POS මිල ගණන් සාරාංශය සකස් කර WhatsApp යවන්න",
-        "callNow": "නැතහොත් අපගේ POS උපදේශන අංශයට සෘජුවම අමතන්න:",
-        "testimonialQuote": "අපගේ ශාඛා 12ක සිල්ලර වෙළඳ ජාලය Citadel POS වෙත මාරු කිරීමෙන් දෛනික තොග විෂමතා 98%කින් ඉවත් වූ අතර ගනුදෙනුවකට ගතවන පෝලිම් කාලය තත්පර 15කට වඩා අඩු විය.",
-        "testimonialAuthor": "දුමින්ද අල්විස්",
-        "testimonialRole": "මෙහෙයුම් අධ්‍යක්ෂ, Ceylon Retail Holdings"
+        "callNow": "නැතහොත් අපගේ POS උපදේශන අංශයට සෘජුවම අමතන්න:"
       },
       "demoModal": {
         "title": "Citadel POS සජීවී ආදර්ශන චාරිකාව",
@@ -2504,7 +2546,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "body": "කළමනාකරණය කළ L1–L3 සේවා මේස, AWS/Azure/GCP cloud ඉංජිනේරු විද්‍යාව, endpoint IAM ශක්තිමත් කිරීම සහ 24/7 SIEM තර්ජන නිරීක්ෂණය—දැඩි ගිවිසුම්ගත SLA මඟින් තහවුරු කෙරේ.",
         "viewSlaCta": "SLA මට්ටම් බලන්න ↓",
         "bookAuditCta": "ආරක්ෂක පරීක්ෂාවක් වෙන්කරන්න →",
-        "badgeUptime": "99.99% සේවා ලබාදීමේ SLA",
+        "badgeUptime": "24/7 නිරීක්ෂණය",
         "badgeMttr": "MTTR < විනාඩි 15",
         "badgeNoc": "24/7 සක්‍රිය SOC / SIEM"
       },
@@ -2523,7 +2565,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "ticketMetrics": "පළමු ප්‍රවේශයේදීම ගැටලු විසඳීමේ අනුපාතය: 99.4%"
       },
       "pillars": {
-        "eyebrow": "01 // ව්‍යවසාය යටිතල පහසුකම් කුළුණු",
+        "eyebrow": "ව්‍යවසාය යටිතල පහසුකම් කුළුණු",
         "heading": "උපරිම විශ්වසනීයත්වය සහ අඛණ්ඩ ක්‍රියාකාරිත්වය සඳහා නිර්මිතයි.",
         "subheadline": "විශේෂඥ තාක්ෂණික කණ්ඩායම් හතරක් මඟින් පරිශීලක ඩෙස්ක්ටොප් සහායේ සිට බහු-කලාපීය cloud කළමනාකරණය දක්වා පුළුල් සේවාවක් සපයයි.",
         "p1Badge": "L1–L3 කණ්ඩායම්",
@@ -2564,7 +2606,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         ]
       },
       "sla": {
-        "eyebrow": "02 // ගිවිසුම්ගත කාර්යසාධන සහතික",
+        "eyebrow": "ගිවිසුම්ගත කාර්යසාධන සහතික",
         "heading": "ගිවිසුමකින් තහවුරු කළ විනිවිදභාවයෙන් යුතු SLA මට්ටම්.",
         "subheadline": "ඔබේ ව්‍යාපාර අවදානම් මට්ටමට ගැලපෙන ආවරණයක් තෝරාගන්න. සෑම මට්ටමකටම සහතික කළ ප්‍රතිචාර කාලයන් සහ සෘජු සන්නිවේදන මාර්ග ඇතුළත් වේ.",
         "tier1Name": "Essential Desk",
@@ -2607,7 +2649,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "tier3Cta": "Fortress ආරක්ෂාව ඉල්ලන්න"
       },
       "audit": {
-        "eyebrow": "03 // යටිතල පහසුකම් සූදානම්තා පිරික්සුම් ලැයිස්තුව",
+        "eyebrow": "යටිතල පහසුකම් සූදානම්තා පිරික්සුම් ලැයිස්තුව",
         "heading": "ඔබේ පද්ධතිය පරීක්ෂා කර විගණන වාර්තාවක් ඉල්ලන්න.",
         "subheadline": "අපගේ ජ්‍යෙෂ්ඨ ඉංජිනේරුවන්ගෙන් සකස් කළ SecOps සහ IT සූදානම්තා ඇගයීමක් ලබාගැනීමට ඔබේ වත්මන් පද්ධති තොරතුරු තෝරන්න.",
         "envTitle": "ප්‍රධාන යටිතල පහසුකම් පරිසරය",
@@ -2633,7 +2675,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "btnGenerate": "IT පරීක්ෂණ වාර්තාව සකසා කණ්ඩායම අමතන්න",
         "copyBrief": "වාර්තාව පිටපත් කරන්න",
         "copiedBrief": "✓ පිටපත් කෙරිණි",
-        "openWhatsApp": "💬 WhatsApp මඟින් වාර්තාව යවන්න",
+        "openWhatsApp": "WhatsApp මඟින් වාර්තාව යවන්න",
         "hotlineLabel": "ඉංජිනේරු අංශයේ සෘජු දුරකථන අංකය:"
       }
     },
@@ -2673,7 +2715,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "pulseTag": "සිදුවීම් මත පදනම් වූ දත්ත ප්‍රවාහය"
       },
       "pillars": {
-        "eyebrow": "01 // මූලික ඉංජිනේරු හැකියාවන්",
+        "eyebrow": "මූලික ඉංජිනේරු හැකියාවන්",
         "heading": "සංකල්පයේ සිට මහා පරිමාණ ව්‍යාප්තිය දක්වා පූර්ණ මෘදුකාංග විසඳුම්.",
         "subheadline": "නිෂ්පාදන සැලසුම්කරණය, බෙදාහැරුණු පසුබිම් පද්ධති සහ ස්වයංක්‍රීය Cloud යටිතල පහසුකම් එක්ව ක්‍රියාත්මක වේ.",
         "p1Badge": "SAAS සහ ද්වාර",
@@ -2714,7 +2756,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         ]
       },
       "stack": {
-        "eyebrow": "02 // සහතික කළ නිෂ්පාදන තාක්ෂණ එකතුව",
+        "eyebrow": "සහතික කළ නිෂ්පාදන තාක්ෂණ එකතුව",
         "heading": "අප ගොඩනඟන ප්‍රායෝගිකව ඔප්පු කළ තාක්ෂණයන්.",
         "subheadline": "අපි තාවකාලික රැලිවලට නොරැවටී, පරිමාණය කළ හැකි ස්ථාවර භාෂා, රාමු සහ cloud යටිතල පහසුකම් සමඟ පද්ධති නිර්මාණය කරමු.",
         "filterAll": "සියලු තාක්ෂණයන්",
@@ -2724,7 +2766,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "filterAi": "AI සහ දත්ත එන්ජින්"
       },
       "pipeline": {
-        "eyebrow": "03 // AGILE බෙදාහැරීමේ ජීවන චක්‍රය",
+        "eyebrow": "AGILE බෙදාහැරීමේ ජීවන චක්‍රය",
         "heading": "විනිවිද පෙනෙන 4-අදියර බෙදාහැරීමේ ක්‍රමවේදය.",
         "subheadline": "සම්පූර්ණ කේත අයිතිය, සතිපතා ප්‍රගති ආදර්ශන සහ නිවැරදි බෙදාහැරීමේ කාලසීමාවන් තහවුරු කරන ව්‍යුහගත ක්‍රියාවලිය.",
         "s1Num": "01",
@@ -2747,7 +2789,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "cta": "Citadel POS ගවේෂණය කරන්න →"
       },
       "scope": {
-        "eyebrow": "04 // ව්‍යාපෘති විෂය පථ සැකසුම",
+        "eyebrow": "ව්‍යාපෘති විෂය පථ සැකසුම",
         "heading": "ඔබේ ව්‍යාපෘතිය සැලසුම් කර මිල ගණන් ලබාගන්න.",
         "subheadline": "අවශ්‍යතා හඳුනාගැනීමට, සංවර්ධන කාලසීමාවන් තක්සේරු කිරීමට සහ අපගේ තාක්ෂණික ප්‍රධානීන් සමඟ සම්බන්ධ වීමට පහත තොරතුරු තෝරන්න.",
         "typeLabel": "ව්‍යාපෘති කාණ්ඩය",
@@ -2769,7 +2811,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "btnSubmit": "ව්‍යාපෘති වාර්තාව සකසා ඉංජිනේරු අංශය අමතන්න",
         "copyBrief": "වාර්තාව පිටපත් කරන්න",
         "copiedBrief": "✓ පිටපත් කෙරිණි",
-        "openWhatsApp": "💬 WhatsApp මඟින් වාර්තාව යවන්න",
+        "openWhatsApp": "WhatsApp මඟින් වාර්තාව යවන්න",
         "hotlineLabel": "ඉංජිනේරු උපදේශන අංශයේ සෘජු අංකය:"
       }
     },
@@ -2809,7 +2851,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "handoffTag": "හිඩැස් රහිත මුර මාරුවීම්"
       },
       "cxSection": {
-        "eyebrow": "01 // පාරිභෝගික අත්දැකීම් සහ 24/7 බහු-නාලිකා සේවා මේස",
+        "eyebrow": "පාරිභෝගික අත්දැකීම් සහ 24/7 බහු-නාලිකා සේවා මේස",
         "heading": "ඉහළ ප්‍රමිතියකින් යුතු, SLA මත පදනම් වූ පාරිභෝගික මෙහෙයුම්.",
         "subheadline": "ස්වදේශීය මට්ටමේ ඉංග්‍රීසි භාෂාවෙන් ඇමතුම්, චැට්, ඊමේල් සහ සමාජ මාධ්‍ය ඔස්සේ ගුණාත්මක සේවාවක් සැපයීමට පුහුණු කරන ලද කණ්ඩායම්.",
         "c1Badge": "බහු-නාලිකා සේවා මේසය",
@@ -2850,7 +2892,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         ]
       },
       "wfSection": {
-        "eyebrow": "02 // මානව සම්පත් බඳවාගැනීම් සහ මූල්‍ය මෙහෙයුම්",
+        "eyebrow": "මානව සම්පත් බඳවාගැනීම් සහ මූල්‍ය මෙහෙයුම්",
         "heading": "කැපවූ දුරස්ථ කාර්ය මණ්ඩලය සහ මූල්‍ය කළමනාකරණය.",
         "subheadline": "දේශීය බඳවාගැනීම් අපහසුතා මඟහරවා ගන්න. දැඩි ආරක්ෂක පාලනය යටතේ ක්‍රියාත්මක වන සුදුසුකම්ලත් ගණකාධිකාරීවරුන් සහ HR විශේෂඥයින් ලබාගන්න.",
         "w1Badge": "අවශ්‍යතාව අනුව දක්ෂතා",
@@ -2891,7 +2933,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         ]
       },
       "calculator": {
-        "eyebrow": "03 // කණ්ඩායම් සැකසුම සහ ක්ෂණික මිල ඇස්තමේන්තුව",
+        "eyebrow": "කණ්ඩායම් සැකසුම සහ ක්ෂණික මිල ඇස්තමේන්තුව",
         "heading": "ඔබේ කැපවූ කණ්ඩායම සකසා වාර්තාවක් ලබාගන්න.",
         "subheadline": "කණ්ඩායම් ප්‍රමාණය, සේවා වේලාවන් සහ අවශ්‍ය ක්ෂේත්‍රය තෝරා ක්ෂණික සාකච්ඡා වාර්තාවක් සකස් කරගන්න.",
         "roleLabel": "කණ්ඩායමේ මෙහෙයුම් ක්ෂේත්‍රය තෝරන්න",
@@ -2920,13 +2962,13 @@ window.EXACT_SITE_TRANSLATIONS = {
         "btnGenerate": "කණ්ඩායම් වාර්තාව සකසා විශේෂඥයින් අමතන්න",
         "copyBrief": "වාර්තාව පිටපත් කරන්න",
         "copiedBrief": "✓ පිටපත් කෙරිණි",
-        "openWhatsApp": "💬 WhatsApp මඟින් වාර්තාව යවන්න",
+        "openWhatsApp": "WhatsApp මඟින් වාර්තාව යවන්න",
         "hotlineLabel": "BPO සහ මානව සම්පත් සෘජු දුරකථන අංකය:"
       }
     },
     "industriesPage": {
       "hero": {
-        "eyebrow": "04 // ක්ෂේත්‍ර විශේෂීකරණය",
+        "eyebrow": "ක්ෂේත්‍ර විශේෂීකරණය",
         "headlinePrefix": "ගෝලීය ක්ෂේත්‍ර 15ක් සඳහා ",
         "headlineGradient": "පූර්ණ සූදානමින් යුතු ක්‍රියාකාරිත්වය.",
         "subheadline": "පෙර-සකස් කළ අනුකූලතා රාමු, කාර්ය ප්‍රවාහ සැකිලි සහ පුහුණු විශේෂඥ කණ්ඩායම්. විශේෂිත හැකියාවන් ගවේෂණය කිරීමට පෙරහන් කරන්න හෝ සොයන්න.",
@@ -2949,18 +2991,18 @@ window.EXACT_SITE_TRANSLATIONS = {
       "c3Desc": "පෙර-සකස් කළ සම්මත මෙහෙයුම් ක්‍රියා පටිපාටි (SOPs) මඟින් ක්ෂේත්‍ර කණ්ඩායම් දින කිහිපයක් තුළ උපරිම කාර්යක්ෂමතාවයට ළඟා වේ."
     },
     "servicesPage": {
-      "eyebrow": "02 // උපායමාර්ගික විසඳුම්",
+      "eyebrow": "උපායමාර්ගික විසඳුම්",
       "heading": "ප්‍රධාන අංශ හතරක්. එක් ඒකාබද්ධ SLA ගිවිසුමක්.",
       "subheadline": "ශ්‍රී ලංකාවේ කොළඹ සිට ක්‍රියාත්මක වන 24/7 පාරිභෝගික සහාය කණ්ඩායම්, වරලත් මූල්‍ය විශේෂඥයින්, Zero-Trust Cloud යටිතල පහසුකම් සහ අභිරුචි මෘදුකාංග ඉංජිනේරු විසඳුම් ලබාගන්න.",
-      "statusBadge": "කොළඹ මෙහෙයුම් මධ්‍යස්ථානය // 24/7 සක්‍රියයි",
+      "statusBadge": "කොළඹ මෙහෙයුම් මධ්‍යස්ථානය · 24/7 සක්‍රියයි",
       "navPills": {
-        "pillar1": "01 // පාරිභෝගික මෙහෙයුම් & 24/7 BPO",
-        "pillar2": "02 // කාර්ය මණ්ඩල & මූල්‍ය මෙහෙයුම්",
-        "pillar3": "03 // කළමනාකරණය කළ IT & Cloud",
-        "pillar4": "04 // අභිරුචි මෘදුකාංග & ස්වයංක්‍රීයකරණය"
+        "pillar1": "පාරිභෝගික මෙහෙයුම් & 24/7 BPO",
+        "pillar2": "කාර්ය මණ්ඩල & මූල්‍ය මෙහෙයුම්",
+        "pillar3": "කළමනාකරණය කළ IT & Cloud",
+        "pillar4": "අභිරුචි මෘදුකාංග & ස්වයංක්‍රීයකරණය"
       },
       "p1": {
-        "kicker": "අංශය 01 // 24/7 ශ්‍රී ලංකා මෙහෙයුම් මධ්‍යස්ථානය",
+        "kicker": "අංශය 01 · 24/7 ශ්‍රී ලංකා මෙහෙයුම් මධ්‍යස්ථානය",
         "title": "පාරිභෝගික මෙහෙයුම් සහ 24/7 BPO",
         "tagline": "මාස ගණනකින් නොව, දින කිහිපයකින් 24/7 පාරිභෝගික සහාය පුළුල් කරන්න.",
         "desc": "සෑම සන්නිවේදන මාධ්‍යයක් හරහාම බාධාවකින් තොර උසස් පාරිභෝගික අත්දැකීමක් ලබාදෙන්න. අපගේ කොළඹ මධ්‍යස්ථානයේ සිට පැය 24 පුරා ක්‍රියාත්මක වන කණ්ඩායම්, චතුර ඉංග්‍රීසි භාෂා ප්‍රවීණතාවය සහ දැඩි තත්ත්ව පාලනයක් සහිතව ඇමරිකානු, යුරෝපීය සහ ආසියා පැසිෆික් කාල කලාප ආවරණය කරයි.",
@@ -2980,7 +3022,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "scopeCta": "පාරිභෝගික සහාය කණ්ඩායම සැලසුම් කරන්න"
       },
       "p2": {
-        "kicker": "අංශය 02 // මානව ප්‍රාග්ධනය සහ වරලත් මූල්‍ය සේවා",
+        "kicker": "අංශය 02 · මානව ප්‍රාග්ධනය සහ වරලත් මූල්‍ය සේවා",
         "title": "කාර්ය මණ්ඩල සහ මූල්‍ය මෙහෙයුම්",
         "tagline": "විශේෂඥ කණ්ඩායම් සහ විගණනය කළ හැකි පසු-කාර්යාල ලෙජර මෙහෙයුම්.",
         "desc": "සුදුසුකම්ලත් වෘත්තිකයන් සමඟ ඔබේ මෙහෙයුම් පුළුල් කරන්න. අපි කැපවූ විදේශීය කණ්ඩායම් බඳවා ගැනීම, පුහුණු කිරීම සහ කළමනාකරණය කරන අතර, අපගේ ප්‍රතීතනය ලත් මූල්‍ය විශේෂඥයින් ඔබේ ගෙවිය යුතු සහ ලැබිය යුතු ගිණුම් නිවැරදිව පවත්වාගෙන යයි.",
@@ -3000,7 +3042,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "scopeCta": "කාර්ය මණ්ඩල කණ්ඩායම සැලසුම් කරන්න"
       },
       "p3": {
-        "kicker": "අංශය 03 // යටිතල පහසුකම් සහ ZERO-TRUST ආරක්ෂාව",
+        "kicker": "අංශය 03 · යටිතල පහසුකම් සහ ZERO-TRUST ආරක්ෂාව",
         "title": "කළමනාකරණය කළ IT සහ Cloud යටිතල පහසුකම්",
         "tagline": "ශක්තිමත් Zero-Trust යටිතල පහසුකම් සහ L1–L3 තාක්ෂණික සේවා කවුළු.",
         "desc": "අඛණ්ඩ මෙහෙයුම් පැවැත්ම සහ උපරිම ආරක්ෂාව තහවුරු කරන්න. 24/7 සේවාදායක සහ ජාල අධීක්ෂණයේ සිට Cloud සංක්‍රමණය (AWS, Azure, GCP) සහ උපාංග ආරක්ෂාව දක්වා අපගේ SecOps ඉංජිනේරුවන් ඔබේ පද්ධති ආරක්ෂා කරයි.",
@@ -3020,7 +3062,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "scopeCta": "IT මෙහෙයුම් කණ්ඩායම සැලසුම් කරන්න"
       },
       "p4": {
-        "kicker": "අංශය 04 // මෘදුකාංග ඉංජිනේරුකරණය සහ ස්වයංක්‍රීයකරණය",
+        "kicker": "අංශය 04 · මෘදුකාංග ඉංජිනේරුකරණය සහ ස්වයංක්‍රීයකරණය",
         "title": "අභිරුචි මෘදුකාංග සහ ස්වයංක්‍රීයකරණය",
         "tagline": "පැරණි පද්ධති නවීකරණය කර ඉහළ කාර්යසාධනයක් සහිත වෙබ් හා Cloud යෙදුම් නිර්මාණය කරන්න.",
         "desc": "සංකීර්ණ ව්‍යාපාරික කාර්ය ප්‍රවාහයන් විශ්වාසනීය ඩිජිටල් නිෂ්පාදන බවට පත් කරන්න. අපගේ ඉංජිනේරුවන් ව්‍යවසාය මට්ටමේ වෙබ් යෙදුම්, ජංගම යෙදුම්, ස්වයංක්‍රීය API නල මාර්ග, IoT දෘඪාංග සහ Citadel POS පද්ධති නිර්මාණය කර නඩත්තු කරයි.",
@@ -3129,6 +3171,52 @@ window.EXACT_SITE_TRANSLATIONS = {
       "notFoundHome": "මුල් පිටුවට යන්න",
       "notFoundContact": "අප හා සම්බන්ධ වන්න",
       "companiesWord": "සමාගම්"
+    },
+    "home2": {
+      "heroKicker": "CITADEL TRIAD සමූහය · කොළඹ, ශ්‍රී ලංකාව",
+      "heroTitle": "විශේෂඥ සමාගම්. එක් විශ්වාසනීය සමූහයක්.",
+      "heroLead": "Citadel Triad තාක්ෂණ සහ ව්‍යාපාරික සේවා ක්ෂේත්‍රවල සමාගම් එකට ගෙන එයි. ශ්‍රී ලංකාවේ සහ විදේශයන්හි ගනුදෙනුකරුවන් සඳහා සෑම සමාගමක්ම එක් දෙයක් හොඳින් කිරීමට අවධානය යොමු කරයි.",
+      "heroCta1": "අපගේ සමාගම් බලන්න",
+      "heroCta2": "අප හා සම්බන්ධ වන්න",
+      "capKicker": "අප කරන දේ",
+      "capTitle": "සමූහය පුරා සේවා",
+      "cap1Title": "කළමනාකරණය කළ IT සහ ආරක්ෂාව",
+      "cap1Desc": "සේවා මේසය, cloud සහ යටිතල පහසුකම් කළමනාකරණය සහ ආරක්ෂක නිරීක්ෂණය.",
+      "cap1By": "Citadel IT Solutions",
+      "cap2Title": "අභිරුචි මෘදුකාංග",
+      "cap2Desc": "ඔබ වැඩ කරන ආකාරයට ගැලපෙන වෙබ් වේදිකා, ජංගම යෙදුම් සහ ඒකාබද්ධ කිරීම්.",
+      "cap2By": "Citadel IT Solutions",
+      "cap3Title": "Citadel POS",
+      "cap3Desc": "සිල්ලර, අවන්හල්, ෆාමසි සහ තවත් බොහෝ දේ සඳහා cloud POS.",
+      "cap3By": "Citadel IT Solutions",
+      "cap4Title": "පාරිභෝගික සහාය සහ BPO",
+      "cap4Desc": "පාරිභෝගික සහාය, පසුපෙළ සැකසුම් සහ කාර්ය මණ්ඩල සේවා.",
+      "cap4By": "Citadel BPO",
+      "indKicker": "ක්ෂේත්‍ර",
+      "indTitle": "අප සමඟ වැඩ කරන්නේ කවුද",
+      "indLead": "අපගේ සමාගම් මෙම ක්ෂේත්‍රවල සියලු ප්‍රමාණයේ ව්‍යාපාරවලට සේවය කරයි.",
+      "indList": [
+        "සිල්ලර සහ e-commerce",
+        "අවන්හල් සහ ආගන්තුක සත්කාර",
+        "ෆාමසි සහ සෞඛ්‍ය",
+        "මූල්‍ය සහ ගිණුම්කරණය",
+        "ප්‍රවාහන සහ සැපයුම් දාම",
+        "අධ්‍යාපනය",
+        "දේපළ වෙළඳාම",
+        "තාක්ෂණය"
+      ],
+      "indAll": "සියලු ක්ෂේත්‍ර",
+      "howKicker": "අප වැඩ කරන ආකාරය",
+      "howTitle": "පළමු ඇමතුමේ සිට දිගුකාලීන සහාය දක්වා පැහැදිලි ක්‍රියාවලියක්",
+      "how1Title": "අවබෝධ කර ගැනීම",
+      "how1Desc": "අපි ඔබේ ව්‍යාපාරය, ඉලක්ක සහ සාර්ථකත්වය යනු කුමක්දැයි ඉගෙන ගනිමු.",
+      "how2Title": "සැලසුම් කිරීම",
+      "how2Desc": "වැඩ ආරම්භ කිරීමට පෙර ඔබට පැහැදිලි විෂය පථයක්, කාල සටහනක් සහ මිලක් ලැබේ.",
+      "how3Title": "ලබා දීම",
+      "how3Desc": "නම් කළ කණ්ඩායමක් වැඩ කර සෑම පියවරකදීම ඔබව දැනුවත් කරයි.",
+      "how4Title": "සහාය",
+      "how4Desc": "දියත් කිරීමෙන් පසුවද අපි අඛණ්ඩ සහාය සහ වැඩිදියුණු කිරීම් සමඟ ඔබ සමඟ සිටිමු.",
+      "howMore": "අපගේ ප්‍රවේශය"
     }
   }
 };

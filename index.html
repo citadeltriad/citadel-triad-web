@@ -80,177 +80,27 @@
 <body>
 
 
-  <div class="grain-overlay" aria-hidden="true"></div>
 
   <!-- Shared header (rendered by js/app.js → renderChrome) -->
   <div id="siteHeaderMount"></div>
 
   <div id="appFrame" class="site-frame">
-    <main id="main">
+    <main id="main" class="home-page">
 
-      <!-- ================================================================ -->
-      <!-- 1. HERO                                                          -->
-      <!-- ================================================================ -->
-      <section id="hero" class="hero">
-        <div id="vantaHeroBg" class="vanta-hero-bg" aria-hidden="true"></div>
-        <div class="hero-grid">
-
-          <h1 class="hero-headline font-sinhala-heading">
-            <span class="hero-line" data-split data-i18n="hero.headlineLine1">Operations, IT,</span>
-
-            <span class="hero-line hero-line-two">
-              <button type="button" id="triadIconBtn" class="orb-btn" data-orb
-                      title="Click to cycle Citadel Triad pillars" data-i18n-title="runtime.cyclePillarsTitle"
-                      aria-label="Cycle Citadel Triad pillars">
-                <svg class="orb-spark" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z" fill="currentColor"/>
-                </svg>
-              </button>
-              <span data-split data-i18n="hero.headlineLine2">&amp; Software</span>
-            </span>
-
-            <span class="hero-line hero-line-three">
-              <span id="heroActionPhrase" data-split data-i18n-fade>Engineered as One.</span>
-              <a href="services.html" id="heroExploreBtn" class="roll-btn roll-btn-primary hero-cta">
-                <span class="roll-btn-inner">
-                  <span class="roll-btn-label" data-i18n="hero.exploreCta">Explore The Triad</span>
-                  <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="hero.exploreCta">Explore The Triad</span>
-                </span>
-                <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </span>
-          </h1>
-
-          <div class="hero-aside" data-reveal data-reveal-delay="200">
-            <p id="heroDescription" class="hero-lead font-sinhala-body" data-i18n-fade>
-              Citadel Triad builds dedicated 24/7 support teams, resilient IT infrastructure, and custom software from Sri Lanka for fast-moving global businesses.
-            </p>
-            <p class="hero-sub font-sinhala-body" data-i18n="home.subheadline2">
-              Unified under single-SLA accountability, security-first governance, and zero-trust SecOps.
-            </p>
-
-            <div class="pillar-chips" role="group" aria-label="Pillar">
-              <button type="button" data-pillar="all" class="pillar-chip is-active font-sinhala-heading" data-i18n="hero.allTriad">All Triad</button>
-              <button type="button" data-pillar="support" class="pillar-chip font-sinhala-heading" data-i18n="hero.p1Filter">01 · CX &amp; Support</button>
-              <button type="button" data-pillar="workforce" class="pillar-chip font-sinhala-heading" data-i18n="hero.p2Filter">02 · Workforce &amp; Finance</button>
-              <button type="button" data-pillar="software" class="pillar-chip font-sinhala-heading" data-i18n="hero.p3Filter">03 · IT &amp; Software</button>
-            </div>
-          </div>
+      <section id="top" class="home-hero" aria-labelledby="homeHeading">
+        <div class="home-hero-media" aria-hidden="true">
+          <img class="home-hero-img home-hero-img-light" src="assets/images/599396.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+          <img class="home-hero-img home-hero-img-dark" src="assets/images/590915.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
         </div>
-
-        <!-- Image card (theme-aware: sunset in light mode, moonlit night in dark mode) -->
-        <div class="hero-media" id="heroMedia">
-          <div class="hero-media-parallax" id="heroBackgroundFrame" aria-hidden="true">
-            <picture class="hero-media-picture hero-media-picture-light">
-              <source srcset="assets/images/599396.webp" sizes="(max-width: 1023px) 100vw, 1392px" type="image/webp">
-              <img id="heroBackgroundLightImage" class="hero-media-image hero-media-image-light" src="assets/images/599396.webp" alt="" decoding="async" fetchpriority="high" width="1920" height="1080">
-            </picture>
-            <picture class="hero-media-picture hero-media-picture-dark">
-              <source srcset="assets/images/590915.webp" sizes="(max-width: 1023px) 100vw, 1392px" type="image/webp">
-              <img id="heroBackgroundDarkImage" class="hero-media-image hero-media-image-dark" src="assets/images/590915.webp" alt="" decoding="async" loading="lazy" width="1920" height="1080">
-            </picture>
-          </div>
-          <div class="hero-media-shade" aria-hidden="true"></div>
-
-          <div class="hero-media-meta">
-            <span class="glass-pill">
-              <span class="live-dot"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span>
-              <span class="font-sinhala-heading" data-i18n="home.eyebrow">COLOMBO HUB // 24/7 OPERATIONAL PODS</span>
-            </span>
-            <a href="services.html" class="glass-pill"><b data-i18n="hero.statsStrip.s1Num">03</b><span data-i18n="hero.statsStrip.s1Label">Integrated Pillars</span></a>
-            <a href="services.html" class="glass-pill"><b data-i18n="hero.statsStrip.s2Num">06</b><span data-i18n="hero.statsStrip.s2Label">Capability Suites</span></a>
-            <a href="#section-industries" class="glass-pill"><b data-i18n="hero.statsStrip.s3Num">15</b><span data-i18n="hero.statsStrip.s3Label">Global Industry Verticals</span></a>
-            <a href="methodology.html" class="glass-pill"><b data-i18n="hero.statsStrip.s4Num">04-Step</b><span data-i18n="hero.statsStrip.s4Label">Build · Assist · Manage · Scale</span></a>
-          </div>
+        <div class="home-hero-inner">
+          <span class="grp-kicker font-sinhala-heading" data-i18n="home2.heroKicker">CITADEL TRIAD GROUP · COLOMBO, SRI LANKA</span>
+          <h1 id="homeHeading" class="font-sinhala-heading" data-i18n="home2.heroTitle">Specialist companies. One trusted group.</h1>
+          <p class="font-sinhala-body" data-i18n="home2.heroLead">Citadel Triad brings together companies in technology and business services, each focused on doing one thing well for clients in Sri Lanka and abroad.</p>
+          <div class="grp-hero-actions"><a href="companies.html" class="grp-btn grp-btn-primary"><span data-i18n="home2.heroCta1">Explore our companies</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="contact.html" class="grp-btn grp-btn-ghost"><span data-i18n="home2.heroCta2">Contact us</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </div>
       </section>
 
-      <!-- ================================================================ -->
-      <!-- 2. STATS (count-ups driven by app.js)                            -->
-      <!-- ================================================================ -->
-      <section id="stats" class="section">
-        <div id="metricsGrid" class="metrics-grid">
-
-          <article class="metric-card metric-card-dark" data-reveal data-start-delay="0">
-            <div class="metric-number-run" data-count>
-              <span class="sr-only">24/7/365</span>
-              <span class="metric-count-composite" aria-hidden="true"><span data-count-value="24">0</span>/<span data-count-value="7">0</span>/<span data-count-value="365">0</span></span>
-            </div>
-            <div>
-              <h3 class="metric-title font-sinhala-heading" data-i18n="metrics.m1Title">Continuous Operational Coverage</h3>
-              <p class="metric-desc font-sinhala-body" data-i18n="metrics.m1Desc">Colombo delivery center (GMT+5:30) delivering zero-downtime voice, back-office, and SecOps coverage across US, UK/EU, and APAC shifts.</p>
-            </div>
-          </article>
-
-          <article class="metric-card" data-reveal data-reveal-delay="100" data-start-delay="80">
-            <div class="metric-number-run" data-count>
-              <span class="sr-only">4 Pillars</span>
-              <span aria-hidden="true"><span data-count-value="4">0</span> <span class="font-sinhala-heading" data-i18n="metrics.m2Suffix">Pillars</span></span>
-            </div>
-            <div>
-              <h3 class="metric-title font-sinhala-heading" data-i18n="metrics.m2Title">Unified Under One SLA</h3>
-              <p class="metric-desc font-sinhala-body" data-i18n="metrics.m2Desc">Customer Experience, Workforce &amp; Finance, and Custom Software &amp; IT infrastructure engineered as a single, coordinated growth engine.</p>
-            </div>
-          </article>
-
-          <article class="metric-card" data-reveal data-reveal-delay="200" data-start-delay="160">
-            <div class="metric-number-run" data-count>
-              <span class="sr-only">2 Companies</span>
-              <span aria-hidden="true"><span data-count-value="2">0</span> <span class="font-sinhala-heading" style="font-size:0.45em;letter-spacing:-0.02em" data-i18n="group.companiesWord">Companies</span></span>
-            </div>
-            <div>
-              <h3 class="metric-title font-sinhala-heading" data-i18n="metrics.m3Title">Specialist Companies</h3>
-              <p class="metric-desc font-sinhala-body" data-i18n="metrics.m3Desc">Citadel IT Solutions and Citadel BPO, with more companies on the way as the group expands.</p>
-            </div>
-          </article>
-
-          <article class="metric-card" data-reveal data-reveal-delay="300" data-start-delay="240">
-            <div class="metric-number-run" data-count>
-              <span class="sr-only">15 Verticals</span>
-              <span aria-hidden="true"><span data-count-value="15">0</span> <span class="font-sinhala-heading" style="font-size:0.45em;letter-spacing:-0.02em" data-i18n="flexy.verticals">Verticals</span></span>
-            </div>
-            <div>
-              <h3 class="metric-title font-sinhala-heading" data-i18n="metrics.m4Title">Security-First Delivery</h3>
-              <p class="metric-desc font-sinhala-body" data-i18n="metrics.m4Desc">Background-verified staff, encrypted cloud workspaces, and strict access controls on every engagement.</p>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- ================================================================ -->
-      <!-- 3. CONSULTATION BAND                                             -->
-      <!-- ================================================================ -->
-      <section id="consultation-band" class="consultation-band-section">
-        <div class="band" data-reveal>
-          <p class="band-text font-sinhala-heading">
-            <span class="band-strong" data-i18n="home.consultBand.title">Immediate Scoping &amp; Architecture Review</span>
-            <span class="band-muted font-sinhala-body" data-i18n="home.consultBand.desc">Connect directly with our Colombo operations desk for rapid pod deployment, staffing estimates, or technical infrastructure audits.</span>
-          </p>
-          <div class="band-actions">
-            <a href="#section-contact" class="roll-btn roll-btn-outline">
-              <span class="roll-btn-inner">
-                <span class="roll-btn-label" data-i18n="home.consultBand.formCta">Generate Scoping Brief</span>
-                <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="home.consultBand.formCta">Generate Scoping Brief</span>
-              </span>
-            </a>
-            <a data-contact-href="whatsapp" href="https://wa.me/94762441238?text=Hello%20Citadel%20Triad%20Team%2C%20I%20would%20like%20to%20schedule%20an%20architecture%20review." target="_blank" rel="noopener noreferrer" class="roll-btn roll-btn-primary">
-              <span class="btn-avatar" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-              </span>
-              <span class="roll-btn-inner">
-                <span class="roll-btn-label" data-i18n="home.consultBand.whatsappCta">Chat on WhatsApp</span>
-                <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="home.consultBand.whatsappCta">Chat on WhatsApp</span>
-              </span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================ -->
-      <!-- 3b. THE CITADEL TRIAD GROUP (companies)                           -->
-      <!-- ================================================================ -->
-      <section id="group" class="section" aria-labelledby="groupHeading">
+      <section id="group" class="home-section" aria-labelledby="groupHeading">
         <div class="grp-head grp-head-row">
           <div>
             <span class="grp-kicker font-sinhala-heading" data-i18n="group.kicker">THE CITADEL TRIAD GROUP</span>
@@ -291,445 +141,66 @@
           </div>
       </section>
 
-      <!-- ================================================================ -->
-      <!-- 4. FOUR STICKY PILLAR CARDS + FLOATING TAB PILL                  -->
-      <!-- ================================================================ -->
-      <section id="pillars" class="section">
-        <div class="pillars-head">
-          <h2 class="section-title font-sinhala-heading" data-split data-split-scroll data-i18n="solutionsSection.subheadline">Delivering impact through four strategic, high-value pillars.</h2>
+      <section class="home-section" aria-labelledby="capHeading">
+        <div class="grp-head">
+          <span class="grp-kicker font-sinhala-heading" data-i18n="home2.capKicker">WHAT WE DO</span>
+          <h2 id="capHeading" class="grp-title font-sinhala-heading" data-i18n="home2.capTitle">Services across the group</h2>
         </div>
-
-        <div class="pillars-wrap">
-          <div class="sticky-stack">
-
-            <!-- Pillar 01 -->
-            <article class="sticky-card" id="pillar-01" style="--stack-index: 0;" data-pillar-card>
-              <div class="sticky-card-layout">
-                <div class="sticky-card-content">
-                  <div class="pillar-top">
-                    <span class="pillar-badge-kicker"><span class="live-dot"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span><span data-i18n="solutionsSection.cards.0.badge">PILLAR 01</span></span>
-                  </div>
-                  <div>
-                    <h3 class="pillar-title font-sinhala-heading" data-i18n="solutionsSection.cards.0.title">Customer Ops &amp; 24/7 BPO</h3>
-                    <p class="pillar-tagline font-sinhala-body" data-i18n="solutionsSection.cards.0.tagline">Scale 24/7 omnichannel support in days, not months.</p>
-                    <div class="pillar-bullets" aria-label="Capabilities">
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.0.bullets.0">Inbound &amp; Outbound</span>
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.0.bullets.1">Live Chat &amp; Non-Voice</span>
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.0.bullets.2">Tier-1/2 Helpdesk</span>
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.0.bullets.3">Back-Office &amp; CRM</span>
-                    </div>
-                  </div>
-                  <div class="pillar-cta">
-                    <a href="bpo.html" class="roll-btn roll-btn-primary">
-                      <span class="roll-btn-inner"><span class="roll-btn-label" data-i18n="home.pillars.viewBpo">Explore CX &amp; BPO Operations</span><span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="home.pillars.viewBpo">Explore CX &amp; BPO Operations</span></span>
-                      <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                    </a>
-                  </div>
-                </div>
-
-                <div class="pillar-stage stage-0">
-                  <div class="css-mockup-frame">
-                    <div class="mockup-header-bar">
-                      <div class="mockup-dots" aria-hidden="true"><span class="mockup-dot dot-red"></span><span class="mockup-dot dot-yellow"></span><span class="mockup-dot dot-green"></span></div>
-                      <span class="mockup-title" data-i18n="home.mockups.bpo.title">BPO Live Queue Telemetry</span>
-                      <span class="mockup-status val-green" data-i18n="home.mockups.bpo.status">POD 01 ACTIVE</span>
-                    </div>
-                    <div class="mockup-body">
-                      <div class="mockup-grid-2">
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.bpo.m1Label">Active Agents</div><div class="mockup-metric-val val-blue" data-i18n="home.mockups.bpo.m1Val">28 Online</div></div>
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.bpo.m2Label">Avg Response</div><div class="mockup-metric-val val-cyan" data-i18n="home.mockups.bpo.m2Val">18s</div></div>
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.bpo.m3Label">CSAT Rating</div><div class="mockup-metric-val val-green" data-i18n="home.mockups.bpo.m3Val">98.4%</div></div>
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.bpo.m4Label">Call SLA</div><div class="mockup-metric-val val-indigo" data-i18n="home.mockups.bpo.m4Val">99.8%</div></div>
-                      </div>
-                      <div class="mockup-row"><span class="live-dot"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span><span data-i18n="home.mockups.bpo.stream">Colombo Delivery Center (GMT+5:30) · Zero Call Drops</span></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Pillar 02 -->
-            <article class="sticky-card" id="pillar-02" style="--stack-index: 1;" data-pillar-card>
-              <div class="sticky-card-layout">
-                <div class="sticky-card-content">
-                  <div class="pillar-top">
-                    <span class="pillar-badge-kicker"><span class="live-dot live-dot-cyan"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span><span data-i18n="solutionsSection.cards.1.badge">PILLAR 02</span></span>
-                  </div>
-                  <div>
-                    <h3 class="pillar-title font-sinhala-heading" data-i18n="solutionsSection.cards.1.title">Workforce &amp; Finance Ops</h3>
-                    <p class="pillar-tagline font-sinhala-body" data-i18n="solutionsSection.cards.1.tagline">Deploy vetted domain pods and streamlined back-office ledgers.</p>
-                    <div class="pillar-bullets" aria-label="Capabilities">
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.1.bullets.0">Dedicated Pods</span>
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.1.bullets.1">Talent Acquisition</span>
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.1.bullets.2">AP/AR &amp; Bookkeeping</span>
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.1.bullets.3">Background Checks</span>
-                    </div>
-                  </div>
-                  <div class="pillar-cta">
-                    <a href="bpo.html#workforce-finance" class="roll-btn roll-btn-primary">
-                      <span class="roll-btn-inner"><span class="roll-btn-label" data-i18n="home.pillars.viewWorkforce">Explore Workforce &amp; Finance</span><span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="home.pillars.viewWorkforce">Explore Workforce &amp; Finance</span></span>
-                      <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                    </a>
-                  </div>
-                </div>
-
-                <div class="pillar-stage stage-1">
-                  <div class="css-mockup-frame">
-                    <div class="mockup-header-bar">
-                      <div class="mockup-dots" aria-hidden="true"><span class="mockup-dot dot-red"></span><span class="mockup-dot dot-yellow"></span><span class="mockup-dot dot-green"></span></div>
-                      <span class="mockup-title" data-i18n="home.mockups.workforce.title">Workforce &amp; Ledger Terminal</span>
-                      <span class="mockup-status val-cyan" data-i18n="home.mockups.workforce.status">POD 02 ACTIVE</span>
-                    </div>
-                    <div class="mockup-body">
-                      <div class="mockup-grid-2">
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.workforce.m1Label">Weekly Volume</div><div class="mockup-metric-val val-green" data-i18n="home.mockups.workforce.m1Val">$1.4M</div></div>
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.workforce.m2Label">Ledger Cycles</div><div class="mockup-metric-val val-blue" data-i18n="home.mockups.workforce.m2Val">D+0 Close</div></div>
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.workforce.m3Label">Vetting Pass</div><div class="mockup-metric-val val-cyan" data-i18n="home.mockups.workforce.m3Val">100%</div></div>
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.workforce.m4Label">Active Staff</div><div class="mockup-metric-val val-purple" data-i18n="home.mockups.workforce.m4Val">42 Staff</div></div>
-                      </div>
-                      <div class="mockup-row"><span class="live-dot live-dot-cyan"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span><span data-i18n="home.mockups.workforce.stream">Reconciled AP/AR &amp; Background Checks Verified</span></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Pillar 03 -->
-            <article class="sticky-card" id="pillar-03" style="--stack-index: 2;" data-pillar-card>
-              <div class="sticky-card-layout">
-                <div class="sticky-card-content">
-                  <div class="pillar-top">
-                    <span class="pillar-badge-kicker"><span class="live-dot"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span><span data-i18n="solutionsSection.cards.2.badge">PILLAR 03</span></span>
-                  </div>
-                  <div>
-                    <h3 class="pillar-title font-sinhala-heading" data-i18n="solutionsSection.cards.2.title">Managed IT &amp; Cloud Infra</h3>
-                    <p class="pillar-tagline font-sinhala-body" data-i18n="solutionsSection.cards.2.tagline">Resilient, zero-trust infrastructure and L1–L3 technical desks.</p>
-                    <div class="pillar-bullets" aria-label="Capabilities">
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.2.bullets.0">L1–L3 Service Desk</span>
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.2.bullets.1">Endpoint &amp; IAM Security</span>
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.2.bullets.2">24/7 Uptime Monitoring</span>
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.2.bullets.3">Cloud &amp; DevOps</span>
-                    </div>
-                  </div>
-                  <div class="pillar-cta">
-                    <a href="it-solutions.html" class="roll-btn roll-btn-primary">
-                      <span class="roll-btn-inner"><span class="roll-btn-label" data-i18n="home.pillars.viewIt">Explore Managed IT &amp; SecOps</span><span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="home.pillars.viewIt">Explore Managed IT &amp; SecOps</span></span>
-                      <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                    </a>
-                  </div>
-                </div>
-
-                <div class="pillar-stage stage-2">
-                  <div class="css-mockup-frame">
-                    <div class="mockup-header-bar">
-                      <div class="mockup-dots" aria-hidden="true"><span class="mockup-dot dot-red"></span><span class="mockup-dot dot-yellow"></span><span class="mockup-dot dot-green"></span></div>
-                      <span class="mockup-title" data-i18n="home.mockups.it.title">Cloud Sentinel &amp; SecOps Radar</span>
-                      <span class="mockup-status val-green" data-i18n="home.mockups.it.status">POD 03 ACTIVE</span>
-                    </div>
-                    <div class="mockup-body">
-                      <div class="mockup-grid-2">
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.it.m1Label">Uptime SLA</div><div class="mockup-metric-val val-green" data-i18n="home.mockups.it.m1Val">99.98%</div></div>
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.it.m2Label">MTTR</div><div class="mockup-metric-val val-blue" data-i18n="home.mockups.it.m2Val">&lt; 4.2m</div></div>
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.it.m3Label">Endpoints</div><div class="mockup-metric-val val-cyan" data-i18n="home.mockups.it.m3Val">1,240+</div></div>
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.it.m4Label">Zero-Trust</div><div class="mockup-metric-val val-indigo" data-i18n="home.mockups.it.m4Val">Enforced</div></div>
-                      </div>
-                      <div class="mockup-row"><span class="live-dot"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span><span data-i18n="home.mockups.it.stream">24/7 Security Operations Center Active</span></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Pillar 04 -->
-            <article class="sticky-card" id="pillar-04" style="--stack-index: 3;" data-pillar-card>
-              <div class="sticky-card-layout">
-                <div class="sticky-card-content">
-                  <div class="pillar-top">
-                    <span class="pillar-badge-kicker"><span class="live-dot live-dot-cyan"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span><span data-i18n="solutionsSection.cards.3.badge">PILLAR 04</span></span>
-                  </div>
-                  <div>
-                    <h3 class="pillar-title font-sinhala-heading" data-i18n="solutionsSection.cards.3.title">Custom Software &amp; Automation</h3>
-                    <p class="pillar-tagline font-sinhala-body" data-i18n="solutionsSection.cards.3.tagline">Modernize legacy codebases and ship scalable web &amp; cloud products.</p>
-                    <div class="pillar-bullets" aria-label="Capabilities">
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.3.bullets.0">SaaS &amp; Web Apps</span>
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.3.bullets.1">Workflow Automation</span>
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.3.bullets.2">Legacy Refactoring</span>
-                      <span class="pillar-bullet-tag" data-i18n="solutionsSection.cards.3.bullets.3">IoT &amp; API Systems</span>
-                    </div>
-                  </div>
-                  <div class="pillar-cta">
-                    <a href="software.html" class="roll-btn roll-btn-primary">
-                      <span class="roll-btn-inner"><span class="roll-btn-label" data-i18n="home.pillars.viewSoftware">Explore Software Engineering</span><span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="home.pillars.viewSoftware">Explore Software Engineering</span></span>
-                      <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                    </a>
-                    <a href="pos.html" class="pillar-link-pill" title="Explore Citadel POS">
-                      <span data-i18n="home.pillars.viewPos">⚡ Citadel POS (AI Cloud POS)</span>
-                    </a>
-                  </div>
-                </div>
-
-                <div class="pillar-stage stage-3">
-                  <div class="css-mockup-frame">
-                    <div class="mockup-header-bar">
-                      <div class="mockup-dots" aria-hidden="true"><span class="mockup-dot dot-red"></span><span class="mockup-dot dot-yellow"></span><span class="mockup-dot dot-green"></span></div>
-                      <span class="mockup-title" data-i18n="home.mockups.software.title">Citadel POS &amp; Cloud API Engine</span>
-                      <span class="mockup-status val-cyan" data-i18n="home.mockups.software.status">POD 04 ACTIVE</span>
-                    </div>
-                    <div class="mockup-body">
-                      <div class="mockup-grid-2">
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.software.m1Label">API Latency</div><div class="mockup-metric-val val-cyan" data-i18n="home.mockups.software.m1Val">38ms</div></div>
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.software.m2Label">Cloud Sync</div><div class="mockup-metric-val val-blue" data-i18n="home.mockups.software.m2Val">&lt; 100ms</div></div>
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.software.m3Label">Offline Cache</div><div class="mockup-metric-val val-green" data-i18n="home.mockups.software.m3Val">Ready</div></div>
-                        <div class="mockup-metric-card"><div class="mockup-metric-label" data-i18n="home.mockups.software.m4Label">Terminal Nodes</div><div class="mockup-metric-val val-purple" data-i18n="home.mockups.software.m4Val">320 Live</div></div>
-                      </div>
-                      <div class="mockup-row"><span class="live-dot live-dot-cyan"><span class="live-dot-ping"></span><span class="live-dot-core"></span></span><span data-i18n="home.mockups.software.stream">High-Concurrency Cloud POS &amp; Microservices Live</span></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-          </div>
-
-          <!-- Floating black tab pill (sticks to the viewport bottom while the stack is in view) -->
-          <nav class="pillar-tabs" aria-label="Browse solutions" data-i18n-aria-label="flexy.pillarTabsLabel">
-            <button type="button" class="pillar-tab is-active font-sinhala-heading" data-pillar-tab="0" data-i18n="flexy.pillarTabs.0">CX &amp; BPO</button>
-            <button type="button" class="pillar-tab font-sinhala-heading" data-pillar-tab="1" data-i18n="flexy.pillarTabs.1">Workforce &amp; Finance</button>
-            <button type="button" class="pillar-tab font-sinhala-heading" data-pillar-tab="2" data-i18n="flexy.pillarTabs.2">Managed IT</button>
-            <button type="button" class="pillar-tab font-sinhala-heading" data-pillar-tab="3" data-i18n="flexy.pillarTabs.3">Software &amp; POS</button>
-          </nav>
-        </div>
-      </section>
-
-      <!-- ================================================================ -->
-      <!-- 5. INDUSTRIES (black section) + TECH MARQUEE                     -->
-      <!-- ================================================================ -->
-      <section id="section-industries" class="section">
-        <div class="ink-section" data-reveal="fade">
-          <div class="ink-head">
-            <div>
-              <h2 class="ink-title font-sinhala-heading" data-i18n="industriesSection.heading">Domain-Ready Across 15 Verticals.</h2>
-              <p class="ink-lead font-sinhala-body" data-i18n="industriesSection.subheadline">Pre-built compliance frameworks, workflow templates, and trained specialist pods across global industries.</p>
-            </div>
-            <div class="search-wrap">
-              <input type="search" id="industrySearchInput" class="search-field font-sinhala-body"
-                     aria-label="Search 15 industries" data-i18n-aria-label="runtime.industrySearchPlaceholder"
-                     placeholder="Search 15 industries (e.g. FinTech, Healthcare, Retail)..."
-                     data-i18n-placeholder="runtime.industrySearchPlaceholder" />
-            </div>
-          </div>
-
-          <div id="industriesGrid" class="industries-grid"><!-- rendered by js/app.js --></div>
-
-          <div class="tech-marquee">
-            <div class="tech-marquee-title font-sinhala-heading" data-i18n="home.marquee.title">TRUSTED TECHNOLOGIES &amp; COMPLIANCE FRAMEWORKS</div>
-            <div class="marquee" aria-hidden="true">
-              <div class="marquee-track">
-                <div class="marquee-content">
-                  <span class="tech-item"><i style="--dot:#3B82F6"></i>AWS Cloud</span>
-                  <span class="tech-item"><i style="--dot:#22D3EE"></i>Microsoft Azure</span>
-                  <span class="tech-item"><i style="--dot:#818CF8"></i>Docker &amp; K8s</span>
-                  <span class="tech-item"><i style="--dot:#60A5FA"></i>React &amp; Next.js</span>
-                  <span class="tech-item"><i style="--dot:#34D399"></i>Node.js &amp; TS</span>
-                  <span class="tech-item"><i style="--dot:#FACC15"></i>Python FastAPI</span>
-                  <span class="tech-item"><i style="--dot:#3B82F6"></i>PostgreSQL</span>
-                  <span class="tech-item"><i style="--dot:#F87171"></i>Redis</span>
-                  <span class="tech-item"><i style="--dot:#34D399"></i>Zero-Trust Ops</span>
-                </div>
-                <div class="marquee-content">
-                  <span class="tech-item"><i style="--dot:#3B82F6"></i>AWS Cloud</span>
-                  <span class="tech-item"><i style="--dot:#22D3EE"></i>Microsoft Azure</span>
-                  <span class="tech-item"><i style="--dot:#818CF8"></i>Docker &amp; K8s</span>
-                  <span class="tech-item"><i style="--dot:#60A5FA"></i>React &amp; Next.js</span>
-                  <span class="tech-item"><i style="--dot:#34D399"></i>Node.js &amp; TS</span>
-                  <span class="tech-item"><i style="--dot:#FACC15"></i>Python FastAPI</span>
-                  <span class="tech-item"><i style="--dot:#3B82F6"></i>PostgreSQL</span>
-                  <span class="tech-item"><i style="--dot:#F87171"></i>Redis</span>
-                  <span class="tech-item"><i style="--dot:#34D399"></i>Zero-Trust Ops</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================ -->
-      <!-- 6. METHODOLOGY (a true sequence, so numbered)                    -->
-      <!-- ================================================================ -->
-      <section id="methodology" class="section">
-        <div class="method-head">
-          <div>
-            <h2 class="section-title section-title-left font-sinhala-heading" data-split data-split-scroll data-i18n="home.methodology.heading">Engineered Delivery in Four Continuous Steps</h2>
-            <p class="section-lead font-sinhala-body" data-i18n="home.methodology.subheadline">A disciplined, engineering-first delivery model designed for zero downtime and rapid scaling.</p>
-          </div>
-          <a href="methodology.html" class="roll-btn roll-btn-outline shrink-0">
-            <span class="roll-btn-inner"><span class="roll-btn-label" data-i18n="home.methodology.cta">Explore Our Full 4-Step Methodology</span><span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="home.methodology.cta">Explore Our Full 4-Step Methodology</span></span>
-            <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <div class="cap-grid">
+          <a href="it-solutions.html" class="cap-card">
+            <span class="cap-by" data-i18n="home2.cap1By">Citadel IT Solutions</span>
+            <h3 class="font-sinhala-heading" data-i18n="home2.cap1Title">Managed IT &amp; Security</h3>
+            <p class="font-sinhala-body" data-i18n="home2.cap1Desc">Service desk, cloud and infrastructure management, and security monitoring.</p>
+            <span class="cap-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a href="software.html" class="cap-card">
+            <span class="cap-by" data-i18n="home2.cap2By">Citadel IT Solutions</span>
+            <h3 class="font-sinhala-heading" data-i18n="home2.cap2Title">Custom Software</h3>
+            <p class="font-sinhala-body" data-i18n="home2.cap2Desc">Web platforms, mobile apps and integrations built around how you work.</p>
+            <span class="cap-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a href="pos.html" class="cap-card">
+            <span class="cap-by" data-i18n="home2.cap3By">Citadel IT Solutions</span>
+            <h3 class="font-sinhala-heading" data-i18n="home2.cap3Title">Citadel POS</h3>
+            <p class="font-sinhala-body" data-i18n="home2.cap3Desc">Cloud point of sale for retail, restaurants, pharmacies and more.</p>
+            <span class="cap-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a href="bpo.html" class="cap-card">
+            <span class="cap-by" data-i18n="home2.cap4By">Citadel BPO</span>
+            <h3 class="font-sinhala-heading" data-i18n="home2.cap4Title">Customer Support &amp; BPO</h3>
+            <p class="font-sinhala-body" data-i18n="home2.cap4Desc">Customer support, back-office processing and workforce services.</p>
+            <span class="cap-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
         </div>
-
-        <div class="methodology-teaser-grid">
-          <div class="methodology-step-card" data-reveal data-reveal-delay="0">
-            <div>
-              <span class="step-num-badge" data-i18n="methodologySection.steps.0.num">01</span>
-              <h3 class="step-card-title font-sinhala-heading" data-i18n="methodologySection.steps.0.title">Requirements Scoping &amp; Pod Assembly</h3>
-              <p class="step-card-desc font-sinhala-body" data-i18n="methodologySection.steps.0.desc">We map workflows, establish KPIs and SLA contracts, handpick domain-trained specialists, and configure encrypted, zero-trust cloud workspaces.</p>
-            </div>
-            <span class="step-name-pill font-sinhala-heading" data-i18n="methodologySection.steps.0.name">Build</span>
-          </div>
-          <div class="methodology-step-card" data-reveal data-reveal-delay="100">
-            <div>
-              <span class="step-num-badge" data-i18n="methodologySection.steps.1.num">02</span>
-              <h3 class="step-card-title font-sinhala-heading" data-i18n="methodologySection.steps.1.title">Shadow Sprints &amp; Knowledge Transfer</h3>
-              <p class="step-card-desc font-sinhala-body" data-i18n="methodologySection.steps.1.desc">Our pods run side-by-side with your internal stakeholders, calibrating standard operating procedures, embedding in Slack/Teams, and conducting dry runs.</p>
-            </div>
-            <span class="step-name-pill font-sinhala-heading" data-i18n="methodologySection.steps.1.name">Assist</span>
-          </div>
-          <div class="methodology-step-card" data-reveal data-reveal-delay="200">
-            <div>
-              <span class="step-num-badge" data-i18n="methodologySection.steps.2.num">03</span>
-              <h3 class="step-card-title font-sinhala-heading" data-i18n="methodologySection.steps.2.title">24/7 SLA Governance &amp; Quality Audits</h3>
-              <p class="step-card-desc font-sinhala-body" data-i18n="methodologySection.steps.2.desc">Around-the-clock shift coverage from our Colombo operations hub with named pod leads, weekly metric reporting, and continuous QA scoring.</p>
-            </div>
-            <span class="step-name-pill font-sinhala-heading" data-i18n="methodologySection.steps.2.name">Manage</span>
-          </div>
-          <div class="methodology-step-card" data-reveal data-reveal-delay="300">
-            <div>
-              <span class="step-num-badge" data-i18n="methodologySection.steps.3.num">04</span>
-              <h3 class="step-card-title font-sinhala-heading" data-i18n="methodologySection.steps.3.title">Capacity Bursting &amp; Continuous Automation</h3>
-              <p class="step-card-desc font-sinhala-body" data-i18n="methodologySection.steps.3.desc">Seamlessly expand pod capacity, deploy AI-assisted workflow optimizations, cross-train teams, and expand across adjacent operations.</p>
-            </div>
-            <span class="step-name-pill font-sinhala-heading" data-i18n="methodologySection.steps.3.name">Scale</span>
-          </div>
-        </div>
       </section>
 
-      <!-- ================================================================ -->
-      <!-- 7. CONTACT                                                       -->
-      <!-- ================================================================ -->
-      <section id="section-contact" class="section">
-        <div class="contact-grid">
-
-          <div class="contact-card" data-reveal>
-            <div>
-              <h2 class="contact-title font-sinhala-heading" data-i18n="home.finalCta.heading">Ready to scale your operational footprint?</h2>
-              <p class="contact-lead font-sinhala-body" data-i18n="home.finalCta.subheadline">Deploy dedicated 24/7 pods, resilient cloud infrastructure, and custom software tailored to your workflows.</p>
-            </div>
-
-            <dl class="contact-info">
-              <div>
-                <dt class="font-sinhala-heading" data-i18n="connectSection.hqTitle">Head Office &amp; Delivery Center</dt>
-                <dd class="font-sinhala-body" data-i18n="connectSection.hqValue">Colombo Commercial Hub &amp; Regional Delivery Facility, Sri Lanka</dd>
-              </div>
-              <div>
-                <dt class="font-sinhala-heading" data-i18n="connectSection.hotlineTitle">Hotline / WhatsApp Desk</dt>
-                <dd>+94 77 000 0000</dd>
-              </div>
-              <div>
-                <dt class="font-sinhala-heading" data-i18n="connectSection.emailTitle">Corporate Inquiries</dt>
-                <dd data-contact-text="email">hello@citadeltriad.com</dd>
-              </div>
-              <div>
-                <dt class="font-sinhala-heading" data-i18n="connectSection.timezoneTitle">Global Time Zone Delivery</dt>
-                <dd class="font-sinhala-body" data-i18n="connectSection.timezoneValue">UK/EU (GMT/BST) · US Eastern (EST) · APAC (AEST) · Colombo (GMT+5:30)</dd>
-              </div>
-              <div>
-                <dt class="font-sinhala-heading" data-i18n="connectSection.followTitle">Follow &amp; Verify</dt>
-                <dd class="contact-links">
-                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                  <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <a data-contact-href="whatsapp" href="https://wa.me/94762441238" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                </dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="form-card" data-reveal data-reveal-delay="100">
-            <h3 class="form-title font-sinhala-heading" data-i18n="connectSection.formHeading">Generate a Consultation Brief</h3>
-            <p class="form-sub font-sinhala-body" data-i18n="connectSection.formSub">Fill in your specifications below to generate a structured brief for direct WhatsApp or email routing.</p>
-
-            <form id="contactForm" novalidate>
-              <div class="field-grid cols-2">
-                <div>
-                  <label class="field-label font-sinhala-heading" for="formName" data-i18n="connectSection.nameLabel">Your Name *</label>
-                  <input type="text" id="formName" class="field font-sinhala-body" required autocomplete="name" placeholder="Enter your full name" data-i18n-placeholder="connectSection.namePlaceholder" />
-                  <span id="formNameError" class="form-error-msg hidden" data-i18n="flexy.form.nameError">Enter your full name.</span>
-                </div>
-                <div>
-                  <label class="field-label font-sinhala-heading" for="formCompany" data-i18n="connectSection.companyLabel">Company Name *</label>
-                  <input type="text" id="formCompany" class="field font-sinhala-body" required autocomplete="organization" placeholder="Enter your company name" data-i18n-placeholder="connectSection.companyPlaceholder" />
-                  <span id="formCompanyError" class="form-error-msg hidden" data-i18n="flexy.form.companyError">Enter your company name.</span>
-                </div>
-                <div>
-                  <label class="field-label font-sinhala-heading" for="formEmail" data-i18n="connectSection.emailLabel">Corporate Email *</label>
-                  <input type="email" id="formEmail" class="field" required autocomplete="email" placeholder="name@company.com" data-i18n-placeholder="connectSection.emailPlaceholder" />
-                  <span id="formEmailError" class="form-error-msg hidden" data-i18n="flexy.form.emailError">Enter a valid work email.</span>
-                </div>
-                <div>
-                  <label class="field-label font-sinhala-heading" for="formCountry" data-i18n="connectSection.countryLabel">Country / Region *</label>
-                  <input type="text" id="formCountry" class="field font-sinhala-body" required autocomplete="country-name" placeholder="e.g., United States, UK, Sri Lanka" data-i18n-placeholder="connectSection.countryPlaceholder" />
-                  <span id="formCountryError" class="form-error-msg hidden" data-i18n="flexy.form.countryError">Enter your country or region.</span>
-                </div>
-              </div>
-
-              <div class="field-grid" style="margin-top:1rem">
-                <div>
-                  <label class="field-label font-sinhala-heading" for="formService" data-i18n="connectSection.serviceLabel">Core Service Requirement *</label>
-                  <select id="formService" class="field font-sinhala-body">
-                    <option value="Customer Experience (24/7 Inbound, Outbound &amp; Non-Voice)" data-i18n="connectSection.serviceOptions.0">Customer Experience (24/7 Inbound, Outbound &amp; Non-Voice)</option>
-                    <option value="Back-Office Operations &amp; Document Processing" data-i18n="connectSection.serviceOptions.1">Back-Office Operations &amp; Document Processing</option>
-                    <option value="Dedicated Workforce &amp; HR Outsourcing" data-i18n="connectSection.serviceOptions.2">Dedicated Workforce &amp; HR Outsourcing</option>
-                    <option value="End-to-End Custom Software &amp; Web/Mobile Engineering" data-i18n="connectSection.serviceOptions.3">End-to-End Custom Software &amp; Web/Mobile Engineering</option>
-                    <option value="Financial Accounting, Bookkeeping &amp; Ledger Ops" data-i18n="connectSection.serviceOptions.4">Financial Accounting, Bookkeeping &amp; Ledger Ops</option>
-                    <option value="Background Verification, Screening &amp; Trust Ops" data-i18n="connectSection.serviceOptions.5">Background Verification, Screening &amp; Trust Ops</option>
-                    <option value="Managed IT Infrastructure, Cloud (AWS/Azure) &amp; SecOps" data-i18n="connectSection.serviceOptions.6">Managed IT Infrastructure, Cloud (AWS/Azure) &amp; SecOps</option>
-                    <option value="AI Cloud POS, IoT Hardware &amp; Workflow Automation" data-i18n="connectSection.serviceOptions.7">AI Cloud POS, IoT Hardware &amp; Workflow Automation</option>
-                  </select>
-                </div>
-
-                <div>
-                  <span class="field-label font-sinhala-heading" id="budgetLabel" data-i18n="flexy.form.budgetLabel">Indicative budget (USD)</span>
-                  <div class="chip-group" role="group" aria-labelledby="budgetLabel">
-                    <button type="button" class="chip-budget font-sinhala-heading" aria-pressed="false" data-budget="Under $5K" data-i18n="flexy.form.budget.0">Under 5K</button>
-                    <button type="button" class="chip-budget font-sinhala-heading" aria-pressed="false" data-budget="$5–10K" data-i18n="flexy.form.budget.1">5–10K</button>
-                    <button type="button" class="chip-budget font-sinhala-heading" aria-pressed="false" data-budget="$10–50K" data-i18n="flexy.form.budget.2">10–50K</button>
-                    <button type="button" class="chip-budget font-sinhala-heading" aria-pressed="false" data-budget="To be discussed" data-i18n="flexy.form.budget.3">To be discussed</button>
-                  </div>
-                  <input type="hidden" id="formBudget" value="" />
-                </div>
-
-                <div>
-                  <label class="field-label font-sinhala-heading" for="formMessage" data-i18n="connectSection.scopeLabel">Project Scope, Pod Size or System Needs</label>
-                  <textarea id="formMessage" class="field font-sinhala-body" rows="3" placeholder="Describe your required team size, shift hours, or software specifications..." data-i18n-placeholder="connectSection.scopePlaceholder"></textarea>
-                </div>
-              </div>
-
-              <div id="formErrorBanner" class="form-banner-error hidden" role="alert" style="margin-top:1rem" data-i18n="flexy.form.errorBanner">Please fix the highlighted fields.</div>
-              <div id="formSuccessBanner" class="form-banner-success hidden" role="status" style="margin-top:1rem" data-i18n="flexy.form.successBanner">Brief ready. Review it below and send it on WhatsApp or email.</div>
-
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:1.5rem">
-                <button type="submit" class="roll-btn roll-btn-primary">
-                  <span class="roll-btn-inner"><span class="roll-btn-label" data-i18n="connectSection.submitButton">Generate Consultation Brief</span><span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="connectSection.submitButton">Generate Consultation Brief</span></span>
-                  <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </button>
-                <span id="formFeedback" class="hidden" style="color:var(--text-muted);font-size:0.8125rem"></span>
-              </div>
-
-              <div id="whatsappPreviewBox" class="preview-box hidden">
-                <div class="preview-head">
-                  <span class="preview-title font-sinhala-heading" data-i18n="runtime.previewHeading">Consultation Brief Generated</span>
-                  <div class="preview-actions">
-                    <button type="button" id="copyBriefBtn" class="text-btn font-sinhala-heading" data-i18n="runtime.copyBrief">Copy Brief</button>
-                    <a id="emailBriefBtn" href="#" class="text-btn font-sinhala-heading" data-i18n="flexy.form.emailBrief">Send by email</a>
-                    <a id="openWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="text-btn text-btn-green font-sinhala-heading" data-i18n="runtime.openInWhatsApp">Open in WhatsApp</a>
-                  </div>
-                </div>
-                <p id="whatsappBriefPreview" class="preview-text"></p>
-              </div>
-            </form>
-          </div>
-
+      <section class="home-section home-ind" aria-labelledby="indHeading">
+        <div class="home-ind-head">
+          <span class="grp-kicker font-sinhala-heading" data-i18n="home2.indKicker">INDUSTRIES</span>
+          <h2 id="indHeading" class="grp-title font-sinhala-heading" data-i18n="home2.indTitle">Who we work with</h2>
+          <p class="grp-lead font-sinhala-body" data-i18n="home2.indLead">Our companies serve businesses of every size across these sectors.</p>
+          <div class="grp-hero-actions"><a href="industries.html" class="grp-btn grp-btn-outline"><span data-i18n="home2.indAll">All industries</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </div>
+        <ul class="ind-list font-sinhala-body"><li data-i18n="home2.indList.0">Retail &amp; e-commerce</li><li data-i18n="home2.indList.1">Restaurants &amp; hospitality</li><li data-i18n="home2.indList.2">Pharmacy &amp; healthcare</li><li data-i18n="home2.indList.3">Finance &amp; accounting</li><li data-i18n="home2.indList.4">Logistics &amp; supply chain</li><li data-i18n="home2.indList.5">Education</li><li data-i18n="home2.indList.6">Real estate</li><li data-i18n="home2.indList.7">Technology</li></ul>
+      </section>
+
+      <section class="home-section" aria-labelledby="howHeading">
+        <div class="grp-head grp-head-row">
+          <div>
+            <span class="grp-kicker font-sinhala-heading" data-i18n="home2.howKicker">HOW WE WORK</span>
+            <h2 id="howHeading" class="grp-title font-sinhala-heading" data-i18n="home2.howTitle">A clear process from first call to long-term support</h2>
+          </div>
+          <a href="methodology.html" class="grp-btn grp-btn-outline"><span data-i18n="home2.howMore">Our approach</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <ol class="how-steps"><li class="how-step"><span class="how-num">01</span><h3 class="font-sinhala-heading" data-i18n="home2.how1Title">Understand</h3><p class="font-sinhala-body" data-i18n="home2.how1Desc">We learn your business, your goals and what success looks like.</p></li><li class="how-step"><span class="how-num">02</span><h3 class="font-sinhala-heading" data-i18n="home2.how2Title">Plan</h3><p class="font-sinhala-body" data-i18n="home2.how2Desc">You get a clear scope, timeline and price before work begins.</p></li><li class="how-step"><span class="how-num">03</span><h3 class="font-sinhala-heading" data-i18n="home2.how3Title">Deliver</h3><p class="font-sinhala-body" data-i18n="home2.how3Desc">A named team delivers the work and keeps you updated at every step.</p></li><li class="how-step"><span class="how-num">04</span><h3 class="font-sinhala-heading" data-i18n="home2.how4Title">Support</h3><p class="font-sinhala-body" data-i18n="home2.how4Desc">We stay with you after launch with ongoing support and improvements.</p></li></ol>
+      </section>
+
+      <section class="grp-cta">
+        <div>
+          <h2 class="font-sinhala-heading" data-i18n="group.ctaTitle">Talk to the Citadel Triad Group</h2>
+          <p class="font-sinhala-body" data-i18n="group.ctaLead">Tell us what you need and we will connect you with the right company.</p>
+        </div>
+        <a href="contact.html" class="grp-btn grp-btn-primary"><span data-i18n="group.ctaButton">Contact us</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </section>
 
     </main>
