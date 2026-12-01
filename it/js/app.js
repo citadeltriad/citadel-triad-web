@@ -1063,8 +1063,8 @@ function getSiteConfig() {
   if (siteId === 'it') {
     return {
       id: 'it',
-      brandLabel: 'IT Solutions',
-      brandLabelKey: 'chrome.it.brandLabel',
+      brandLabel: '',
+      logo: { blue: 'assets/images/CTIT-BL-HRZ.png', white: 'assets/images/CTIT-WH-HRZ.png', alt: 'Citadel IT Solutions', w: 1600, h: 351 },
       nav: [
         { key: 'pos', href: 'pos.html', i18n: 'chrome.it.nav.pos', label: 'Citadel POS' },
         { key: 'digital-marketing', href: 'digital-marketing.html', i18n: 'chrome.it.nav.marketing', label: 'Digital Marketing' },
@@ -1156,9 +1156,10 @@ function renderChrome(pageId) {
   }
 
   const site = getSiteConfig();
+  const logo = site.logo || { blue: 'assets/images/CTBL-HRZ.png', white: 'assets/images/CTWH-HRZ.png', alt: 'Citadel Triad', w: 4029, h: 858 };
   const brandLogoHtml = () => `
-  <img class="brand-logo brand-logo-hrz brand-logo-blue" src="assets/images/CTBL-HRZ.png" alt="Citadel Triad" width="4029" height="858" decoding="async">
-  <img class="brand-logo brand-logo-hrz brand-logo-white" src="assets/images/CTWH-HRZ.png" alt="Citadel Triad" width="4029" height="858" decoding="async">${site.brandLabel ? `<span class="brand-company-label" data-i18n="${site.brandLabelKey}">${site.brandLabel}</span>` : ''}`;
+  <img class="brand-logo brand-logo-hrz brand-logo-blue${site.logo ? ' brand-logo-company' : ''}" src="${logo.blue}" alt="${logo.alt}" width="${logo.w}" height="${logo.h}" decoding="async">
+  <img class="brand-logo brand-logo-hrz brand-logo-white${site.logo ? ' brand-logo-company' : ''}" src="${logo.white}" alt="${logo.alt}" width="${logo.w}" height="${logo.h}" decoding="async">${site.brandLabel ? `<span class="brand-company-label" data-i18n="${site.brandLabelKey}">${site.brandLabel}</span>` : ''}`;
 
   const arrowSvg = `
     <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;

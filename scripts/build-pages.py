@@ -131,7 +131,7 @@ def note(key, title, lead, href, button):
 # ------------------------------------------------------------------ page shell
 BOOT = re.search(r'(  <script>\n    /\* -- Citadel Triad: Theme.*?</script>\n)', open('companies.html').read(), re.S).group(1)
 
-def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='', ld=None, noindex=False):
+def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='', ld=None, noindex=False, extra_css='', raw_body=False):
     base = GROUP if site == 'group' else IT
     rel = path[3:] if path.startswith('it/') else path
     url = base + '/' + ('' if rel == 'index.html' else rel)
@@ -168,15 +168,13 @@ def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/group.css" />
-  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/site.css" />{extra_css}
 </head>
 <body>
   <div id="siteHeaderMount"></div>
 
   <div id="appFrame" class="site-frame">
-    <main id="main" class="{main_cls}">
-      {main}
-    </main>
+    {main if raw_body else f'<main id="main" class="{main_cls}">{main}</main>'}
   </div>
 
   <div id="siteFooterMount"></div>
@@ -430,40 +428,12 @@ def build_it():
          'Citadel IT Solutions, a Citadel Triad company in Colombo: Citadel POS, digital marketing, business automation and IT infrastructure management.',
          main, main_cls='home-page', ld=IT_ORG)
 
-    # ---- POS
-    pos_features = [
-        (('Fast billing', 'වේගවත් බිල්පත්'), ('Scan, search or tap items. Discounts, cash, card or split payments, and hold and recall bills.', 'භාණ්ඩ ස්කෑන් කරන්න, සොයන්න හෝ තට්ටු කරන්න. වට්ටම්, මුදල්, කාඩ්පත් හෝ බෙදූ ගෙවීම්, බිල්පත් තබා නැවත ලබා ගැනීම.')),
-        (('Works offline', 'නොබැඳි ලෙස ක්‍රියා කරයි'), ('Built for power and internet cuts. Data is saved safely on the counter PC.', 'විදුලි සහ අන්තර්ජාල බිඳවැටීම් සඳහා නිර්මාණය කර ඇත. දත්ත කවුන්ටර පරිගණකයේ ආරක්ෂිතව සුරැකේ.')),
-        (('Stock and suppliers', 'තොග සහ සැපයුම්කරුවන්'), ('Track stock, receive goods, record counts and damages, and see what is running low.', 'තොග නිරීක්ෂණය, භාණ්ඩ ලැබීම, ගණන් කිරීම් සහ හානි සටහන් කිරීම, සහ අඩු වන දේ බැලීම.')),
-        (('Customers and credit', 'ගනුදෙනුකරුවන් සහ ණය'), ('Keep a customer list, sell on account and see who owes what.', 'ගනුදෙනුකරු ලැයිස්තුවක් තබා, ණයට විකුණා, කවුරුන් කොපමණ ණයද යන්න බලන්න.')),
-        (('Reports', 'වාර්තා'), ('Sales by day, item and cashier, tax, refunds and the end-of-day Z report. Export to Excel.', 'දිනය, භාණ්ඩය සහ මුදල් අයකැමි අනුව විකුණුම්, බදු, ආපසු ගෙවීම් සහ දින අවසාන Z වාර්තාව. Excel වෙත අපනයනය.')),
-        (('Owner dashboard', 'හිමිකරු උපකරණ පුවරුව'), ('Connect your phone with a QR code on the till and check your shop from anywhere.', 'කවුන්ටරයේ QR කේතයකින් ඔබේ දුරකථනය සම්බන්ධ කර ඕනෑම තැනක සිට ඔබේ වෙළඳසැල පරීක්ෂා කරන්න.')),
-    ]
-    hw = [
-        (('Receipt printers', 'රිසිට් මුද්‍රණ යන්ත්‍ර'), ('80 mm and 58 mm printers on USB or network, with paper cut and cash drawer.', 'USB හෝ ජාලය හරහා 80 mm සහ 58 mm මුද්‍රණ යන්ත්‍ර, කඩදාසි කැපීම සහ මුදල් ලාච්චුව සමඟ.')),
-        (('Barcode scanners', 'බාර්කෝඩ් ස්කෑනර්'), ('Standard scanners work with no setup.', 'සාමාන්‍ය ස්කෑනර් කිසිදු සැකසුමකින් තොරව ක්‍රියා කරයි.')),
-        (('Windows counter PC', 'Windows කවුන්ටර පරිගණකය'), ('Runs on a standard Windows PC. Moving to a new PC restores your data from the cloud.', 'සාමාන්‍ය Windows පරිගණකයක ක්‍රියා කරයි. නව පරිගණකයකට මාරු වන විට ඔබේ දත්ත වලාකුළෙන් නැවත ලැබේ.')),
-    ]
-    managed = split('it.pos.managed', ('MANAGED BY CITADEL', 'CITADEL විසින් කළමනාකරණය'), ('You run your business. We run the system.', 'ඔබ ඔබේ ව්‍යාපාරය කරගෙන යන්න. අපි පද්ධතිය පවත්වාගෙන යන්නෙමු.'),
-        ('Every Citadel POS is set up and controlled by our staff from one central system. That keeps every shop on the right features, licence and version.',
-         'සෑම Citadel POS එකක්ම එක් මධ්‍යම පද්ධතියකින් අපගේ කාර්ය මණ්ඩලය විසින් සකසා පාලනය කරයි. එමගින් සෑම වෙළඳසැලක්ම නිවැරදි විශේෂාංග, බලපත්‍රය සහ අනුවාදය මත පවතී.'),
-        None, btn('contact.html', 'it.pos.managed.cta', 'Ask for a demo', 'ප්‍රදර්ශනයක් ඉල්ලන්න'),
-        [(('We set it up for your industry', 'අපි එය ඔබේ කර්මාන්තයට සකසන්නෙමු'), ('We switch on the modules your type of business needs.', 'ඔබේ ව්‍යාපාර වර්ගයට අවශ්‍ය මොඩියුල අපි සක්‍රිය කරමු.')),
-         (('We install and train', 'අපි ස්ථාපනය කර පුහුණු කරමු'), ('We install on your counter PC, connect your printer and scanner, and train your staff.', 'ඔබේ කවුන්ටර පරිගණකයේ ස්ථාපනය කර, මුද්‍රණ යන්ත්‍රය සහ ස්කෑනරය සම්බන්ධ කර, ඔබේ කාර්ය මණ්ඩලය පුහුණු කරමු.')),
-         (('We support and update', 'අපි සහාය දී යාවත්කාලීන කරමු'), ('When you need a change or a new feature, our team makes it for you.', 'ඔබට වෙනසක් හෝ නව විශේෂාංගයක් අවශ්‍ය වූ විට අපගේ කණ්ඩායම එය සිදු කරයි.'))])
-    main = (hero('it.pos.hero', ('CITADEL POS', 'CITADEL POS'), ('Point of sale, set up for your business.', 'ඔබේ ව්‍යාපාරයට සකසන විකුණුම් පද්ධතිය.'),
-                 ('Citadel POS is one system for shops, supermarkets, restaurants and pharmacies. Our team sets it up for your industry, installs it and supports it.',
-                  'Citadel POS යනු සාප්පු, සුපිරි වෙළඳසැල්, අවන්හල් සහ ෆාමසි සඳහා එක් පද්ධතියකි. අපගේ කණ්ඩායම එය ඔබේ කර්මාන්තයට සකසා, ස්ථාපනය කර, සහාය දෙයි.'),
-                 btn('contact.html', 'it.pos.hero.cta1', 'Ask for a demo', 'ප්‍රදර්ශනයක් ඉල්ලන්න') + btn('#industries', 'it.pos.hero.cta2', 'See industries', 'කර්මාන්ත බලන්න', kind='ghost'))
-        + section(head_block('it.pos.feat', ('WHAT IT DOES', 'එය කරන දේ'), ('Everything the counter needs', 'කවුන්ටරයට අවශ්‍ය සියල්ල'), None) + features('it.pos.features', pos_features))
-        + f'<section class="grp-section" id="industries" data-reveal="up">' + head_block('it.pos.ind', ('INDUSTRIES', 'කර්මාන්ත'), ('Set up for your industry', 'ඔබේ කර්මාන්තයට සකසා ඇත'),
-              ('Every business gets the core: billing, products and reports. These modules are added for each industry.', 'සෑම ව්‍යාපාරයකටම මූලික කොටස් ලැබේ: බිල්පත්, භාණ්ඩ සහ වාර්තා. එක් එක් කර්මාන්තය සඳහා මෙම මොඩියුල එකතු කෙරේ.'))
-        + industry_cards('it.ind') + '</section>'
-        + managed
-        + section(head_block('it.pos.hw', ('HARDWARE', 'දෘඩාංග'), ('Works with standard hardware', 'සාමාන්‍ය දෘඩාංග සමඟ ක්‍රියා කරයි'), None) + features('it.pos.hardware', hw))
-        + IT_CTA())
+    # ---- POS: hand-built interactive page (live register mock-up, industry tabs, hardware, quote builder).
+    # Body lives in scripts/pages/it-pos.body.html; its text lives under "pos" in scripts/pages/pos-translations.json.
     page('it/pos.html', 'it', 'pos', ('Citadel POS | Point of Sale by Citadel IT Solutions', 'Citadel POS | Citadel IT Solutions විසින් විකුණුම් පද්ධතිය'),
-         'Citadel POS is a point-of-sale system for retail shops, supermarkets, restaurants and pharmacies in Sri Lanka, set up, installed and supported by Citadel IT Solutions.', main, ld=IT_ORG)
+         'Citadel POS is a point-of-sale system for retail shops, supermarkets, restaurants and pharmacies in Sri Lanka, set up, installed and supported by Citadel IT Solutions.',
+         open('scripts/pages/it-pos.body.html').read(), ld=IT_ORG, raw_body=True,
+         extra_css='\n  <link rel="stylesheet" href="css/pos.css" />', extra_js='\n  <script src="js/pos.js" defer></script>')
 
     service_page('it/digital-marketing.html', 'digital-marketing', 'dm', ('Digital Marketing | Citadel IT Solutions', 'ඩිජිටල් අලෙවිකරණය | Citadel IT Solutions'),
         'Digital marketing from Citadel IT Solutions: websites, social media, search, online advertising and content for businesses in Sri Lanka.',
@@ -593,15 +563,17 @@ build_group()
 build_it()
 
 # ------------------------------------------------------------------ write translations
+POS_TR = json.load(open('scripts/pages/pos-translations.json'))
 p = 'js/translations.js'
 src = open(p).read()
 prefix = src[:src.index('=') + 1]
 data = json.loads(src[src.index('=') + 1:].strip().rstrip(';'))
 DROP = ['home', 'hero', 'metrics', 'tickerAndIntro', 'solutionsSection', 'industriesSection', 'methodologySection', 'aboutSection',
-        'flexy', 'pos', 'itSolutions', 'software', 'bpo', 'industriesPage', 'servicesPage', 'group', 'home2', 'g', 'it', 'chrome']
+        'flexy', 'itSolutions', 'software', 'bpo', 'industriesPage', 'servicesPage', 'group', 'home2', 'g', 'it', 'chrome']
 for lang in ('en', 'si'):
     for k in DROP: data[lang].pop(k, None)
     data[lang]['pageTitles'] = {}
+    data[lang]['pos'] = POS_TR[lang]
     for k, v in TR[lang].items():
         if isinstance(v, dict) and isinstance(data[lang].get(k), dict) and k != 'pageTitles':
             data[lang][k].update(v)
