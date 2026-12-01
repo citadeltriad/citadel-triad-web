@@ -185,6 +185,208 @@ window.EXACT_SITE_TRANSLATIONS = {
         "closing": "We would like to schedule an introductory consultation call."
       }
     },
+    "pos": {
+      "hero": {
+        "eyebrow": "CITADEL POS · BY CITADEL IT SOLUTIONS",
+        "headlinePrefix": "",
+        "headlineGradient": "Citadel POS.",
+        "headlineSuffix": " Cloud point of sale, set up for your business.",
+        "subheadline": "One point-of-sale system for retail shops, supermarkets, restaurants and pharmacies. Our team sets it up for your industry, installs it and supports it.",
+        "primaryCta": "Get a quote →",
+        "watchDemoCta": "▷ Try the sample register",
+        "trust1": "Works offline",
+        "trust1Sub": "Keeps billing in power or internet cuts",
+        "trust2": "Owner dashboard",
+        "trust2Sub": "Your sales on your phone",
+        "trust3": "Set up by Citadel",
+        "trust3Sub": "Installed, trained, supported",
+        "badgeUptime": "Example screen",
+        "badgeSync": "Works offline · Syncs to the cloud"
+      },
+      "mockup": {
+        "terminalTitle": "Till 01 · Example",
+        "terminalStatus": "ONLINE / SYNCED",
+        "dailyRevenue": "Daily Gross Sales",
+        "revenueVal": "Rs. 428,950",
+        "revenueDiff": "Example figures",
+        "activeOrder": "Order #3108",
+        "itemCount": "3 items",
+        "item1": "Premium Organic Tea (250g)",
+        "item1Price": "Rs. 1,450",
+        "item2": "Artisanal Cinnamon Quills",
+        "item2Price": "Rs. 980",
+        "item3": "Highland Pure Honey (500ml)",
+        "item3Price": "Rs. 2,200",
+        "subtotal": "Subtotal",
+        "tax": "VAT (0%)",
+        "total": "Total Due",
+        "totalVal": "Rs. 4,630",
+        "chargeBtn": "Charge · Split / Cash / Card",
+        "aiForecast": "Low stock: Highland Pure Honey (4 left)",
+        "branchSupermarket": "Supermarkets",
+        "branchSupermarketDesc": "Fast barcode & weighing scale",
+        "branchRestaurant": "Restaurants",
+        "branchRestaurantDesc": "Tables, kitchen orders & recipes",
+        "branchPharmacy": "Pharmacies",
+        "branchPharmacyDesc": "Batch & drug expiry alerts",
+        "branchRetail": "Retail Stores",
+        "branchRetailDesc": "Stock, barcodes & loyalty points"
+      },
+      "modules": {
+        "eyebrow": "INDUSTRY MODULES",
+        "heading": "Set up for your industry.",
+        "subheadline": "Every Citadel POS has the same core: billing, products and reports. Our team switches on the extra modules your type of business needs.",
+        "tabSupermarket": "Supermarkets",
+        "tabRestaurant": "Restaurants & Cafes",
+        "tabPharmacy": "Pharmacies",
+        "tabRetail": "Retail shops",
+        "supermarket": {
+          "badge": "SUPERMARKETS & GROCERY",
+          "title": "Supermarkets & Grocery Stores",
+          "desc": "Built for busy checkouts with many items: barcodes, a weighing scale for loose goods, stock and supplier orders.",
+          "kpiValue": "6",
+          "kpiLabel": "Extra modules switched on for supermarkets",
+          "f1": "Weighing scale: sell loose goods by weight",
+          "f2": "Keeps billing during power and internet cuts",
+          "f3": "Barcode scanning and price label printing",
+          "f4": "Cash, card and split payments",
+          "f5": "Stock, low-stock list and supplier purchasing",
+          "hardware": "Windows PC or touch screen, barcode scanner, 80 mm receipt printer, cash drawer and a weighing scale."
+        },
+        "restaurant": {
+          "badge": "FOOD & HOSPITALITY",
+          "title": "Restaurants, Cafes & Bakeries",
+          "desc": "Dine-in tables, kitchen order tickets, recipes and ingredient stock, on the same simple billing screen.",
+          "kpiValue": "4",
+          "kpiLabel": "Extra modules switched on for restaurants",
+          "f1": "Table floor plan and dine-in orders",
+          "f2": "Kitchen order tickets (KOT)",
+          "f3": "Split bills",
+          "f4": "Recipes and ingredient stock",
+          "f5": "Day close with the Z report",
+          "hardware": "Touch screen PC, 80 mm receipt printer, a kitchen printer and a cash drawer."
+        },
+        "pharmacy": {
+          "badge": "PHARMACIES",
+          "title": "Pharmacies & Medical Shops",
+          "desc": "Batch numbers and expiry dates on every item, prescriptions, supplier orders and customer accounts.",
+          "kpiValue": "6",
+          "kpiLabel": "Extra modules switched on for pharmacies",
+          "f1": "Batch numbers and expiry dates",
+          "f2": "Near-expiry and low-stock lists",
+          "f3": "Prescriptions",
+          "f4": "Supplier purchasing",
+          "f5": "Customer accounts and credit",
+          "hardware": "Windows PC, barcode scanner, 80 mm receipt printer and a label printer."
+        },
+        "retail": {
+          "badge": "RETAIL SHOPS",
+          "title": "Clothing, Hardware, Electronics & More",
+          "desc": "Stock, barcodes and labels, customer accounts and loyalty points for shops of every kind.",
+          "kpiValue": "4",
+          "kpiLabel": "Extra modules switched on for retail shops",
+          "f1": "Stock tracking and low-stock list",
+          "f2": "Barcodes and price labels",
+          "f3": "Customer list and credit sales",
+          "f4": "Loyalty points",
+          "f5": "Returns and refunds with manager approval",
+          "hardware": "Windows PC or touch screen, barcode scanner, 80 mm receipt printer and a cash drawer."
+        }
+      },
+      "features": {
+        "eyebrow": "WHAT IT DOES",
+        "heading": "Everything the counter needs.",
+        "subheadline": "Citadel POS runs on the counter PC and keeps working when the power or internet goes. Your figures sync to the cloud when the connection is back.",
+        "f1Title": "Fast billing",
+        "f1Desc": "Scan, search or tap items. Discounts, cash, card or split payments, and hold and recall bills.",
+        "f2Title": "Works offline",
+        "f2Desc": "Keeps billing through power and internet cuts. Data is saved safely on the counter PC and synced when you are back online.",
+        "f3Title": "Owner dashboard on your phone",
+        "f3Desc": "Connect your phone with a QR code on the till and see sales and customer balances from anywhere.",
+        "f4Title": "Stock control",
+        "f4Desc": "Track stock per item, receive goods, record counts and damages, and see what is running low.",
+        "f5Title": "Reports and Excel export",
+        "f5Desc": "Sales by day, item and cashier, tax, refunds and the end-of-day Z report. Every report exports to Excel.",
+        "f6Title": "Staff roles and PINs",
+        "f6Desc": "Cashiers sign in with a PIN. Refunds and voids need a manager or the owner to approve on the till."
+      },
+      "hardware": {
+        "eyebrow": "HARDWARE",
+        "heading": "Works with standard POS hardware.",
+        "subheadline": "Use the equipment you already have, or ask us to recommend and set up a full kit.",
+        "h1Title": "Counter PC or touch screen",
+        "h1Badge": "TILL",
+        "h1Desc": "Citadel POS runs on a standard Windows PC or all-in-one touch screen.",
+        "h1Specs": [
+          "Windows PC or touch screen",
+          "Data saved safely on the PC",
+          "Restore to a new PC from the cloud",
+          "Cashier PIN sign-in"
+        ],
+        "h2Title": "Receipt printer",
+        "h2Badge": "PRINTER",
+        "h2Desc": "Any receipt printer that Windows can see, on USB, COM or network.",
+        "h2Specs": [
+          "80 mm or 58 mm paper",
+          "USB, COM or network",
+          "Paper cut supported",
+          "Opens the cash drawer"
+        ],
+        "h3Title": "Barcode scanner",
+        "h3Badge": "SCANNER",
+        "h3Desc": "Standard USB barcode scanners work straight away, with a scan test in settings.",
+        "h3Specs": [
+          "Plug in and scan",
+          "No setup needed",
+          "Scan test in settings",
+          "Price labels with the barcode module"
+        ],
+        "h4Title": "Cash drawer",
+        "h4Badge": "CASH",
+        "h4Desc": "Connects to the receipt printer and opens automatically for cash sales and cash refunds.",
+        "h4Specs": [
+          "Opens via the receipt printer",
+          "Opens for cash sales",
+          "Opens for cash refunds",
+          "Expected cash shown at day close"
+        ]
+      },
+      "quote": {
+        "eyebrow": "GET A QUOTE",
+        "heading": "Tell us about your shop and get a quote.",
+        "subheadline": "Choose your type of business and setup. We turn it into a short brief you can send us on WhatsApp, and we reply with a quote.",
+        "businessTypeLabel": "Select Business Vertical",
+        "typeSupermarket": "Supermarket / Grocery",
+        "typeRestaurant": "Restaurant / Cafe",
+        "typePharmacy": "Pharmacy / Healthcare",
+        "typeRetail": "Retail shop",
+        "outletsLabel": "Number of Outlets / Branches:",
+        "terminalsLabel": "Terminals per Outlet:",
+        "bundleLabel": "Hardware Package Preference:",
+        "bundleSoftwareOnly": "Software Only (Use Own Hardware)",
+        "bundleFullKit": "Turnkey Hardware Kit + Software",
+        "summaryHeading": "Configuration Summary",
+        "summarySoftware": "Citadel POS",
+        "summaryHardware": "Hardware Deployment",
+        "summaryBranches": "Branches",
+        "summaryTerminals": "Total POS Terminals",
+        "summarySupport": "Support",
+        "summarySupportVal": "Setup, training and support by Citadel",
+        "formName": "Your Full Name *",
+        "formCompany": "Business Name *",
+        "formEmail": "Email *",
+        "formPhone": "WhatsApp / Mobile Number *",
+        "formCity": "City / District *",
+        "btnGenerate": "Create brief and send on WhatsApp",
+        "callNow": "Or call us:"
+      },
+      "demoModal": {
+        "title": "Try the sample register",
+        "subtitle": "A simple simulation of billing on Citadel POS. It is not connected to a real till.",
+        "close": "Close Preview",
+        "simNotice": "Click items to add them to the bill, then print a sample receipt."
+      }
+    },
     "chrome": {
       "group": {
         "nav": {
@@ -529,134 +731,6 @@ window.EXACT_SITE_TRANSLATIONS = {
         "lead": "Send us a message on WhatsApp or email and we will get back to you.",
         "button": "Contact us"
       },
-      "pos": {
-        "managed": {
-          "cta": "Ask for a demo",
-          "kicker": "MANAGED BY CITADEL",
-          "title": "You run your business. We run the system.",
-          "lead": "Every Citadel POS is set up and controlled by our staff from one central system. That keeps every shop on the right features, licence and version.",
-          "s": {
-            "0": {
-              "t": "We set it up for your industry",
-              "d": "We switch on the modules your type of business needs."
-            },
-            "1": {
-              "t": "We install and train",
-              "d": "We install on your counter PC, connect your printer and scanner, and train your staff."
-            },
-            "2": {
-              "t": "We support and update",
-              "d": "When you need a change or a new feature, our team makes it for you."
-            }
-          }
-        },
-        "hero": {
-          "cta1": "Ask for a demo",
-          "cta2": "See industries",
-          "kicker": "CITADEL POS",
-          "title": "Point of sale, set up for your business.",
-          "lead": "Citadel POS is one system for shops, supermarkets, restaurants and pharmacies. Our team sets it up for your industry, installs it and supports it."
-        },
-        "feat": {
-          "kicker": "WHAT IT DOES",
-          "title": "Everything the counter needs"
-        },
-        "features": {
-          "0": {
-            "t": "Fast billing",
-            "d": "Scan, search or tap items. Discounts, cash, card or split payments, and hold and recall bills."
-          },
-          "1": {
-            "t": "Works offline",
-            "d": "Built for power and internet cuts. Data is saved safely on the counter PC."
-          },
-          "2": {
-            "t": "Stock and suppliers",
-            "d": "Track stock, receive goods, record counts and damages, and see what is running low."
-          },
-          "3": {
-            "t": "Customers and credit",
-            "d": "Keep a customer list, sell on account and see who owes what."
-          },
-          "4": {
-            "t": "Reports",
-            "d": "Sales by day, item and cashier, tax, refunds and the end-of-day Z report. Export to Excel."
-          },
-          "5": {
-            "t": "Owner dashboard",
-            "d": "Connect your phone with a QR code on the till and check your shop from anywhere."
-          }
-        },
-        "ind": {
-          "kicker": "INDUSTRIES",
-          "title": "Set up for your industry",
-          "lead": "Every business gets the core: billing, products and reports. These modules are added for each industry."
-        },
-        "hw": {
-          "kicker": "HARDWARE",
-          "title": "Works with standard hardware"
-        },
-        "hardware": {
-          "0": {
-            "t": "Receipt printers",
-            "d": "80 mm and 58 mm printers on USB or network, with paper cut and cash drawer."
-          },
-          "1": {
-            "t": "Barcode scanners",
-            "d": "Standard scanners work with no setup."
-          },
-          "2": {
-            "t": "Windows counter PC",
-            "d": "Runs on a standard Windows PC. Moving to a new PC restores your data from the cloud."
-          }
-        }
-      },
-      "ind": {
-        "retail": {
-          "status": "Citadel POS",
-          "name": "Retail shops",
-          "desc": "Clothing, hardware, electronics, books and other shops.",
-          "tags": {
-            "0": "Stock",
-            "1": "Barcodes and labels",
-            "2": "Customers",
-            "3": "Loyalty points"
-          }
-        },
-        "super": {
-          "status": "Citadel POS",
-          "name": "Supermarkets and grocery",
-          "desc": "Supermarkets, grocery and mini-marts with many items and fast checkouts.",
-          "tags": {
-            "0": "Stock",
-            "1": "Barcodes and labels",
-            "2": "Weighing scale",
-            "3": "Suppliers and purchasing"
-          }
-        },
-        "food": {
-          "status": "Citadel POS",
-          "name": "Restaurants and cafes",
-          "desc": "Restaurants, cafes, bakeries and takeaways.",
-          "tags": {
-            "0": "Tables",
-            "1": "Kitchen orders (KOT)",
-            "2": "Recipes",
-            "3": "Stock"
-          }
-        },
-        "pharma": {
-          "status": "Citadel POS",
-          "name": "Pharmacies",
-          "desc": "Pharmacies and medical shops that track batches and expiry dates.",
-          "tags": {
-            "0": "Batch and expiry",
-            "1": "Prescriptions",
-            "2": "Stock",
-            "3": "Customers"
-          }
-        }
-      },
       "dm": {
         "hero": {
           "cta": "Talk to us",
@@ -852,6 +926,52 @@ window.EXACT_SITE_TRANSLATIONS = {
           "kicker": "OTHER SERVICES",
           "title": "For every kind of company",
           "lead": "Digital marketing, business automation and IT infrastructure management are not tied to one industry. Tell us about your business and we will tell you how we can help."
+        }
+      },
+      "ind": {
+        "retail": {
+          "status": "Citadel POS",
+          "name": "Retail shops",
+          "desc": "Clothing, hardware, electronics, books and other shops.",
+          "tags": {
+            "0": "Stock",
+            "1": "Barcodes and labels",
+            "2": "Customers",
+            "3": "Loyalty points"
+          }
+        },
+        "super": {
+          "status": "Citadel POS",
+          "name": "Supermarkets and grocery",
+          "desc": "Supermarkets, grocery and mini-marts with many items and fast checkouts.",
+          "tags": {
+            "0": "Stock",
+            "1": "Barcodes and labels",
+            "2": "Weighing scale",
+            "3": "Suppliers and purchasing"
+          }
+        },
+        "food": {
+          "status": "Citadel POS",
+          "name": "Restaurants and cafes",
+          "desc": "Restaurants, cafes, bakeries and takeaways.",
+          "tags": {
+            "0": "Tables",
+            "1": "Kitchen orders (KOT)",
+            "2": "Recipes",
+            "3": "Stock"
+          }
+        },
+        "pharma": {
+          "status": "Citadel POS",
+          "name": "Pharmacies",
+          "desc": "Pharmacies and medical shops that track batches and expiry dates.",
+          "tags": {
+            "0": "Batch and expiry",
+            "1": "Prescriptions",
+            "2": "Stock",
+            "3": "Customers"
+          }
         }
       },
       "howp": {
@@ -1081,6 +1201,208 @@ window.EXACT_SITE_TRANSLATIONS = {
         "requirementLabel": "අවශ්‍යතාවය:",
         "scopeLabel": "විෂය පථ සටහන්:",
         "closing": "හඳුන්වාදීමේ උපදේශන ඇමතුමක් සැලසුම් කිරීමට අපි කැමැත්තෙමු."
+      }
+    },
+    "pos": {
+      "hero": {
+        "eyebrow": "CITADEL POS · CITADEL IT SOLUTIONS විසින්",
+        "headlinePrefix": "",
+        "headlineGradient": "Citadel POS.",
+        "headlineSuffix": " ඔබේ ව්‍යාපාරයට සකස් කළ cloud POS.",
+        "subheadline": "සිල්ලර වෙළඳසැල්, සුපිරි වෙළඳසැල්, අවන්හල් සහ ෆාමසි සඳහා එක් විකුණුම් පද්ධතියක්. අපගේ කණ්ඩායම එය ඔබේ කර්මාන්තයට සකසා, ස්ථාපනය කර, සහාය දෙයි.",
+        "primaryCta": "මිල ගණනක් ලබා ගන්න →",
+        "watchDemoCta": "▷ නියැදි කවුන්ටරය උත්සාහ කරන්න",
+        "trust1": "නොබැඳිව ක්‍රියා කරයි",
+        "trust1Sub": "විදුලිය හෝ අන්තර්ජාලය නැති විටත් බිල්පත් කරයි",
+        "trust2": "හිමිකරු පුවරුව",
+        "trust2Sub": "ඔබේ විකුණුම් ඔබේ දුරකථනයෙන්",
+        "trust3": "Citadel විසින් සකසයි",
+        "trust3Sub": "ස්ථාපනය, පුහුණුව, සහාය",
+        "badgeUptime": "නියැදි තිරය",
+        "badgeSync": "නොබැඳිව ක්‍රියා කරයි · වලාකුළට සමමුහුර්ත වේ"
+      },
+      "mockup": {
+        "terminalTitle": "කවුන්ටරය 01 · නිදසුන",
+        "terminalStatus": "සබැඳි / සමමුහුර්තයි",
+        "dailyRevenue": "දෛනික මුළු ආදායම",
+        "revenueVal": "රු. 428,950",
+        "revenueDiff": "නිදසුන් සංඛ්‍යා",
+        "activeOrder": "ඇණවුම #3108",
+        "itemCount": "භාණ්ඩ 3",
+        "item1": "ප්‍රිමියම් තේ (250g)",
+        "item1Price": "රු. 1,450",
+        "item2": "කුරුඳු පොතු (100g)",
+        "item2Price": "රු. 980",
+        "item3": "පිරිසිදු මී පැණි (500ml)",
+        "item3Price": "රු. 2,200",
+        "subtotal": "අතුරු එකතුව",
+        "tax": "වැට් (0%)",
+        "total": "මුළු එකතුව",
+        "totalVal": "රු. 4,630",
+        "chargeBtn": "ගෙවීම් භාරගන්න · මුදල් / කාඩ්පත්",
+        "aiForecast": "අඩු තොගය: Highland Pure Honey (4ක් ඉතිරියි)",
+        "branchSupermarket": "සුපිරි වෙළඳසැල්",
+        "branchSupermarketDesc": "වේගවත් බාර්කෝඩ් & තරාදි පද්ධති",
+        "branchRestaurant": "ආපනශාලා",
+        "branchRestaurantDesc": "මේස, මුළුතැන්ගෙයි ඇණවුම් සහ වට්ටෝරු",
+        "branchPharmacy": "ඖෂධසැල්",
+        "branchPharmacyDesc": "කල් ඉකුත්වීම් & කාණ්ඩ අංක",
+        "branchRetail": "සිල්ලර වෙළඳසැල්",
+        "branchRetailDesc": "තොග, බාර්කෝඩ් සහ ලෝයල්ටි ලකුණු"
+      },
+      "modules": {
+        "eyebrow": "කර්මාන්ත මොඩියුල",
+        "heading": "ඔබේ කර්මාන්තයට සකසා ඇත.",
+        "subheadline": "සෑම Citadel POS එකකම එකම මූලික කොටස් ඇත: බිල්පත්, භාණ්ඩ සහ වාර්තා. ඔබේ ව්‍යාපාර වර්ගයට අවශ්‍ය අමතර මොඩියුල අපගේ කණ්ඩායම සක්‍රිය කරයි.",
+        "tabSupermarket": "සුපිරි වෙළඳසැල්",
+        "tabRestaurant": "ආපනශාලා & කැෆේ",
+        "tabPharmacy": "ඖෂධසැල් (Pharmacies)",
+        "tabRetail": "සිල්ලර වෙළඳසැල්",
+        "supermarket": {
+          "badge": "සුපිරි වෙළඳසැල් සහ සිල්ලර බඩු",
+          "title": "සුපිරි වෙළඳසැල් සහ සිල්ලර වෙළඳසැල්",
+          "desc": "බොහෝ භාණ්ඩ සහිත කාර්යබහුල කවුන්ටර සඳහා: බාර්කෝඩ්, ලිහිල් භාණ්ඩ සඳහා කිරුම් තරාදිය, තොග සහ සැපයුම්කරු ඇණවුම්.",
+          "kpiValue": "6",
+          "kpiLabel": "සුපිරි වෙළඳසැල් සඳහා සක්‍රිය කරන අමතර මොඩියුල",
+          "f1": "කිරුම් තරාදිය: ලිහිල් භාණ්ඩ බර අනුව විකුණන්න",
+          "f2": "විදුලි සහ අන්තර්ජාල බිඳවැටීම් අතරතුර බිල්පත් කරයි",
+          "f3": "බාර්කෝඩ් ස්කෑන් කිරීම සහ මිල ලේබල් මුද්‍රණය",
+          "f4": "මුදල්, කාඩ්පත් සහ බෙදූ ගෙවීම්",
+          "f5": "තොග, අඩු තොග ලැයිස්තුව සහ සැපයුම්කරු මිලදී ගැනීම්",
+          "hardware": "Windows පරිගණකය හෝ ස්පර්ශ තිරය, බාර්කෝඩ් ස්කෑනරය, 80 mm රිසිට් මුද්‍රණ යන්ත්‍රය, මුදල් ලාච්චුව සහ කිරුම් තරාදිය."
+        },
+        "restaurant": {
+          "badge": "ආහාර සහ ආගන්තුක සත්කාර",
+          "title": "අවන්හල්, කැෆේ සහ බේකරි",
+          "desc": "එකම සරල බිල්පත් තිරයේ, ආපනශාලා මේස, මුළුතැන්ගෙයි ඇණවුම් පත්, වට්ටෝරු සහ අමුද්‍රව්‍ය තොග.",
+          "kpiValue": "4",
+          "kpiLabel": "අවන්හල් සඳහා සක්‍රිය කරන අමතර මොඩියුල",
+          "f1": "මේස සැලැස්ම සහ ආපනශාලා ඇණවුම්",
+          "f2": "මුළුතැන්ගෙයි ඇණවුම් පත් (KOT)",
+          "f3": "බිල්පත් බෙදීම",
+          "f4": "වට්ටෝරු සහ අමුද්‍රව්‍ය තොග",
+          "f5": "Z වාර්තාව සමඟ දින අවසන් කිරීම",
+          "hardware": "ස්පර්ශ තිර පරිගණකය, 80 mm රිසිට් මුද්‍රණ යන්ත්‍රය, මුළුතැන්ගෙයි මුද්‍රණ යන්ත්‍රයක් සහ මුදල් ලාච්චුව."
+        },
+        "pharmacy": {
+          "badge": "ෆාමසි",
+          "title": "ෆාමසි සහ වෛද්‍ය වෙළඳසැල්",
+          "desc": "සෑම භාණ්ඩයකම කාණ්ඩ අංක සහ කල් ඉකුත් දින, බෙහෙත් වට්ටෝරු, සැපයුම්කරු ඇණවුම් සහ ගනුදෙනුකරු ගිණුම්.",
+          "kpiValue": "6",
+          "kpiLabel": "ෆාමසි සඳහා සක්‍රිය කරන අමතර මොඩියුල",
+          "f1": "කාණ්ඩ අංක සහ කල් ඉකුත් දින",
+          "f2": "කල් ඉකුත්වීමට ආසන්න සහ අඩු තොග ලැයිස්තු",
+          "f3": "බෙහෙත් වට්ටෝරු",
+          "f4": "සැපයුම්කරු මිලදී ගැනීම්",
+          "f5": "ගනුදෙනුකරු ගිණුම් සහ ණය",
+          "hardware": "Windows පරිගණකය, බාර්කෝඩ් ස්කෑනරය, 80 mm රිසිට් මුද්‍රණ යන්ත්‍රය සහ ලේබල් මුද්‍රණ යන්ත්‍රයක්."
+        },
+        "retail": {
+          "badge": "සිල්ලර වෙළඳසැල්",
+          "title": "ඇඳුම්, දෘඩාංග, ඉලෙක්ට්‍රොනික සහ තවත්",
+          "desc": "සෑම වර්ගයකම වෙළඳසැල් සඳහා තොග, බාර්කෝඩ් සහ ලේබල්, ගනුදෙනුකරු ගිණුම් සහ ලෝයල්ටි ලකුණු.",
+          "kpiValue": "4",
+          "kpiLabel": "සිල්ලර වෙළඳසැල් සඳහා සක්‍රිය කරන අමතර මොඩියුල",
+          "f1": "තොග නිරීක්ෂණය සහ අඩු තොග ලැයිස්තුව",
+          "f2": "බාර්කෝඩ් සහ මිල ලේබල්",
+          "f3": "ගනුදෙනුකරු ලැයිස්තුව සහ ණය විකුණුම්",
+          "f4": "ලෝයල්ටි ලකුණු",
+          "f5": "කළමනාකරු අනුමැතිය සමඟ ආපසු ලබාදීම් සහ මුදල් ආපසු",
+          "hardware": "Windows පරිගණකය හෝ ස්පර්ශ තිරය, බාර්කෝඩ් ස්කෑනරය, 80 mm රිසිට් මුද්‍රණ යන්ත්‍රය සහ මුදල් ලාච්චුව."
+        }
+      },
+      "features": {
+        "eyebrow": "එය කරන දේ",
+        "heading": "කවුන්ටරයට අවශ්‍ය සියල්ල.",
+        "subheadline": "Citadel POS කවුන්ටර පරිගණකයේ ක්‍රියා කරන අතර විදුලිය හෝ අන්තර්ජාලය නැති වූ විටත් ක්‍රියා කරයි. සම්බන්ධතාවය නැවත ලැබුණු විට ඔබේ සංඛ්‍යා වලාකුළට සමමුහුර්ත වේ.",
+        "f1Title": "වේගවත් බිල්පත්",
+        "f1Desc": "භාණ්ඩ ස්කෑන් කරන්න, සොයන්න හෝ තට්ටු කරන්න. වට්ටම්, මුදල්, කාඩ්පත් හෝ බෙදූ ගෙවීම්, බිල්පත් තබා නැවත ලබා ගැනීම.",
+        "f2Title": "නොබැඳිව ක්‍රියා කරයි",
+        "f2Desc": "විදුලි සහ අන්තර්ජාල බිඳවැටීම් අතරතුර බිල්පත් කරයි. දත්ත කවුන්ටර පරිගණකයේ ආරක්ෂිතව සුරැකී නැවත සබැඳි වූ විට සමමුහුර්ත වේ.",
+        "f3Title": "ඔබේ දුරකථනයේ හිමිකරු පුවරුව",
+        "f3Desc": "කවුන්ටරයේ QR කේතයකින් ඔබේ දුරකථනය සම්බන්ධ කර ඕනෑම තැනක සිට විකුණුම් සහ ගනුදෙනුකරු ශේෂ බලන්න.",
+        "f4Title": "තොග පාලනය",
+        "f4Desc": "භාණ්ඩ අනුව තොග නිරීක්ෂණය, භාණ්ඩ ලැබීම, ගණන් කිරීම් සහ හානි සටහන් කිරීම, සහ අඩු වන දේ බැලීම.",
+        "f5Title": "වාර්තා සහ Excel අපනයනය",
+        "f5Desc": "දිනය, භාණ්ඩය සහ මුදල් අයකැමි අනුව විකුණුම්, බදු, ආපසු ගෙවීම් සහ දින අවසාන Z වාර්තාව. සෑම වාර්තාවක්ම Excel වෙත අපනයනය කළ හැක.",
+        "f6Title": "කාර්ය මණ්ඩල භූමිකා සහ PIN",
+        "f6Desc": "මුදල් අයකැමියන් PIN එකකින් පිවිසෙයි. ආපසු ගෙවීම් සහ අවලංගු කිරීම් සඳහා කවුන්ටරයේදී කළමනාකරු හෝ හිමිකරු අනුමත කළ යුතුය."
+      },
+      "hardware": {
+        "eyebrow": "දෘඩාංග",
+        "heading": "සාමාන්‍ය POS දෘඩාංග සමඟ ක්‍රියා කරයි.",
+        "subheadline": "ඔබ සතු උපකරණ භාවිතා කරන්න, නැතහොත් සම්පූර්ණ කට්ටලයක් නිර්දේශ කර සකසා දෙන ලෙස අපෙන් ඉල්ලන්න.",
+        "h1Title": "කවුන්ටර පරිගණකය හෝ ස්පර්ශ තිරය",
+        "h1Badge": "කවුන්ටරය",
+        "h1Desc": "Citadel POS සාමාන්‍ය Windows පරිගණකයක හෝ සියල්ල-එකක ස්පර්ශ තිරයක ක්‍රියා කරයි.",
+        "h1Specs": [
+          "Windows පරිගණකය හෝ ස්පර්ශ තිරය",
+          "දත්ත පරිගණකයේ ආරක්ෂිතව සුරැකේ",
+          "වලාකුළෙන් නව පරිගණකයකට නැවත ලබා ගැනීම",
+          "මුදල් අයකැමි PIN පිවිසුම"
+        ],
+        "h2Title": "රිසිට් මුද්‍රණ යන්ත්‍රය",
+        "h2Badge": "මුද්‍රණ යන්ත්‍රය",
+        "h2Desc": "USB, COM හෝ ජාලය හරහා Windows හඳුනාගන්නා ඕනෑම රිසිට් මුද්‍රණ යන්ත්‍රයක්.",
+        "h2Specs": [
+          "80 mm හෝ 58 mm කඩදාසි",
+          "USB, COM හෝ ජාලය",
+          "කඩදාසි කැපීමට සහාය",
+          "මුදල් ලාච්චුව විවෘත කරයි"
+        ],
+        "h3Title": "බාර්කෝඩ් ස්කෑනරය",
+        "h3Badge": "ස්කෑනරය",
+        "h3Desc": "සාමාන්‍ය USB බාර්කෝඩ් ස්කෑනර් වහාම ක්‍රියා කරයි. සැකසුම්වල ස්කෑන් පරීක්ෂාවක් ඇත.",
+        "h3Specs": [
+          "සම්බන්ධ කර ස්කෑන් කරන්න",
+          "සැකසීමක් අවශ්‍ය නැත",
+          "සැකසුම්වල ස්කෑන් පරීක්ෂාව",
+          "බාර්කෝඩ් මොඩියුලය සමඟ මිල ලේබල්"
+        ],
+        "h4Title": "මුදල් ලාච්චුව",
+        "h4Badge": "මුදල්",
+        "h4Desc": "රිසිට් මුද්‍රණ යන්ත්‍රයට සම්බන්ධ වී මුදල් විකුණුම් සහ මුදල් ආපසු ගෙවීම් සඳහා ස්වයංක්‍රීයව විවෘත වේ.",
+        "h4Specs": [
+          "රිසිට් මුද්‍රණ යන්ත්‍රය හරහා විවෘත වේ",
+          "මුදල් විකුණුම් සඳහා විවෘත වේ",
+          "මුදල් ආපසු ගෙවීම් සඳහා විවෘත වේ",
+          "දින අවසානයේ අපේක්ෂිත මුදල් පෙන්වයි"
+        ]
+      },
+      "quote": {
+        "eyebrow": "මිල ගණනක් ලබා ගන්න",
+        "heading": "ඔබේ වෙළඳසැල ගැන අපට කියා මිල ගණනක් ලබා ගන්න.",
+        "subheadline": "ඔබේ ව්‍යාපාර වර්ගය සහ සැකසුම තෝරන්න. අපි එය WhatsApp හරහා අපට එවිය හැකි කෙටි සාරාංශයක් බවට පත් කරන අතර, මිල ගණනක් සමඟ පිළිතුරු දෙන්නෙමු.",
+        "businessTypeLabel": "ව්‍යාපාරික ක්ෂේත්‍රය තෝරන්න",
+        "typeSupermarket": "සුපිරි වෙළඳසැල් / සිල්ලර වෙළඳසැල්",
+        "typeRestaurant": "ආපනශාලා / කැෆේ",
+        "typePharmacy": "ඖෂධසැල් / සෞඛ්‍ය සේවා",
+        "typeRetail": "සිල්ලර වෙළඳසැල",
+        "outletsLabel": "ශාඛා / අලෙවිසැල් ගණන:",
+        "terminalsLabel": "ශාඛාවකට අවශ්‍ය POS කවුන්ටර ගණන:",
+        "bundleLabel": "දෘඪාංග පැකේජය තෝරන්න:",
+        "bundleSoftwareOnly": "මෘදුකාංගය පමණක් (ඔබගේම උපකරණ භාවිතා කරන්න)",
+        "bundleFullKit": "සම්පූර්ණ දෘඪාංග කට්ටලය + මෘදුකාංගය",
+        "summaryHeading": "තෝරාගත් සැකසුම් සාරාංශය",
+        "summarySoftware": "Citadel POS",
+        "summaryHardware": "දෘඪාංග සැපයුම",
+        "summaryBranches": "ශාඛා ගණන",
+        "summaryTerminals": "මුළු POS ටර්මිනල් ගණන",
+        "summarySupport": "සහාය",
+        "summarySupportVal": "Citadel විසින් සැකසීම, පුහුණුව සහ සහාය",
+        "formName": "ඔබගේ සම්පූර්ණ නම *",
+        "formCompany": "ව්‍යාපාරයේ නම *",
+        "formEmail": "ඊමේල් *",
+        "formPhone": "WhatsApp / දුරකථන අංකය *",
+        "formCity": "නගරය / දිස්ත්‍රික්කය *",
+        "btnGenerate": "සාරාංශය සාදා WhatsApp හරහා යවන්න",
+        "callNow": "නැතහොත් අපට අමතන්න:"
+      },
+      "demoModal": {
+        "title": "නියැදි කවුන්ටරය උත්සාහ කරන්න",
+        "subtitle": "Citadel POS හි බිල්පත් කිරීමේ සරල අනුකරණයකි. එය සැබෑ කවුන්ටරයකට සම්බන්ධ නැත.",
+        "close": "වසන්න",
+        "simNotice": "බිල්පතට එක් කිරීමට භාණ්ඩ ක්ලික් කර, නියැදි රිසිට්පතක් මුද්‍රණය කරන්න."
       }
     },
     "chrome": {
@@ -1427,134 +1749,6 @@ window.EXACT_SITE_TRANSLATIONS = {
         "lead": "WhatsApp හෝ ඊමේල් මගින් අපට පණිවිඩයක් එවන්න. අපි ඔබ හා සම්බන්ධ වන්නෙමු.",
         "button": "අප අමතන්න"
       },
-      "pos": {
-        "managed": {
-          "cta": "ප්‍රදර්ශනයක් ඉල්ලන්න",
-          "kicker": "CITADEL විසින් කළමනාකරණය",
-          "title": "ඔබ ඔබේ ව්‍යාපාරය කරගෙන යන්න. අපි පද්ධතිය පවත්වාගෙන යන්නෙමු.",
-          "lead": "සෑම Citadel POS එකක්ම එක් මධ්‍යම පද්ධතියකින් අපගේ කාර්ය මණ්ඩලය විසින් සකසා පාලනය කරයි. එමගින් සෑම වෙළඳසැලක්ම නිවැරදි විශේෂාංග, බලපත්‍රය සහ අනුවාදය මත පවතී.",
-          "s": {
-            "0": {
-              "t": "අපි එය ඔබේ කර්මාන්තයට සකසන්නෙමු",
-              "d": "ඔබේ ව්‍යාපාර වර්ගයට අවශ්‍ය මොඩියුල අපි සක්‍රිය කරමු."
-            },
-            "1": {
-              "t": "අපි ස්ථාපනය කර පුහුණු කරමු",
-              "d": "ඔබේ කවුන්ටර පරිගණකයේ ස්ථාපනය කර, මුද්‍රණ යන්ත්‍රය සහ ස්කෑනරය සම්බන්ධ කර, ඔබේ කාර්ය මණ්ඩලය පුහුණු කරමු."
-            },
-            "2": {
-              "t": "අපි සහාය දී යාවත්කාලීන කරමු",
-              "d": "ඔබට වෙනසක් හෝ නව විශේෂාංගයක් අවශ්‍ය වූ විට අපගේ කණ්ඩායම එය සිදු කරයි."
-            }
-          }
-        },
-        "hero": {
-          "cta1": "ප්‍රදර්ශනයක් ඉල්ලන්න",
-          "cta2": "කර්මාන්ත බලන්න",
-          "kicker": "CITADEL POS",
-          "title": "ඔබේ ව්‍යාපාරයට සකසන විකුණුම් පද්ධතිය.",
-          "lead": "Citadel POS යනු සාප්පු, සුපිරි වෙළඳසැල්, අවන්හල් සහ ෆාමසි සඳහා එක් පද්ධතියකි. අපගේ කණ්ඩායම එය ඔබේ කර්මාන්තයට සකසා, ස්ථාපනය කර, සහාය දෙයි."
-        },
-        "feat": {
-          "kicker": "එය කරන දේ",
-          "title": "කවුන්ටරයට අවශ්‍ය සියල්ල"
-        },
-        "features": {
-          "0": {
-            "t": "වේගවත් බිල්පත්",
-            "d": "භාණ්ඩ ස්කෑන් කරන්න, සොයන්න හෝ තට්ටු කරන්න. වට්ටම්, මුදල්, කාඩ්පත් හෝ බෙදූ ගෙවීම්, බිල්පත් තබා නැවත ලබා ගැනීම."
-          },
-          "1": {
-            "t": "නොබැඳි ලෙස ක්‍රියා කරයි",
-            "d": "විදුලි සහ අන්තර්ජාල බිඳවැටීම් සඳහා නිර්මාණය කර ඇත. දත්ත කවුන්ටර පරිගණකයේ ආරක්ෂිතව සුරැකේ."
-          },
-          "2": {
-            "t": "තොග සහ සැපයුම්කරුවන්",
-            "d": "තොග නිරීක්ෂණය, භාණ්ඩ ලැබීම, ගණන් කිරීම් සහ හානි සටහන් කිරීම, සහ අඩු වන දේ බැලීම."
-          },
-          "3": {
-            "t": "ගනුදෙනුකරුවන් සහ ණය",
-            "d": "ගනුදෙනුකරු ලැයිස්තුවක් තබා, ණයට විකුණා, කවුරුන් කොපමණ ණයද යන්න බලන්න."
-          },
-          "4": {
-            "t": "වාර්තා",
-            "d": "දිනය, භාණ්ඩය සහ මුදල් අයකැමි අනුව විකුණුම්, බදු, ආපසු ගෙවීම් සහ දින අවසාන Z වාර්තාව. Excel වෙත අපනයනය."
-          },
-          "5": {
-            "t": "හිමිකරු උපකරණ පුවරුව",
-            "d": "කවුන්ටරයේ QR කේතයකින් ඔබේ දුරකථනය සම්බන්ධ කර ඕනෑම තැනක සිට ඔබේ වෙළඳසැල පරීක්ෂා කරන්න."
-          }
-        },
-        "ind": {
-          "kicker": "කර්මාන්ත",
-          "title": "ඔබේ කර්මාන්තයට සකසා ඇත",
-          "lead": "සෑම ව්‍යාපාරයකටම මූලික කොටස් ලැබේ: බිල්පත්, භාණ්ඩ සහ වාර්තා. එක් එක් කර්මාන්තය සඳහා මෙම මොඩියුල එකතු කෙරේ."
-        },
-        "hw": {
-          "kicker": "දෘඩාංග",
-          "title": "සාමාන්‍ය දෘඩාංග සමඟ ක්‍රියා කරයි"
-        },
-        "hardware": {
-          "0": {
-            "t": "රිසිට් මුද්‍රණ යන්ත්‍ර",
-            "d": "USB හෝ ජාලය හරහා 80 mm සහ 58 mm මුද්‍රණ යන්ත්‍ර, කඩදාසි කැපීම සහ මුදල් ලාච්චුව සමඟ."
-          },
-          "1": {
-            "t": "බාර්කෝඩ් ස්කෑනර්",
-            "d": "සාමාන්‍ය ස්කෑනර් කිසිදු සැකසුමකින් තොරව ක්‍රියා කරයි."
-          },
-          "2": {
-            "t": "Windows කවුන්ටර පරිගණකය",
-            "d": "සාමාන්‍ය Windows පරිගණකයක ක්‍රියා කරයි. නව පරිගණකයකට මාරු වන විට ඔබේ දත්ත වලාකුළෙන් නැවත ලැබේ."
-          }
-        }
-      },
-      "ind": {
-        "retail": {
-          "status": "Citadel POS",
-          "name": "සිල්ලර වෙළඳසැල්",
-          "desc": "ඇඳුම්, දෘඩාංග, ඉලෙක්ට්‍රොනික, පොත් සහ වෙනත් වෙළඳසැල්.",
-          "tags": {
-            "0": "තොග",
-            "1": "බාර්කෝඩ් සහ ලේබල්",
-            "2": "ගනුදෙනුකරුවන්",
-            "3": "ලෝයල්ටි ලකුණු"
-          }
-        },
-        "super": {
-          "status": "Citadel POS",
-          "name": "සුපිරි වෙළඳසැල් සහ සිල්ලර බඩු",
-          "desc": "බොහෝ භාණ්ඩ සහ වේගවත් බිල්පත් සහිත සුපිරි වෙළඳසැල් සහ කුඩා වෙළඳසැල්.",
-          "tags": {
-            "0": "තොග",
-            "1": "බාර්කෝඩ් සහ ලේබල්",
-            "2": "කිරුම් තරාදිය",
-            "3": "සැපයුම්කරුවන් සහ මිලදී ගැනීම්"
-          }
-        },
-        "food": {
-          "status": "Citadel POS",
-          "name": "අවන්හල් සහ කැෆේ",
-          "desc": "අවන්හල්, කැෆේ, බේකරි සහ රැගෙන යාමේ ආපනශාලා.",
-          "tags": {
-            "0": "මේස",
-            "1": "මුළුතැන්ගෙයි ඇණවුම් (KOT)",
-            "2": "වට්ටෝරු",
-            "3": "තොග"
-          }
-        },
-        "pharma": {
-          "status": "Citadel POS",
-          "name": "ෆාමසි",
-          "desc": "කාණ්ඩ සහ කල් ඉකුත් වන දින නිරීක්ෂණය කරන ෆාමසි සහ වෛද්‍ය වෙළඳසැල්.",
-          "tags": {
-            "0": "කාණ්ඩ සහ කල් ඉකුත්වීම",
-            "1": "බෙහෙත් වට්ටෝරු",
-            "2": "තොග",
-            "3": "ගනුදෙනුකරුවන්"
-          }
-        }
-      },
       "dm": {
         "hero": {
           "cta": "අප සමඟ කතා කරන්න",
@@ -1750,6 +1944,52 @@ window.EXACT_SITE_TRANSLATIONS = {
           "kicker": "වෙනත් සේවා",
           "title": "සෑම වර්ගයකම සමාගම් සඳහා",
           "lead": "ඩිජිටල් අලෙවිකරණය, ව්‍යාපාර ස්වයංක්‍රීයකරණය සහ IT යටිතල පහසුකම් කළමනාකරණය එක් කර්මාන්තයකට සීමා නොවේ. ඔබේ ව්‍යාපාරය ගැන අපට කියන්න. අපට උදව් කළ හැකි ආකාරය අපි කියන්නෙමු."
+        }
+      },
+      "ind": {
+        "retail": {
+          "status": "Citadel POS",
+          "name": "සිල්ලර වෙළඳසැල්",
+          "desc": "ඇඳුම්, දෘඩාංග, ඉලෙක්ට්‍රොනික, පොත් සහ වෙනත් වෙළඳසැල්.",
+          "tags": {
+            "0": "තොග",
+            "1": "බාර්කෝඩ් සහ ලේබල්",
+            "2": "ගනුදෙනුකරුවන්",
+            "3": "ලෝයල්ටි ලකුණු"
+          }
+        },
+        "super": {
+          "status": "Citadel POS",
+          "name": "සුපිරි වෙළඳසැල් සහ සිල්ලර බඩු",
+          "desc": "බොහෝ භාණ්ඩ සහ වේගවත් බිල්පත් සහිත සුපිරි වෙළඳසැල් සහ කුඩා වෙළඳසැල්.",
+          "tags": {
+            "0": "තොග",
+            "1": "බාර්කෝඩ් සහ ලේබල්",
+            "2": "කිරුම් තරාදිය",
+            "3": "සැපයුම්කරුවන් සහ මිලදී ගැනීම්"
+          }
+        },
+        "food": {
+          "status": "Citadel POS",
+          "name": "අවන්හල් සහ කැෆේ",
+          "desc": "අවන්හල්, කැෆේ, බේකරි සහ රැගෙන යාමේ ආපනශාලා.",
+          "tags": {
+            "0": "මේස",
+            "1": "මුළුතැන්ගෙයි ඇණවුම් (KOT)",
+            "2": "වට්ටෝරු",
+            "3": "තොග"
+          }
+        },
+        "pharma": {
+          "status": "Citadel POS",
+          "name": "ෆාමසි",
+          "desc": "කාණ්ඩ සහ කල් ඉකුත් වන දින නිරීක්ෂණය කරන ෆාමසි සහ වෛද්‍ය වෙළඳසැල්.",
+          "tags": {
+            "0": "කාණ්ඩ සහ කල් ඉකුත්වීම",
+            "1": "බෙහෙත් වට්ටෝරු",
+            "2": "තොග",
+            "3": "ගනුදෙනුකරුවන්"
+          }
         }
       },
       "howp": {

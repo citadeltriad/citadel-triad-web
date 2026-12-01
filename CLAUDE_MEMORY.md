@@ -77,3 +77,9 @@ A copy lives in the project files (`/mnt/project-files/CLAUDE_MEMORY.md`); keep 
 - Owner merged PR #4, then asked to polish citadeltriad.com before setting up it.citadeltriad.com in Cloudflare together.
 - Added a "Group at a glance" facts strip and an "Our direction" roadmap section to the home page; About page intro now has a facts panel; page heroes use the sunset image in light mode and the night image in dark mode; footer "coming next" link matches other links.
 - Next: walk the owner through the Cloudflare Pages setup for it.citadeltriad.com (root directory `it`), then switch `_redirects` targets to the new domain.
+
+### 2026-12-01 — Hosting move, IT logo, POS page restored (PRs #6–#9)
+- Found that the live citadeltriad.com was served by an older Cloudflare Pages project (`citadel-triad-web`) building from a different repo, `Citadel-Triad-Org/citadel-triad-web` (this session cannot access it). New sites are Cloudflare **Workers with static assets** from `citadeltriad/citadel-triad-web`: `citadel-it` (path `it`, live on it.citadeltriad.com) and `citadel-group` (repo root, to take over citadeltriad.com). Configs: `wrangler.jsonc`, `it/wrangler.jsonc`, `.assetsignore`.
+- Build fixes: removed empty `package-lock.json` (made Cloudflare run npm ci); `_headers` must use `#` comments; CSS/JS cache shortened to 1 hour because file names are not versioned.
+- New logo: `assets/images/CTIT-BL-HRZ.png` / `CTIT-WH-HRZ.png` (Citadel tower + CITADEL wordmark + "IT SOLUTIONS"), used in the IT site header/footer. Copies in project files `brand/`.
+- Owner wanted the earlier rich POS page back (live register mock-up, industry tabs, hardware cards, quote builder, sample register). Restored on it/pos.html from history (commit e1d16b4) with honest wording; body in `scripts/pages/it-pos.body.html`, text in `scripts/pages/pos-translations.json`, logic in `js/pos.js`, styles in `css/pos.css`. Lesson: don't replace a page the owner built without asking.

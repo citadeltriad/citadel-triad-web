@@ -1,0 +1,782 @@
+<main id="main" class="space-y-12 sm:space-y-16">
+
+      <!-- ====================================================================
+           1. SPLIT 2-COLUMN PRODUCT HERO (#pos-hero)
+           ==================================================================== -->
+      <section id="pos-hero" class="pos-hero-canvas p-6 sm:p-10 lg:p-12 relative" data-reveal="fade">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+          <!-- Left Column: Display Typography & Conversion Mechanics -->
+          <div class="lg:col-span-6 space-y-6">
+            <!-- Eyebrow Pill -->
+            <div>
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-mono-tech text-[#3B82F6] bg-[#2563EB]/10 border border-[#2563EB]/25 font-sinhala-heading" data-i18n="pos.hero.eyebrow">CITADEL POS · BY CITADEL IT SOLUTIONS</span>
+            </div>
+
+            <!-- Monumental Headline -->
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white leading-[1.12] font-sinhala-heading">
+              <span data-i18n="pos.hero.headlinePrefix"></span><span class="pos-gradient-text" data-i18n="pos.hero.headlineGradient">Citadel POS.</span><span data-i18n="pos.hero.headlineSuffix"> Cloud point of sale, set up for your business.</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-sm sm:text-base text-slate-400 max-w-xl leading-relaxed font-sinhala-body" data-i18n="pos.hero.subheadline">One point-of-sale system for retail shops, supermarkets, restaurants and pharmacies. Our team sets it up for your industry, installs it and supports it.</p>
+
+            <!-- Dual CTA Row -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#pos-quote" class="roll-btn roll-btn-primary">
+                <span class="roll-btn-inner">
+                  <span class="roll-btn-label" data-i18n="pos.hero.primaryCta">Get a quote →</span>
+                  <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="pos.hero.primaryCta">Get a quote →</span>
+                </span>
+                <svg class="roll-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+              <button type="button" data-open-demo="true" class="roll-btn roll-btn-ghost">
+                <span class="roll-btn-inner">
+                  <span class="roll-btn-label" data-i18n="pos.hero.watchDemoCta">▷ Try the sample register</span>
+                  <span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="pos.hero.watchDemoCta">▷ Try the sample register</span>
+                </span>
+                <svg class="roll-btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/></svg>
+              </button>
+            </div>
+
+            <!-- 3-Card Bottom Trust Strip -->
+            <div class="grid grid-cols-3 gap-3 pt-6 border-t border-slate-800/80">
+              <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800/70">
+                <div class="text-xs sm:text-sm font-semibold text-white font-sinhala-heading" data-i18n="pos.hero.trust1">Works offline</div>
+                <div class="text-[11px] text-slate-400 mt-0.5 font-sinhala-body" data-i18n="pos.hero.trust1Sub">Keeps billing in power or internet cuts</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800/70">
+                <div class="text-xs sm:text-sm font-semibold text-white font-sinhala-heading" data-i18n="pos.hero.trust2">Owner dashboard</div>
+                <div class="text-[11px] text-slate-400 mt-0.5 font-sinhala-body" data-i18n="pos.hero.trust2Sub">Your sales on your phone</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800/70">
+                <div class="text-xs sm:text-sm font-semibold text-white font-sinhala-heading" data-i18n="pos.hero.trust3">Set up by Citadel</div>
+                <div class="text-[11px] text-slate-400 mt-0.5 font-sinhala-body" data-i18n="pos.hero.trust3Sub">Installed, trained, supported</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive CSS/SVG Cloud POS Ecosystem Showcase -->
+          <div class="lg:col-span-6 relative">
+            <div class="pos-ecosystem-stage">
+
+              <!-- Floating Glass Metric Badges -->
+              <div class="pos-floating-badge badge-top-right">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span data-i18n="pos.hero.badgeUptime">Example screen</span>
+              </div>
+              <div class="pos-floating-badge badge-bottom-left">
+                <svg class="w-3.5 h-3.5 text-[#38BDF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                </svg>
+                <span data-i18n="pos.hero.badgeSync">Works offline · Syncs to the cloud</span>
+              </div>
+
+              <!-- Central POS Terminal Frame -->
+              <div class="pos-terminal-mockup">
+                <!-- Terminal Header Bar -->
+                <div class="pos-terminal-header">
+                  <div class="flex items-center gap-2 text-slate-300">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                    <span data-i18n="pos.mockup.terminalTitle">Till 01 · Example</span>
+                  </div>
+                  <div class="text-emerald-400 font-semibold" data-i18n="pos.mockup.terminalStatus">ONLINE / SYNCED</div>
+                </div>
+
+                <!-- Terminal Body -->
+                <div class="pos-terminal-body space-y-3">
+                  <!-- Sales KPI Header -->
+                  <div class="flex items-center justify-between p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20">
+                    <div>
+                      <div class="text-[10px] font-mono-tech uppercase text-slate-400" data-i18n="pos.mockup.dailyRevenue">Daily Gross Sales</div>
+                      <div class="text-base font-bold text-white font-mono-tech" data-i18n="pos.mockup.revenueVal">Rs. 428,950</div>
+                    </div>
+                    <span class="text-[11px] font-mono-tech text-emerald-400 bg-emerald-500/15 border border-emerald-500/25 px-2 py-0.5 rounded" data-i18n="pos.mockup.revenueDiff">Example figures</span>
+                  </div>
+
+                  <!-- Active Order -->
+                  <div>
+                    <div class="flex items-center justify-between text-[11px] font-mono-tech text-slate-400 mb-1.5">
+                      <span data-i18n="pos.mockup.activeOrder">Order #3108</span>
+                      <span data-i18n="pos.mockup.itemCount">3 items</span>
+                    </div>
+
+                    <!-- Live Bill Items -->
+                    <div class="pos-bill-item">
+                      <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded bg-blue-500/20 text-[#60A5FA] font-mono-tech flex items-center justify-center text-[10px]">1x</span>
+                        <span class="text-slate-200" data-i18n="pos.mockup.item1">Premium Organic Tea (250g)</span>
+                      </div>
+                      <span class="font-mono-tech text-slate-300" data-i18n="pos.mockup.item1Price">Rs. 1,450</span>
+                    </div>
+
+                    <div class="pos-bill-item">
+                      <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded bg-blue-500/20 text-[#60A5FA] font-mono-tech flex items-center justify-center text-[10px]">1x</span>
+                        <span class="text-slate-200" data-i18n="pos.mockup.item2">Artisanal Cinnamon Quills</span>
+                      </div>
+                      <span class="font-mono-tech text-slate-300" data-i18n="pos.mockup.item2Price">Rs. 980</span>
+                    </div>
+
+                    <div class="pos-bill-item">
+                      <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded bg-blue-500/20 text-[#60A5FA] font-mono-tech flex items-center justify-center text-[10px]">1x</span>
+                        <span class="text-slate-200" data-i18n="pos.mockup.item3">Highland Pure Honey (500ml)</span>
+                      </div>
+                      <span class="font-mono-tech text-slate-300" data-i18n="pos.mockup.item3Price">Rs. 2,200</span>
+                    </div>
+                  </div>
+
+                  <!-- Total & Quick Charge -->
+                  <div class="border-t border-slate-800 pt-2 space-y-1 text-xs">
+                    <div class="flex justify-between text-slate-400 text-[11px]">
+                      <span data-i18n="pos.mockup.subtotal">Subtotal</span>
+                      <span class="font-mono-tech">Rs. 4,630</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400 text-[11px]">
+                      <span data-i18n="pos.mockup.tax">VAT (0%)</span>
+                      <span class="font-mono-tech">Rs. 0</span>
+                    </div>
+                    <div class="flex justify-between text-sm font-semibold text-white pt-1">
+                      <span data-i18n="pos.mockup.total">Total Due</span>
+                      <span class="font-mono-tech text-[#38BDF8]" data-i18n="pos.mockup.totalVal">Rs. 4,630</span>
+                    </div>
+
+                    <button type="button" class="w-full mt-2 py-2 px-3 rounded-lg bg-[#2563EB] hover:bg-[#3B82F6] text-white text-xs font-semibold transition flex items-center justify-center gap-2 shadow-[0_0_12px_rgba(37,99,235,0.4)]" data-i18n="pos.mockup.chargeBtn">Charge · Split / Cash / Card</button>
+
+                    <div class="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-[10.5px] text-cyan-300 flex items-center gap-1.5 mt-2">
+                      <svg class="w-3.5 h-3.5 shrink-0 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                      </svg>
+                      <span class="truncate" data-i18n="pos.mockup.aiForecast">Low stock: Highland Pure Honey (4 left)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4 Satellite Branch Cards -->
+              <div class="pos-satellite-grid">
+                <div class="pos-satellite-card">
+                  <div class="pos-satellite-icon bg-emerald-500/15 text-emerald-400 border border-emerald-500/25"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H6"/></svg></div>
+                  <div>
+                    <div class="text-xs font-semibold text-white font-sinhala-heading" data-i18n="pos.mockup.branchSupermarket">Supermarkets</div>
+                    <div class="text-[10px] text-slate-400 font-sinhala-body" data-i18n="pos.mockup.branchSupermarketDesc">Fast barcode &amp; weighing scale</div>
+                  </div>
+                </div>
+
+                <div class="pos-satellite-card">
+                  <div class="pos-satellite-icon bg-amber-500/15 text-amber-400 border border-amber-500/25"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v8a2 2 0 0 0 4 0V2M9 10v12M17 2c-1.7 1.3-2.5 3.6-2.5 6.5 0 2 1 3.5 2.5 3.5V22"/></svg></div>
+                  <div>
+                    <div class="text-xs font-semibold text-white font-sinhala-heading" data-i18n="pos.mockup.branchRestaurant">Restaurants</div>
+                    <div class="text-[10px] text-slate-400 font-sinhala-body" data-i18n="pos.mockup.branchRestaurantDesc">Tables, kitchen orders &amp; recipes</div>
+                  </div>
+                </div>
+
+                <div class="pos-satellite-card">
+                  <div class="pos-satellite-icon bg-cyan-500/15 text-cyan-400 border border-cyan-500/25"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></svg></div>
+                  <div>
+                    <div class="text-xs font-semibold text-white font-sinhala-heading" data-i18n="pos.mockup.branchPharmacy">Pharmacies</div>
+                    <div class="text-[10px] text-slate-400 font-sinhala-body" data-i18n="pos.mockup.branchPharmacyDesc">Batch &amp; drug expiry alerts</div>
+                  </div>
+                </div>
+
+                <div class="pos-satellite-card">
+                  <div class="pos-satellite-icon bg-blue-500/15 text-blue-400 border border-blue-500/25"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg></div>
+                  <div>
+                    <div class="text-xs font-semibold text-white font-sinhala-heading" data-i18n="pos.mockup.branchRetail">Retail Stores</div>
+                    <div class="text-[10px] text-slate-400 font-sinhala-body" data-i18n="pos.mockup.branchRetailDesc">Stock, barcodes &amp; loyalty points</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           2. INDUSTRY MODULES INTERACTIVE TABS (#pos-modules)
+           ==================================================================== -->
+      <section id="pos-modules" class="dark-section-card p-6 sm:p-10 lg:p-12 rounded-3xl bg-[var(--card-bg,#0B111E)] border border-[var(--border-subtle,rgba(255,255,255,0.08))]" data-reveal="up">
+        <!-- Section Header -->
+        <div class="max-w-3xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase font-semibold text-[#3B82F6] bg-[#2563EB]/10 border border-[#2563EB]/25 font-sinhala-heading" data-i18n="pos.modules.eyebrow">INDUSTRY MODULES</span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl text-[var(--text-primary,#F8FAFC)] font-medium tracking-tight font-sinhala-heading" data-i18n="pos.modules.heading">Set up for your industry.</h2>
+          <p class="text-sm text-[var(--text-muted,#94A3B8)] leading-relaxed font-sinhala-body" data-i18n="pos.modules.subheadline">Every Citadel POS has the same core: billing, products and reports. Our team switches on the extra modules your type of business needs.</p>
+        </div>
+
+        <!-- Tab Buttons Navigation -->
+        <div class="mt-8">
+          <div class="pos-tab-nav" role="tablist" aria-label="POS Industry Verticals">
+            <button type="button" role="tab" class="pos-tab-btn active font-sinhala-heading" data-pos-tab="supermarket" aria-selected="true" data-i18n="pos.modules.tabSupermarket">Supermarkets</button>
+            <button type="button" role="tab" class="pos-tab-btn font-sinhala-heading" data-pos-tab="restaurant" aria-selected="false" data-i18n="pos.modules.tabRestaurant">Restaurants &amp; Cafes</button>
+            <button type="button" role="tab" class="pos-tab-btn font-sinhala-heading" data-pos-tab="pharmacy" aria-selected="false" data-i18n="pos.modules.tabPharmacy">Pharmacies</button>
+            <button type="button" role="tab" class="pos-tab-btn font-sinhala-heading" data-pos-tab="retail" aria-selected="false" data-i18n="pos.modules.tabRetail">Retail shops</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Module Stage -->
+        <div id="posModuleContent" class="pos-module-stage mt-6">
+          <!-- Populated by js/pos.js -->
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           3. CORE FEATURES GRID (#pos-features)
+           ==================================================================== -->
+      <section id="pos-features" class="dark-section-card p-6 sm:p-10 lg:p-12 rounded-3xl bg-[var(--card-bg,#0B111E)] border border-[var(--border-subtle,rgba(255,255,255,0.08))]" data-reveal="up">
+        <!-- Section Header -->
+        <div class="max-w-3xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase font-semibold text-[#06B6D4] bg-[#06B6D4]/10 border border-[#06B6D4]/25 font-sinhala-heading" data-i18n="pos.features.eyebrow">WHAT IT DOES</span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl text-[var(--text-primary,#F8FAFC)] font-medium tracking-tight font-sinhala-heading" data-i18n="pos.features.heading">Everything the counter needs.</h2>
+          <p class="text-sm text-[var(--text-muted,#94A3B8)] leading-relaxed font-sinhala-body" data-i18n="pos.features.subheadline">Citadel POS runs on the counter PC and keeps working when the power or internet goes. Your figures sync to the cloud when the connection is back.</p>
+        </div>
+
+        <!-- 6 Feature Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+
+          <!-- Feature 1: Offline-First -->
+          <div class="pos-feature-card">
+            <div>
+              <div class="pos-feature-icon">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+              </div>
+              <h3 class="font-display text-lg text-white font-semibold font-sinhala-heading" data-i18n="pos.features.f1Title">Fast billing</h3>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sinhala-body" data-i18n="pos.features.f1Desc">Scan, search or tap items. Discounts, cash, card or split payments, and hold and recall bills.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-[10.5px] font-mono-tech text-emerald-400">
+              SCAN · SEARCH · TAP
+            </div>
+          </div>
+
+          <!-- Feature 2: Multi-Branch Sync -->
+          <div class="pos-feature-card">
+            <div>
+              <div class="pos-feature-icon">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                </svg>
+              </div>
+              <h3 class="font-display text-lg text-white font-semibold font-sinhala-heading" data-i18n="pos.features.f2Title">Works offline</h3>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sinhala-body" data-i18n="pos.features.f2Desc">Keeps billing through power and internet cuts. Data is saved safely on the counter PC and synced when you are back online.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-[10.5px] font-mono-tech text-[#38BDF8]">
+              SAVED ON THE COUNTER PC
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="pos-feature-card">
+            <div>
+              <div class="pos-feature-icon">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                  <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+              </div>
+              <h3 class="font-display text-lg text-white font-semibold font-sinhala-heading" data-i18n="pos.features.f3Title">Owner dashboard on your phone</h3>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sinhala-body" data-i18n="pos.features.f3Desc">Connect your phone with a QR code on the till and see sales and customer balances from anywhere.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-[10.5px] font-mono-tech text-purple-400">
+              QR CODE SIGN-IN
+            </div>
+          </div>
+
+          <!-- Feature 4: Omnichannel Payments -->
+          <div class="pos-feature-card">
+            <div>
+              <div class="pos-feature-icon">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                  <line x1="1" y1="10" x2="23" y2="10"/>
+                </svg>
+              </div>
+              <h3 class="font-display text-lg text-white font-semibold font-sinhala-heading" data-i18n="pos.features.f4Title">Stock control</h3>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sinhala-body" data-i18n="pos.features.f4Desc">Track stock per item, receive goods, record counts and damages, and see what is running low.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-[10.5px] font-mono-tech text-emerald-400">
+              GOODS IN · COUNTS · DAMAGES
+            </div>
+          </div>
+
+          <!-- Feature 5: Inventory & BOM -->
+          <div class="pos-feature-card">
+            <div>
+              <div class="pos-feature-icon">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                  <polyline points="10 9 9 9 8 9"/>
+                </svg>
+              </div>
+              <h3 class="font-display text-lg text-white font-semibold font-sinhala-heading" data-i18n="pos.features.f5Title">Reports and Excel export</h3>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sinhala-body" data-i18n="pos.features.f5Desc">Sales by day, item and cashier, tax, refunds and the end-of-day Z report. Every report exports to Excel.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-[10.5px] font-mono-tech text-[#38BDF8]">
+              EXPORT TO EXCEL
+            </div>
+          </div>
+
+          <!-- Feature 6: Real-Time BI -->
+          <div class="pos-feature-card">
+            <div>
+              <div class="pos-feature-icon">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10"/>
+                  <line x1="12" y1="20" x2="12" y2="4"/>
+                  <line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+              </div>
+              <h3 class="font-display text-lg text-white font-semibold font-sinhala-heading" data-i18n="pos.features.f6Title">Staff roles and PINs</h3>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sinhala-body" data-i18n="pos.features.f6Desc">Cashiers sign in with a PIN. Refunds and voids need a manager or the owner to approve on the till.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-[10.5px] font-mono-tech text-purple-400">
+              MANAGER APPROVAL
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. HARDWARE ECOSYSTEM SHOWCASE (#pos-hardware)
+           ==================================================================== -->
+      <section id="pos-hardware" class="dark-section-card p-6 sm:p-10 lg:p-12 rounded-3xl bg-[var(--card-bg,#0B111E)] border border-[var(--border-subtle,rgba(255,255,255,0.08))]" data-reveal="up">
+        <!-- Section Header -->
+        <div class="max-w-3xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase font-semibold text-[#10B981] bg-[#10B981]/10 border border-[#10B981]/25 font-sinhala-heading" data-i18n="pos.hardware.eyebrow">HARDWARE</span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl text-[var(--text-primary,#F8FAFC)] font-medium tracking-tight font-sinhala-heading" data-i18n="pos.hardware.heading">Works with standard POS hardware.</h2>
+          <p class="text-sm text-[var(--text-muted,#94A3B8)] leading-relaxed font-sinhala-body" data-i18n="pos.hardware.subheadline">Use the equipment you already have, or ask us to recommend and set up a full kit.</p>
+        </div>
+
+        <!-- 4 Hardware Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+
+          <!-- Hardware 1: Dual-Screen Terminal -->
+          <div class="pos-hardware-card">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono-tech uppercase text-[#38BDF8] bg-blue-500/10 px-2 py-0.5 rounded" data-i18n="pos.hardware.h1Badge">TILL</span>
+              </div>
+
+              <!-- Graphic Vector Mockup -->
+              <div class="pos-hardware-graphic">
+                <svg viewBox="0 0 160 100" class="w-32 h-20 text-[#3B82F6]" fill="none" stroke="currentColor">
+                  <rect x="25" y="15" width="110" height="65" rx="6" stroke-width="2.5" fill="#0F172A"/>
+                  <rect x="35" y="23" width="90" height="49" rx="3" stroke-width="1.2" fill="#1E293B"/>
+                  <path d="M70 80h20l5 12H65l5-12z" fill="#334155"/>
+                  <circle cx="80" cy="85" r="2" fill="#38BDF8"/>
+                </svg>
+              </div>
+
+              <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="pos.hardware.h1Title">Counter PC or touch screen</h3>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sinhala-body" data-i18n="pos.hardware.h1Desc">Citadel POS runs on a standard Windows PC or all-in-one touch screen.</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-800">
+              <ul class="space-y-1.5 text-[11px] text-slate-300 font-mono-tech">
+                <li class="flex items-center gap-1.5"><span class="text-[#38BDF8]">·</span> <span data-i18n="pos.hardware.h1Specs.0">Windows PC or touch screen</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-[#38BDF8]">·</span> <span data-i18n="pos.hardware.h1Specs.1">Data saved safely on the PC</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-[#38BDF8]">·</span> <span data-i18n="pos.hardware.h1Specs.2">Restore to a new PC from the cloud</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-[#38BDF8]">·</span> <span data-i18n="pos.hardware.h1Specs.3">Cashier PIN sign-in</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Hardware 2: Thermal Printer -->
+          <div class="pos-hardware-card">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono-tech uppercase text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded" data-i18n="pos.hardware.h2Badge">PRINTER</span>
+              </div>
+
+              <!-- Graphic Vector Mockup -->
+              <div class="pos-hardware-graphic">
+                <svg viewBox="0 0 160 100" class="w-32 h-20 text-emerald-400" fill="none" stroke="currentColor">
+                  <rect x="40" y="25" width="80" height="58" rx="8" stroke-width="2.2" fill="#0F172A"/>
+                  <rect x="52" y="33" width="56" height="10" rx="2" stroke-width="1.2" fill="#1E293B"/>
+                  <line x1="55" y1="52" x2="105" y2="52" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <line x1="55" y1="60" x2="95" y2="60" stroke-width="1.5"/>
+                  <circle cx="108" cy="70" r="3" fill="#34D399"/>
+                </svg>
+              </div>
+
+              <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="pos.hardware.h2Title">Receipt printer</h3>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sinhala-body" data-i18n="pos.hardware.h2Desc">Any receipt printer that Windows can see, on USB, COM or network.</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-800">
+              <ul class="space-y-1.5 text-[11px] text-slate-300 font-mono-tech">
+                <li class="flex items-center gap-1.5"><span class="text-emerald-400">·</span> <span data-i18n="pos.hardware.h2Specs.0">80 mm or 58 mm paper</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-emerald-400">·</span> <span data-i18n="pos.hardware.h2Specs.1">USB, COM or network</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-emerald-400">·</span> <span data-i18n="pos.hardware.h2Specs.2">Paper cut supported</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-emerald-400">·</span> <span data-i18n="pos.hardware.h2Specs.3">Opens the cash drawer</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Hardware 3: 2D Barcode Scanner -->
+          <div class="pos-hardware-card">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono-tech uppercase text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded" data-i18n="pos.hardware.h3Badge">SCANNER</span>
+              </div>
+
+              <!-- Graphic Vector Mockup -->
+              <div class="pos-hardware-graphic">
+                <svg viewBox="0 0 160 100" class="w-32 h-20 text-purple-400" fill="none" stroke="currentColor">
+                  <path d="M60 20h40l10 35H50l10-35z" stroke-width="2.2" fill="#0F172A"/>
+                  <rect x="68" y="28" width="24" height="14" rx="2" fill="#C084FC" fill-opacity="0.3"/>
+                  <path d="M72 55v25h16V55" stroke-width="2"/>
+                  <rect x="55" y="80" width="50" height="8" rx="3" fill="#1E293B"/>
+                </svg>
+              </div>
+
+              <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="pos.hardware.h3Title">Barcode scanner</h3>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sinhala-body" data-i18n="pos.hardware.h3Desc">Standard USB barcode scanners work straight away, with a scan test in settings.</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-800">
+              <ul class="space-y-1.5 text-[11px] text-slate-300 font-mono-tech">
+                <li class="flex items-center gap-1.5"><span class="text-purple-400">·</span> <span data-i18n="pos.hardware.h3Specs.0">Plug in and scan</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-purple-400">·</span> <span data-i18n="pos.hardware.h3Specs.1">No setup needed</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-purple-400">·</span> <span data-i18n="pos.hardware.h3Specs.2">Scan test in settings</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-purple-400">·</span> <span data-i18n="pos.hardware.h3Specs.3">Price labels with the barcode module</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Hardware 4: Steel Cash Drawer -->
+          <div class="pos-hardware-card">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono-tech uppercase text-[#34D399] bg-emerald-500/10 px-2 py-0.5 rounded" data-i18n="pos.hardware.h4Badge">CASH</span>
+              </div>
+
+              <!-- Graphic Vector Mockup -->
+              <div class="pos-hardware-graphic">
+                <svg viewBox="0 0 160 100" class="w-32 h-20 text-[#34D399]" fill="none" stroke="currentColor">
+                  <rect x="30" y="32" width="100" height="48" rx="5" stroke-width="2.2" fill="#0F172A"/>
+                  <rect x="42" y="44" width="76" height="24" rx="2" stroke-width="1.2" fill="#1E293B"/>
+                  <circle cx="80" cy="56" r="3" fill="#34D399"/>
+                  <line x1="50" y1="40" x2="110" y2="40" stroke-width="1"/>
+                </svg>
+              </div>
+
+              <h3 class="font-display text-base font-semibold text-white font-sinhala-heading" data-i18n="pos.hardware.h4Title">Cash drawer</h3>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed font-sinhala-body" data-i18n="pos.hardware.h4Desc">Connects to the receipt printer and opens automatically for cash sales and cash refunds.</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-800">
+              <ul class="space-y-1.5 text-[11px] text-slate-300 font-mono-tech">
+                <li class="flex items-center gap-1.5"><span class="text-[#34D399]">·</span> <span data-i18n="pos.hardware.h4Specs.0">Opens via the receipt printer</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-[#34D399]">·</span> <span data-i18n="pos.hardware.h4Specs.1">Opens for cash sales</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-[#34D399]">·</span> <span data-i18n="pos.hardware.h4Specs.2">Opens for cash refunds</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-[#34D399]">·</span> <span data-i18n="pos.hardware.h4Specs.3">Expected cash shown at day close</span></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           5. INTERACTIVE POS QUOTE & WHATSAPP CONFIGURATOR (#pos-quote)
+           ==================================================================== -->
+      <section id="pos-quote" class="dark-section-card p-6 sm:p-10 lg:p-12 rounded-3xl bg-[var(--card-bg,#0B111E)] border border-[var(--border-subtle,rgba(255,255,255,0.08))]" data-reveal="up">
+        <!-- Section Header -->
+        <div class="max-w-3xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tech uppercase font-semibold text-[#2563EB] bg-[#2563EB]/10 border border-[#2563EB]/25 font-sinhala-heading" data-i18n="pos.quote.eyebrow">GET A QUOTE</span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl text-[var(--text-primary,#F8FAFC)] font-medium tracking-tight font-sinhala-heading" data-i18n="pos.quote.heading">Tell us about your shop and get a quote.</h2>
+          <p class="text-sm text-[var(--text-muted,#94A3B8)] leading-relaxed font-sinhala-body" data-i18n="pos.quote.subheadline">Choose your type of business and setup. We turn it into a short brief you can send us on WhatsApp, and we reply with a quote.</p>
+        </div>
+
+        <!-- Configurator Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-start">
+
+          <!-- Left Column: Form & Sliders -->
+          <div class="lg:col-span-7 bg-[var(--card-bg,#0B111E)] p-6 sm:p-8 rounded-2xl border border-[var(--border-subtle,rgba(255,255,255,0.08))] space-y-6">
+            <form id="posQuoteForm" class="space-y-6" novalidate>
+
+              <!-- 1. Business Vertical Selector -->
+              <div>
+                <label for="posBusinessTypeSelect" class="block text-xs font-mono-tech uppercase tracking-wider text-slate-300 mb-2 font-sinhala-heading" data-i18n="pos.quote.businessTypeLabel">Select Business Vertical</label>
+                <select id="posBusinessTypeSelect" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#2563EB] font-sinhala-body">
+                  <option value="supermarket" data-i18n="pos.quote.typeSupermarket">Supermarket / Grocery</option>
+                  <option value="restaurant" data-i18n="pos.quote.typeRestaurant">Restaurant / Cafe</option>
+                  <option value="pharmacy" data-i18n="pos.quote.typePharmacy">Pharmacy / Healthcare</option>
+                  <option value="retail" data-i18n="pos.quote.typeRetail">Retail shop</option>
+                </select>
+              </div>
+
+              <!-- 2. Branches Slider -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label for="posOutletsSlider" class="text-xs font-mono-tech uppercase tracking-wider text-slate-300 font-sinhala-heading" data-i18n="pos.quote.outletsLabel">Number of Outlets / Branches:</label>
+                  <span id="outletsValDisplay" class="font-mono-tech text-sm font-semibold text-[#38BDF8]">1 Branch</span>
+                </div>
+                <input type="range" id="posOutletsSlider" min="1" max="50" value="1" class="pos-range-slider" />
+                <div class="flex justify-between text-[10px] font-mono-tech text-slate-500 mt-1">
+                  <span>1 Single Outlet</span>
+                  <span>10 Outlets</span>
+                  <span>25 Outlets</span>
+                  <span>50+ Chain</span>
+                </div>
+              </div>
+
+              <!-- 3. Terminals Per Outlet Dropdown -->
+              <div>
+                <label for="posTerminalsSelect" class="block text-xs font-mono-tech uppercase tracking-wider text-slate-300 mb-2 font-sinhala-heading" data-i18n="pos.quote.terminalsLabel">Terminals per Outlet:</label>
+                <select id="posTerminalsSelect" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#2563EB] font-sinhala-body">
+                  <option value="1">1 terminal</option>
+                  <option value="2">2 terminals</option>
+                  <option value="3">3 terminals</option>
+                  <option value="4">4 terminals</option>
+                  <option value="6">6 terminals</option>
+                  <option value="8">8 or more terminals</option>
+                </select>
+              </div>
+
+              <!-- 4. Hardware Package Preference Buttons -->
+              <div>
+                <label class="block text-xs font-mono-tech uppercase tracking-wider text-slate-300 mb-2 font-sinhala-heading" data-i18n="pos.quote.bundleLabel">Hardware Package Preference:</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button type="button" class="pos-bundle-btn active" data-bundle="turnkey">
+                    <div class="w-4 h-4 rounded-full border border-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+                      <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+                    </div>
+                    <div>
+                      <div class="text-xs font-semibold text-white font-sinhala-heading" data-i18n="pos.quote.bundleFullKit">Turnkey Hardware Kit + Software</div>
+                      <div class="text-[11px] text-slate-400 mt-0.5 font-sinhala-body">Terminals, 80mm printers, scanners &amp; drawers</div>
+                    </div>
+                  </button>
+
+                  <button type="button" class="pos-bundle-btn" data-bundle="software">
+                    <div class="w-4 h-4 rounded-full border border-slate-600 flex items-center justify-center shrink-0 mt-0.5">
+                      <span class="w-2 h-2 rounded-full bg-transparent"></span>
+                    </div>
+                    <div>
+                      <div class="text-xs font-semibold text-white font-sinhala-heading" data-i18n="pos.quote.bundleSoftwareOnly">Software Only (Use Own Hardware)</div>
+                      <div class="text-[11px] text-slate-400 mt-0.5 font-sinhala-body">Deploy on existing Windows/Android setups</div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 5. Client Lead Capture Fields -->
+              <div class="border-t border-slate-800 pt-5 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <input type="text" id="posFormName" required placeholder="Your Full Name *" data-i18n-placeholder="pos.quote.formName" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
+                  </div>
+                  <div>
+                    <input type="text" id="posFormCompany" required placeholder="Business Name *" data-i18n-placeholder="pos.quote.formCompany" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <input type="email" id="posFormEmail" required placeholder="Corporate Email *" data-i18n-placeholder="pos.quote.formEmail" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
+                  </div>
+                  <div>
+                    <input type="tel" id="posFormPhone" required placeholder="WhatsApp / Mobile *" data-i18n-placeholder="pos.quote.formPhone" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
+                  </div>
+                  <div>
+                    <input type="text" id="posFormCity" required placeholder="City / District *" data-i18n-placeholder="pos.quote.formCity" class="w-full bg-[#0F172A] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB]" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div>
+                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-[#2563EB] hover:bg-[#3B82F6] text-white font-semibold text-sm transition shadow-[0_0_20px_rgba(37,99,235,0.4)] font-sinhala-heading" data-i18n="pos.quote.btnGenerate">Create brief and send on WhatsApp</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column: Live Summary & Direct WhatsApp Engine -->
+          <div class="lg:col-span-5 space-y-6">
+
+            <!-- Live Summary Card -->
+            <div class="pos-config-card space-y-4">
+              <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <h3 class="text-sm font-semibold text-white font-display font-sinhala-heading" data-i18n="pos.quote.summaryHeading">Configuration Summary</h3>
+                <span class="text-[10px] font-mono-tech text-[#38BDF8] bg-[#2563EB]/15 border border-[#2563EB]/30 px-2 py-0.5 rounded">
+                  LIVE ESTIMATE
+                </span>
+              </div>
+
+              <div class="space-y-3 text-xs">
+                <div class="flex justify-between items-center py-1 border-b border-slate-800/60">
+                  <span class="text-slate-400 font-sinhala-body" data-i18n="pos.quote.summaryBranches">Branches</span>
+                  <span id="summaryBranchesVal" class="font-mono-tech font-semibold text-white">1 Outlets</span>
+                </div>
+
+                <div class="flex justify-between items-center py-1 border-b border-slate-800/60">
+                  <span class="text-slate-400 font-sinhala-body" data-i18n="pos.quote.summaryTerminals">Total POS Terminals</span>
+                  <span id="summaryTerminalsVal" class="font-mono-tech font-semibold text-[#38BDF8]">1 POS Terminals</span>
+                </div>
+
+                <div class="flex justify-between items-center py-1 border-b border-slate-800/60">
+                  <span class="text-slate-400 font-sinhala-body" data-i18n="pos.quote.summaryHardware">Hardware Deployment</span>
+                  <span id="summaryHardwareVal" class="text-right text-slate-200 font-medium">Turnkey Hardware Kit + Software</span>
+                </div>
+
+                <div class="flex justify-between items-center py-1 border-b border-slate-800/60">
+                  <span class="text-slate-400 font-sinhala-body" data-i18n="pos.quote.summarySoftware">Citadel POS</span>
+                  <span id="summarySoftwareVal" class="text-right font-mono-tech text-slate-200">Citadel POS</span>
+                </div>
+
+                <div class="flex justify-between items-center py-1">
+                  <span class="text-slate-400 font-sinhala-body" data-i18n="pos.quote.summarySupport">Support</span>
+                  <span class="text-emerald-400 font-mono-tech text-[11px]" data-i18n="pos.quote.summarySupportVal">Setup, training and support by Citadel</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Direct Hotline Callout -->
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs flex items-center justify-between">
+              <div>
+                <div class="text-[11px] text-slate-400 font-sinhala-body" data-i18n="pos.quote.callNow">Or call us:</div>
+                <div class="font-mono-tech text-sm font-semibold text-white mt-0.5" data-contact-text="phoneDisplay">076 244 1238</div>
+              </div>
+              <a data-contact-href="phone" href="tel:+94762441238" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold hover:bg-emerald-500/30 transition">
+                Call Team
+              </a>
+            </div>
+
+            <!-- Structured WhatsApp Brief Preview Box (Initially Hidden) -->
+            <div id="posWhatsappPreviewBox" class="hidden p-5 rounded-2xl bg-[#0B111E] border border-blue-500/40 space-y-3 shadow-[0_0_24px_rgba(37,99,235,0.25)]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono-tech font-semibold text-emerald-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  Structured POS Brief Ready
+                </span>
+                <button type="button" id="posCopyBriefBtn" class="text-xs text-[#38BDF8] hover:underline font-mono-tech">
+                  Copy Brief
+                </button>
+              </div>
+
+              <pre id="posWhatsappBriefPreview" class="text-[11px] text-slate-300 font-mono-tech bg-[#05070A] p-3 rounded-lg border border-slate-800 whitespace-pre-wrap max-h-56 overflow-y-auto leading-relaxed"></pre>
+
+              <div class="pt-1">
+                <a id="posOpenWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition shadow-[0_0_16px_rgba(16,185,129,0.35)] font-sinhala-heading">
+                  <span>Send POS Brief via WhatsApp</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           6. UNIFIED CROSS-DIVISION CALLOUT BANNER
+           ==================================================================== -->
+      <section class="grp-cta" data-reveal="up">
+        <div>
+          <h2 class="font-sinhala-heading" data-i18n="it.cta.title">Tell us about your business</h2>
+          <p class="font-sinhala-body" data-i18n="it.cta.lead">Send us a message on WhatsApp or email and we will get back to you.</p>
+        </div>
+        <a href="contact.html?topic=pos" class="grp-btn grp-btn-primary"><span data-i18n="it.cta.button">Contact us</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </section>
+
+    </main>
+
+    <!-- ====================================================================
+         7. INTERACTIVE DEMO REGISTER MODAL (#demoModal)
+         ==================================================================== -->
+    <div id="demoModal" class="pos-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+      <div class="pos-modal-dialog p-6 sm:p-8">
+        <button type="button" id="demoCloseBtn" class="pos-modal-close" aria-label="Close demo preview">✕</button>
+
+        <div class="space-y-4">
+          <div>
+            <span class="text-[10.5px] font-mono-tech uppercase text-[#38BDF8] bg-blue-500/15 border border-blue-500/30 px-2.5 py-0.5 rounded font-semibold">
+              SAMPLE REGISTER
+            </span>
+            <h2 id="demoModalTitle" class="font-display text-2xl text-white font-semibold mt-2 font-sinhala-heading" data-i18n="pos.demoModal.title">Try the sample register</h2>
+            <p class="text-xs text-slate-400 mt-1 font-sinhala-body" data-i18n="pos.demoModal.subtitle">A simple simulation of billing on Citadel POS. It is not connected to a real till.</p>
+          </div>
+
+          <!-- Catalog Quick Add Buttons -->
+          <div>
+            <div class="text-[11px] font-mono-tech text-slate-400 mb-2 font-sinhala-body" data-i18n="pos.demoModal.simNotice">Click items to add them to the bill, then print a sample receipt.</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button type="button" class="pos-sim-item-btn" data-sim-name="Organic Tea 250g" data-sim-price="1450">
+                <span class="font-medium text-slate-200">Tea 250g</span>
+                <span class="font-mono-tech text-slate-400">Rs. 1,450</span>
+              </button>
+              <button type="button" class="pos-sim-item-btn" data-sim-name="Cinnamon Quills" data-sim-price="980">
+                <span class="font-medium text-slate-200">Cinnamon</span>
+                <span class="font-mono-tech text-slate-400">Rs. 980</span>
+              </button>
+              <button type="button" class="pos-sim-item-btn" data-sim-name="Pure Honey 500ml" data-sim-price="2200">
+                <span class="font-medium text-slate-200">Honey 500ml</span>
+                <span class="font-mono-tech text-slate-400">Rs. 2,200</span>
+              </button>
+              <button type="button" class="pos-sim-item-btn" data-sim-name="Coconut Oil 750ml" data-sim-price="1250">
+                <span class="font-medium text-slate-200">Coconut Oil</span>
+                <span class="font-mono-tech text-slate-400">Rs. 1,250</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Split Demo Stage: Cart & Receipt -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 pt-3 border-t border-slate-800">
+            <!-- Left: Cart Items -->
+            <div class="sm:col-span-7 space-y-3">
+              <div class="text-xs font-mono-tech uppercase text-slate-400 font-semibold">Bill</div>
+              <div id="demoCartItems" class="space-y-1 max-h-48 overflow-y-auto pr-2">
+                <!-- Dynamically populated by js/pos.js -->
+              </div>
+              <div class="pt-2 border-t border-slate-800 space-y-1 text-xs">
+                <div class="flex justify-between text-slate-400">
+                  <span>Subtotal</span>
+                  <span id="demoSubtotal" class="font-mono-tech">Rs. 4,630</span>
+                </div>
+                <div class="flex justify-between text-sm font-semibold text-white pt-1">
+                  <span>Total</span>
+                  <span id="demoTotal" class="font-mono-tech text-[#38BDF8]">Rs. 4,630</span>
+                </div>
+              </div>
+              <button type="button" id="demoCheckoutBtn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition">
+                Pay and print sample receipt
+              </button>
+            </div>
+
+            <!-- Right: Receipt Paper Preview -->
+            <div class="sm:col-span-5">
+              <div class="text-xs font-mono-tech uppercase text-slate-400 font-semibold mb-2">Sample receipt</div>
+              <div id="demoReceiptPaper" class="pos-receipt-paper space-y-2">
+                <div class="text-center">
+                  <div class="font-bold text-xs">CITADEL POS DEMO STORE</div>
+                  <div class="text-[9.5px] text-slate-600">Colombo 03 · Sri Lanka</div>
+                  <div class="text-[9.5px] text-slate-600">TEL: <span data-contact-text="phoneDisplay">076 244 1238</span></div>
+                </div>
+                <div class="border-t border-b border-dashed border-slate-400 py-1.5 space-y-1 text-[10px]" id="demoReceiptItems">
+                  <div class="flex justify-between"><span>Tea 250g x2</span><span>2,900.00</span></div>
+                  <div class="flex justify-between"><span>Cinnamon Quills x1</span><span>980.00</span></div>
+                </div>
+                <div class="space-y-1 text-[10.5px]">
+                  <div class="flex justify-between font-bold"><span>TOTAL DUE</span><span>Rs. 3,880.00</span></div>
+                  <div class="flex justify-between text-[9.5px] text-slate-600"><span>METHOD</span><span>Cash / Card</span></div>
+                </div>
+                <div class="text-center text-[9px] text-slate-500 pt-1 border-t border-dashed border-slate-400">
+                  THANK YOU FOR SHOPPING!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

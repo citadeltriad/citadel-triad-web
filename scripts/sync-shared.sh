@@ -7,8 +7,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 for site in it; do
   mkdir -p "$site/css" "$site/js" "$site/assets"
-  cp css/tailwind.css css/styles.css css/components.css css/group.css css/site.css "$site/css/"
-  cp js/app.js js/motion.js js/translations.js js/contact.js "$site/js/"
+  cp css/tailwind.css css/styles.css css/components.css css/group.css css/site.css css/pos.css "$site/css/"
+  cp js/app.js js/motion.js js/translations.js js/contact.js js/pos.js "$site/js/"
   rm -rf "$site/assets/images" "$site/assets/vendor"
   cp -R assets/images assets/vendor "$site/assets/"
   cp _headers "$site/_headers"
