@@ -109,6 +109,61 @@
     sync();
   }
 
+  /* --------------------------------------------------- payment plans */
+  /* Monthly / Yearly switch. Each card keeps its two prices in
+     data-price-monthly / data-price-yearly; this only formats and shows them. */
+  function initPricing() {
+    var section = document.getElementById('pos-pricing');
+    if (!section) return;
+    var buttons = section.querySelectorAll('[data-billing-choice]');
+    var cards = section.querySelectorAll('[data-price-monthly]');
+    if (!buttons.length || !cards.length) return;
+
+    var billing = 'monthly';
+
+    function groupByThousands(value) {
+      return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+    function pricingCopy() {
+      var language = docEl.dataset.lang === 'si' ? 'si' : 'en';
+      var bank = (window.EXACT_SITE_TRANSLATIONS || {})[language] || {};
+      return (bank.posx && bank.posx.pricing) || {};
+    }
+    function render() {
+      var copy = pricingCopy();
+      var attribute = billing === 'yearly' ? 'data-price-yearly' : 'data-price-monthly';
+      var period = billing === 'yearly'
+        ? (copy.perYear || '/ year')
+        : (copy.perMonth || '/ month');
+
+      cards.forEach(function (card) {
+        var raw = parseInt(card.getAttribute(attribute), 10);
+        var amount = card.querySelector('[data-price-amount]');
+        var periodEl = card.querySelector('[data-price-period]');
+        if (amount) amount.textContent = isFinite(raw) ? 'LKR ' + groupByThousands(raw) : '';
+        if (periodEl) periodEl.textContent = period;
+      });
+
+      buttons.forEach(function (button) {
+        var isActive = button.getAttribute('data-billing-choice') === billing;
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+      });
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var next = button.getAttribute('data-billing-choice') === 'yearly' ? 'yearly' : 'monthly';
+        if (next === billing) return;
+        billing = next;
+        render();
+      });
+    });
+
+    render();
+    window.addEventListener('langchange', render);
+  }
+
   /* ------------------------------------------------- scroll + reveals */
   function initSteps() {
     var steps = document.querySelector('.pos-steps');
@@ -1288,6 +1343,7 @@
     initWhatsAppLinks();
     initSticky();
     initSteps();
+    initPricing();
     initScroll();
 
     if (!host || !sceneEligible()) return;

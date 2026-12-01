@@ -451,6 +451,113 @@
         </div>
       </section>
 
+      <!-- ============ 7. PAYMENT PLANS ============ -->
+      <!--
+        PRICES: the six dummy prices live in data-price-monthly / data-price-yearly
+                on each card. Replace them there (one line per package);
+                js/pos.js formats them and swaps Monthly / Yearly.
+                Yearly is 10 x monthly ("2 months free").
+        COPY:   English and Sinhala in js/pos-i18n.js under posx.pricing.*
+      -->
+      <section id="pos-pricing" class="section pos-plans pos-pricing" aria-labelledby="posPricingHeading">
+        <div class="pos-plans-shell">
+          <header class="pos-plans-head">
+            <h2 id="posPricingHeading" class="section-title" data-split data-split-scroll
+                data-i18n="posx.pricing.title">Payment plans</h2>
+            <p class="pos-plans-lead" data-i18n="posx.pricing.lead">Simple monthly billing for Citadel POS. Switch to yearly and get two months free.</p>
+
+            <div class="pos-pricing-switch-wrap">
+              <div class="pos-pricing-switch" role="group" aria-label="Billing period" data-i18n-aria-label="posx.pricing.switchLabel">
+                <button type="button" class="pos-billing-option is-active" data-billing-choice="monthly" aria-pressed="true">
+                  <span data-i18n="posx.pricing.monthly">Monthly</span>
+                </button>
+                <button type="button" class="pos-billing-option" data-billing-choice="yearly" aria-pressed="false">
+                  <span data-i18n="posx.pricing.yearly">Yearly</span>
+                  <span class="pos-billing-hint" data-i18n="posx.pricing.yearlyHint">2 months free</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <ul class="pos-plan-grid" role="list">
+            <!-- Starter -->
+            <li data-reveal>
+              <article class="pos-plan" data-plan="starter" data-price-monthly="2500" data-price-yearly="25000" aria-labelledby="priceStarterTitle">
+                <h3 id="priceStarterTitle" class="pos-plan-title" data-i18n="posx.pricing.starter.title">Starter</h3>
+                <p class="pos-plan-sub" data-i18n="posx.pricing.starter.sub">For one shop with one till.</p>
+                <p class="pos-price-line"><span class="pos-price-amount" data-price-amount>LKR 2,500</span><span class="pos-price-period" data-price-period>/ month</span></p>
+                <ul class="pos-plan-list" role="list">
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.starter.f0">1 outlet</span></li>
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.starter.f1">1 till</span></li>
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.starter.f2">Offline billing</span></li>
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.starter.f3">Stock control</span></li>
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.starter.f4">Daily reports</span></li>
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.starter.f5">Phone and WhatsApp support</span></li>
+                </ul>
+                <div class="pos-plan-cta">
+                  <a class="roll-btn roll-btn-outline roll-btn-lg pos-plan-btn" href="contact.html?service=pos&amp;plan=starter">
+                    <span class="roll-btn-inner"><span class="roll-btn-label" data-i18n="posx.pricing.cta">Get started</span><span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="posx.pricing.cta">Get started</span></span>
+                    <span class="sr-only" data-i18n="posx.pricing.starter.srSuffix"> - Starter plan</span>
+                    <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </article>
+            </li>
+
+            <!-- Business (featured) -->
+            <li data-reveal data-reveal-delay="100">
+              <article class="pos-plan is-featured" data-plan="business" data-price-monthly="5500" data-price-yearly="55000" aria-labelledby="priceBusinessTitle" aria-describedby="priceBusinessBadge">
+                <span class="pos-plan-badge" id="priceBusinessBadge" data-i18n="posx.pricing.business.badge">Most popular</span>
+                <h3 id="priceBusinessTitle" class="pos-plan-title" data-i18n="posx.pricing.business.title">Business</h3>
+                <p class="pos-plan-sub" data-i18n="posx.pricing.business.sub">For a growing shop.</p>
+                <p class="pos-price-line"><span class="pos-price-amount" data-price-amount>LKR 5,500</span><span class="pos-price-period" data-price-period>/ month</span></p>
+                <ul class="pos-plan-list" role="list">
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.business.f0">1 outlet</span></li>
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.business.f1">Up to 3 tills</span></li>
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.business.f2">Everything in Starter</span></li>
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.business.f3">Cloud backup</span></li>
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.business.f4">Owner dashboard on phone</span></li>
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.business.f5">Customers and credit</span></li>
+                </ul>
+                <div class="pos-plan-cta">
+                  <a class="roll-btn roll-btn-primary roll-btn-lg pos-plan-btn pos-plan-btn-featured" href="contact.html?service=pos&amp;plan=business">
+                    <span class="roll-btn-inner"><span class="roll-btn-label" data-i18n="posx.pricing.cta">Get started</span><span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="posx.pricing.cta">Get started</span></span>
+                    <span class="sr-only" data-i18n="posx.pricing.business.srSuffix"> - Business plan</span>
+                    <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </article>
+            </li>
+
+            <!-- Enterprise -->
+            <li data-reveal data-reveal-delay="200">
+              <article class="pos-plan" data-plan="enterprise" data-price-monthly="12000" data-price-yearly="120000" aria-labelledby="priceEnterpriseTitle">
+                <h3 id="priceEnterpriseTitle" class="pos-plan-title" data-i18n="posx.pricing.enterprise.title">Enterprise</h3>
+                <p class="pos-plan-sub" data-i18n="posx.pricing.enterprise.sub">For several branches.</p>
+                <p class="pos-price-line"><span class="pos-price-amount" data-price-amount>LKR 12,000</span><span class="pos-price-period" data-price-period>/ month</span></p>
+                <ul class="pos-plan-list" role="list">
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.enterprise.f0">Up to 5 outlets</span></li>
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.enterprise.f1">Unlimited tills</span></li>
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.enterprise.f2">Everything in Business</span></li>
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.enterprise.f3">Multi-branch reports</span></li>
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.enterprise.f4">Industry module setup</span></li>
+                  <li><svg class="pos-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg><span data-i18n="posx.pricing.enterprise.f5">Priority support</span></li>
+                </ul>
+                <div class="pos-plan-cta">
+                  <a class="roll-btn roll-btn-outline roll-btn-lg pos-plan-btn" href="contact.html?service=pos&amp;plan=enterprise">
+                    <span class="roll-btn-inner"><span class="roll-btn-label" data-i18n="posx.pricing.cta">Get started</span><span class="roll-btn-label roll-btn-duplicate" aria-hidden="true" data-i18n="posx.pricing.cta">Get started</span></span>
+                    <span class="sr-only" data-i18n="posx.pricing.enterprise.srSuffix"> - Enterprise plan</span>
+                    <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </article>
+            </li>
+          </ul>
+
+          <p class="pos-pricing-note" data-i18n="posx.pricing.note">Prices are indicative. Hardware and one-time setup are quoted separately.</p>
+        </div>
+      </section>
+
     </main>
   <!-- Mobile-only sticky CTA (appears after the hero) -->
   <a href="contact.html?service=pos" class="pos-sticky-cta roll-btn roll-btn-primary">

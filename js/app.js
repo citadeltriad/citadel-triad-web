@@ -1063,8 +1063,8 @@ function getSiteConfig() {
   if (siteId === 'it') {
     return {
       id: 'it',
-      brandLabel: '',
-      logo: { blue: 'assets/images/CTIT-BL-HRZ.png', white: 'assets/images/CTIT-WH-HRZ.png', alt: 'Citadel IT Solutions', w: 1600, h: 351 },
+      brandLabel: 'IT Solutions',
+      brandLabelKey: 'chrome.it.brandLabel',
       nav: [
         { key: 'pos', href: 'pos.html', i18n: 'chrome.it.nav.pos', label: 'Citadel POS' },
         { key: 'digital-marketing', href: 'digital-marketing.html', i18n: 'chrome.it.nav.marketing', label: 'Digital Marketing' },
@@ -1283,7 +1283,10 @@ function renderChrome(pageId) {
   }
 
   const site = getSiteConfig();
-  const logo = site.logo || { blue: 'assets/images/CTBL-HRZ.png', white: 'assets/images/CTWH-HRZ.png', alt: 'Citadel Triad', w: 4029, h: 858 };
+  // Lets css/site.css give the header extra room on phones for sites that show
+  // a company label beside the logo (Citadel Triad | IT Solutions).
+  document.documentElement.classList.toggle('has-brand-label', Boolean(site.brandLabel));
+  const logo = site.logo || { blue: 'assets/images/logo-citadel-blue.png', white: 'assets/images/logo-citadel-white.png', alt: 'Citadel Triad', w: 4093, h: 770 };
   const brandLogoHtml = () => `
   <img class="brand-logo brand-logo-hrz brand-logo-blue${site.logo ? ' brand-logo-company' : ''}" src="${logo.blue}" alt="${logo.alt}" width="${logo.w}" height="${logo.h}" decoding="async">
   <img class="brand-logo brand-logo-hrz brand-logo-white${site.logo ? ' brand-logo-company' : ''}" src="${logo.white}" alt="${logo.alt}" width="${logo.w}" height="${logo.h}" decoding="async">${site.brandLabel ? `<span class="brand-company-label" data-i18n="${site.brandLabelKey}">${site.brandLabel}</span>` : ''}`;

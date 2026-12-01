@@ -116,6 +116,52 @@
         f3: 'Free service & support',
         srSuffix: ' - Desktop + Cloud POS'
       }
+    },
+    pricing: {
+      title: 'Payment plans',
+      lead: 'Simple monthly billing for Citadel POS. Switch to yearly and get two months free.',
+      switchLabel: 'Billing period',
+      monthly: 'Monthly',
+      yearly: 'Yearly',
+      yearlyHint: '2 months free',
+      perMonth: '/ month',
+      perYear: '/ year',
+      cta: 'Get started',
+      note: 'Prices are indicative. Hardware and one-time setup are quoted separately.',
+      starter: {
+        title: 'Starter',
+        sub: 'For one shop with one till.',
+        f0: '1 outlet',
+        f1: '1 till',
+        f2: 'Offline billing',
+        f3: 'Stock control',
+        f4: 'Daily reports',
+        f5: 'Phone and WhatsApp support',
+        srSuffix: ' - Starter plan'
+      },
+      business: {
+        badge: 'Most popular',
+        title: 'Business',
+        sub: 'For a growing shop.',
+        f0: '1 outlet',
+        f1: 'Up to 3 tills',
+        f2: 'Everything in Starter',
+        f3: 'Cloud backup',
+        f4: 'Owner dashboard on phone',
+        f5: 'Customers and credit',
+        srSuffix: ' - Business plan'
+      },
+      enterprise: {
+        title: 'Enterprise',
+        sub: 'For several branches.',
+        f0: 'Up to 5 outlets',
+        f1: 'Unlimited tills',
+        f2: 'Everything in Business',
+        f3: 'Multi-branch reports',
+        f4: 'Industry module setup',
+        f5: 'Priority support',
+        srSuffix: ' - Enterprise plan'
+      }
     }
   };
 
@@ -213,6 +259,53 @@
         f2: 'AI Chatbot සහ Smart Agent',
         f3: 'නොමිලේ සේවා සහ තාක්ෂණික සහාය',
         srSuffix: ' - Desktop + Cloud POS'
+      }
+    },
+    /* Sinhala draft for native review */
+    pricing: {
+      title: 'ගෙවීම් සැලසුම්',
+      lead: 'Citadel POS සඳහා සරල මාසික ගෙවීම්. වාර්ෂික ගෙවීමට මාරු වන්න, මාස දෙකක් නොමිලේ.',
+      switchLabel: 'ගෙවීම් කාලය',
+      monthly: 'මාසික',
+      yearly: 'වාර්ෂික',
+      yearlyHint: 'මාස 2ක් නොමිලේ',
+      perMonth: '/ මාසයකට',
+      perYear: '/ වසරකට',
+      cta: 'ආරම්භ කරන්න',
+      note: 'මිල ගණන් ඇස්තමේන්තුගත ය. උපකරණ සහ එක්වරක් සිදුකරන ස්ථාපනය වෙන වෙනම උපුටා දක්වනු ලැබේ.',
+      starter: {
+        title: 'Starter',
+        sub: 'එක් වෙළඳසැලක් සහ එක් ටිල් එකක් සඳහා.',
+        f0: 'වෙළඳසැල් 1ක්',
+        f1: 'ටිල් 1ක්',
+        f2: 'අන්තර්ජාලය නොමැතිව බිල්පත් කිරීම',
+        f3: 'තොග පාලනය',
+        f4: 'දෛනික වාර්තා',
+        f5: 'දුරකථන සහ WhatsApp සහාය',
+        srSuffix: ' - Starter සැලැස්ම'
+      },
+      business: {
+        badge: 'වඩාත් ජනප්‍රිය',
+        title: 'Business',
+        sub: 'වර්ධනය වන වෙළඳසැලක් සඳහා.',
+        f0: 'වෙළඳසැල් 1ක්',
+        f1: 'ටිල් 3ක් දක්වා',
+        f2: 'Starter හි සියල්ල',
+        f3: 'Cloud උපස්ථ',
+        f4: 'දුරකථනයෙන් අයිතිකරු උපකරණ පුවරුව',
+        f5: 'ගනුදෙනුකරුවන් සහ ණය',
+        srSuffix: ' - Business සැලැස්ම'
+      },
+      enterprise: {
+        title: 'Enterprise',
+        sub: 'ශාඛා කිහිපයක් සහිත ව්‍යාපාර සඳහා.',
+        f0: 'වෙළඳසැල් 5ක් දක්වා',
+        f1: 'සීමා රහිත ටිල්',
+        f2: 'Business හි සියල්ල',
+        f3: 'බහු-ශාඛා වාර්තා',
+        f4: 'කර්මාන්ත මොඩියුල ස්ථාපනය',
+        f5: 'ප්‍රමුඛතා සහාය',
+        srSuffix: ' - Enterprise සැලැස්ම'
       }
     }
   };

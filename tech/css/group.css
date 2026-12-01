@@ -170,7 +170,7 @@
   display: grid;
   place-items: center;
 }
-.grp-parent-logo img { width: 40px; height: 40px; object-fit: contain; }
+.grp-parent-logo img { width: 40px; height: 40px; object-fit: cover; object-position: left center; }
 .grp-parent-label {
   font-family: ui-monospace, Consolas, monospace;
   font-size: 0.68rem;
@@ -431,7 +431,7 @@ a.grp-card:hover .grp-card-link svg { transform: translateX(3px); }
   border: 1px solid var(--border-subtle);
   background: var(--card-bg);
 }
-.grp-note img { width: 36px; height: 36px; object-fit: contain; }
+.grp-note img { width: 36px; height: 36px; object-fit: cover; object-position: left center; }
 .grp-note h2 { margin: 0; font-size: 1.02rem; font-weight: 600; color: var(--text-primary); }
 .grp-note p { margin: 0.2rem 0 0; font-size: 0.9rem; color: var(--text-body); }
 

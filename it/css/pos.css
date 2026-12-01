@@ -1351,3 +1351,122 @@ html.perf-lite .pos-plan.is-featured:hover { transform: none; }
 @media (min-width: 900px) {
   html.perf-lite .pos-plan.is-featured:hover { transform: translateY(-8px); }
 }
+
+/* ==========================================================================
+   PAYMENT PLANS (pricing section under the three product cards)
+   Reuses .pos-plan / .pos-plan-grid / .pos-plan-badge above.
+   ========================================================================== */
+.pos-pricing { margin-top: clamp(3rem, 6vw, 4.5rem); }
+
+.pos-pricing .pos-plans-shell {
+  background: var(--pos-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.pos-pricing-switch-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.pos-pricing-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--pos-bg);
+}
+
+html[data-theme="dark"] .pos-pricing-switch { background: var(--pos-bg-2); }
+
+.pos-billing-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.pos-billing-option:hover { color: var(--text-primary); }
+
+.pos-billing-option.is-active {
+  background: var(--plans-btn-gradient);
+  color: #FFFFFF;
+}
+
+.pos-billing-option:focus-visible {
+  outline: 2px solid var(--plans-focus-color);
+  outline-offset: 2px;
+}
+
+.pos-billing-hint {
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--pos-accent-soft);
+  color: var(--pos-accent);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.pos-billing-option.is-active .pos-billing-hint {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.pos-price-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 1.1rem 0 0;
+}
+
+.pos-price-amount {
+  font-family: var(--pos-font-display);
+  font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pos-price-period {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.pos-plan.is-featured .pos-price-amount { color: #FFFFFF; }
+.pos-plan.is-featured .pos-price-period { color: rgba(255, 255, 255, 0.8); }
+
+.pos-pricing-note {
+  max-width: 60ch;
+  margin: clamp(1.5rem, 3vw, 2rem) auto 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+html[data-lang="si"] .pos-price-amount { font-size: clamp(1.4rem, 2vw, 1.75rem); }
+html[data-lang="si"] .pos-billing-option { font-size: 0.85rem; }
+
+@media (max-width: 479px) {
+  .pos-billing-option { padding: 0.5rem 0.85rem; font-size: 0.82rem; }
+  .pos-billing-hint { font-size: 0.62rem; }
+}

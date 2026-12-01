@@ -134,7 +134,7 @@ def split(key, kicker, title, lead, tag_items, actions, step_items):
 def note(key, title, lead, href, button, sid=None):
     i = f' id="{sid}"' if sid else ''
     return (f'<section{i} class="grp-section" data-reveal="up"><div class="grp-note">'
-            '<img src="assets/images/CTWH1.png" alt="" width="40" height="40" loading="lazy" decoding="async"><div>'
+            '<img src="assets/images/logo-citadel-white.png" alt="" width="40" height="40" loading="lazy" decoding="async"><div>'
             + tx('h2', key+'.title', *title, cls='font-sinhala-heading') + tx('p', key+'.lead', *lead, cls='font-sinhala-body')
             + '</div>' + btn(href, key+'.button', *button, kind='outline') + '</div></section>')
 
@@ -249,11 +249,11 @@ def page_404(path, site):
 
 # ================================================================== GROUP SITE
 ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Citadel Triad", "url": GROUP + "/",
-       "logo": GROUP + "/assets/images/CTBL1.png", "email": "hello@citadeltriad.com", "telephone": "+94762441238",
+       "logo": GROUP + "/assets/images/logo-citadel-blue.png", "email": "hello@citadeltriad.com", "telephone": "+94762441238",
        "address": {"@type": "PostalAddress", "addressLocality": "Colombo", "addressCountry": "LK"},
        "subOrganization": [{"@type": "Organization", "name": "Citadel IT Solutions", "url": IT + "/"}]}
 IT_ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Citadel IT Solutions", "url": IT + "/",
-          "logo": IT + "/assets/images/CTBL1.png", "email": "hello@citadeltriad.com", "telephone": "+94762441238",
+          "logo": IT + "/assets/images/logo-citadel-blue.png", "email": "hello@citadeltriad.com", "telephone": "+94762441238",
           "parentOrganization": {"@type": "Organization", "name": "Citadel Triad", "url": GROUP + "/"},
           "address": {"@type": "PostalAddress", "addressLocality": "Colombo", "addressCountry": "LK"}}
 
@@ -467,7 +467,7 @@ def article_page(it, ns, i, kind):
     page(it['slug'], 'group', it['slug'][:-5], (it['title'][0] + ' | Citadel Triad', it['title'][1] + ' | Citadel Triad'), it['summary'][0], main, ld=ld)
 
 def org_diagram():
-    return ('<div class="grp-org"><div class="grp-parent"><div class="grp-parent-logo"><img src="assets/images/CTWH1.png" alt="" width="40" height="40" loading="lazy" decoding="async"></div><div>'
+    return ('<div class="grp-org"><div class="grp-parent"><div class="grp-parent-logo"><img src="assets/images/logo-citadel-white.png" alt="" width="40" height="40" loading="lazy" decoding="async"></div><div>'
             + tx('div', 'g.org.parent.label', 'Parent company', 'මව් සමාගම', cls='grp-parent-label font-sinhala-heading')
             + tx('div', 'g.org.parent.name', 'Citadel Triad', 'Citadel Triad', cls='grp-parent-name')
             + tx('p', 'g.org.parent.desc', 'Owns the group\'s companies, sets group strategy and standards, and supports each company as it grows.', 'සමූහයේ සමාගම්වල හිමිකරු වන අතර, සමූහ උපාය මාර්ග සහ ප්‍රමිතීන් තීරණය කර, සෑම සමාගමකටම වර්ධනය වීමට සහාය දෙයි.', cls='grp-parent-desc font-sinhala-body')
@@ -854,7 +854,7 @@ def write_sitemaps():
 
 # ================================================================== TECHNOLOGIES SITE (technologies.citadeltriad.com, folder tech/)
 TECH_ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Citadel Triad Technologies", "url": TECH + "/",
-            "logo": TECH + "/assets/images/CTBL1.png", "email": "hello@citadeltriad.com", "telephone": "+94762441238",
+            "logo": TECH + "/assets/images/logo-citadel-blue.png", "email": "hello@citadeltriad.com", "telephone": "+94762441238",
             "parentOrganization": {"@type": "Organization", "name": "Citadel Triad", "url": GROUP + "/"},
             "address": {"@type": "PostalAddress", "addressLocality": "Colombo", "addressCountry": "LK"}}
 

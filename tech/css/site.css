@@ -15,11 +15,28 @@
   color: var(--text-primary);
   white-space: nowrap;
 }
-.site-footer .brand-company-label { display: none; }
-@media (max-width: 479px) { .site-header .brand-company-label { display: none; } }
+/* Footer sits on the dark footer surface in both themes: keep the label, in white. */
+.site-footer .brand-company-label {
+  display: inline-block;
+  border-left-color: rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.92);
+}
+/* Phones: keep the label visible beside the logo in a smaller font. The capsule
+   is tight at this width, so the labelled sites make room in it: the logo drops
+   a little and the header language switch gives way to the one in the mobile
+   menu (both the language switch and the theme toggle exist there already). */
+@media (max-width: 479px) {
+  html.has-brand-label .site-header .brand-logo,
+  html.has-brand-label .site-header .brand-logo-hrz { height: 24px; }
+  html.has-brand-label .site-header.is-scrolled .brand-logo,
+  html.has-brand-label .site-header.is-scrolled .brand-logo-hrz { height: 22px; }
+  html.has-brand-label .brand-dock { gap: 0.4rem; }
+  html.has-brand-label .site-header .brand-company-label { padding-left: 0.4rem; font-size: 0.66rem; }
+  html.has-brand-label .site-header .header-lang-switch { display: none; }
+}
 
 /* Group note: white logo needs a dark tile */
-.grp-note img { box-sizing: content-box; width: 28px; height: 28px; padding: 8px; border-radius: 12px; background: #0A0A0B; }
+.grp-note img { box-sizing: content-box; width: 28px; height: 28px; padding: 8px; border-radius: 12px; background: #0A0A0B; object-fit: cover; object-position: left center; }
 
 /* Footer */
 @media (min-width: 1024px) {
