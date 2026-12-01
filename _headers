@@ -1,3 +1,13 @@
+# Security headers for every page on all three sites. scripts/sync-shared.sh copies this
+# file into it/ and tech/; scripts/cache-bust.py fills in the inline theme script hash below.
+/*
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+Cross-Origin-Opener-Policy: same-origin
+Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' sha256-urEvie2N4jI59KNZPXQVEsJUYGRscGhMlyF9d6+Co+c= https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+
 # Cache-Control headers for static hosting (Cloudflare Workers assets / Pages)
 # CSS/JS file names are not versioned, so keep cache times short or visitors keep old files.
 /*.html

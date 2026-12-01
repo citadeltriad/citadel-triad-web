@@ -150,7 +150,9 @@ def note(key, title, lead, href, button, sid=None):
 # ------------------------------------------------------------------ page shell
 BOOT = re.search(r'(  <script>\n    /\* -- Citadel Triad: Theme.*?</script>\n)', open('about.html').read(), re.S).group(1)
 
-def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='', ld=None, noindex=False, extra_css='', raw_body=False, pre_js=''):
+DEFAULT_PRELOAD = '  <link rel="preload" as="image" href="assets/images/599396.webp" type="image/webp" fetchpriority="high" />\n'
+
+def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='', ld=None, noindex=False, extra_css='', raw_body=False, pre_js='', preload_html=''):
     base = {'group': GROUP, 'it': IT, 'tech': TECH}[site]
     rel = path.split('/', 1)[1] if path.startswith(('it/', 'tech/')) else path
     url = base + '/' + ('' if rel == 'index.html' else rel)
@@ -177,8 +179,7 @@ def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='
 {seo}
   <link rel="icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
   <link rel="apple-touch-icon" href="assets/images/CTFAVICON.png?v=2" />
-  <link rel="preload" as="image" href="assets/images/599396.webp" type="image/webp" fetchpriority="high" />
-
+{preload_html or DEFAULT_PRELOAD}
 {BOOT}
   <link rel="stylesheet" href="css/tailwind.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -762,9 +763,14 @@ def dm_hub_card(i, icon, t, d):
 
 def build_dm():
     # ---- 1. Hero
-    chip = ''.join(f'<span class="dm-hero-chip-tile">{DM_ICONS[i]}</span>' for i in ('mega', 'search', 'chart'))
+    chip = ''.join(
+        f'<span class="dm-float" style="--d:{delay}s"><span class="dm-hero-chip-tile" style="--r:{rot}deg">{DM_ICONS[name]}</span></span>'
+        for name, delay, rot in (('mega', 0, -12), ('search', 0.4, 8), ('chart', 0.8, -4)))
     hero_html = (
       '<section id="top" class="dm-hero">'
+      '<div class="dm-hero-media" aria-hidden="true">'
+      '<img src="assets/images/autumn.webp" srcset="assets/images/autumn-960.webp 960w, assets/images/autumn.webp 1920w" sizes="(max-width: 960px) 100vw, 1392px" alt="" width="1920" height="1279" fetchpriority="high" decoding="async">'
+      '</div>'
       '<div class="dm-hero-inner">'
       + pill('it.dm.hero.pill', 'Digital Marketing', 'ඩිජිටල් අලෙවිකරණය', icon=DM_ICONS['mega'])
       + '<h1 class="dm-hero-title font-sinhala-heading" id="pageHeading">'
@@ -795,8 +801,7 @@ def build_dm():
         + tx('span', 'it.dm.about.l2', 'built to last', 'කල් පවතින ලෙස ගොඩනැගූ', cls='dm-display-line is-faded', extra='data-split data-split-scroll')
       + '</h2></div>'
       '<div class="dm-bento">'
-      '<article class="dm-photo-card">'
-      '<img src="assets/images/autumn.webp" alt="A stone citadel on a cliff above green valleys" width="1920" height="1279" loading="lazy" decoding="async">'
+      '<article class="dm-feature-card">'
       '<div class="dm-photo-top"><span class="dm-glass">'
       '<span class="dm-dot-green" aria-hidden="true"></span>'
       '<span ' + T('it.dm.about.status', 'Taking new projects across Sri Lanka', 'ශ්‍රී ලංකාව පුරා නව ව්‍යාපෘති භාර ගනිමු') + '>Taking new projects across Sri Lanka</span>'
@@ -818,9 +823,8 @@ def build_dm():
       + '<span class="dm-stat-num" aria-hidden="true">06</span>'
       '</div></div>'
       '<div class="dm-quote-card">'
-      '<div class="dm-quote-tile" aria-hidden="true"><img src="assets/images/logo-citadel-white.png" alt="" width="120" height="150" loading="lazy" decoding="async"></div>'
+      '<div class="dm-quote-tile" aria-hidden="true"><span class="dm-quote-glyph">&ldquo;</span></div>'
       '<div class="dm-quote-body">'
-      '<span class="dm-quote-mark" aria-hidden="true">&ldquo;</span>'
       + tx('blockquote', 'it.dm.about.quote', 'Good marketing feels effortless, because the hard work happens behind the scenes.',
            'හොඳ අලෙවිකරණයක් පහසු බවක් දැනෙන්නේ, වෙහෙස මහන්සිය තිරය පිටුපස සිදු වන නිසාය.',
            cls='dm-quote-text font-sinhala-body')
@@ -841,6 +845,7 @@ def build_dm():
                      cls='grp-title font-sinhala-heading', extra='data-split data-split-scroll')
                 + '</div>'
                 '<div class="dm-hub-grid">'
+                '<svg class="dm-hub-lines" aria-hidden="true"></svg>'
                 '<div class="dm-hub-side is-left">'
                 + ''.join(dm_hub_card(i, *DM_SERVICES[i]) for i in range(3))
                 + '</div>'
@@ -867,12 +872,17 @@ def build_dm():
                 + '</div><div class="dm-why-grid">' + why_cards + '</div></section>')
 
     # ---- 6. Channels panel
-    floats = [('search', 'var(--val-blue)', -12, 5, 20), ('map', 'var(--val-cyan)', 8, 12, 52), ('chat', 'var(--val-indigo)', -6, 5, 80),
-              ('send', 'var(--val-green)', 10, 95, 18), ('play', '#0A0A0B', -8, 88, 55), ('camera', 'var(--val-purple)', 6, 95, 82)]
+    floats = [('search', 'var(--val-blue)', -12, 5, 20, 0), ('map', 'var(--val-cyan)', 8, 12, 52, 0.7), ('chat', 'var(--val-indigo)', -6, 5, 80, 1.3),
+              ('send', 'var(--val-green)', 10, 95, 18, 0.35), ('play', '#0A0A0B', -8, 88, 55, 1.9), ('camera', 'var(--val-purple)', 6, 95, 82, 2.5)]
     float_tiles = ''.join(
-        f'<span class="dm-tools-tile" style="--tile-bg:{bg};--tile-rot:{rot}deg;--tile-x:{x}%;--tile-y:{y}%">{DM_ICONS[name]}</span>'
-        for name, bg, rot, x, y in floats)
+        f'<span class="dm-tools-slot" style="--tile-x:{x}%;--tile-y:{y}%">'
+        f'<span class="dm-float" style="--d:{delay}s">'
+        f'<span class="dm-tools-tile" style="--tile-bg:{bg};--r:{rot}deg">{DM_ICONS[name]}</span>'
+        f'</span></span>'
+        for name, bg, rot, x, y, delay in floats)
     tools_html = ('<section class="dm-tools">'
+                  '<span class="dm-tab is-top" aria-hidden="true"></span>'
+                  '<span class="dm-tab is-bottom" aria-hidden="true"></span>'
                   f'<div class="dm-tools-float" aria-hidden="true">{float_tiles}</div>'
                   '<div class="dm-tools-inner">'
                   + pill('it.dm.tools.pill', 'Channels', 'නාලිකා')
@@ -954,7 +964,8 @@ def build_dm():
          'Digital marketing from Citadel IT Solutions: websites, social media, search, online advertising and content for businesses in Sri Lanka.',
          main, main_cls='dm-page', ld=IT_ORG,
          extra_css='\n  <link rel="stylesheet" href="css/dm.css" />',
-         extra_js='\n  <script src="js/dm.js" defer></script>')
+         extra_js='\n  <script src="js/dm.js" defer></script>',
+         preload_html='  <link rel="preload" as="image" href="assets/images/autumn.webp" type="image/webp" imagesrcset="assets/images/autumn-960.webp 960w, assets/images/autumn.webp 1920w" imagesizes="(max-width: 960px) 100vw, 1392px" fetchpriority="high" />\n')
 
 def build_it():
     cap = '<div class="cap-grid">' + ''.join(
