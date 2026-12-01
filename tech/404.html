@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="site" content="tech" />
+  <meta name="page-id" content="tc-404" />
+  <meta id="themeColorMeta" name="theme-color" content="#FFFFFF" />
+  <title data-i18n="pageTitles.tc-404">Page not found</title>
+
+  <meta name="description" content="The page you were looking for could not be found." />
+  <meta name="robots" content="noindex" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Citadel Triad Technologies" />
+  <meta property="og:title" content="Page not found" />
+  <meta property="og:description" content="The page you were looking for could not be found." />
+  <meta property="og:url" content="https://technologies.citadeltriad.com/404.html" />
+  <meta property="og:image" content="https://technologies.citadeltriad.com/assets/images/599396.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
+  <link rel="apple-touch-icon" href="assets/images/CTFAVICON.png?v=2" />
+  <link rel="preload" as="image" href="assets/images/599396.webp" type="image/webp" fetchpriority="high" />
+
+  <script>
+    /* -- Citadel Triad: Theme + Language + Perf-Lite bootstrap -- */
+    (function () {
+      var root = document.documentElement;
+      try { if (localStorage.getItem('citadel-theme') === 'dark') root.dataset.theme = 'dark'; } catch (e) {}
+      try {
+        var lang = localStorage.getItem('citadel-lang');
+        if (lang === 'en' || lang === 'si') { root.dataset.lang = lang; root.lang = lang; }
+      } catch (e) {}
+      try {
+        if (localStorage.getItem('citadel-lang') === 'si') {
+          var lk = document.createElement('link');
+          lk.rel = 'stylesheet'; lk.id = 'sinhala-fonts';
+          lk.href = 'https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap';
+          document.head.appendChild(lk);
+        }
+      } catch (e) {}
+      var lite = false;
+      try { lite = sessionStorage.getItem('perf-lite') === '1'; } catch (e) {}
+      try { if (localStorage.getItem('citadel-motion') === 'off') lite = true; } catch (e) {}
+      if (!lite) {
+        try {
+          var conn = navigator.connection;
+          if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === '3g' || conn.effectiveType === 'slow-2g')) lite = true;
+        } catch (e) {}
+        if (!lite && navigator.hardwareConcurrency <= 2) lite = true;
+        if (!lite && navigator.deviceMemory <= 2) lite = true;
+        if (!lite && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) lite = true;
+        if (!lite && window.location.search.indexOf('lite') !== -1) lite = true;
+      }
+      if (lite) root.classList.add('perf-lite');
+      if (window.location.search.indexOf('novanta') !== -1) root.classList.add('novanta');
+      if (window.location.search.indexOf('perf') !== -1) root.classList.add('perf-hud');
+      if (!lite) root.classList.add('hero-anim-pending');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/tailwind.css?v=8879c908" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=f2aeec71" />
+  <link rel="stylesheet" href="css/components.css?v=9153355e" />
+  <link rel="stylesheet" href="css/group.css?v=ff77b6a3" />
+  <link rel="stylesheet" href="css/site.css?v=3adfc537" />
+</head>
+<body>
+  <div id="siteHeaderMount"></div>
+
+  <div id="appFrame" class="site-frame">
+    <main id="main" class="grp-page"><section class="grp-404"><span class="grp-404-code">404</span><h1 class="grp-title font-sinhala-heading" data-i18n="chrome.notFound.title">This page could not be found</h1><p class="grp-lead font-sinhala-body" data-i18n="chrome.notFound.lead">The page may have moved. Use the links below to find your way.</p><div class="grp-hero-actions"><a href="/" class="grp-btn grp-btn-primary"><span data-i18n="chrome.notFound.home">Go to the home page</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/contact.html" class="grp-btn grp-btn-outline"><span data-i18n="chrome.notFound.contact">Contact us</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section></main>
+  </div>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="js/translations.js?v=72a7c502" defer></script>
+  <script src="js/motion.js?v=ba0535a1" defer></script>
+  <script src="js/app.js?v=afdaf755" defer></script>
+</body>
+</html>

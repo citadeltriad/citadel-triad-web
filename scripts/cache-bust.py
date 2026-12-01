@@ -3,7 +3,7 @@
 import hashlib, pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
 pat = re.compile(r'((?:href|src)=")((?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(")')
-for site in (root, root / 'it'):
+for site in (root, root / 'it', root / 'tech'):
     for page in site.glob('*.html'):
         html = page.read_text()
         def sub(m):

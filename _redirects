@@ -7,6 +7,9 @@
 /methodology.html            https://it.citadeltriad.com/how-we-work.html         301
 /citadel-it-solutions.html   https://it.citadeltriad.com/                         301
 /it/*                        https://it.citadeltriad.com/:splat                   301
+/technologies.html           https://technologies.citadeltriad.com/               301
+/technologies                https://technologies.citadeltriad.com/               301
+/tech/*                      https://technologies.citadeltriad.com/:splat         301
 /bpo.html                    /sectors.html                                        301
 /companies.html              /sectors.html                                        301
 /companies                   /sectors                                             301

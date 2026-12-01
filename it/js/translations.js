@@ -14,7 +14,6 @@ window.EXACT_SITE_TRANSLATIONS = {
       "blog-iot-for-business": "Where IoT helps a business: four practical uses | Citadel Triad",
       "blog-it-basics-for-small-business": "Five IT basics every small business should have in place | Citadel Triad",
       "contact": "Contact Citadel Triad",
-      "technologies": "Citadel Triad Technologies | IoT and Innovation",
       "404": "Page not found",
       "it-home": "Citadel IT Solutions | Citadel POS and Business Technology, Sri Lanka",
       "pos": "Citadel POS | Point of Sale by Citadel IT Solutions",
@@ -24,7 +23,12 @@ window.EXACT_SITE_TRANSLATIONS = {
       "industries": "Industries | Citadel IT Solutions",
       "how-we-work": "How We Work | Citadel IT Solutions",
       "it-contact": "Contact Citadel IT Solutions",
-      "it-404": "Page not found"
+      "it-404": "Page not found",
+      "tc-home": "Citadel Triad Technologies | IoT and Innovation, Sri Lanka",
+      "tc-solutions": "Solutions | Citadel Triad Technologies",
+      "tc-pilot": "Pilot Program | Citadel Triad Technologies",
+      "tc-contact": "Contact Citadel Triad Technologies",
+      "tc-404": "Page not found"
     },
     "nav": {
       "brandName": "CITADEL TRIAD",
@@ -341,6 +345,20 @@ window.EXACT_SITE_TRANSLATIONS = {
           "groupAbout": "About the group"
         }
       },
+      "tc": {
+        "brandLabel": "Technologies",
+        "nav": {
+          "solutions": "Solutions",
+          "pilot": "Pilot Program"
+        },
+        "summary": "Citadel Triad Technologies is the IoT and innovation company of the Citadel Triad Group, based in Colombo, Sri Lanka.",
+        "tagline": "See it sooner. Act in time.",
+        "copyright": "© 2026 Citadel Triad Technologies, a Citadel Triad company. All rights reserved.",
+        "footer": {
+          "solutionsTitle": "Solutions",
+          "companyTitle": "Company"
+        }
+      },
       "contact": {
         "waGreeting": "Hello Citadel, I am contacting you from your website.",
         "waName": "Name",
@@ -445,7 +463,7 @@ window.EXACT_SITE_TRANSLATIONS = {
             "1": "Monitoring",
             "2": "Own products"
           },
-          "link": "Explore Citadel Triad Technologies"
+          "link": "Visit Citadel Triad Technologies"
         },
         "re": {
           "status": "Planned",
@@ -502,7 +520,7 @@ window.EXACT_SITE_TRANSLATIONS = {
             "1": "Dashboards and alerts that let owners see what is happening from their phone",
             "2": "Pilot projects with businesses before any product is released"
           },
-          "b4": "Businesses interested in taking part in a pilot can contact the group through citadeltriad.com."
+          "b4": "The company has its own website at technologies.citadeltriad.com. Businesses interested in taking part in a pilot can apply there."
         },
         "read": "Read more",
         "1": {
@@ -789,75 +807,6 @@ window.EXACT_SITE_TRANSLATIONS = {
         "kicker": "CONTACT",
         "title": "Contact Citadel Triad",
         "lead": "Send us a message and we will pass it to the right Citadel company."
-      },
-      "tech": {
-        "hero": {
-          "cta1": "Become a pilot partner",
-          "cta2": "Our sectors",
-          "kicker": "CITADEL TRIAD TECHNOLOGIES · IOT AND INNOVATION",
-          "title": "Connected products that help businesses see and act sooner.",
-          "lead": "Citadel Triad Technologies designs and builds the group's own IoT and software products: devices that measure what matters in a business and tell the right person in time."
-        },
-        "facts": {
-          "0": {
-            "l": "Status",
-            "v": "Launching, pilots open"
-          },
-          "1": {
-            "l": "Sector",
-            "v": "IoT and innovation"
-          },
-          "2": {
-            "l": "Part of",
-            "v": "Citadel Triad Group"
-          },
-          "3": {
-            "l": "Based in",
-            "v": "Colombo, Sri Lanka"
-          }
-        },
-        "what": {
-          "kicker": "WHAT WE BUILD",
-          "title": "Product areas",
-          "lead": "Each product starts from a problem a business already has, and is tested with real users before release."
-        },
-        "areas": {
-          "0": {
-            "t": "Monitoring",
-            "d": "Sensors for temperature, humidity, power and equipment status, with alerts to your phone."
-          },
-          "1": {
-            "t": "Dashboards and alerts",
-            "d": "One view of every connected site, with history and reports."
-          },
-          "2": {
-            "t": "Innovation projects",
-            "d": "New ideas tested as small pilots with partner businesses before they become products."
-          }
-        },
-        "how": {
-          "kicker": "HOW PILOTS WORK",
-          "title": "From problem to product"
-        },
-        "steps": {
-          "0": {
-            "t": "Choose a problem",
-            "d": "We agree one problem that costs your business time or money."
-          },
-          "1": {
-            "t": "Install and measure",
-            "d": "We install a small set of devices and measure for an agreed period."
-          },
-          "2": {
-            "t": "Review the results",
-            "d": "Together we review the data and decide what to keep and improve."
-          }
-        },
-        "cta": {
-          "title": "Have a problem IoT could solve?",
-          "lead": "Tell us about it. Pilot partners help shape our first products.",
-          "button": "Contact us"
-        }
       }
     },
     "it": {
@@ -1239,6 +1188,208 @@ window.EXACT_SITE_TRANSLATIONS = {
         "title": "Contact Citadel IT Solutions",
         "lead": "Ask for a Citadel POS demo or tell us what your business needs."
       }
+    },
+    "tc": {
+      "home": {
+        "hero": {
+          "cta1": "Become a pilot partner",
+          "cta2": "Our solutions",
+          "kicker": "CITADEL TRIAD TECHNOLOGIES · IOT AND INNOVATION",
+          "title": "Connected products that help businesses see and act sooner.",
+          "lead": "Citadel Triad Technologies designs and builds IoT and software products: devices that measure what matters in a business and tell the right person in time."
+        },
+        "what": {
+          "all": "All solutions",
+          "kicker": "WHAT WE BUILD",
+          "title": "Solution areas",
+          "lead": "Each solution starts from a problem a business already has, and is tested with real users before release."
+        },
+        "who": {
+          "kicker": "WHO IT IS FOR",
+          "title": "Built for Sri Lankan businesses"
+        },
+        "pilot": {
+          "cta": "How the pilot program works",
+          "kicker": "PILOT PROGRAM",
+          "title": "Start with one problem",
+          "lead": "We are working with a small number of partner businesses on pilots. You help shape the product and see results in your own business first.",
+          "s": {
+            "0": {
+              "t": "Choose a problem",
+              "d": "We agree one problem that costs your business time or money."
+            },
+            "1": {
+              "t": "Install and measure",
+              "d": "We install a small set of devices and measure for an agreed period."
+            },
+            "2": {
+              "t": "Review the results",
+              "d": "Together we review the data and decide what to keep and improve."
+            }
+          }
+        }
+      },
+      "facts": {
+        "0": {
+          "l": "Status",
+          "v": "Launching, pilots open"
+        },
+        "1": {
+          "l": "Sector",
+          "v": "IoT and innovation"
+        },
+        "2": {
+          "l": "Part of",
+          "v": "Citadel Triad Group"
+        },
+        "3": {
+          "l": "Based in",
+          "v": "Colombo, Sri Lanka"
+        }
+      },
+      "areas": {
+        "0": {
+          "t": "Cold chain monitoring",
+          "d": "Temperature and humidity sensors for fridges, freezers and cold rooms, with an alert before stock is at risk."
+        },
+        "1": {
+          "t": "Energy monitoring",
+          "d": "Meters that show how much electricity each area or machine uses, and when, so you can cut waste."
+        },
+        "2": {
+          "t": "Equipment health",
+          "d": "Status and run-time tracking for pumps, generators and machines, so faults are found before a breakdown."
+        },
+        "3": {
+          "t": "Security and safety",
+          "d": "Door, motion, smoke and water-leak sensors that notify the right person straight away."
+        }
+      },
+      "who": {
+        "retail": {
+          "status": "Retail",
+          "name": "Supermarkets and shops",
+          "desc": "Cold chain, energy use and after-hours security."
+        },
+        "food": {
+          "status": "Food",
+          "name": "Restaurants and bakeries",
+          "desc": "Fridge and freezer temperatures, gas and smoke alerts."
+        },
+        "pharma": {
+          "status": "Health",
+          "name": "Pharmacies and clinics",
+          "desc": "Temperature records for medicines that must be kept cool."
+        },
+        "ops": {
+          "status": "Operations",
+          "name": "Offices, warehouses and factories",
+          "desc": "Power, equipment health and water-leak detection."
+        }
+      },
+      "groupNote": {
+        "title": "Part of the Citadel Triad Group",
+        "lead": "Citadel Triad Technologies is the IoT and innovation company of Citadel Triad, a Sri Lankan group of companies headquartered in Colombo.",
+        "button": "Visit the group"
+      },
+      "cta": {
+        "title": "Have a problem IoT could solve?",
+        "lead": "Tell us about it. Pilot partners help shape our first products.",
+        "button": "Contact us"
+      },
+      "sol": {
+        "hero": {
+          "cta1": "Talk to us",
+          "kicker": "SOLUTIONS",
+          "title": "IoT solutions for businesses",
+          "lead": "Sensors, devices and software that watch the things that cost money when they go wrong."
+        },
+        "areas": {
+          "kicker": "SOLUTION AREAS",
+          "title": "What we monitor"
+        },
+        "plat": {
+          "kicker": "ONE PLATFORM",
+          "title": "Every device, one view",
+          "lead": "All our devices report to the same software, so you see every site in one place."
+        },
+        "platf": {
+          "0": {
+            "t": "Dashboard",
+            "d": "Live readings and history for every sensor, on a computer or phone."
+          },
+          "1": {
+            "t": "Alerts",
+            "d": "Notifications by app, SMS or WhatsApp when a reading goes outside the limits you set."
+          },
+          "2": {
+            "t": "Reports",
+            "d": "Daily and monthly reports you can share with managers, auditors or inspectors."
+          }
+        }
+      },
+      "pilot": {
+        "hero": {
+          "cta1": "Apply to be a pilot partner",
+          "kicker": "PILOT PROGRAM",
+          "title": "Help shape our first products",
+          "lead": "Pilot partners test our solutions in their own business, with our team, before general release."
+        },
+        "how": {
+          "kicker": "HOW IT WORKS",
+          "title": "Four steps"
+        },
+        "steps": {
+          "0": {
+            "t": "Talk to us",
+            "d": "Tell us about your business and the problem you want to solve."
+          },
+          "1": {
+            "t": "Agree the pilot",
+            "d": "We agree in writing what we will measure, where, and for how long."
+          },
+          "2": {
+            "t": "Install and measure",
+            "d": "Our team installs the devices and checks that every reading arrives."
+          },
+          "3": {
+            "t": "Review together",
+            "d": "We share the results and decide with you what happens next."
+          }
+        },
+        "get": {
+          "kicker": "WHAT PARTNERS GET",
+          "title": "Why take part"
+        },
+        "gets": {
+          "0": {
+            "t": "Early access",
+            "d": "Use the solution in your business before it is generally available."
+          },
+          "1": {
+            "t": "A say in the product",
+            "d": "Your feedback decides what we build next."
+          },
+          "2": {
+            "t": "Clear terms on data",
+            "d": "We agree with you in writing how readings from your business are used."
+          }
+        }
+      },
+      "contact": {
+        "topics": {
+          "0": "Pilot program",
+          "1": "Cold chain monitoring",
+          "2": "Energy monitoring",
+          "3": "Equipment health",
+          "4": "Security and safety",
+          "5": "Partnerships",
+          "6": "Something else"
+        },
+        "kicker": "CONTACT",
+        "title": "Contact Citadel Triad Technologies",
+        "lead": "Tell us about your business and the problem you want to solve."
+      }
     }
   },
   "si": {
@@ -1256,7 +1407,6 @@ window.EXACT_SITE_TRANSLATIONS = {
       "blog-iot-for-business": "IoT ව්‍යාපාරයකට උදව් වන තැන්: ප්‍රායෝගික භාවිත හතරක් | Citadel Triad",
       "blog-it-basics-for-small-business": "සෑම කුඩා ව්‍යාපාරයකම තිබිය යුතු IT මූලික කරුණු පහ | Citadel Triad",
       "contact": "Citadel Triad අමතන්න",
-      "technologies": "Citadel Triad Technologies | IoT සහ නවෝත්පාදන",
       "404": "පිටුව හමු නොවීය",
       "it-home": "Citadel IT Solutions | Citadel POS සහ ව්‍යාපාර තාක්ෂණය, ශ්‍රී ලංකාව",
       "pos": "Citadel POS | Citadel IT Solutions විසින් විකුණුම් පද්ධතිය",
@@ -1266,7 +1416,12 @@ window.EXACT_SITE_TRANSLATIONS = {
       "industries": "කර්මාන්ත | Citadel IT Solutions",
       "how-we-work": "අප වැඩ කරන ආකාරය | Citadel IT Solutions",
       "it-contact": "Citadel IT Solutions අමතන්න",
-      "it-404": "පිටුව හමු නොවීය"
+      "it-404": "පිටුව හමු නොවීය",
+      "tc-home": "Citadel Triad Technologies | IoT සහ නවෝත්පාදන, ශ්‍රී ලංකාව",
+      "tc-solutions": "විසඳුම් | Citadel Triad Technologies",
+      "tc-pilot": "පරීක්ෂණ වැඩසටහන | Citadel Triad Technologies",
+      "tc-contact": "Citadel Triad Technologies අමතන්න",
+      "tc-404": "පිටුව හමු නොවීය"
     },
     "nav": {
       "brandName": "CITADEL TRIAD",
@@ -1583,6 +1738,20 @@ window.EXACT_SITE_TRANSLATIONS = {
           "groupAbout": "සමූහය ගැන"
         }
       },
+      "tc": {
+        "brandLabel": "Technologies",
+        "nav": {
+          "solutions": "විසඳුම්",
+          "pilot": "පරීක්ෂණ වැඩසටහන"
+        },
+        "summary": "Citadel Triad Technologies යනු කොළඹ, ශ්‍රී ලංකාවේ පිහිටි Citadel Triad සමූහයේ IoT සහ නවෝත්පාදන සමාගමයි.",
+        "tagline": "ඉක්මනින් දකින්න. නියමිත වේලාවට ක්‍රියා කරන්න.",
+        "copyright": "© 2026 Citadel Triad Technologies, Citadel Triad සමාගමකි. සියලු හිමිකම් ඇවිරිණි.",
+        "footer": {
+          "solutionsTitle": "විසඳුම්",
+          "companyTitle": "සමාගම"
+        }
+      },
       "contact": {
         "waGreeting": "ආයුබෝවන් Citadel, මම ඔබේ වෙබ් අඩවියෙන් සම්බන්ධ වෙමි.",
         "waName": "නම",
@@ -1687,7 +1856,7 @@ window.EXACT_SITE_TRANSLATIONS = {
             "1": "නිරීක්ෂණය",
             "2": "අපේම නිෂ්පාදන"
           },
-          "link": "Citadel Triad Technologies ගවේෂණය කරන්න"
+          "link": "Citadel Triad Technologies වෙත පිවිසෙන්න"
         },
         "re": {
           "status": "සැලසුම් කර ඇත",
@@ -1744,7 +1913,7 @@ window.EXACT_SITE_TRANSLATIONS = {
             "1": "අයිතිකරුවන්ට තම දුරකථනයෙන් සිදුවන දේ බැලීමට ඉඩ දෙන උපකරණ පුවරු සහ ඇඟවීම්",
             "2": "ඕනෑම නිෂ්පාදනයක් නිකුත් කිරීමට පෙර ව්‍යාපාර සමඟ පරීක්ෂණ ව්‍යාපෘති"
           },
-          "b4": "පරීක්ෂණ ව්‍යාපෘතියකට සහභාගී වීමට කැමති ව්‍යාපාරවලට citadeltriad.com හරහා සමූහය අමතන්න පුළුවන්."
+          "b4": "සමාගමට technologies.citadeltriad.com හි තමන්ගේම වෙබ් අඩවියක් ඇත. පරීක්ෂණ ව්‍යාපෘතියකට සහභාගී වීමට කැමති ව්‍යාපාරවලට එහිදී අයදුම් කළ හැක."
         },
         "read": "තව කියවන්න",
         "1": {
@@ -2031,75 +2200,6 @@ window.EXACT_SITE_TRANSLATIONS = {
         "kicker": "සම්බන්ධ වන්න",
         "title": "Citadel Triad අමතන්න",
         "lead": "අපට පණිවිඩයක් එවන්න. අපි එය නිවැරදි Citadel සමාගම වෙත යොමු කරන්නෙමු."
-      },
-      "tech": {
-        "hero": {
-          "cta1": "පරීක්ෂණ හවුල්කරුවෙකු වන්න",
-          "cta2": "අපගේ ක්ෂේත්‍ර",
-          "kicker": "CITADEL TRIAD TECHNOLOGIES · IOT සහ නවෝත්පාදන",
-          "title": "ව්‍යාපාරවලට ඉක්මනින් දැක ක්‍රියා කිරීමට උදව් වන සම්බන්ධිත නිෂ්පාදන.",
-          "lead": "Citadel Triad Technologies සමූහයේම IoT සහ මෘදුකාංග නිෂ්පාදන නිර්මාණය කර ගොඩනගයි: ව්‍යාපාරයක වැදගත් දේ මැන, නියමිත වේලාවට නිවැරදි පුද්ගලයාට දන්වන උපාංග."
-        },
-        "facts": {
-          "0": {
-            "l": "තත්ත්වය",
-            "v": "දියත් කෙරෙමින්, පරීක්ෂණ විවෘතයි"
-          },
-          "1": {
-            "l": "ක්ෂේත්‍රය",
-            "v": "IoT සහ නවෝත්පාදන"
-          },
-          "2": {
-            "l": "අයත් වන්නේ",
-            "v": "Citadel Triad සමූහය"
-          },
-          "3": {
-            "l": "පිහිටීම",
-            "v": "කොළඹ, ශ්‍රී ලංකාව"
-          }
-        },
-        "what": {
-          "kicker": "අප ගොඩනගන දේ",
-          "title": "නිෂ්පාදන ක්ෂේත්‍ර",
-          "lead": "සෑම නිෂ්පාදනයක්ම ආරම්භ වන්නේ ව්‍යාපාරයකට දැනටමත් ඇති ගැටලුවකින් වන අතර, නිකුත් කිරීමට පෙර සැබෑ පරිශීලකයන් සමඟ පරීක්ෂා කෙරේ."
-        },
-        "areas": {
-          "0": {
-            "t": "නිරීක්ෂණය",
-            "d": "ඔබේ දුරකථනයට ඇඟවීම් සහිතව, උෂ්ණත්වය, ආර්ද්‍රතාවය, විදුලිය සහ උපකරණ තත්ත්වය සඳහා සංවේදක."
-          },
-          "1": {
-            "t": "උපකරණ පුවරු සහ ඇඟවීම්",
-            "d": "ඉතිහාසය සහ වාර්තා සහිතව, සෑම සම්බන්ධිත ස්ථානයකම එක් දසුනක්."
-          },
-          "2": {
-            "t": "නවෝත්පාදන ව්‍යාපෘති",
-            "d": "නිෂ්පාදන බවට පත් වීමට පෙර හවුල්කාර ව්‍යාපාර සමඟ කුඩා පරීක්ෂණ ලෙස අත්හදා බලන නව අදහස්."
-          }
-        },
-        "how": {
-          "kicker": "පරීක්ෂණ ක්‍රියා කරන ආකාරය",
-          "title": "ගැටලුවේ සිට නිෂ්පාදනය දක්වා"
-        },
-        "steps": {
-          "0": {
-            "t": "ගැටලුවක් තෝරන්න",
-            "d": "ඔබේ ව්‍යාපාරයට කාලය හෝ මුදල් වැය කරන එක් ගැටලුවක් අපි එකඟ වෙමු."
-          },
-          "1": {
-            "t": "ස්ථාපනය කර මනින්න",
-            "d": "අපි උපාංග කුඩා කට්ටලයක් ස්ථාපනය කර එකඟ වූ කාලයක් මනිමු."
-          },
-          "2": {
-            "t": "ප්‍රතිඵල සමාලෝචනය කරන්න",
-            "d": "අපි එක්ව දත්ත සමාලෝචනය කර තබා ගත යුතු සහ වැඩිදියුණු කළ යුතු දේ තීරණය කරමු."
-          }
-        },
-        "cta": {
-          "title": "IoT මගින් විසඳිය හැකි ගැටලුවක් තිබේද?",
-          "lead": "ඒ ගැන අපට කියන්න. පරීක්ෂණ හවුල්කරුවන් අපගේ පළමු නිෂ්පාදන හැඩගැස්වීමට උදව් කරයි.",
-          "button": "අප අමතන්න"
-        }
       }
     },
     "it": {
@@ -2480,6 +2580,208 @@ window.EXACT_SITE_TRANSLATIONS = {
         "kicker": "සම්බන්ධ වන්න",
         "title": "Citadel IT Solutions අමතන්න",
         "lead": "Citadel POS ප්‍රදර්ශනයක් ඉල්ලන්න, නැතහොත් ඔබේ ව්‍යාපාරයට අවශ්‍ය දේ අපට කියන්න."
+      }
+    },
+    "tc": {
+      "home": {
+        "hero": {
+          "cta1": "පරීක්ෂණ හවුල්කරුවෙකු වන්න",
+          "cta2": "අපගේ විසඳුම්",
+          "kicker": "CITADEL TRIAD TECHNOLOGIES · IOT සහ නවෝත්පාදන",
+          "title": "ව්‍යාපාරවලට ඉක්මනින් දැක ක්‍රියා කිරීමට උදව් වන සම්බන්ධිත නිෂ්පාදන.",
+          "lead": "Citadel Triad Technologies IoT සහ මෘදුකාංග නිෂ්පාදන නිර්මාණය කර ගොඩනගයි: ව්‍යාපාරයක වැදගත් දේ මැන, නියමිත වේලාවට නිවැරදි පුද්ගලයාට දන්වන උපාංග."
+        },
+        "what": {
+          "all": "සියලු විසඳුම්",
+          "kicker": "අප ගොඩනගන දේ",
+          "title": "විසඳුම් ක්ෂේත්‍ර",
+          "lead": "සෑම විසඳුමක්ම ආරම්භ වන්නේ ව්‍යාපාරයකට දැනටමත් ඇති ගැටලුවකින් වන අතර, නිකුත් කිරීමට පෙර සැබෑ පරිශීලකයන් සමඟ පරීක්ෂා කෙරේ."
+        },
+        "who": {
+          "kicker": "කා සඳහාද",
+          "title": "ශ්‍රී ලාංකේය ව්‍යාපාර සඳහා ගොඩනගා"
+        },
+        "pilot": {
+          "cta": "පරීක්ෂණ වැඩසටහන ක්‍රියා කරන ආකාරය",
+          "kicker": "පරීක්ෂණ වැඩසටහන",
+          "title": "එක් ගැටලුවකින් ආරම්භ කරන්න",
+          "lead": "අපි පරීක්ෂණ සඳහා හවුල්කාර ව්‍යාපාර කුඩා සංඛ්‍යාවක් සමඟ කටයුතු කරමු. ඔබ නිෂ්පාදනය හැඩගැස්වීමට උදව් කරන අතර, ප්‍රතිඵල මුලින්ම ඔබේම ව්‍යාපාරයේ දකියි.",
+          "s": {
+            "0": {
+              "t": "ගැටලුවක් තෝරන්න",
+              "d": "ඔබේ ව්‍යාපාරයට කාලය හෝ මුදල් වැය කරන එක් ගැටලුවක් අපි එකඟ වෙමු."
+            },
+            "1": {
+              "t": "ස්ථාපනය කර මනින්න",
+              "d": "අපි උපාංග කුඩා කට්ටලයක් ස්ථාපනය කර එකඟ වූ කාලයක් මනිමු."
+            },
+            "2": {
+              "t": "ප්‍රතිඵල සමාලෝචනය කරන්න",
+              "d": "අපි එක්ව දත්ත සමාලෝචනය කර තබා ගත යුතු සහ වැඩිදියුණු කළ යුතු දේ තීරණය කරමු."
+            }
+          }
+        }
+      },
+      "facts": {
+        "0": {
+          "l": "තත්ත්වය",
+          "v": "දියත් කෙරෙමින්, පරීක්ෂණ විවෘතයි"
+        },
+        "1": {
+          "l": "ක්ෂේත්‍රය",
+          "v": "IoT සහ නවෝත්පාදන"
+        },
+        "2": {
+          "l": "අයත් වන්නේ",
+          "v": "Citadel Triad සමූහය"
+        },
+        "3": {
+          "l": "පිහිටීම",
+          "v": "කොළඹ, ශ්‍රී ලංකාව"
+        }
+      },
+      "areas": {
+        "0": {
+          "t": "ශීත දාම නිරීක්ෂණය",
+          "d": "තොග අවදානමට ලක් වීමට පෙර ඇඟවීමක් සහිතව, ශීතකරණ, අධිශීතකරණ සහ ශීත කාමර සඳහා උෂ්ණත්ව සහ ආර්ද්‍රතා සංවේදක."
+        },
+        "1": {
+          "t": "බලශක්ති නිරීක්ෂණය",
+          "d": "අපතේ යාම අඩු කිරීමට හැකි වන සේ, එක් එක් ප්‍රදේශය හෝ යන්ත්‍රය කොපමණ විදුලිය භාවිතා කරන්නේද, කවදාද යන්න පෙන්වන මීටර."
+        },
+        "2": {
+          "t": "උපකරණ සෞඛ්‍යය",
+          "d": "බිඳවැටීමකට පෙර දෝෂ සොයා ගැනීමට, පොම්ප, ජනක සහ යන්ත්‍ර සඳහා තත්ත්වය සහ ක්‍රියාකාරී කාලය නිරීක්ෂණය."
+        },
+        "3": {
+          "t": "ආරක්ෂාව සහ සුරක්ෂිතභාවය",
+          "d": "නිවැරදි පුද්ගලයාට වහාම දැනුම් දෙන දොර, චලන, දුම් සහ ජල කාන්දු සංවේදක."
+        }
+      },
+      "who": {
+        "retail": {
+          "status": "සිල්ලර",
+          "name": "සුපිරි වෙළඳසැල් සහ සාප්පු",
+          "desc": "ශීත දාමය, බලශක්ති භාවිතය සහ වැඩ වේලාවෙන් පසු ආරක්ෂාව."
+        },
+        "food": {
+          "status": "ආහාර",
+          "name": "අවන්හල් සහ බේකරි",
+          "desc": "ශීතකරණ සහ අධිශීතකරණ උෂ්ණත්වය, ගෑස් සහ දුම් ඇඟවීම්."
+        },
+        "pharma": {
+          "status": "සෞඛ්‍ය",
+          "name": "ෆාමසි සහ සායන",
+          "desc": "සිසිල්ව තබා ගත යුතු ඖෂධ සඳහා උෂ්ණත්ව වාර්තා."
+        },
+        "ops": {
+          "status": "මෙහෙයුම්",
+          "name": "කාර්යාල, ගබඩා සහ කර්මාන්තශාලා",
+          "desc": "විදුලිය, උපකරණ සෞඛ්‍යය සහ ජල කාන්දු හඳුනා ගැනීම."
+        }
+      },
+      "groupNote": {
+        "title": "Citadel Triad සමූහයේ කොටසකි",
+        "lead": "Citadel Triad Technologies යනු කොළඹ මූලස්ථානය පිහිටි ශ්‍රී ලාංකේය සමාගම් සමූහයක් වන Citadel Triad හි IoT සහ නවෝත්පාදන සමාගමයි.",
+        "button": "සමූහයට පිවිසෙන්න"
+      },
+      "cta": {
+        "title": "IoT මගින් විසඳිය හැකි ගැටලුවක් තිබේද?",
+        "lead": "ඒ ගැන අපට කියන්න. පරීක්ෂණ හවුල්කරුවන් අපගේ පළමු නිෂ්පාදන හැඩගැස්වීමට උදව් කරයි.",
+        "button": "අප අමතන්න"
+      },
+      "sol": {
+        "hero": {
+          "cta1": "අප අමතන්න",
+          "kicker": "විසඳුම්",
+          "title": "ව්‍යාපාර සඳහා IoT විසඳුම්",
+          "lead": "වැරදුණු විට මුදල් වැය වන දේ නිරීක්ෂණය කරන සංවේදක, උපාංග සහ මෘදුකාංග."
+        },
+        "areas": {
+          "kicker": "විසඳුම් ක්ෂේත්‍ර",
+          "title": "අප නිරීක්ෂණය කරන දේ"
+        },
+        "plat": {
+          "kicker": "එක් වේදිකාවක්",
+          "title": "සෑම උපාංගයක්ම, එක් දසුනක්",
+          "lead": "අපගේ සියලු උපාංග එකම මෘදුකාංගයට වාර්තා කරන නිසා, ඔබට සෑම ස්ථානයක්ම එක තැනකින් දැකිය හැක."
+        },
+        "platf": {
+          "0": {
+            "t": "උපකරණ පුවරුව",
+            "d": "පරිගණකයක හෝ දුරකථනයක, සෑම සංවේදකයක් සඳහාම සජීවී කියවීම් සහ ඉතිහාසය."
+          },
+          "1": {
+            "t": "ඇඟවීම්",
+            "d": "ඔබ සකසන සීමාවෙන් කියවීමක් පිටතට ගිය විට යෙදුම, SMS හෝ WhatsApp හරහා දැනුම්දීම්."
+          },
+          "2": {
+            "t": "වාර්තා",
+            "d": "කළමනාකරුවන්, විගණකයන් හෝ පරීක්ෂකයන් සමඟ බෙදා ගත හැකි දෛනික සහ මාසික වාර්තා."
+          }
+        }
+      },
+      "pilot": {
+        "hero": {
+          "cta1": "පරීක්ෂණ හවුල්කරුවෙකු වීමට අයදුම් කරන්න",
+          "kicker": "පරීක්ෂණ වැඩසටහන",
+          "title": "අපගේ පළමු නිෂ්පාදන හැඩගැස්වීමට උදව් කරන්න",
+          "lead": "පරීක්ෂණ හවුල්කරුවන් සාමාන්‍ය නිකුතුවට පෙර, අපගේ කණ්ඩායම සමඟ, තමන්ගේම ව්‍යාපාරය තුළ අපගේ විසඳුම් අත්හදා බලයි."
+        },
+        "how": {
+          "kicker": "එය ක්‍රියා කරන ආකාරය",
+          "title": "පියවර හතරක්"
+        },
+        "steps": {
+          "0": {
+            "t": "අප සමඟ කතා කරන්න",
+            "d": "ඔබේ ව්‍යාපාරය සහ ඔබට විසඳීමට අවශ්‍ය ගැටලුව ගැන අපට කියන්න."
+          },
+          "1": {
+            "t": "පරීක්ෂණය එකඟ වන්න",
+            "d": "අප මනින්නේ කුමක්ද, කොතැනද, කොපමණ කාලයක්ද යන්න අපි ලිඛිතව එකඟ වෙමු."
+          },
+          "2": {
+            "t": "ස්ථාපනය කර මනින්න",
+            "d": "අපගේ කණ්ඩායම උපාංග ස්ථාපනය කර සෑම කියවීමක්ම ලැබෙන බව පරීක්ෂා කරයි."
+          },
+          "3": {
+            "t": "එක්ව සමාලෝචනය කරන්න",
+            "d": "අපි ප්‍රතිඵල බෙදා ගෙන ඊළඟට කුමක් කළ යුතුද යන්න ඔබ සමඟ තීරණය කරමු."
+          }
+        },
+        "get": {
+          "kicker": "හවුල්කරුවන්ට ලැබෙන දේ",
+          "title": "සහභාගී විය යුත්තේ ඇයි"
+        },
+        "gets": {
+          "0": {
+            "t": "කලින් ප්‍රවේශය",
+            "d": "සාමාන්‍යයෙන් ලබා ගත හැකි වීමට පෙර ඔබේ ව්‍යාපාරයේ විසඳුම භාවිතා කරන්න."
+          },
+          "1": {
+            "t": "නිෂ්පාදනයේ හඬක්",
+            "d": "අප ඊළඟට ගොඩනගන්නේ කුමක්ද යන්න ඔබේ ප්‍රතිචාර තීරණය කරයි."
+          },
+          "2": {
+            "t": "දත්ත පිළිබඳ පැහැදිලි කොන්දේසි",
+            "d": "ඔබේ ව්‍යාපාරයේ කියවීම් භාවිතා කරන ආකාරය අපි ඔබ සමඟ ලිඛිතව එකඟ වෙමු."
+          }
+        }
+      },
+      "contact": {
+        "topics": {
+          "0": "පරීක්ෂණ වැඩසටහන",
+          "1": "ශීත දාම නිරීක්ෂණය",
+          "2": "බලශක්ති නිරීක්ෂණය",
+          "3": "උපකරණ සෞඛ්‍යය",
+          "4": "ආරක්ෂාව සහ සුරක්ෂිතභාවය",
+          "5": "හවුල්කාරිත්ව",
+          "6": "වෙනත් දෙයක්"
+        },
+        "kicker": "සම්බන්ධ වන්න",
+        "title": "Citadel Triad Technologies අමතන්න",
+        "lead": "ඔබේ ව්‍යාපාරය සහ ඔබට විසඳීමට අවශ්‍ය ගැටලුව ගැන අපට කියන්න."
       }
     }
   }
