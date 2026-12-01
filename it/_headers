@@ -1,6 +1,4 @@
-/*
-  Cache-Control headers for static hosting (Cloudflare Pages / Netlify)
-*/
+# Cache-Control headers for static hosting (Cloudflare Workers assets / Pages)
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
