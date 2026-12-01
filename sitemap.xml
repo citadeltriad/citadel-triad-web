@@ -1,15 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://citadeltriad.com/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://citadeltriad.com/companies.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://citadeltriad.com/citadel-it-solutions.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://citadeltriad.com/it-solutions.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://citadeltriad.com/software.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://citadeltriad.com/pos.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://citadeltriad.com/bpo.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://citadeltriad.com/services.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://citadeltriad.com/industries.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://citadeltriad.com/methodology.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://citadeltriad.com/about.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://citadeltriad.com/contact.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://citadeltriad.com/</loc></url>
+  <url><loc>https://citadeltriad.com/companies.html</loc></url>
+  <url><loc>https://citadeltriad.com/about.html</loc></url>
+  <url><loc>https://citadeltriad.com/contact.html</loc></url>
 </urlset>

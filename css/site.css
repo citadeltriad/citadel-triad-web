@@ -1,0 +1,107 @@
+/* Citadel sites: small additions on top of group.css
+   (company label in the header, footer extras, 4-up cards, contact page). */
+
+/* Company name next to the Citadel Triad logo (IT site) */
+.brand-dock { gap: 0.65rem; }
+.brand-company-label {
+  display: inline-block;
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--border-strong);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.site-footer .brand-company-label { display: none; }
+@media (max-width: 479px) { .site-header .brand-company-label { display: none; } }
+
+/* Group note: white logo needs a dark tile */
+.grp-note img { box-sizing: content-box; width: 28px; height: 28px; padding: 8px; border-radius: 12px; background: #0A0A0B; }
+
+/* Footer */
+@media (min-width: 1024px) {
+  .footer-grid.footer-grid-site { grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); }
+}
+.footer-link-muted { color: rgba(255,255,255,0.45); font-size: inherit; }
+.footer-cross-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 999px;
+  color: rgba(255,255,255,0.8);
+  font-size: 0.75rem;
+  text-decoration: none;
+  transition: border-color var(--motion-ui), color var(--motion-ui);
+}
+.footer-cross-link:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
+
+/* Lead service card (Citadel POS) */
+.cap-card.is-lead .cap-by { color: var(--accent-blue); }
+
+/* 4-up card grid (industries) */
+.grp-companies.grp-companies-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1099px) { .grp-companies.grp-companies-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .grp-companies.grp-companies-4 { grid-template-columns: 1fr; } }
+
+/* Contact page */
+.contact-intro { padding-top: clamp(1.5rem, 4vw, 3rem); }
+.contact-intro .grp-title { font-size: clamp(2.2rem, 5vw, 3.75rem); }
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: start;
+}
+@media (max-width: 899px) { .contact-layout { grid-template-columns: 1fr; } }
+.contact-form-wrap {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+}
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 640px) { .contact-row { grid-template-columns: 1fr; } }
+.contact-field { display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.85rem; font-weight: 500; color: var(--text-primary); }
+.contact-field input, .contact-field select, .contact-field textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--canvas-bg);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+.contact-field textarea { resize: vertical; min-height: 130px; }
+.contact-field input:focus, .contact-field select:focus, .contact-field textarea:focus {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+.contact-field [aria-invalid="true"] { border-color: #DC2626; }
+.contact-error { margin: 0; font-size: 0.85rem; color: #DC2626; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.contact-actions .grp-btn { cursor: pointer; font: inherit; }
+.contact-hint { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+.contact-cards { display: grid; gap: 0.75rem; }
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.2rem 1.35rem;
+  border-radius: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: border-color var(--motion-ui);
+}
+a.contact-card:hover { border-color: var(--accent-blue); }
+.contact-card-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.contact-card-value { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 500; }
