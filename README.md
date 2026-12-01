@@ -24,11 +24,20 @@ Pages are generated, not edited by hand:
 
 The header and footer come from `renderChrome()` in `js/app.js`. Each page says which site it belongs to with `<meta name="site" content="group|it">`, and `getSiteConfig()` returns that site's menu and footer.
 
-### Hosting (Cloudflare Pages)
+### Hosting (Cloudflare Workers, static assets)
 
-- **Group site:** existing Pages project, root directory `/`, custom domain `citadeltriad.com`.
-- **Citadel IT Solutions:** a second Pages project from the same repo with **root directory `it`**, no build command, custom domain `it.citadeltriad.com`.
-- Until `it.citadeltriad.com` is live, the IT site also works at `citadeltriad.com/it/`, and `_redirects` sends old URLs (`pos.html`, `it-solutions.html` and so on) there. Once it is live, change the targets in `_redirects` to `https://it.citadeltriad.com/...` and add `/it/* https://it.citadeltriad.com/:splat 301`.
+Each site is a Cloudflare Worker that serves static files, connected to this repo (Workers & Pages > Create > Import a repository).
+
+| Worker | Dashboard settings | Domain |
+|---|---|---|
+| `citadel-group` | Path: (empty, repo root). Build command: empty. Deploy command: `npx wrangler deploy` | `citadeltriad.com` |
+| `citadel-it` | Path: `it`. Build command: empty. Deploy command: `npx wrangler deploy` | `it.citadeltriad.com` |
+
+- Config lives in `wrangler.jsonc` (root) and `it/wrangler.jsonc`. The Worker name in the dashboard must match `name` in that file.
+- `.assetsignore` keeps repo files (scripts, docs, Markdown, config) off the public site.
+- `_headers` and `_redirects` work the same as on Pages.
+- Until `it.citadeltriad.com` is live, the IT site also works at `citadeltriad.com/it/`, and `_redirects` sends old URLs there. Once it is live, change the targets in `_redirects` to `https://it.citadeltriad.com/...` and add `/it/* https://it.citadeltriad.com/:splat 301`.
+- The older Pages project `citadel-triad-web` deploys from a different repo (`Citadel-Triad-Org/citadel-triad-web`). Move `citadeltriad.com` from it to `citadel-group` once `citadel-group` is checked.
 
 ### Adding a new company (for example Citadel Real Estate)
 
