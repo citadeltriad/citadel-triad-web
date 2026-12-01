@@ -686,8 +686,8 @@ DM_WHY = [  # illustration, (en, si) title, (en, si) text
    ('We report on enquiries, calls, visits and sales, not just likes.', 'අපි වාර්තා කරන්නේ ලයික් පමණක් නොව, විමසීම්, ඇමතුම්, පැමිණීම් සහ විකුණුම් ගැනයි.')),
   ('lang', ('English and Sinhala', 'ඉංග්‍රීසි සහ සිංහල'),
    ('Websites, posts and ads written for your customers in both languages.', 'ඔබේ ගනුදෙනුකරුවන් සඳහා භාෂා දෙකෙන්ම ලියූ වෙබ් අඩවි, පළ කිරීම් සහ දැන්වීම්.')),
-  ('shield', ('Your accounts stay yours', 'ඔබේ ගිණුම් ඔබටම අයිතියි'),
-   ('Your website, pages and ad accounts are set up in your business name, and you keep full access.', 'ඔබේ වෙබ් අඩවිය, පිටු සහ දැන්වීම් ගිණුම් ඔබේ ව්‍යාපාරයේ නමින් සකසන අතර, සම්පූර්ණ ප්‍රවේශය ඔබ සතුව පවතී.')),
+  ('shield', ('Your information stays private', 'ඔබේ තොරතුරු රහසිගතව තබමු'),
+   ('We keep your business details private and use them only to do the work you have asked for.', 'ඔබේ ව්‍යාපාරයේ තොරතුරු රහසිගතව තබා, ඔබ ඉල්ලා ඇති කටයුතු කිරීමට පමණක් ඒවා භාවිත කරමු.')),
   ('window', ('A clear report every month', 'සෑම මසකම පැහැදිලි වාර්තාවක්'),
    ('One simple report: what we did, what it cost and what it brought in.', 'එක් සරල වාර්තාවක්: අප කළ දේ, එහි වියදම සහ එයින් ලැබුණු දේ.')),
 ]
