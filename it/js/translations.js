@@ -1034,8 +1034,8 @@ window.EXACT_SITE_TRANSLATIONS = {
             "d": "Websites, posts and ads written for your customers in both languages."
           },
           "2": {
-            "t": "Your accounts stay yours",
-            "d": "Your website, pages and ad accounts are set up in your business name, and you keep full access."
+            "t": "Your information stays private",
+            "d": "We keep your business details private and use them only to do the work you have asked for."
           },
           "3": {
             "t": "A clear report every month",
@@ -2570,8 +2570,8 @@ window.EXACT_SITE_TRANSLATIONS = {
             "d": "ඔබේ ගනුදෙනුකරුවන් සඳහා භාෂා දෙකෙන්ම ලියූ වෙබ් අඩවි, පළ කිරීම් සහ දැන්වීම්."
           },
           "2": {
-            "t": "ඔබේ ගිණුම් ඔබටම අයිතියි",
-            "d": "ඔබේ වෙබ් අඩවිය, පිටු සහ දැන්වීම් ගිණුම් ඔබේ ව්‍යාපාරයේ නමින් සකසන අතර, සම්පූර්ණ ප්‍රවේශය ඔබ සතුව පවතී."
+            "t": "ඔබේ තොරතුරු රහසිගතව තබමු",
+            "d": "ඔබේ ව්‍යාපාරයේ තොරතුරු රහසිගතව තබා, ඔබ ඉල්ලා ඇති කටයුතු කිරීමට පමණක් ඒවා භාවිත කරමු."
           },
           "3": {
             "t": "සෑම මසකම පැහැදිලි වාර්තාවක්",

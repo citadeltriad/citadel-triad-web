@@ -7,10 +7,16 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 for site in it tech; do
   mkdir -p "$site/css" "$site/js" "$site/assets"
-  cp css/tailwind.css css/styles.css css/components.css css/group.css css/site.css css/pos.css css/dm.css "$site/css/"
-  cp js/app.js js/motion.js js/translations.js js/contact.js js/pos.js js/pos-i18n.js js/dm.js "$site/js/"
+  cp css/tailwind.css css/styles.css css/components.css css/group.css css/site.css css/pos.css "$site/css/"
+  cp js/app.js js/motion.js js/translations.js js/contact.js js/pos.js js/pos-i18n.js "$site/js/"
   rm -rf "$site/assets/images" "$site/assets/vendor"
   cp -R assets/images assets/vendor "$site/assets/"
   cp _headers "$site/_headers"
   echo "Synced shared files into $site/"
 done
+# dm.css and dm.js are used by the Digital Marketing page on the IT site only.
+mkdir -p it/css it/js
+cp css/dm.css it/css/dm.css
+cp js/dm.js it/js/dm.js
+rm -f tech/css/dm.css tech/js/dm.js
+echo "Synced dm.css and dm.js into it/"

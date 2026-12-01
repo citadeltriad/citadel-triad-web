@@ -2,9 +2,11 @@
    CITADEL IT SOLUTIONS — DIGITAL MARKETING PAGE
    js/dm.js
 
-   Two small enhancements, no libraries:
+   Four small enhancements, no libraries:
    1. "At a glance" number slider (Previous / Next buttons, Left / Right keys)
    2. Industries list (click, hover, focus and arrow keys)
+   3. Floating tiles pause while they are off screen or the tab is hidden
+   4. Hub connectors drawn as one inline SVG that follows the card positions
    Loaded on it/digital-marketing.html only; exits quietly everywhere else.
    ========================================================================== */
 (function () {
@@ -20,6 +22,8 @@
     if (!page) return;
     initStats(page);
     initIndustries(page);
+    initFloatPause(page);
+    initHubLines(page);
   });
 
   function initStats(page) {
@@ -97,5 +101,98 @@
     });
 
     set(0);
+  }
+
+  function initFloatPause(page) {
+    var zones = Array.prototype.slice.call(page.querySelectorAll('.dm-hero, .dm-tools'));
+    if (!zones.length) return;
+    var onScreen = new Map();
+
+    function apply(zone) {
+      zone.classList.toggle('dm-idle', document.hidden || onScreen.get(zone) === false);
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          onScreen.set(entry.target, entry.isIntersecting);
+          apply(entry.target);
+        });
+      }, { rootMargin: '100px' });
+      zones.forEach(function (zone) { observer.observe(zone); });
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      zones.forEach(apply);
+    });
+  }
+
+  function initHubLines(page) {
+    var grid = page.querySelector('.dm-hub-grid');
+    var svg = grid && grid.querySelector('.dm-hub-lines');
+    var centre = grid && grid.querySelector('.dm-hub-centre');
+    if (!grid || !svg || !centre) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.dm-hub-card'));
+    if (!cards.length) return;
+
+    var NS = 'http://www.w3.org/2000/svg';
+    var pending = null;
+
+    function node(name, attrs) {
+      var el = document.createElementNS(NS, name);
+      Object.keys(attrs).forEach(function (key) { el.setAttribute(key, attrs[key]); });
+      return el;
+    }
+
+    function draw() {
+      pending = null;
+      var box = grid.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      var tile = centre.querySelector('.dm-hub-tile') || centre;
+      var tileBox = tile.getBoundingClientRect();
+      var centres = [];
+
+      cards.forEach(function (card) {
+        var rect = card.getBoundingClientRect();
+        var isLeft = rect.right <= tileBox.left;
+        var isRight = rect.left >= tileBox.right;
+        if (!isLeft && !isRight) return;
+        centres.push({
+          side: isLeft ? 'left' : 'right',
+          startX: (isLeft ? rect.right : rect.left) - box.left,
+          startY: rect.top - box.top + rect.height / 2
+        });
+      });
+
+      svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+      ['left', 'right'].forEach(function (side) {
+        var group = centres.filter(function (item) { return item.side === side; });
+        group.forEach(function (item, index) {
+          var endX = (side === 'left' ? tileBox.left : tileBox.right) - box.left;
+          var endY = tileBox.top - box.top + tileBox.height / 2;
+          var d = 'M' + item.startX + ' ' + item.startY;
+          if (index === 1) {
+            d += ' L' + endX + ' ' + endY;
+          } else {
+            var mid = (item.startX + endX) / 2;
+            d += ' C' + mid + ' ' + item.startY + ' ' + mid + ' ' + endY + ' ' + endX + ' ' + endY;
+          }
+          svg.appendChild(node('path', { d: d, 'vector-effect': 'non-scaling-stroke' }));
+          svg.appendChild(node('circle', { cx: endX, cy: endY, r: 3 }));
+        });
+      });
+    }
+
+    function schedule() {
+      if (pending) return;
+      pending = window.requestAnimationFrame ? window.requestAnimationFrame(draw) : setTimeout(draw, 16);
+    }
+
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(grid);
+    window.addEventListener('resize', schedule);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+    schedule();
   }
 })();
