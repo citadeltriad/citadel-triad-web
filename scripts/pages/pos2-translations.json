@@ -1,0 +1,206 @@
+{
+ "en": {
+  "hero": {
+   "eyebrow": "Citadel POS",
+   "l1a": "Faster",
+   "l1b": "checkout.",
+   "l2a": "Smarter",
+   "l2b": "stock.",
+   "l3a": "One",
+   "l3b": "cloud POS.",
+   "lead": "Citadel POS pairs smart terminals with a cloud back-office, so every sale, stock count and branch report stays in sync.",
+   "cta1": "Book a free demo",
+   "cta2": "See how it works",
+   "works": "Works with",
+   "worksBarcode": "Barcode scanning",
+   "worksPrint": "Receipt printing",
+   "worksPay": "Card payments",
+   "worksStock": "Stock tracking",
+   "hintDrag": "Drag to rotate",
+   "hintTap": "Tap an object to explore",
+   "demoBtn": "Run a demo order"
+  },
+  "scene": {
+   "terminal": "Terminal",
+   "scanner": "Scanner",
+   "printer": "Receipts",
+   "reader": "Payments",
+   "stock": "Stock",
+   "cloud": "Cloud sync",
+   "chart": "Reports",
+   "gear": "Automation",
+   "coins": "Cash",
+   "bag": "Retail",
+   "clock": "Shifts"
+  },
+  "offer": {
+   "kicker": "What we offer",
+   "title": "Four parts, one counter.",
+   "lead": "Hardware, software, payments and support, set up together.",
+   "hardware": {
+    "t": "Hardware",
+    "d": "Terminal, printer, cash drawer and scanner, ready on day one."
+   },
+   "software": {
+    "t": "Software",
+    "d": "Sales, stock and reports in one cloud back-office."
+   },
+   "payments": {
+    "t": "Payments",
+    "d": "Card, QR and cash payments from the same screen."
+   },
+   "support": {
+    "t": "Support",
+    "d": "A local team from installation to everyday help."
+   }
+  },
+  "demo": {
+   "kicker": "Product",
+   "title": "One screen for the counter and the back office.",
+   "lead": "Sales, stock and reports stay in sync as you trade.",
+   "counter": "Counter 1",
+   "order": "Order",
+   "total": "Total",
+   "pay": "Pay",
+   "stock": "Low stock",
+   "stockItem": "Coffee beans · 4 left",
+   "paid": "Payment approved",
+   "paidSub": "Receipt sent to printer",
+   "p0": "Coffee",
+   "p1": "Sandwich",
+   "p2": "Juice",
+   "p3": "Cake"
+  },
+  "how": {
+   "kicker": "How it works",
+   "title": "Live in three steps",
+   "t1": "Consult",
+   "t2": "Install",
+   "t3": "Support",
+   "s1t": "Tell us about your shop",
+   "s1d": "Branches, products and payment types.",
+   "s2t": "We set everything up",
+   "s2d": "Terminals, products and staff accounts, ready to use.",
+   "s3t": "Start selling",
+   "s3d": "Staff training and support from day one."
+  },
+  "who": {
+   "kicker": "Who it's for",
+   "title": "Built for busy counters.",
+   "i0": "Retail",
+   "i1": "Restaurants",
+   "i2": "Cafes",
+   "i3": "Salons",
+   "i4": "Pharmacies",
+   "i5": "Supermarkets",
+   "i6": "Fashion"
+  },
+  "quote": {
+   "kicker": "Get started",
+   "title": "Get your POS quote",
+   "lead": "Tell us about your shop. We reply with a plan and a price."
+  }
+ },
+ "si": {
+  "hero": {
+   "eyebrow": "Citadel POS",
+   "l1a": "වේගවත්",
+   "l1b": "බිල්පත්.",
+   "l2a": "ස්මාර්ට්",
+   "l2b": "තොග පාලනය.",
+   "l3a": "එක්",
+   "l3b": "Cloud POS පද්ධතියක්.",
+   "lead": "Citadel POS ස්මාර්ට් ටර්මිනල් සහ Cloud පසු-කාර්යාලය එක් කරමින් සෑම විකුණුමක්ම, තොග ගණනක්ම සහ ශාඛා වාර්තාවක්ම සජීවීව සමමුහුර්ත කරයි.",
+   "cta1": "නොමිලේ Demo එකක් වෙන්කරන්න",
+   "cta2": "ක්‍රියාත්මක වන ආකාරය බලන්න",
+   "works": "සමඟ ක්‍රියා කරයි",
+   "worksBarcode": "බාර්කෝඩ් ස්කෑන් කිරීම",
+   "worksPrint": "රිසිට්පත් මුද්‍රණය",
+   "worksPay": "කාඩ්පත් ගෙවීම්",
+   "worksStock": "තොග නිරීක්ෂණය",
+   "hintDrag": "කරකවා බැලීමට අදින්න",
+   "hintTap": "විස්තර බැලීමට වස්තුවක් ස්පර්ශ කරන්න",
+   "demoBtn": "ආදර්ශ ඇණවුමක් ක්‍රියාත්මක කරන්න"
+  },
+  "scene": {
+   "terminal": "ටර්මිනලය",
+   "scanner": "ස්කෑනරය",
+   "printer": "රිසිට්පත්",
+   "reader": "ගෙවීම්",
+   "stock": "තොග",
+   "cloud": "Cloud සමමුහුර්තකරණය",
+   "chart": "වාර්තා",
+   "gear": "ස්වයංක්‍රීයකරණය",
+   "coins": "මුදල්",
+   "bag": "සිල්ලර",
+   "clock": "මුර"
+  },
+  "offer": {
+   "kicker": "අපි ලබා දෙන දේ",
+   "title": "කවුන්ටරයට අවශ්‍ය සියල්ල, එකම කණ්ඩායමකින්.",
+   "lead": "හාඩ්වෙයර්, සොෆ්ට්වෙයර්, ගෙවීම් සහ සහාය එකට ස්ථාපනය කරමු.",
+   "hardware": {
+    "t": "හාඩ්වෙයර්",
+    "d": "ටර්මිනලය, ප්‍රින්ටරය, මුදල් ලාච්චුව සහ ස්කෑනරය පළමු දිනයේම සූදානම්."
+   },
+   "software": {
+    "t": "සොෆ්ට්වෙයර්",
+    "d": "විකුණුම්, තොග සහ වාර්තා එකම Cloud පසු-කාර්යාලයක."
+   },
+   "payments": {
+    "t": "ගෙවීම්",
+    "d": "කාඩ්පත්, QR සහ මුදල් ගෙවීම් එකම තිරයෙන්."
+   },
+   "support": {
+    "t": "සහාය",
+    "d": "ස්ථාපනයේ සිට දිනපතා සහාය දක්වා දේශීය කණ්ඩායමක්."
+   }
+  },
+  "demo": {
+   "kicker": "නිෂ්පාදනය",
+   "title": "කවුන්ටරය සහ පසු-කාර්යාලය එකම තිරයකින්.",
+   "lead": "වෙළඳාම කරන අතරම විකුණුම්, තොග සහ වාර්තා සමමුහුර්තව පවතී.",
+   "counter": "කවුන්ටරය 1",
+   "order": "ඇණවුම",
+   "total": "එකතුව",
+   "pay": "ගෙවන්න",
+   "stock": "අඩු තොග",
+   "stockItem": "කෝපි ඇට · 4ක් ඉතිරි",
+   "paid": "ගෙවීම සාර්ථකයි",
+   "paidSub": "රිසිට්පත ප්‍රින්ටරයට යවන ලදී",
+   "p0": "කෝපි",
+   "p1": "සැන්ඩ්විච්",
+   "p2": "ජූස්",
+   "p3": "කේක්"
+  },
+  "how": {
+   "kicker": "ක්‍රියාත්මක වන ආකාරය",
+   "title": "පියවර තුනකින් සජීවී වන්න",
+   "t1": "උපදේශනය",
+   "t2": "ස්ථාපනය",
+   "t3": "සහාය",
+   "s1t": "ඔබේ වෙළඳසැල ගැන අපට කියන්න",
+   "s1d": "ශාඛා, නිෂ්පාදන සහ ගෙවීම් ක්‍රම.",
+   "s2t": "අපි සියල්ල සූදානම් කරමු",
+   "s2d": "ටර්මිනල්, නිෂ්පාදන නාමාවලිය සහ කාර්ය මණ්ඩල ගිණුම් භාවිතයට සූදානම්.",
+   "s3t": "විකුණුම් අරඹන්න",
+   "s3d": "පළමු දිනයේ සිටම කාර්ය මණ්ඩල පුහුණුව සහ සහාය."
+  },
+  "who": {
+   "kicker": "කාටද මේ",
+   "title": "කාර්යබහුල කවුන්ටර සඳහා.",
+   "i0": "සිල්ලර වෙළඳසැල්",
+   "i1": "ආපනශාලා",
+   "i2": "කැෆේ",
+   "i3": "සැලෝන්",
+   "i4": "ඖෂධසැල්",
+   "i5": "සුපිරි වෙළඳසැල්",
+   "i6": "විලාසිතා"
+  },
+  "quote": {
+   "kicker": "අදම අරඹන්න",
+   "title": "ඔබේ POS ඇස්තමේන්තුව ලබාගන්න",
+   "lead": "ඔබේ ව්‍යාපාරය ගැන අපට කියන්න. අපි සැලැස්මක් සහ මිල ගණන් එවන්නෙමු."
+  }
+ }
+}

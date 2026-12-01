@@ -45,7 +45,7 @@ def btn(href, key, en, si, kind='primary'):
 
 def head_block(key, kicker, title, lead, row_btn=None, hid=None):
     k = tx('span', key+'.kicker', *kicker, cls='grp-kicker font-sinhala-heading')
-    h = tx('h2', key+'.title', *title, cls='grp-title font-sinhala-heading', extra=f'id="{hid}"' if hid else '')
+    h = tx('h2', key+'.title', *title, cls='grp-title font-sinhala-heading', extra=(f'id="{hid}" ' if hid else '') + 'data-split data-split-scroll')
     l = tx('p', key+'.lead', *lead, cls='grp-lead font-sinhala-body') if lead else ''
     if row_btn:
         return f'<div class="grp-head grp-head-row"><div>{k}{h}{l}</div>{row_btn}</div>'
@@ -80,7 +80,7 @@ def hero(key, kicker, title, lead, actions='', img='590915'):
             '<img class="grp-hero-img-dark" src="assets/images/590915.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>'
             '<div class="grp-hero-inner">'
             + tx('span', key+'.kicker', *kicker, cls='grp-kicker font-sinhala-heading')
-            + tx('h1', key+'.title', *title, cls='font-sinhala-heading', extra='id="pageHeading"')
+            + tx('h1', key+'.title', *title, cls='font-sinhala-heading', extra='id="pageHeading" data-split data-split-scroll')
             + tx('p', key+'.lead', *lead, cls='font-sinhala-body')
             + (f'<div class="grp-hero-actions">{actions}</div>' if actions else '') + '</div></section>')
 
@@ -90,7 +90,7 @@ def home_hero(key, kicker, title, lead, actions):
             '<img class="home-hero-img home-hero-img-dark" src="assets/images/590915.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>'
             '<div class="home-hero-inner">'
             + tx('span', key+'.kicker', *kicker, cls='grp-kicker font-sinhala-heading')
-            + tx('h1', key+'.title', *title, cls='font-sinhala-heading', extra='id="homeHeading"')
+            + tx('h1', key+'.title', *title, cls='font-sinhala-heading', extra='id="homeHeading" data-split data-split-scroll')
             + tx('p', key+'.lead', *lead, cls='font-sinhala-body')
             + f'<div class="grp-hero-actions">{actions}</div></div></section>')
 
@@ -113,7 +113,7 @@ def steps(key, items, cls='how-steps'):
 
 def split(key, kicker, title, lead, tag_items, actions, step_items):
     left = ('<div>' + tx('span', key+'.kicker', *kicker, cls='grp-kicker font-sinhala-heading')
-            + tx('h2', key+'.title', *title, cls='grp-title font-sinhala-heading')
+            + tx('h2', key+'.title', *title, cls='grp-title font-sinhala-heading', extra='data-split data-split-scroll')
             + tx('p', key+'.lead', *lead, cls='grp-lead font-sinhala-body')
             + (tags(key+'.tags', tag_items) if tag_items else '')
             + (f'<div class="grp-hero-actions">{actions}</div>' if actions else '') + '</div>')
@@ -131,7 +131,7 @@ def note(key, title, lead, href, button):
 # ------------------------------------------------------------------ page shell
 BOOT = re.search(r'(  <script>\n    /\* -- Citadel Triad: Theme.*?</script>\n)', open('companies.html').read(), re.S).group(1)
 
-def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='', ld=None, noindex=False, extra_css='', raw_body=False):
+def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='', ld=None, noindex=False, extra_css='', raw_body=False, pre_js=''):
     base = GROUP if site == 'group' else IT
     rel = path[3:] if path.startswith('it/') else path
     url = base + '/' + ('' if rel == 'index.html' else rel)
@@ -182,7 +182,7 @@ def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="js/translations.js" defer></script>
+  <script src="js/translations.js" defer></script>{pre_js}
   <script src="js/motion.js" defer></script>
   <script src="js/app.js" defer></script>{extra_js}
 </body>
@@ -428,12 +428,13 @@ def build_it():
          'Citadel IT Solutions, a Citadel Triad company in Colombo: Citadel POS, digital marketing, business automation and IT infrastructure management.',
          main, main_cls='home-page', ld=IT_ORG)
 
-    # ---- POS: hand-built interactive page (live register mock-up, industry tabs, hardware, quote builder).
-    # Body lives in scripts/pages/it-pos.body.html; its text lives under "pos" in scripts/pages/pos-translations.json.
+    # ---- POS: the owner's interactive page (3D POS scene, product mock-up, plans), ported from Citadel-Triad-Org/citadel-triad-web.
+    # Body lives in scripts/pages/it-pos.body.html; its text lives under "posx" in js/pos-i18n.js.
     page('it/pos.html', 'it', 'pos', ('Citadel POS | Point of Sale by Citadel IT Solutions', 'Citadel POS | Citadel IT Solutions විසින් විකුණුම් පද්ධතිය'),
          'Citadel POS is a point-of-sale system for retail shops, supermarkets, restaurants and pharmacies in Sri Lanka, set up, installed and supported by Citadel IT Solutions.',
          open('scripts/pages/it-pos.body.html').read(), ld=IT_ORG, raw_body=True,
-         extra_css='\n  <link rel="stylesheet" href="css/pos.css" />', extra_js='\n  <script src="js/pos.js" defer></script>')
+         extra_css='\n  <link rel="stylesheet" href="css/pos.css" />', extra_js='\n  <script src="js/pos.js" defer></script>',
+         pre_js='\n  <script src="js/pos-i18n.js" defer></script>')
 
     service_page('it/digital-marketing.html', 'digital-marketing', 'dm', ('Digital Marketing | Citadel IT Solutions', 'ඩිජිටල් අලෙවිකරණය | Citadel IT Solutions'),
         'Digital marketing from Citadel IT Solutions: websites, social media, search, online advertising and content for businesses in Sri Lanka.',
@@ -563,17 +564,17 @@ build_group()
 build_it()
 
 # ------------------------------------------------------------------ write translations
-POS_TR = json.load(open('scripts/pages/pos-translations.json'))
+POS2_TR = json.load(open('scripts/pages/pos2-translations.json'))  # POS page copy (from the owner's original site)
 p = 'js/translations.js'
 src = open(p).read()
 prefix = src[:src.index('=') + 1]
 data = json.loads(src[src.index('=') + 1:].strip().rstrip(';'))
 DROP = ['home', 'hero', 'metrics', 'tickerAndIntro', 'solutionsSection', 'industriesSection', 'methodologySection', 'aboutSection',
-        'flexy', 'itSolutions', 'software', 'bpo', 'industriesPage', 'servicesPage', 'group', 'home2', 'g', 'it', 'chrome']
+        'flexy', 'itSolutions', 'software', 'bpo', 'industriesPage', 'servicesPage', 'group', 'home2', 'g', 'it', 'chrome', 'pos']
 for lang in ('en', 'si'):
     for k in DROP: data[lang].pop(k, None)
     data[lang]['pageTitles'] = {}
-    data[lang]['pos'] = POS_TR[lang]
+    data[lang]['pos2'] = POS2_TR[lang]
     for k, v in TR[lang].items():
         if isinstance(v, dict) and isinstance(data[lang].get(k), dict) and k != 'pageTitles':
             data[lang][k].update(v)
