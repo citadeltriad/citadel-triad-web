@@ -76,7 +76,8 @@ def card(key, href, icon, status, status_cls, name, desc, tag_items=None, link=N
 
 def hero(key, kicker, title, lead, actions='', img='590915'):
     return (f'<section class="grp-hero" aria-labelledby="pageHeading"><div class="grp-hero-media" aria-hidden="true">'
-            f'<img src="assets/images/{img}.webp" alt="" width="1920" height="1080" decoding="async" fetchpriority="high"></div>'
+            '<img class="grp-hero-img-light" src="assets/images/599396.webp" alt="" width="1920" height="1080" decoding="async" fetchpriority="high">'
+            '<img class="grp-hero-img-dark" src="assets/images/590915.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>'
             '<div class="grp-hero-inner">'
             + tx('span', key+'.kicker', *kicker, cls='grp-kicker font-sinhala-heading')
             + tx('h1', key+'.title', *title, cls='font-sinhala-heading', extra='id="pageHeading"')
@@ -92,6 +93,10 @@ def home_hero(key, kicker, title, lead, actions):
             + tx('h1', key+'.title', *title, cls='font-sinhala-heading', extra='id="homeHeading"')
             + tx('p', key+'.lead', *lead, cls='font-sinhala-body')
             + f'<div class="grp-hero-actions">{actions}</div></div></section>')
+
+def facts(key, items, cls='grp-facts'):
+    return f'<dl class="{cls}">' + ''.join(
+        f'<div class="grp-fact">' + tx('dt', f'{key}.{i}.l', *l) + tx('dd', f'{key}.{i}.v', *v) + '</div>' for i, (l, v) in enumerate(items)) + '</dl>'
 
 def section(inner, cls='grp-section', reveal=True):
     r = ' data-reveal="up"' if reveal else ''
@@ -264,16 +269,34 @@ SHARED_FEATURES = [
   (('Built in Sri Lanka, built to grow', 'ශ්‍රී ලංකාවේ ගොඩනැගූ, වර්ධනය වීමට ගොඩනැගූ'), ('Citadel Triad is headquartered in Colombo and adds new companies step by step, one field at a time.', 'Citadel Triad හි මූලස්ථානය කොළඹ වන අතර, එක් ක්ෂේත්‍රයක් බැගින් පියවරෙන් පියවර නව සමාගම් එක් කරයි.')),
 ]
 
+GROUP_FACTS = [
+  (('Headquarters', 'මූලස්ථානය'), ('Colombo, Sri Lanka', 'කොළඹ, ශ්‍රී ලංකාව')),
+  (('Operating company', 'ක්‍රියාත්මක සමාගම'), ('Citadel IT Solutions', 'Citadel IT Solutions')),
+  (('Next company', 'ඊළඟ සමාගම'), ('Citadel Real Estate', 'Citadel Real Estate')),
+  (('Every company has', 'සෑම සමාගමකටම ඇත'), ('Its own team and website', 'තමන්ගේම කණ්ඩායමක් සහ වෙබ් අඩවියක්')),
+]
+
+ROADMAP = [
+  (('Citadel IT Solutions: operating', 'Citadel IT Solutions: ක්‍රියාත්මකයි'), ('Technology for businesses, starting with Citadel POS.', 'Citadel POS වලින් ආරම්භ වන, ව්‍යාපාර සඳහා තාක්ෂණය.')),
+  (('Citadel Real Estate: next', 'Citadel Real Estate: ඊළඟට'), ('The group\'s second company. Details will be published when it launches.', 'සමූහයේ දෙවන සමාගම. දියත් කළ විට විස්තර ප්‍රකාශයට පත් කෙරේ.')),
+  (('Further companies: planned', 'තවත් සමාගම්: සැලසුම් කර ඇත'), ('New companies will be announced as they are ready.', 'නව සමාගම් සූදානම් වූ විට නිවේදනය කෙරේ.')),
+]
+
 def build_group():
     main = (home_hero('g.home.hero', ('CITADEL TRIAD GROUP · COLOMBO, SRI LANKA', 'CITADEL TRIAD සමූහය · කොළඹ, ශ්‍රී ලංකාව'),
               ('Specialist companies. One trusted group.', 'විශේෂඥ සමාගම්. විශ්වාසනීය එක් සමූහයක්.'),
               ('Citadel Triad is a Sri Lankan group of companies. Each company focuses on one field and runs its own business and website, backed by the group.',
                'Citadel Triad යනු ශ්‍රී ලාංකේය සමාගම් සමූහයකි. සෑම සමාගමක්ම එක් ක්ෂේත්‍රයක් කෙරෙහි අවධානය යොමු කරමින්, සමූහයේ සහාය ඇතිව තමන්ගේම ව්‍යාපාරය සහ වෙබ් අඩවිය පවත්වාගෙන යයි.'),
               btn('companies.html', 'g.home.hero.cta1', 'Our companies', 'අපගේ සමාගම්') + btn('contact.html', 'g.home.hero.cta2', 'Contact the group', 'සමූහය අමතන්න', kind='ghost'))
+        + f'<section class="grp-section grp-facts-band" aria-label="Citadel Triad at a glance">{facts("g.facts", GROUP_FACTS)}</section>'
         + section(head_block('g.home.cos', ('OUR COMPANIES', 'අපගේ සමාගම්'), ('The companies of Citadel Triad', 'Citadel Triad හි සමාගම්'),
               ('Each company has its own website. Citadel IT Solutions is operating now, and Citadel Real Estate is next.',
                'සෑම සමාගමකටම තමන්ගේම වෙබ් අඩවියක් ඇත. Citadel IT Solutions දැනට ක්‍රියාත්මක වන අතර, ඊළඟට Citadel Real Estate පැමිණේ.'),
               row_btn=btn('companies.html', 'g.home.cos.all', 'Group structure', 'සමූහ ව්‍යුහය', kind='outline')) + company_cards(), cls='home-section')
+        + split('g.home.dir', ('OUR DIRECTION', 'අපගේ දිශාව'), ('Growing one company at a time', 'වරකට එක් සමාගමක් බැගින් වර්ධනය වීම'),
+              ('Citadel Triad enters one field at a time. Each new company is set up with its own team and website, and joins the group only when it is ready to serve clients well.',
+               'Citadel Triad වරකට එක් ක්ෂේත්‍රයකට පිවිසෙයි. සෑම නව සමාගමක්ම තමන්ගේම කණ්ඩායමක් සහ වෙබ් අඩවියක් සමඟ පිහිටුවනු ලබන අතර, ගනුදෙනුකරුවන්ට හොඳින් සේවය කිරීමට සූදානම් වූ විට පමණක් සමූහයට එක් වේ.'),
+              None, btn('about.html', 'g.home.dir.cta', 'About the group', 'සමූහය ගැන'), ROADMAP)
         + section(head_block('g.home.how', ('HOW THE GROUP WORKS', 'සමූහය ක්‍රියා කරන ආකාරය'), ('What every Citadel company shares', 'සෑම Citadel සමාගමක්ම බෙදාගන්නා දේ'), None)
               + features('g.shared', SHARED_FEATURES), cls='home-section')
         + cta('g.cta', ('Talk to Citadel Triad', 'Citadel Triad සමඟ කතා කරන්න'),
@@ -283,11 +306,7 @@ def build_group():
          'Citadel Triad is a Sri Lankan group of companies headquartered in Colombo. Its first company, Citadel IT Solutions, provides Citadel POS and business technology services.',
          main, main_cls='home-page', ld=ORG)
 
-    roadmap = steps('g.cos.road', [
-        (('Citadel IT Solutions: operating', 'Citadel IT Solutions: ක්‍රියාත්මකයි'), ('Technology for businesses, starting with Citadel POS. Website: it.citadeltriad.com.', 'Citadel POS වලින් ආරම්භ වන, ව්‍යාපාර සඳහා තාක්ෂණය. වෙබ් අඩවිය: it.citadeltriad.com.')),
-        (('Citadel Real Estate: next', 'Citadel Real Estate: ඊළඟට'), ('The group\'s second company. Details will be published when it launches.', 'සමූහයේ දෙවන සමාගම. දියත් කළ විට විස්තර ප්‍රකාශයට පත් කෙරේ.')),
-        (('Further companies: planned', 'තවත් සමාගම්: සැලසුම් කර ඇත'), ('New companies will be announced here as they are ready.', 'නව සමාගම් සූදානම් වූ විට මෙහි නිවේදනය කෙරේ.')),
-    ])
+    roadmap = steps('g.cos.road', ROADMAP)
     main = (hero('g.cos.hero', ('OUR COMPANIES', 'අපගේ සමාගම්'), ('The Citadel Triad Group', 'Citadel Triad සමූහය'),
                  ('Citadel Triad is the parent company. Each business it starts is a separate company with its own focus, team and website.',
                   'Citadel Triad යනු මව් සමාගමයි. එය ආරම්භ කරන සෑම ව්‍යාපාරයක්ම තමන්ගේම අවධානය, කණ්ඩායම සහ වෙබ් අඩවිය සහිත වෙනම සමාගමකි.'),
@@ -308,9 +327,10 @@ def build_group():
     main = (hero('g.about.hero', ('ABOUT THE GROUP', 'සමූහය ගැන'), ('About Citadel Triad', 'Citadel Triad ගැන'),
                  ('A group of companies headquartered in Colombo, Sri Lanka, building specialist businesses one field at a time.',
                   'එක් ක්ෂේත්‍රයක් බැගින් විශේෂඥ ව්‍යාපාර ගොඩනගන, කොළඹ, ශ්‍රී ලංකාවේ මූලස්ථානය පිහිටි සමාගම් සමූහයකි.'))
-        + section(head_block('g.about.who', ('WHO WE ARE', 'අපි කවුද'), ('A parent company for specialist businesses', 'විශේෂඥ ව්‍යාපාර සඳහා මව් සමාගමක්'),
+        + section('<div class="grp-intro">' + head_block('g.about.who', ('WHO WE ARE', 'අපි කවුද'), ('A parent company for specialist businesses', 'විශේෂඥ ව්‍යාපාර සඳහා මව් සමාගමක්'),
               ('Citadel Triad does not sell services under its own name. It builds and owns separate companies, each run by people who know that field, and gives them the backing of a group.',
-               'Citadel Triad තමන්ගේම නමින් සේවා අලෙවි නොකරයි. එය එම ක්ෂේත්‍රය හොඳින් දන්නා අය විසින් පවත්වාගෙන යන වෙනම සමාගම් ගොඩනගා, ඒවාට සමූහයක සහාය ලබා දෙයි.')))
+               'Citadel Triad තමන්ගේම නමින් සේවා අලෙවි නොකරයි. එය එම ක්ෂේත්‍රය හොඳින් දන්නා අය විසින් පවත්වාගෙන යන වෙනම සමාගම් ගොඩනගා, ඒවාට සමූහයක සහාය ලබා දෙයි.'))
+              + facts('g.facts', GROUP_FACTS, cls='grp-facts grp-facts-panel') + '</div>')
         + section(head_block('g.about.role', ('WHAT THE GROUP DOES', 'සමූහය කරන දේ'), ('The role of Citadel Triad', 'Citadel Triad හි කාර්යභාරය'), None)
               + features('g.about.roles', [
                   (('Starts new companies', 'නව සමාගම් ආරම්භ කරයි'), ('Chooses the fields the group enters and sets up a company for each one.', 'සමූහය ඇතුළු වන ක්ෂේත්‍ර තෝරා, එක් එක් ක්ෂේත්‍රය සඳහා සමාගමක් පිහිටුවයි.')),

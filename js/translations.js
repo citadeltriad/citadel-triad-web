@@ -267,9 +267,47 @@ window.EXACT_SITE_TRANSLATIONS = {
           "title": "The companies of Citadel Triad",
           "lead": "Each company has its own website. Citadel IT Solutions is operating now, and Citadel Real Estate is next."
         },
+        "dir": {
+          "cta": "About the group",
+          "kicker": "OUR DIRECTION",
+          "title": "Growing one company at a time",
+          "lead": "Citadel Triad enters one field at a time. Each new company is set up with its own team and website, and joins the group only when it is ready to serve clients well.",
+          "s": {
+            "0": {
+              "t": "Citadel IT Solutions: operating",
+              "d": "Technology for businesses, starting with Citadel POS."
+            },
+            "1": {
+              "t": "Citadel Real Estate: next",
+              "d": "The group's second company. Details will be published when it launches."
+            },
+            "2": {
+              "t": "Further companies: planned",
+              "d": "New companies will be announced as they are ready."
+            }
+          }
+        },
         "how": {
           "kicker": "HOW THE GROUP WORKS",
           "title": "What every Citadel company shares"
+        }
+      },
+      "facts": {
+        "0": {
+          "l": "Headquarters",
+          "v": "Colombo, Sri Lanka"
+        },
+        "1": {
+          "l": "Operating company",
+          "v": "Citadel IT Solutions"
+        },
+        "2": {
+          "l": "Next company",
+          "v": "Citadel Real Estate"
+        },
+        "3": {
+          "l": "Every company has",
+          "v": "Its own team and website"
         }
       },
       "co": {
@@ -319,7 +357,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "road": {
           "0": {
             "t": "Citadel IT Solutions: operating",
-            "d": "Technology for businesses, starting with Citadel POS. Website: it.citadeltriad.com."
+            "d": "Technology for businesses, starting with Citadel POS."
           },
           "1": {
             "t": "Citadel Real Estate: next",
@@ -327,7 +365,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           },
           "2": {
             "t": "Further companies: planned",
-            "d": "New companies will be announced here as they are ready."
+            "d": "New companies will be announced as they are ready."
           },
           "kicker": "ROADMAP",
           "title": "How the group is growing"
@@ -1127,9 +1165,47 @@ window.EXACT_SITE_TRANSLATIONS = {
           "title": "Citadel Triad හි සමාගම්",
           "lead": "සෑම සමාගමකටම තමන්ගේම වෙබ් අඩවියක් ඇත. Citadel IT Solutions දැනට ක්‍රියාත්මක වන අතර, ඊළඟට Citadel Real Estate පැමිණේ."
         },
+        "dir": {
+          "cta": "සමූහය ගැන",
+          "kicker": "අපගේ දිශාව",
+          "title": "වරකට එක් සමාගමක් බැගින් වර්ධනය වීම",
+          "lead": "Citadel Triad වරකට එක් ක්ෂේත්‍රයකට පිවිසෙයි. සෑම නව සමාගමක්ම තමන්ගේම කණ්ඩායමක් සහ වෙබ් අඩවියක් සමඟ පිහිටුවනු ලබන අතර, ගනුදෙනුකරුවන්ට හොඳින් සේවය කිරීමට සූදානම් වූ විට පමණක් සමූහයට එක් වේ.",
+          "s": {
+            "0": {
+              "t": "Citadel IT Solutions: ක්‍රියාත්මකයි",
+              "d": "Citadel POS වලින් ආරම්භ වන, ව්‍යාපාර සඳහා තාක්ෂණය."
+            },
+            "1": {
+              "t": "Citadel Real Estate: ඊළඟට",
+              "d": "සමූහයේ දෙවන සමාගම. දියත් කළ විට විස්තර ප්‍රකාශයට පත් කෙරේ."
+            },
+            "2": {
+              "t": "තවත් සමාගම්: සැලසුම් කර ඇත",
+              "d": "නව සමාගම් සූදානම් වූ විට නිවේදනය කෙරේ."
+            }
+          }
+        },
         "how": {
           "kicker": "සමූහය ක්‍රියා කරන ආකාරය",
           "title": "සෑම Citadel සමාගමක්ම බෙදාගන්නා දේ"
+        }
+      },
+      "facts": {
+        "0": {
+          "l": "මූලස්ථානය",
+          "v": "කොළඹ, ශ්‍රී ලංකාව"
+        },
+        "1": {
+          "l": "ක්‍රියාත්මක සමාගම",
+          "v": "Citadel IT Solutions"
+        },
+        "2": {
+          "l": "ඊළඟ සමාගම",
+          "v": "Citadel Real Estate"
+        },
+        "3": {
+          "l": "සෑම සමාගමකටම ඇත",
+          "v": "තමන්ගේම කණ්ඩායමක් සහ වෙබ් අඩවියක්"
         }
       },
       "co": {
@@ -1179,7 +1255,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "road": {
           "0": {
             "t": "Citadel IT Solutions: ක්‍රියාත්මකයි",
-            "d": "Citadel POS වලින් ආරම්භ වන, ව්‍යාපාර සඳහා තාක්ෂණය. වෙබ් අඩවිය: it.citadeltriad.com."
+            "d": "Citadel POS වලින් ආරම්භ වන, ව්‍යාපාර සඳහා තාක්ෂණය."
           },
           "1": {
             "t": "Citadel Real Estate: ඊළඟට",
@@ -1187,7 +1263,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           },
           "2": {
             "t": "තවත් සමාගම්: සැලසුම් කර ඇත",
-            "d": "නව සමාගම් සූදානම් වූ විට මෙහි නිවේදනය කෙරේ."
+            "d": "නව සමාගම් සූදානම් වූ විට නිවේදනය කෙරේ."
           },
           "kicker": "ඉදිරි සැලැස්ම",
           "title": "සමූහය වර්ධනය වන ආකාරය"

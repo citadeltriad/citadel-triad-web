@@ -72,3 +72,8 @@ A copy lives in the project files (`/mnt/project-files/CLAUDE_MEMORY.md`); keep 
 - POS page content is taken from real features in the `pos.citadeltriad` repo (offline selling, stock, customers and credit, reports, owner dashboard via QR, industry modules for retail / supermarket / restaurant / pharmacy, managed by Citadel staff). No prices, no SLAs, no certifications.
 - Removed old pages (services, software, bpo, citadel-it-solutions, methodology) and old page scripts/CSS (pos.js, industries.js, it-solutions.js, pos.css, it-solutions.css, subpages.css). Old contact form replaced by a simple form that opens WhatsApp or email (`js/contact.js`).
 - Owner still needs to: create the second Cloudflare Pages project (root `it`, domain it.citadeltriad.com); confirm subdomain names; decide bank name (CBSL licence) and BPO timing.
+
+### 2026-12-01 — Group site polish (PR #5)
+- Owner merged PR #4, then asked to polish citadeltriad.com before setting up it.citadeltriad.com in Cloudflare together.
+- Added a "Group at a glance" facts strip and an "Our direction" roadmap section to the home page; About page intro now has a facts panel; page heroes use the sunset image in light mode and the night image in dark mode; footer "coming next" link matches other links.
+- Next: walk the owner through the Cloudflare Pages setup for it.citadeltriad.com (root directory `it`), then switch `_redirects` targets to the new domain.
