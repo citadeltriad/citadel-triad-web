@@ -88,5 +88,6 @@ A copy lives in the project files (`/mnt/project-files/CLAUDE_MEMORY.md`); keep 
 - PR #9 merged; both production builds succeeded. The owner saw an unstyled POS page: browser cache of old CSS/JS (1 hour cache). Fix: `scripts/cache-bust.py` adds `?v=<hash>` to CSS/JS links on every build.
 - POS page polish: light-mode trust tiles and call box, "Get a quote" double arrow removed, summary says "1 outlet / 1 terminal", "Live estimate" badge (no price shown) renamed "Your selection".
 - Group site now links to https://it.citadeltriad.com/ instead of `it/`. `_redirects` points old URLs and `/it/*` to it.citadeltriad.com.
+- Owner: citadeltriad.com/it/ is not wanted. Root `.assetsignore` now excludes `it/`, so the group worker does not publish it; `/it/*` redirects to it.citadeltriad.com.
 - Preview (non-production) builds still fail in both workers; production builds work. Owner to open the failed build log or disable preview builds (Settings → Builds → "Previews Base" tab).
 - Still to do: move citadeltriad.com from the old Pages project to worker `citadel-group`.

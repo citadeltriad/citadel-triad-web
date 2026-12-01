@@ -9,8 +9,7 @@ scripts
 docs
 *.md
 tailwind.config.js
-it/wrangler.jsonc
-it/.assetsignore
+it/
 .vscode
 .gitattributes
 .wrangler
