@@ -27,6 +27,15 @@ def tx(tag, key, en, si, cls='', extra=''):
     x = f' {extra}' if extra else ''
     return f'<{tag}{c}{x} {T(key, en, si)}>{e(en)}</{tag}>'
 
+def pill(key, en, si, dark=False, icon=None):
+    cls = 'dm-pill' + (' is-dark' if dark else '') + (' has-icon' if icon else '')
+    mark = f'<span class="dm-pill-mark" aria-hidden="true">{icon}</span>' if icon else '<span class="dm-pill-dot" aria-hidden="true"></span>'
+    return f'<span class="{cls}">{mark}<span {T(key, en, si)}>{e(en)}</span></span>'
+
+def aria(key, en, si):
+    _set('en', key, en); _set('si', key, si)
+    return 'aria-label="' + html.escape(en, quote=True) + '" data-i18n-aria-label="' + key + '"'
+
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 def ic(body): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{body}</svg>'
 ICONS = {
@@ -647,6 +656,306 @@ def service_page(path, pid, key, title, desc_meta, kicker, h1, lead, what_title,
             + IT_CTA())
     page(path, 'it', pid, title, desc_meta, main, ld=IT_ORG)
 
+# ================================================================== DIGITAL MARKETING PAGE
+# One page, nine sections, in the order of the reference layout, painted in the IT site's
+# own blue. Every visible string is registered here in English and Sinhala.
+DM_SERVICES = [  # icon, (en, si) title, (en, si) text
+  ('globe', ('Websites', 'වෙබ් අඩවි'),
+   ('Fast, mobile-friendly company websites in English and Sinhala.', 'ඉංග්‍රීසි සහ සිංහල භාෂාවෙන් වේගවත්, ජංගම දුරකථනයට ගැළපෙන සමාගම් වෙබ් අඩවි.')),
+  ('chat', ('Social media', 'සමාජ මාධ්‍ය'),
+   ('Planning, posting and managing your Facebook, Instagram, TikTok and LinkedIn pages.', 'ඔබේ Facebook, Instagram, TikTok සහ LinkedIn පිටු සැලසුම් කිරීම, පළ කිරීම සහ කළමනාකරණය.')),
+  ('map', ('Search and maps', 'සෙවුම් සහ සිතියම්'),
+   ('Search engine optimisation and a complete Google Business Profile so customers find you.', 'ගනුදෙනුකරුවන්ට ඔබව සොයාගත හැකි වන සේ සෙවුම් යන්ත්‍ර ප්‍රශස්තකරණය සහ සම්පූර්ණ Google Business Profile.')),
+  ('ads', ('Online advertising', 'මාර්ගගත දැන්වීම්'),
+   ('Google and Meta ad campaigns with clear budgets and results.', 'පැහැදිලි අයවැය සහ ප්‍රතිඵල සහිත Google සහ Meta දැන්වීම් ව්‍යාපාර.')),
+  ('camera', ('Content and design', 'අන්තර්ගතය සහ නිර්මාණය'),
+   ('Photos, graphics, short videos and copy that match your brand.', 'ඔබේ සන්නාමයට ගැළපෙන ඡායාරූප, ග්‍රැෆික්, කෙටි වීඩියෝ සහ පිටපත්.')),
+  ('chart', ('Monthly reporting', 'මාසික වාර්තා'),
+   ('A simple monthly report on what was done and what it achieved.', 'කළ දේ සහ එයින් ලැබූ ප්‍රතිඵල පිළිබඳ සරල මාසික වාර්තාවක්.')),
+]
+
+DM_STEPS = [  # (en, si) title, (en, si) text
+  (('Review', 'සමාලෝචනය'), ('We look at your current website, pages and competitors.', 'ඔබේ වත්මන් වෙබ් අඩවිය, පිටු සහ තරඟකරුවන් අපි පරීක්ෂා කරමු.')),
+  (('Plan', 'සැලසුම'), ('We agree goals, channels and a monthly budget with you.', 'ඉලක්ක, නාලිකා සහ මාසික අයවැයක් අපි ඔබ සමඟ එකඟ වෙමු.')),
+  (('Build and run', 'ගොඩනැගීම සහ ක්‍රියාත්මක කිරීම'), ('We build what is needed and run your channels every week.', 'අවශ්‍ය දේ ගොඩනගා සෑම සතියකම ඔබේ නාලිකා ක්‍රියාත්මක කරමු.')),
+  (('Report and improve', 'වාර්තා කිරීම සහ වැඩිදියුණු කිරීම'), ('Each month we report results and adjust the plan.', 'සෑම මසකම ප්‍රතිඵල වාර්තා කර සැලැස්ම සකස් කරමු.')),
+]
+
+DM_WHY = [  # illustration, (en, si) title, (en, si) text
+  ('track', ('Results, not vanity numbers', 'ප්‍රතිඵල, හිස් සංඛ්‍යා නොවේ'),
+   ('We report on enquiries, calls, visits and sales, not just likes.', 'අපි වාර්තා කරන්නේ ලයික් පමණක් නොව, විමසීම්, ඇමතුම්, පැමිණීම් සහ විකුණුම් ගැනයි.')),
+  ('lang', ('English and Sinhala', 'ඉංග්‍රීසි සහ සිංහල'),
+   ('Websites, posts and ads written for your customers in both languages.', 'ඔබේ ගනුදෙනුකරුවන් සඳහා භාෂා දෙකෙන්ම ලියූ වෙබ් අඩවි, පළ කිරීම් සහ දැන්වීම්.')),
+  ('shield', ('Your accounts stay yours', 'ඔබේ ගිණුම් ඔබටම අයිතියි'),
+   ('Your website, pages and ad accounts are set up in your business name, and you keep full access.', 'ඔබේ වෙබ් අඩවිය, පිටු සහ දැන්වීම් ගිණුම් ඔබේ ව්‍යාපාරයේ නමින් සකසන අතර, සම්පූර්ණ ප්‍රවේශය ඔබ සතුව පවතී.')),
+  ('window', ('A clear report every month', 'සෑම මසකම පැහැදිලි වාර්තාවක්'),
+   ('One simple report: what we did, what it cost and what it brought in.', 'එක් සරල වාර්තාවක්: අප කළ දේ, එහි වියදම සහ එයින් ලැබුණු දේ.')),
+]
+
+DM_INDUSTRIES = [  # icon, (en, si) name, (en, si) focus, (en, si) description
+  ('shop', ('Retail shops', 'සිල්ලර වෙළඳසැල්'), ('Google Maps, Facebook and Instagram offers', 'Google Maps, Facebook සහ Instagram දීමනා'),
+   ('Google Maps, Facebook and Instagram, kept up to date with your offers. We write the posts, take the photos and answer the enquiries.',
+    'ඔබේ දීමනා සමඟ යාවත්කාලීනව තබන Google Maps, Facebook සහ Instagram. අපි පළ කිරීම් ලියා, ඡායාරූප ගෙන, විමසීම්වලට පිළිතුරු දෙමු.')),
+  ('cart', ('Supermarkets', 'සුපිරි වෙළඳසැල්'), ('Weekly deals on social media and WhatsApp', 'සමාජ මාධ්‍ය සහ WhatsApp හරහා සතිපතා දීමනා'),
+   ('Weekly deals planned ahead and posted on social media and WhatsApp. Your shop also appears in local search for the items people look for.',
+    'සතිපතා දීමනා කලින් සැලසුම් කර සමාජ මාධ්‍ය සහ WhatsApp හි පළ කෙරේ. මිනිසුන් සොයන භාණ්ඩ සඳහා ඔබේ වෙළඳසැල ප්‍රාදේශීය සෙවුම්වලත් පෙනේ.')),
+  ('food', ('Restaurants and cafes', 'අවන්හල් සහ කැෆේ'), ('Menus, food photos and short videos', 'මෙනු, ආහාර ඡායාරූප සහ කෙටි වීඩියෝ'),
+   ('Menus, food photos and short videos that make people want to visit. We keep your Google profile and opening hours correct.',
+    'මිනිසුන් පැමිණීමට කැමති කරවන මෙනු, ආහාර ඡායාරූප සහ කෙටි වීඩියෝ. ඔබේ Google පැතිකඩ සහ විවෘත වේලාවන් නිවැරදිව තබමු.')),
+  ('pharma', ('Pharmacies', 'ෆාමසි'), ('Google Business Profile and local search', 'Google Business Profile සහ ප්‍රාදේශීය සෙවුම්'),
+   ('A complete Google Business Profile with the services and hours you offer. Local search helps nearby customers find the right pharmacy.',
+    'ඔබ ලබා දෙන සේවා සහ වේලාවන් සහිත සම්පූර්ණ Google Business Profile. ප්‍රාදේශීය සෙවුම් අවට ගනුදෙනුකරුවන්ට නිවැරදි ෆාමසිය සොයා ගැනීමට උපකාරී වේ.')),
+]
+
+DM_CHANNELS = ['Google', 'Facebook', 'Instagram', 'TikTok', 'LinkedIn', 'YouTube', 'WhatsApp Business']
+
+DM_ICONS = {
+ 'mega': ic('<path d="M3 10.5v3A1.5 1.5 0 0 0 4.5 15H7l5 4V5L7 9H4.5A1.5 1.5 0 0 0 3 10.5Z"/><path d="M16 9.2a4.6 4.6 0 0 1 0 5.6"/><path d="M19 6.5a8.5 8.5 0 0 1 0 11"/>'),
+ 'search': ic('<circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/>'),
+ 'chart': ic('<path d="M4 20v-6M10 20V6M16 20v-9M22 20H2"/>'),
+ 'globe': ic('<circle cx="12" cy="12" r="8.4"/><path d="M3.7 12h16.6M12 3.6c2.4 2.5 3.7 5.3 3.7 8.4s-1.3 5.9-3.7 8.4c-2.4-2.5-3.7-5.3-3.7-8.4S9.6 6.1 12 3.6Z"/>'),
+ 'chat': ic('<path d="M3 6.6A2.6 2.6 0 0 1 5.6 4h6.8A2.6 2.6 0 0 1 15 6.6v3.8a2.6 2.6 0 0 1-2.6 2.6H8L4.4 15.8V13H5a2 2 0 0 1-2-2Z"/><path d="M17 8h1.4A2.6 2.6 0 0 1 21 10.6v3.3a2.6 2.6 0 0 1-2.6 2.6H17V19l-3-2.5h-2.6"/>'),
+ 'map': ic('<path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>'),
+ 'ads': ic('<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>'),
+ 'camera': ic('<path d="M4 8h2.6L8.2 5.4h7.6L17.4 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.4"/>'),
+ 'play': ic('<rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M11 9.6l4 2.4-4 2.4z"/>'),
+ 'send': ic('<path d="M21 11.6a8.4 8.4 0 0 1-12.4 7.3L4 20.6l1.7-4.4A8.4 8.4 0 1 1 21 11.6Z"/><path d="M9.2 8.8c1.6 3.5 3 4.6 5.9 5.4"/>'),
+ 'check': ic('<path d="m5 12.6 4.4 4.4L19 7.4"/>'),
+ 'down': ic('<path d="M12 5v13.5M6 13l6 6 6-6"/>'),
+ 'left': ic('<path d="M15 5l-7 7 7 7"/>'),
+ 'right': ic('<path d="m9 5 7 7-7 7"/>'),
+ 'chevron': ic('<path d="m9 6 6 6-6 6"/>'),
+}
+
+def dm_soft_btn(href, key, en, si):
+    return f'<a href="{href}" class="grp-btn dm-btn-soft"><span {T(key, en, si)}>{e(en)}</span>{ARROW}</a>'
+
+def dm_why_art(kind):
+    if kind == 'track':
+        chips = [('Enquiries', 'විමසීම්'), ('Calls', 'ඇමතුම්'), ('Visits', 'පැමිණීම්'), ('Sales', 'විකුණුම්')]
+        return ('<div class="dm-art dm-art-track">'
+                + ''.join(tx('span', f'it.dm.why.0.chip.{i}', *c, cls='dm-art-chip') for i, c in enumerate(chips))
+                + '</div>')
+    if kind == 'lang':
+        return ('<div class="dm-art dm-art-lang" aria-hidden="true">'
+                '<span class="dm-art-tile">EN</span>'
+                '<span class="dm-art-tile is-big">' + DM_ICONS['check'] + '</span>'
+                '<span class="dm-art-tile">සිං</span></div>')
+    if kind == 'shield':
+        return ('<div class="dm-art dm-art-shield" aria-hidden="true"><svg viewBox="0 0 132 152" fill="none" aria-hidden="true">'
+                '<path d="M66 6l48 17v47c0 34-21 57-48 70C39 127 18 104 18 70V23Z" fill="rgba(37,99,235,.12)" stroke="rgba(37,99,235,.42)" stroke-width="2"/>'
+                '<rect x="45" y="68" width="42" height="34" rx="8" fill="#2563EB"/>'
+                '<path d="M54 68v-9a12 12 0 0 1 24 0v9" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>'
+                '<circle cx="66" cy="83" r="4" fill="#fff"/><path d="M66 87v7" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
+                '</svg></div>')
+    return ('<div class="dm-art dm-art-window" aria-hidden="true"><div class="dm-window">'
+            '<span class="dm-window-bar"></span><span class="dm-window-bar is-short"></span><span class="dm-window-bar"></span>'
+            '<div class="dm-window-chart"><i style="--h:38%"></i><i style="--h:62%"></i><i style="--h:84%"></i><i style="--h:52%"></i></div>'
+            '</div><span class="dm-window-badge">' + DM_ICONS['check'] + '</span></div>')
+
+def dm_hub_card(i, icon, t, d):
+    return ('<article class="dm-hub-card">'
+            f'<span class="dm-hub-icon" aria-hidden="true">{DM_ICONS[icon]}</span>'
+            + tx('h3', f'it.dm.hub.{i}.t', *t, cls='font-sinhala-heading')
+            + tx('p', f'it.dm.hub.{i}.d', *d, cls='font-sinhala-body')
+            + '</article>')
+
+def build_dm():
+    # ---- 1. Hero
+    chip = ''.join(f'<span class="dm-hero-chip-tile">{DM_ICONS[i]}</span>' for i in ('mega', 'search', 'chart'))
+    hero_html = (
+      '<section id="top" class="dm-hero">'
+      '<div class="dm-hero-inner">'
+      + pill('it.dm.hero.pill', 'Digital Marketing', 'ඩිජිටල් අලෙවිකරණය', icon=DM_ICONS['mega'])
+      + '<h1 class="dm-hero-title font-sinhala-heading" id="pageHeading">'
+        + tx('span', 'it.dm.hero.l1', 'Your Marketing Team', 'ඔබේ අලෙවිකරණ කණ්ඩායම', cls='dm-hero-line', extra='data-split data-split-scroll')
+        + '<span class="dm-hero-line2">'
+          + tx('span', 'it.dm.hero.l2', 'on Call', 'ඕනෑම වේලාවක', cls='dm-hero-line', extra='data-split data-split-scroll')
+          + f'<span class="dm-hero-chip" aria-hidden="true">{chip}</span>'
+        + '</span>'
+      + '</h1>'
+      + tx('p', 'it.dm.hero.lead', 'From your website to your weekly posts and ads, one Citadel team plans, builds and runs your digital presence, in English and Sinhala.',
+           'ඔබේ වෙබ් අඩවියේ සිට සතිපතා පළ කිරීම් සහ දැන්වීම් දක්වා, එක් Citadel කණ්ඩායමක් ඔබේ ඩිජිටල් පැවැත්ම ඉංග්‍රීසි සහ සිංහල භාෂාවෙන් සැලසුම් කර, ගොඩනගා, පවත්වාගෙන යයි.',
+           cls='dm-hero-lead font-sinhala-body')
+      + '<div class="dm-actions">'
+      + btn('#services', 'it.dm.hero.cta1', 'Explore services', 'සේවා ගවේෂණය කරන්න')
+      + dm_soft_btn('contact.html', 'it.dm.hero.cta2', 'Talk to us', 'අප සමඟ කතා කරන්න')
+      + '</div></div>'
+      + '<a class="dm-notch" href="#about"><span ' + T('it.dm.hero.notch', 'Scroll for more', 'තවත් බලන්න') + '>Scroll for more</span>'
+      + f'<span class="dm-notch-icon" aria-hidden="true">{DM_ICONS["down"]}</span></a>'
+      + '</section>')
+
+    # ---- 2. About
+    about_html = (
+      '<section id="about" class="dm-about" data-reveal="up">'
+      '<div class="dm-about-head">'
+      + pill('it.dm.about.pill', 'About this service', 'මෙම සේවාව ගැන')
+      + '<h2 class="dm-display font-sinhala-heading">'
+        + tx('span', 'it.dm.about.l1', 'Marketing people notice,', 'මිනිසුන් දකින අලෙවිකරණය,', cls='dm-display-line', extra='data-split data-split-scroll')
+        + tx('span', 'it.dm.about.l2', 'built to last', 'කල් පවතින ලෙස ගොඩනැගූ', cls='dm-display-line is-faded', extra='data-split data-split-scroll')
+      + '</h2></div>'
+      '<div class="dm-bento">'
+      '<article class="dm-photo-card">'
+      '<img src="assets/images/autumn.webp" alt="A stone citadel on a cliff above green valleys" width="1920" height="1279" loading="lazy" decoding="async">'
+      '<div class="dm-photo-top"><span class="dm-glass">'
+      '<span class="dm-dot-green" aria-hidden="true"></span>'
+      '<span ' + T('it.dm.about.status', 'Taking new projects across Sri Lanka', 'ශ්‍රී ලංකාව පුරා නව ව්‍යාපෘති භාර ගනිමු') + '>Taking new projects across Sri Lanka</span>'
+      '</span></div>'
+      '<div class="dm-photo-bottom">'
+      '<h3 class="font-sinhala-heading">'
+      + tx('span', 'it.dm.about.photo.t', 'Stand tall online.', 'මාර්ගගතව ඉහළින් සිටින්න.', cls='dm-photo-title')
+      + tx('span', 'it.dm.about.photo.a', 'Be seen from far.', 'දුර සිටත් පෙනෙන්න.', cls='dm-photo-accent')
+      + '</h3>'
+      + tx('p', 'it.dm.about.photo.meta', 'Citadel IT Solutions, Colombo, Sri Lanka', 'Citadel IT Solutions, කොළඹ, ශ්‍රී ලංකාව', cls='dm-photo-meta font-sinhala-body')
+      + '<a href="contact.html" class="grp-btn grp-btn-ghost"><span ' + T('it.dm.about.photo.cta', 'Start a project', 'ව්‍යාපෘතියක් අරඹන්න') + '>Start a project</span>' + ARROW + '</a>'
+      '</div></article>'
+      '<div class="dm-stat-card">'
+      + tx('p', 'it.dm.about.stat', 'One team for your website, social media, search and ads, so nothing falls between agencies.',
+           'ඔබේ වෙබ් අඩවිය, සමාජ මාධ්‍ය, සෙවුම් සහ දැන්වීම් සඳහා එකම කණ්ඩායමක්, එබැවින් කිසිවක් ආයතන අතර අතරමං නොවේ.',
+           cls='dm-stat-text font-sinhala-body')
+      + '<div class="dm-stat-foot">'
+      + tags('it.dm.about.tags', [('Web', 'වෙබ්'), ('Social', 'සමාජ'), ('Search', 'සෙවුම්'), ('Ads', 'දැන්වීම්'), ('Content', 'අන්තර්ගතය'), ('Reports', 'වාර්තා')])
+      + '<span class="dm-stat-num" aria-hidden="true">06</span>'
+      '</div></div>'
+      '<div class="dm-quote-card">'
+      '<div class="dm-quote-tile" aria-hidden="true"><img src="assets/images/logo-citadel-white.png" alt="" width="120" height="150" loading="lazy" decoding="async"></div>'
+      '<div class="dm-quote-body">'
+      '<span class="dm-quote-mark" aria-hidden="true">&ldquo;</span>'
+      + tx('blockquote', 'it.dm.about.quote', 'Good marketing feels effortless, because the hard work happens behind the scenes.',
+           'හොඳ අලෙවිකරණයක් පහසු බවක් දැනෙන්නේ, වෙහෙස මහන්සිය තිරය පිටුපස සිදු වන නිසාය.',
+           cls='dm-quote-text font-sinhala-body')
+      + tx('p', 'it.dm.about.quoteBy', 'Our approach · Citadel IT Solutions', 'අපගේ ප්‍රවේශය · Citadel IT Solutions', cls='dm-quote-by font-sinhala-body')
+      + '</div></div>'
+      '</div></section>')
+
+    # ---- 3. Channels strip
+    strip_html = ('<div class="dm-strip" data-reveal="up">'
+                  + tx('span', 'it.dm.strip.label', 'Channels we manage', 'අප කළමනාකරණය කරන නාලිකා', cls='dm-strip-label font-sinhala-heading')
+                  + '<ul class="dm-strip-marks">' + ''.join(f'<li>{c}</li>' for c in DM_CHANNELS) + '</ul></div>')
+
+    # ---- 4. Services hub
+    hub_html = ('<section id="services" class="dm-hub" data-reveal="up">'
+                '<div class="dm-hub-head">'
+                + pill('it.dm.hub.pill', 'Services', 'සේවා')
+                + tx('h2', 'it.dm.hub.title', 'Everything online, in one place', 'මාර්ගගත සියල්ල, එකම තැනක',
+                     cls='grp-title font-sinhala-heading', extra='data-split data-split-scroll')
+                + '</div>'
+                '<div class="dm-hub-grid">'
+                '<div class="dm-hub-side is-left">'
+                + ''.join(dm_hub_card(i, *DM_SERVICES[i]) for i in range(3))
+                + '</div>'
+                '<div class="dm-hub-centre">'
+                '<span class="dm-hub-tile"><img src="assets/images/logo-citadel-white.png" alt="" width="120" height="120" loading="lazy" decoding="async"></span>'
+                '<span class="dm-hub-label">Citadel IT Solutions</span>'
+                '</div>'
+                '<div class="dm-hub-side is-right">'
+                + ''.join(dm_hub_card(i, *DM_SERVICES[i]) for i in range(3, 6))
+                + '</div></div></section>')
+
+    # ---- 5. Why choose us
+    why_cards = ''.join(
+        '<article class="dm-why-card" data-reveal="up" data-reveal-delay="' + str(80 * i) + '">'
+        + dm_why_art(art)
+        + tx('h3', f'it.dm.why.{i}.t', *t, cls='font-sinhala-heading')
+        + tx('p', f'it.dm.why.{i}.d', *d, cls='font-sinhala-body')
+        + '</article>' for i, (art, t, d) in enumerate(DM_WHY))
+    why_html = ('<section class="dm-why">'
+                '<div class="dm-why-head">'
+                + pill('it.dm.why.pill', 'Why Citadel', 'ඇයි Citadel')
+                + tx('h2', 'it.dm.why.title', 'Why businesses choose us', 'ව්‍යාපාර අප තෝරා ගන්නේ ඇයි',
+                     cls='grp-title font-sinhala-heading', extra='data-split data-split-scroll')
+                + '</div><div class="dm-why-grid">' + why_cards + '</div></section>')
+
+    # ---- 6. Channels panel
+    floats = [('search', 'var(--val-blue)', -12, 5, 20), ('map', 'var(--val-cyan)', 8, 12, 52), ('chat', 'var(--val-indigo)', -6, 5, 80),
+              ('send', 'var(--val-green)', 10, 95, 18), ('play', '#0A0A0B', -8, 88, 55), ('camera', 'var(--val-purple)', 6, 95, 82)]
+    float_tiles = ''.join(
+        f'<span class="dm-tools-tile" style="--tile-bg:{bg};--tile-rot:{rot}deg;--tile-x:{x}%;--tile-y:{y}%">{DM_ICONS[name]}</span>'
+        for name, bg, rot, x, y in floats)
+    tools_html = ('<section class="dm-tools">'
+                  f'<div class="dm-tools-float" aria-hidden="true">{float_tiles}</div>'
+                  '<div class="dm-tools-inner">'
+                  + pill('it.dm.tools.pill', 'Channels', 'නාලිකා')
+                  + tx('h2', 'it.dm.tools.title', 'We work where your customers already are', 'ඔබේ ගනුදෙනුකරුවන් දැනටමත් සිටින තැන අපි වැඩ කරමු',
+                       cls='grp-title font-sinhala-heading', extra='data-split data-split-scroll')
+                  + tx('p', 'it.dm.tools.lead', 'Search, maps, social media and messaging, managed together so your business looks the same everywhere.',
+                       'සෙවුම්, සිතියම්, සමාජ මාධ්‍ය සහ පණිවිඩ සේවා එකට කළමනාකරණය කරන නිසා ඔබේ ව්‍යාපාරය සෑම තැනකම එක ලෙස පෙනේ.',
+                       cls='dm-tools-lead font-sinhala-body')
+                  + '<div class="dm-actions">' + btn('contact.html', 'it.dm.tools.cta', 'Get started', 'ආරම්භ කරන්න') + '</div>'
+                  '</div></section>')
+
+    # ---- 7 to 9. One continuous dark band
+    step_cards = ''.join(
+        f'<article class="dm-step-card" data-reveal="up" data-reveal-delay="{80 * i}">'
+        f'<span class="dm-step-tile" aria-hidden="true">{i + 1:02d}</span>'
+        f'<span class="dm-step-tag"><span {T("it.dm.steps.step", "Step", "පියවර")}>Step</span> {i + 1:02d}</span>'
+        + tx('h3', f'it.dm.steps.{i}.t', *t, cls='font-sinhala-heading')
+        + tx('p', f'it.dm.steps.{i}.d', *d, cls='font-sinhala-body')
+        + '</article>' for i, (t, d) in enumerate(DM_STEPS))
+    steps_html = ('<section class="dm-steps">'
+                  '<div class="dm-dark-head">'
+                  + pill('it.dm.steps.pill', 'How we work', 'අප වැඩ කරන ආකාරය', dark=True)
+                  + tx('h2', 'it.dm.steps.title', 'From first meeting to monthly results', 'පළමු හමුවේ සිට මාසික ප්‍රතිඵල දක්වා',
+                       cls='grp-title font-sinhala-heading', extra='data-split data-split-scroll')
+                  + '</div><div class="dm-steps-grid">' + step_cards + '</div></section>')
+
+    stat_slides = [('06', '6', 'services managed by one team', 'එක් කණ්ඩායමක් කළමනාකරණය කරන සේවා'),
+                   ('02', '2', 'languages, English and Sinhala', 'භාෂා, ඉංග්‍රීසි සහ සිංහල'),
+                   ('04', '4', 'clear steps from first call to monthly report', 'පළමු ඇමතුමේ සිට මාසික වාර්තාව දක්වා පැහැදිලි පියවර')]
+    slides = ''.join(
+        f'<div class="dm-slide{" is-active" if i == 0 else ""}">'
+        f'<div class="dm-stat-number">0<span class="dm-accent">{last}</span></div>'
+        + tx('p', f'it.dm.stats.{i}', *copy, cls='dm-stat-caption font-sinhala-body')
+        + '</div>' for i, (num, last, *copy) in enumerate(stat_slides))
+    stats_html = ('<section class="dm-stats">'
+                  + tx('p', 'it.dm.stats.lead', 'We keep it simple: a few clear numbers about how we work with you.',
+                       'අපි දේවල් සරලව තබමු: අප ඔබ සමඟ වැඩ කරන ආකාරය ගැන පැහැදිලි සංඛ්‍යා කිහිපයක්.',
+                       cls='dm-stats-lead font-sinhala-body')
+                  + '<div class="dm-stats-right" data-dm-stats>'
+                  + tx('span', 'it.dm.stats.kicker', 'AT A GLANCE', 'කෙටියෙන්', cls='grp-kicker font-sinhala-heading')
+                  + f'<div class="dm-stats-stage" aria-live="polite">{slides}</div>'
+                  '<div class="dm-stats-nav">'
+                  f'<button type="button" class="dm-nav-btn" data-dm-prev {aria("it.dm.stats.prev", "Previous", "පෙර")}>{DM_ICONS["left"]}</button>'
+                  f'<button type="button" class="dm-nav-btn" data-dm-next {aria("it.dm.stats.next", "Next", "ඊළඟ")}>{DM_ICONS["right"]}</button>'
+                  '</div></div></section>')
+
+    rows = ''.join(
+        f'<li><button type="button" class="dm-ind-row{" is-active" if i == 0 else ""}" data-dm-row="{i}" aria-pressed="{"true" if i == 0 else "false"}">'
+        + tx('span', f'it.dm.ind.{i}.t', *name, cls='dm-ind-title font-sinhala-heading')
+        + tx('span', f'it.dm.ind.{i}.f', *focus, cls='dm-ind-focus font-sinhala-body')
+        + f'<span class="dm-ind-arrow" aria-hidden="true">{DM_ICONS["chevron"]}</span>'
+        + '</button></li>' for i, (icon, name, focus, desc) in enumerate(DM_INDUSTRIES))
+    ind_slides = ''.join(
+        f'<div class="dm-ind-slide{" is-active" if i == 0 else ""}" aria-hidden="{"false" if i == 0 else "true"}">'
+        f'<span class="dm-ind-icon" aria-hidden="true">{ICONS[icon]}</span>'
+        + tx('p', f'it.dm.ind.{i}.d', *desc, cls='font-sinhala-body')
+        + '</div>' for i, (icon, name, focus, desc) in enumerate(DM_INDUSTRIES))
+    ind_html = ('<section class="dm-ind">'
+                '<div class="dm-ind-head">'
+                + pill('it.dm.ind.pill', 'Industries', 'කර්මාන්ත', dark=True)
+                + tx('h2', 'it.dm.ind.title', 'Marketing for the businesses we know', 'අප හොඳින් දන්නා ව්‍යාපාර සඳහා අලෙවිකරණය',
+                     cls='grp-title font-sinhala-heading', extra='data-split data-split-scroll')
+                + '</div>'
+                '<div class="dm-ind-grid" data-dm-ind>'
+                '<div><ul class="dm-ind-list">' + rows + '</ul>'
+                + '<p class="dm-ind-note font-sinhala-body"><span ' + T('it.dm.ind.note', 'Many of these businesses also run Citadel POS.', 'මෙම ව්‍යාපාර බොහොමයක් Citadel POS ද භාවිතා කරයි.') + '>Many of these businesses also run Citadel POS.</span>'
+                ' <a href="pos.html" ' + T('it.dm.ind.noteLink', 'See Citadel POS', 'Citadel POS බලන්න') + '>See Citadel POS</a></p>'
+                + '</div>'
+                '<div class="dm-ind-panel" id="dm-ind-panel">'
+                '<div class="dm-ind-frame">' + ind_slides + '</div>'
+                '<p class="dm-ind-pager"><strong data-dm-pager-current>01</strong> / 04</p>'
+                '</div></div></section>')
+
+    dark_html = ('<div class="dm-dark" data-reveal="up">' + steps_html + stats_html + ind_html + '</div>')
+
+    main = hero_html + about_html + strip_html + hub_html + why_html + tools_html + dark_html + IT_CTA()
+    page('it/digital-marketing.html', 'it', 'digital-marketing',
+         ('Digital Marketing | Citadel IT Solutions', 'ඩිජිටල් අලෙවිකරණය | Citadel IT Solutions'),
+         'Digital marketing from Citadel IT Solutions: websites, social media, search, online advertising and content for businesses in Sri Lanka.',
+         main, main_cls='dm-page', ld=IT_ORG,
+         extra_css='\n  <link rel="stylesheet" href="css/dm.css" />',
+         extra_js='\n  <script src="js/dm.js" defer></script>')
+
 def build_it():
     cap = '<div class="cap-grid">' + ''.join(
         f'<a href="{href}" class="cap-card{" is-lead" if k == "pos" else ""}">' + tx('span', f'it.svc.{k}.by', *by, cls='cap-by')
@@ -682,22 +991,7 @@ def build_it():
          extra_css='\n  <link rel="stylesheet" href="css/pos.css" />', extra_js='\n  <script src="js/pos.js" defer></script>',
          pre_js='\n  <script src="js/pos-i18n.js" defer></script>')
 
-    service_page('it/digital-marketing.html', 'digital-marketing', 'dm', ('Digital Marketing | Citadel IT Solutions', 'ඩිජිටල් අලෙවිකරණය | Citadel IT Solutions'),
-        'Digital marketing from Citadel IT Solutions: websites, social media, search, online advertising and content for businesses in Sri Lanka.',
-        ('DIGITAL MARKETING', 'ඩිජිටල් අලෙවිකරණය'), ('A strong digital presence for your business.', 'ඔබේ ව්‍යාපාරයට ශක්තිමත් ඩිජිටල් පැවැත්මක්.'),
-        ('We help companies get found online, look professional and reach the right customers.', 'සමාගම්වලට මාර්ගගතව සොයාගැනීමට, වෘත්තීය පෙනුමක් ලබා ගැනීමට සහ නිවැරදි ගනුදෙනුකරුවන් වෙත ළඟා වීමට අපි උදව් කරමු.'),
-        ('Everything your business needs online', 'ඔබේ ව්‍යාපාරයට මාර්ගගතව අවශ්‍ය සියල්ල'),
-        [(('Websites', 'වෙබ් අඩවි'), ('Fast, mobile-friendly company websites in English and Sinhala.', 'ඉංග්‍රීසි සහ සිංහල භාෂාවෙන් වේගවත්, ජංගම දුරකථනයට ගැළපෙන සමාගම් වෙබ් අඩවි.')),
-         (('Social media', 'සමාජ මාධ්‍ය'), ('Planning, posting and managing your Facebook, Instagram, TikTok and LinkedIn pages.', 'ඔබේ Facebook, Instagram, TikTok සහ LinkedIn පිටු සැලසුම් කිරීම, පළ කිරීම සහ කළමනාකරණය.')),
-         (('Search and maps', 'සෙවුම් සහ සිතියම්'), ('Search engine optimisation and a complete Google Business Profile so customers find you.', 'ගනුදෙනුකරුවන්ට ඔබව සොයාගත හැකි වන සේ සෙවුම් යන්ත්‍ර ප්‍රශස්තකරණය සහ සම්පූර්ණ Google Business Profile.')),
-         (('Online advertising', 'මාර්ගගත දැන්වීම්'), ('Google and Meta ad campaigns with clear budgets and results.', 'පැහැදිලි අයවැය සහ ප්‍රතිඵල සහිත Google සහ Meta දැන්වීම් ව්‍යාපාර.')),
-         (('Content and design', 'අන්තර්ගතය සහ නිර්මාණය'), ('Photos, graphics, short videos and copy that match your brand.', 'ඔබේ සන්නාමයට ගැළපෙන ඡායාරූප, ග්‍රැෆික්, කෙටි වීඩියෝ සහ පිටපත්.')),
-         (('Monthly reporting', 'මාසික වාර්තා'), ('A simple monthly report on what was done and what it achieved.', 'කළ දේ සහ එයින් ලැබූ ප්‍රතිඵල පිළිබඳ සරල මාසික වාර්තාවක්.'))],
-        ('From first meeting to monthly results', 'පළමු හමුවේ සිට මාසික ප්‍රතිඵල දක්වා'),
-        [(('Review', 'සමාලෝචනය'), ('We look at your current website, pages and competitors.', 'ඔබේ වත්මන් වෙබ් අඩවිය, පිටු සහ තරඟකරුවන් අපි පරීක්ෂා කරමු.')),
-         (('Plan', 'සැලසුම'), ('We agree goals, channels and a monthly budget with you.', 'ඉලක්ක, නාලිකා සහ මාසික අයවැයක් අපි ඔබ සමඟ එකඟ වෙමු.')),
-         (('Build and run', 'ගොඩනැගීම සහ ක්‍රියාත්මක කිරීම'), ('We build what is needed and run your channels every week.', 'අවශ්‍ය දේ ගොඩනගා සෑම සතියකම ඔබේ නාලිකා ක්‍රියාත්මක කරමු.')),
-         (('Report and improve', 'වාර්තා කිරීම සහ වැඩිදියුණු කිරීම'), ('Each month we report results and adjust the plan.', 'සෑම මසකම ප්‍රතිඵල වාර්තා කර සැලැස්ම සකස් කරමු.'))])
+    build_dm()
 
     service_page('it/automation.html', 'automation', 'auto', ('Business Automation | Citadel IT Solutions', 'ව්‍යාපාර ස්වයංක්‍රීයකරණය | Citadel IT Solutions'),
         'Business automation from Citadel IT Solutions: automating workflows, approvals, data entry, reports and notifications for companies in Sri Lanka.',

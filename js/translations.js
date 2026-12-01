@@ -956,16 +956,43 @@ window.EXACT_SITE_TRANSLATIONS = {
       },
       "dm": {
         "hero": {
-          "cta": "Talk to us",
-          "kicker": "DIGITAL MARKETING",
-          "title": "A strong digital presence for your business.",
-          "lead": "We help companies get found online, look professional and reach the right customers."
+          "pill": "Digital Marketing",
+          "l1": "Your Marketing Team",
+          "l2": "on Call",
+          "lead": "From your website to your weekly posts and ads, one Citadel team plans, builds and runs your digital presence, in English and Sinhala.",
+          "cta1": "Explore services",
+          "cta2": "Talk to us",
+          "notch": "Scroll for more"
         },
-        "what": {
-          "kicker": "WHAT WE DO",
-          "title": "Everything your business needs online"
+        "about": {
+          "pill": "About this service",
+          "l1": "Marketing people notice,",
+          "l2": "built to last",
+          "status": "Taking new projects across Sri Lanka",
+          "photo": {
+            "t": "Stand tall online.",
+            "a": "Be seen from far.",
+            "meta": "Citadel IT Solutions, Colombo, Sri Lanka",
+            "cta": "Start a project"
+          },
+          "stat": "One team for your website, social media, search and ads, so nothing falls between agencies.",
+          "tags": {
+            "0": "Web",
+            "1": "Social",
+            "2": "Search",
+            "3": "Ads",
+            "4": "Content",
+            "5": "Reports"
+          },
+          "quote": "Good marketing feels effortless, because the hard work happens behind the scenes.",
+          "quoteBy": "Our approach · Citadel IT Solutions"
         },
-        "items": {
+        "strip": {
+          "label": "Channels we manage"
+        },
+        "hub": {
+          "pill": "Services",
+          "title": "Everything online, in one place",
           "0": {
             "t": "Websites",
             "d": "Fast, mobile-friendly company websites in English and Sinhala."
@@ -991,11 +1018,40 @@ window.EXACT_SITE_TRANSLATIONS = {
             "d": "A simple monthly report on what was done and what it achieved."
           }
         },
-        "how": {
-          "kicker": "HOW IT WORKS",
-          "title": "From first meeting to monthly results"
+        "why": {
+          "0": {
+            "chip": {
+              "0": "Enquiries",
+              "1": "Calls",
+              "2": "Visits",
+              "3": "Sales"
+            },
+            "t": "Results, not vanity numbers",
+            "d": "We report on enquiries, calls, visits and sales, not just likes."
+          },
+          "1": {
+            "t": "English and Sinhala",
+            "d": "Websites, posts and ads written for your customers in both languages."
+          },
+          "2": {
+            "t": "Your accounts stay yours",
+            "d": "Your website, pages and ad accounts are set up in your business name, and you keep full access."
+          },
+          "3": {
+            "t": "A clear report every month",
+            "d": "One simple report: what we did, what it cost and what it brought in."
+          },
+          "pill": "Why Citadel",
+          "title": "Why businesses choose us"
+        },
+        "tools": {
+          "pill": "Channels",
+          "title": "We work where your customers already are",
+          "lead": "Search, maps, social media and messaging, managed together so your business looks the same everywhere.",
+          "cta": "Get started"
         },
         "steps": {
+          "step": "Step",
           "0": {
             "t": "Review",
             "d": "We look at your current website, pages and competitors."
@@ -1011,7 +1067,44 @@ window.EXACT_SITE_TRANSLATIONS = {
           "3": {
             "t": "Report and improve",
             "d": "Each month we report results and adjust the plan."
-          }
+          },
+          "pill": "How we work",
+          "title": "From first meeting to monthly results"
+        },
+        "stats": {
+          "0": "services managed by one team",
+          "1": "languages, English and Sinhala",
+          "2": "clear steps from first call to monthly report",
+          "lead": "We keep it simple: a few clear numbers about how we work with you.",
+          "kicker": "AT A GLANCE",
+          "prev": "Previous",
+          "next": "Next"
+        },
+        "ind": {
+          "0": {
+            "t": "Retail shops",
+            "f": "Google Maps, Facebook and Instagram offers",
+            "d": "Google Maps, Facebook and Instagram, kept up to date with your offers. We write the posts, take the photos and answer the enquiries."
+          },
+          "1": {
+            "t": "Supermarkets",
+            "f": "Weekly deals on social media and WhatsApp",
+            "d": "Weekly deals planned ahead and posted on social media and WhatsApp. Your shop also appears in local search for the items people look for."
+          },
+          "2": {
+            "t": "Restaurants and cafes",
+            "f": "Menus, food photos and short videos",
+            "d": "Menus, food photos and short videos that make people want to visit. We keep your Google profile and opening hours correct."
+          },
+          "3": {
+            "t": "Pharmacies",
+            "f": "Google Business Profile and local search",
+            "d": "A complete Google Business Profile with the services and hours you offer. Local search helps nearby customers find the right pharmacy."
+          },
+          "pill": "Industries",
+          "title": "Marketing for the businesses we know",
+          "note": "Many of these businesses also run Citadel POS.",
+          "noteLink": "See Citadel POS"
         }
       },
       "auto": {
@@ -2399,16 +2492,43 @@ window.EXACT_SITE_TRANSLATIONS = {
       },
       "dm": {
         "hero": {
-          "cta": "අප සමඟ කතා කරන්න",
-          "kicker": "ඩිජිටල් අලෙවිකරණය",
-          "title": "ඔබේ ව්‍යාපාරයට ශක්තිමත් ඩිජිටල් පැවැත්මක්.",
-          "lead": "සමාගම්වලට මාර්ගගතව සොයාගැනීමට, වෘත්තීය පෙනුමක් ලබා ගැනීමට සහ නිවැරදි ගනුදෙනුකරුවන් වෙත ළඟා වීමට අපි උදව් කරමු."
+          "pill": "ඩිජිටල් අලෙවිකරණය",
+          "l1": "ඔබේ අලෙවිකරණ කණ්ඩායම",
+          "l2": "ඕනෑම වේලාවක",
+          "lead": "ඔබේ වෙබ් අඩවියේ සිට සතිපතා පළ කිරීම් සහ දැන්වීම් දක්වා, එක් Citadel කණ්ඩායමක් ඔබේ ඩිජිටල් පැවැත්ම ඉංග්‍රීසි සහ සිංහල භාෂාවෙන් සැලසුම් කර, ගොඩනගා, පවත්වාගෙන යයි.",
+          "cta1": "සේවා ගවේෂණය කරන්න",
+          "cta2": "අප සමඟ කතා කරන්න",
+          "notch": "තවත් බලන්න"
         },
-        "what": {
-          "kicker": "අප කරන දේ",
-          "title": "ඔබේ ව්‍යාපාරයට මාර්ගගතව අවශ්‍ය සියල්ල"
+        "about": {
+          "pill": "මෙම සේවාව ගැන",
+          "l1": "මිනිසුන් දකින අලෙවිකරණය,",
+          "l2": "කල් පවතින ලෙස ගොඩනැගූ",
+          "status": "ශ්‍රී ලංකාව පුරා නව ව්‍යාපෘති භාර ගනිමු",
+          "photo": {
+            "t": "මාර්ගගතව ඉහළින් සිටින්න.",
+            "a": "දුර සිටත් පෙනෙන්න.",
+            "meta": "Citadel IT Solutions, කොළඹ, ශ්‍රී ලංකාව",
+            "cta": "ව්‍යාපෘතියක් අරඹන්න"
+          },
+          "stat": "ඔබේ වෙබ් අඩවිය, සමාජ මාධ්‍ය, සෙවුම් සහ දැන්වීම් සඳහා එකම කණ්ඩායමක්, එබැවින් කිසිවක් ආයතන අතර අතරමං නොවේ.",
+          "tags": {
+            "0": "වෙබ්",
+            "1": "සමාජ",
+            "2": "සෙවුම්",
+            "3": "දැන්වීම්",
+            "4": "අන්තර්ගතය",
+            "5": "වාර්තා"
+          },
+          "quote": "හොඳ අලෙවිකරණයක් පහසු බවක් දැනෙන්නේ, වෙහෙස මහන්සිය තිරය පිටුපස සිදු වන නිසාය.",
+          "quoteBy": "අපගේ ප්‍රවේශය · Citadel IT Solutions"
         },
-        "items": {
+        "strip": {
+          "label": "අප කළමනාකරණය කරන නාලිකා"
+        },
+        "hub": {
+          "pill": "සේවා",
+          "title": "මාර්ගගත සියල්ල, එකම තැනක",
           "0": {
             "t": "වෙබ් අඩවි",
             "d": "ඉංග්‍රීසි සහ සිංහල භාෂාවෙන් වේගවත්, ජංගම දුරකථනයට ගැළපෙන සමාගම් වෙබ් අඩවි."
@@ -2434,11 +2554,40 @@ window.EXACT_SITE_TRANSLATIONS = {
             "d": "කළ දේ සහ එයින් ලැබූ ප්‍රතිඵල පිළිබඳ සරල මාසික වාර්තාවක්."
           }
         },
-        "how": {
-          "kicker": "එය ක්‍රියා කරන ආකාරය",
-          "title": "පළමු හමුවේ සිට මාසික ප්‍රතිඵල දක්වා"
+        "why": {
+          "0": {
+            "chip": {
+              "0": "විමසීම්",
+              "1": "ඇමතුම්",
+              "2": "පැමිණීම්",
+              "3": "විකුණුම්"
+            },
+            "t": "ප්‍රතිඵල, හිස් සංඛ්‍යා නොවේ",
+            "d": "අපි වාර්තා කරන්නේ ලයික් පමණක් නොව, විමසීම්, ඇමතුම්, පැමිණීම් සහ විකුණුම් ගැනයි."
+          },
+          "1": {
+            "t": "ඉංග්‍රීසි සහ සිංහල",
+            "d": "ඔබේ ගනුදෙනුකරුවන් සඳහා භාෂා දෙකෙන්ම ලියූ වෙබ් අඩවි, පළ කිරීම් සහ දැන්වීම්."
+          },
+          "2": {
+            "t": "ඔබේ ගිණුම් ඔබටම අයිතියි",
+            "d": "ඔබේ වෙබ් අඩවිය, පිටු සහ දැන්වීම් ගිණුම් ඔබේ ව්‍යාපාරයේ නමින් සකසන අතර, සම්පූර්ණ ප්‍රවේශය ඔබ සතුව පවතී."
+          },
+          "3": {
+            "t": "සෑම මසකම පැහැදිලි වාර්තාවක්",
+            "d": "එක් සරල වාර්තාවක්: අප කළ දේ, එහි වියදම සහ එයින් ලැබුණු දේ."
+          },
+          "pill": "ඇයි Citadel",
+          "title": "ව්‍යාපාර අප තෝරා ගන්නේ ඇයි"
+        },
+        "tools": {
+          "pill": "නාලිකා",
+          "title": "ඔබේ ගනුදෙනුකරුවන් දැනටමත් සිටින තැන අපි වැඩ කරමු",
+          "lead": "සෙවුම්, සිතියම්, සමාජ මාධ්‍ය සහ පණිවිඩ සේවා එකට කළමනාකරණය කරන නිසා ඔබේ ව්‍යාපාරය සෑම තැනකම එක ලෙස පෙනේ.",
+          "cta": "ආරම්භ කරන්න"
         },
         "steps": {
+          "step": "පියවර",
           "0": {
             "t": "සමාලෝචනය",
             "d": "ඔබේ වත්මන් වෙබ් අඩවිය, පිටු සහ තරඟකරුවන් අපි පරීක්ෂා කරමු."
@@ -2454,7 +2603,44 @@ window.EXACT_SITE_TRANSLATIONS = {
           "3": {
             "t": "වාර්තා කිරීම සහ වැඩිදියුණු කිරීම",
             "d": "සෑම මසකම ප්‍රතිඵල වාර්තා කර සැලැස්ම සකස් කරමු."
-          }
+          },
+          "pill": "අප වැඩ කරන ආකාරය",
+          "title": "පළමු හමුවේ සිට මාසික ප්‍රතිඵල දක්වා"
+        },
+        "stats": {
+          "0": "එක් කණ්ඩායමක් කළමනාකරණය කරන සේවා",
+          "1": "භාෂා, ඉංග්‍රීසි සහ සිංහල",
+          "2": "පළමු ඇමතුමේ සිට මාසික වාර්තාව දක්වා පැහැදිලි පියවර",
+          "lead": "අපි දේවල් සරලව තබමු: අප ඔබ සමඟ වැඩ කරන ආකාරය ගැන පැහැදිලි සංඛ්‍යා කිහිපයක්.",
+          "kicker": "කෙටියෙන්",
+          "prev": "පෙර",
+          "next": "ඊළඟ"
+        },
+        "ind": {
+          "0": {
+            "t": "සිල්ලර වෙළඳසැල්",
+            "f": "Google Maps, Facebook සහ Instagram දීමනා",
+            "d": "ඔබේ දීමනා සමඟ යාවත්කාලීනව තබන Google Maps, Facebook සහ Instagram. අපි පළ කිරීම් ලියා, ඡායාරූප ගෙන, විමසීම්වලට පිළිතුරු දෙමු."
+          },
+          "1": {
+            "t": "සුපිරි වෙළඳසැල්",
+            "f": "සමාජ මාධ්‍ය සහ WhatsApp හරහා සතිපතා දීමනා",
+            "d": "සතිපතා දීමනා කලින් සැලසුම් කර සමාජ මාධ්‍ය සහ WhatsApp හි පළ කෙරේ. මිනිසුන් සොයන භාණ්ඩ සඳහා ඔබේ වෙළඳසැල ප්‍රාදේශීය සෙවුම්වලත් පෙනේ."
+          },
+          "2": {
+            "t": "අවන්හල් සහ කැෆේ",
+            "f": "මෙනු, ආහාර ඡායාරූප සහ කෙටි වීඩියෝ",
+            "d": "මිනිසුන් පැමිණීමට කැමති කරවන මෙනු, ආහාර ඡායාරූප සහ කෙටි වීඩියෝ. ඔබේ Google පැතිකඩ සහ විවෘත වේලාවන් නිවැරදිව තබමු."
+          },
+          "3": {
+            "t": "ෆාමසි",
+            "f": "Google Business Profile සහ ප්‍රාදේශීය සෙවුම්",
+            "d": "ඔබ ලබා දෙන සේවා සහ වේලාවන් සහිත සම්පූර්ණ Google Business Profile. ප්‍රාදේශීය සෙවුම් අවට ගනුදෙනුකරුවන්ට නිවැරදි ෆාමසිය සොයා ගැනීමට උපකාරී වේ."
+          },
+          "pill": "කර්මාන්ත",
+          "title": "අප හොඳින් දන්නා ව්‍යාපාර සඳහා අලෙවිකරණය",
+          "note": "මෙම ව්‍යාපාර බොහොමයක් Citadel POS ද භාවිතා කරයි.",
+          "noteLink": "Citadel POS බලන්න"
         }
       },
       "auto": {
