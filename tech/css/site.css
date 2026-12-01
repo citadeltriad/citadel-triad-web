@@ -199,3 +199,58 @@ html[data-theme="dark"] .grp-hero-img-dark { display: block; }
   .grp-features:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .post-back { display: flex; width: fit-content; }
+
+/* ------------------------------------------------------------------
+   Dropdown menus in the header (group and Technologies sites)
+   ------------------------------------------------------------------ */
+.nav-dd { position: relative; }
+.nav-dd-trigger { border: 0; background: transparent; cursor: pointer; font: inherit; font-family: var(--font-heading, sans-serif); font-size: 0.875rem; font-weight: 500; }
+.nav-dd-chevron { width: 14px; height: 14px; transition: transform 0.25s ease; opacity: 0.7; }
+.nav-dd.is-open .nav-dd-chevron { transform: rotate(180deg); }
+.nav-dd.is-open > .nav-dd-trigger { color: var(--text-primary); background-color: var(--nav-hover-bg, rgba(10, 10, 10, 0.05)); }
+.nav-dd-panel {
+  position: absolute; top: calc(100% + 14px); left: 50%;
+  width: 320px; padding: 0.5rem;
+  border-radius: 20px; background: var(--menu-bg, #fff);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 24px 60px rgba(10, 10, 10, 0.12), 0 2px 6px rgba(10, 10, 10, 0.04);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translate(-50%, -6px) scale(0.98); transform-origin: top center;
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.25s;
+  z-index: 60;
+}
+.nav-dd-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; } /* hover bridge */
+.nav-dd.is-open .nav-dd-panel { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0) scale(1); transition-delay: 0s; }
+.nav-dd-wide .nav-dd-panel { width: 520px; }
+.nav-dd-list { display: grid; gap: 2px; }
+.nav-dd-wide .nav-dd-list { grid-template-columns: 1fr 1fr; }
+.nav-dd-link {
+  position: relative; display: flex; flex-direction: column; gap: 0.15rem;
+  padding: 0.7rem 2rem 0.7rem 0.85rem; border-radius: 14px;
+  text-decoration: none; color: var(--text-primary);
+  transition: background-color 0.18s ease;
+}
+a.nav-dd-link:hover, a.nav-dd-link:focus-visible { background: var(--surface-raised, #F0F0F1); outline: none; }
+a.nav-dd-link:hover .nav-dd-title, a.nav-dd-link:focus-visible .nav-dd-title { color: var(--accent-blue); }
+.nav-dd-title { font-size: 0.9rem; font-weight: 600; letter-spacing: -0.005em; transition: color 0.18s ease; }
+.nav-dd-desc { font-size: 0.78rem; line-height: 1.4; color: var(--text-muted); font-weight: 400; }
+.nav-dd-link.is-muted { opacity: 0.6; cursor: default; }
+.nav-dd-ext { position: absolute; top: 0.8rem; right: 0.8rem; width: 14px; height: 14px; color: var(--text-muted); transition: transform 0.2s ease, color 0.2s ease; }
+a.nav-dd-link:hover .nav-dd-ext { color: var(--accent-blue); transform: translate(2px, -2px); }
+html[data-theme="dark"] .nav-dd-panel { background: #0F1524; border-color: #1E293B; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
+html[data-theme="dark"] a.nav-dd-link:hover, html[data-theme="dark"] a.nav-dd-link:focus-visible { background: rgba(255, 255, 255, 0.06); }
+@media (prefers-reduced-motion: reduce) { .nav-dd-panel, .nav-dd-chevron { transition: none; } }
+
+/* Mobile menu: collapsible groups */
+.mobile-nav-group > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+.mobile-nav-group > summary::-webkit-details-marker { display: none; }
+.mobile-nav-group .nav-dd-chevron { width: 20px; height: 20px; }
+.mobile-nav-group[open] .nav-dd-chevron { transform: rotate(180deg); }
+.mobile-nav-group .mobile-nav-sublinks { gap: 0.25rem; margin-top: 0.75rem; }
+.mobile-nav-group .mobile-nav-sublink { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.45rem 0; position: relative; padding-right: 1.5rem; }
+.mobile-nav-group .mobile-nav-sublink .nav-dd-title { font-size: 0.98rem; font-weight: 500; color: var(--text-primary); }
+.mobile-nav-group .nav-dd-ext { top: 0.6rem; right: 0; }
+.mobile-nav-group .is-muted { opacity: 0.55; }
+
+/* Anchor targets sit below the floating header */
+section[id] { scroll-margin-top: 110px; }

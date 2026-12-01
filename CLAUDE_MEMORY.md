@@ -123,3 +123,10 @@ A copy lives in the project files (`/mnt/project-files/CLAUDE_MEMORY.md`); keep 
 - Pages: index, solutions, pilot-program, contact, 404. Nav: Solutions, Pilot Program. Logo: group logo + "Technologies" label (no Technologies logo yet).
 - Group `technologies.html` removed; `/technologies.html`, `/technologies` and `/tech/*` 301 to the new site. Sector card, footer and the news article link there.
 - Owner must create the `citadel-tech` Worker in Cloudflare (repo citadeltriad/citadel-triad-web, root directory `tech`, deploy command `npx wrangler deploy`) and add the custom domain technologies.citadeltriad.com.
+
+### 2026-12-01 — Dropdown menus (PR #17)
+- Owner asked for a modern dropdown navigation on the group site, and for the Technologies site to match the group site. A nav item in `getSiteConfig()` (js/app.js) can have `children: [{href, i18n, label, di, desc, ext}]` (`href: null` = muted, `wide: true` = two-column panel). Desktop: hover/click/keyboard panels (`initializeNavMenus`); mobile: collapsible `<details>` groups. Strings are `chrome.dd.*`.
+- Group: About Us ▾, Sectors ▾, Investors ▾, News, Blog. Technologies: Solutions ▾, Pilot Program ▾, Citadel Triad Group ▾. The IT site menu is unchanged.
+- Anchor ids for menu targets come from `SECTION_IDS` in build-pages.py (keyed by the section's head_block key).
+- The Technologies home page now uses the same large hero as the group home (`home_hero`).
+- The Cloudflare Worker `citadel-tech` exists and its production build succeeds (owner set it up).
