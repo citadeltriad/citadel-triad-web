@@ -5,3 +5,4 @@ cd "$(dirname "$0")/.."
 python3 scripts/build-pages.py
 npx --yes tailwindcss@3.4.17 -c tailwind.config.js -o css/tailwind.css --minify
 bash scripts/sync-shared.sh
+python3 scripts/cache-bust.py

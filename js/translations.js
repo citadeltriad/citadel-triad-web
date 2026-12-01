@@ -192,7 +192,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "headlineGradient": "Citadel POS.",
         "headlineSuffix": " Cloud point of sale, set up for your business.",
         "subheadline": "One point-of-sale system for retail shops, supermarkets, restaurants and pharmacies. Our team sets it up for your industry, installs it and supports it.",
-        "primaryCta": "Get a quote →",
+        "primaryCta": "Get a quote",
         "watchDemoCta": "▷ Try the sample register",
         "trust1": "Works offline",
         "trust1Sub": "Keeps billing in power or internet cuts",
@@ -366,7 +366,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "bundleSoftwareOnly": "Software Only (Use Own Hardware)",
         "bundleFullKit": "Turnkey Hardware Kit + Software",
         "summaryHeading": "Configuration Summary",
-        "summarySoftware": "Citadel POS",
+        "summarySoftware": "Software",
         "summaryHardware": "Hardware Deployment",
         "summaryBranches": "Branches",
         "summaryTerminals": "Total POS Terminals",
@@ -378,7 +378,9 @@ window.EXACT_SITE_TRANSLATIONS = {
         "formPhone": "WhatsApp / Mobile Number *",
         "formCity": "City / District *",
         "btnGenerate": "Create brief and send on WhatsApp",
-        "callNow": "Or call us:"
+        "callNow": "Or call us:",
+        "summaryBadge": "YOUR SELECTION",
+        "callBtn": "Call us"
       },
       "demoModal": {
         "title": "Try the sample register",
@@ -1210,7 +1212,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "headlineGradient": "Citadel POS.",
         "headlineSuffix": " ඔබේ ව්‍යාපාරයට සකස් කළ cloud POS.",
         "subheadline": "සිල්ලර වෙළඳසැල්, සුපිරි වෙළඳසැල්, අවන්හල් සහ ෆාමසි සඳහා එක් විකුණුම් පද්ධතියක්. අපගේ කණ්ඩායම එය ඔබේ කර්මාන්තයට සකසා, ස්ථාපනය කර, සහාය දෙයි.",
-        "primaryCta": "මිල ගණනක් ලබා ගන්න →",
+        "primaryCta": "මිල ගණනක් ලබා ගන්න",
         "watchDemoCta": "▷ නියැදි කවුන්ටරය උත්සාහ කරන්න",
         "trust1": "නොබැඳිව ක්‍රියා කරයි",
         "trust1Sub": "විදුලිය හෝ අන්තර්ජාලය නැති විටත් බිල්පත් කරයි",
@@ -1384,7 +1386,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "bundleSoftwareOnly": "මෘදුකාංගය පමණක් (ඔබගේම උපකරණ භාවිතා කරන්න)",
         "bundleFullKit": "සම්පූර්ණ දෘඪාංග කට්ටලය + මෘදුකාංගය",
         "summaryHeading": "තෝරාගත් සැකසුම් සාරාංශය",
-        "summarySoftware": "Citadel POS",
+        "summarySoftware": "මෘදුකාංගය",
         "summaryHardware": "දෘඪාංග සැපයුම",
         "summaryBranches": "ශාඛා ගණන",
         "summaryTerminals": "මුළු POS ටර්මිනල් ගණන",
@@ -1396,7 +1398,9 @@ window.EXACT_SITE_TRANSLATIONS = {
         "formPhone": "WhatsApp / දුරකථන අංකය *",
         "formCity": "නගරය / දිස්ත්‍රික්කය *",
         "btnGenerate": "සාරාංශය සාදා WhatsApp හරහා යවන්න",
-        "callNow": "නැතහොත් අපට අමතන්න:"
+        "callNow": "නැතහොත් අපට අමතන්න:",
+        "summaryBadge": "ඔබේ තේරීම",
+        "callBtn": "අමතන්න"
       },
       "demoModal": {
         "title": "නියැදි කවුන්ටරය උත්සාහ කරන්න",
