@@ -91,3 +91,10 @@ A copy lives in the project files (`/mnt/project-files/CLAUDE_MEMORY.md`); keep 
 - Owner: citadeltriad.com/it/ is not wanted. Root `.assetsignore` now excludes `it/`, so the group worker does not publish it; `/it/*` redirects to it.citadeltriad.com.
 - Preview (non-production) builds still fail in both workers; production builds work. Owner to open the failed build log or disable preview builds (Settings → Builds → "Previews Base" tab).
 - Still to do: move citadeltriad.com from the old Pages project to worker `citadel-group`.
+
+### 2026-12-01 — Owner's POS page and UI effects restored (PR #11)
+- The POS page the owner wants is the one on citadel-triad-web.pages.dev/pos, from the separate repo Citadel-Triad-Org/citadel-triad-web (old Pages project). This session can't attach that repo (same repo name as ours); the owner uploaded it as a ZIP.
+- it/pos.html now uses that page exactly: 3D POS scene (three.js, `assets/vendor/three.min.js`), "Four parts, one counter", product screen, three steps, industries marquee, plans. Files: `scripts/pages/it-pos.body.html`, `css/pos.css`, `js/pos.js`, `js/pos-i18n.js` (posx.*), `scripts/pages/pos2-translations.json` (pos2.*). Only change: header/footer/logo are the IT site's, and links go to contact.html.
+- Its claims ("Highest selling", AI chatbot/agent, lifetime warranty) are kept as the owner wrote them; asked the owner whether to keep them. Not yet answered.
+- Animated headings (`data-split data-split-scroll`, words slide up) added to every hero h1 and section h2 on both sites.
+- Lesson: before rebuilding any page, ask the owner which live URL is "the" version. The Org repo had newer work than ours.
