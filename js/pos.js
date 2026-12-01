@@ -163,8 +163,8 @@
     const totalTerminals = outletsCount * terminalsPerOutlet;
 
     if (outletsDisplay) outletsDisplay.textContent = outletsCount >= 50 ? '50+ Branches' : `${outletsCount} ${outletsCount === 1 ? 'Branch' : 'Branches'}`;
-    if (summaryBranches) summaryBranches.textContent = outletsCount >= 50 ? '50+ Outlets' : `${outletsCount} Outlets`;
-    if (summaryTerminals) summaryTerminals.textContent = `${totalTerminals} POS Terminals`;
+    if (summaryBranches) summaryBranches.textContent = outletsCount >= 50 ? '50+ outlets' : `${outletsCount} ${outletsCount === 1 ? 'outlet' : 'outlets'}`;
+    if (summaryTerminals) summaryTerminals.textContent = `${totalTerminals} ${totalTerminals === 1 ? 'terminal' : 'terminals'}`;
 
     if (summaryHardware) {
       summaryHardware.textContent = selectedBundle === 'turnkey'

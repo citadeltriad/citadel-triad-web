@@ -41,15 +41,15 @@
 
             <!-- 3-Card Bottom Trust Strip -->
             <div class="grid grid-cols-3 gap-3 pt-6 border-t border-slate-800/80">
-              <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800/70">
+              <div class="pos-trust-tile p-3 rounded-xl bg-slate-900/60 border border-slate-800/70">
                 <div class="text-xs sm:text-sm font-semibold text-white font-sinhala-heading" data-i18n="pos.hero.trust1">Works offline</div>
                 <div class="text-[11px] text-slate-400 mt-0.5 font-sinhala-body" data-i18n="pos.hero.trust1Sub">Keeps billing in power or internet cuts</div>
               </div>
-              <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800/70">
+              <div class="pos-trust-tile p-3 rounded-xl bg-slate-900/60 border border-slate-800/70">
                 <div class="text-xs sm:text-sm font-semibold text-white font-sinhala-heading" data-i18n="pos.hero.trust2">Owner dashboard</div>
                 <div class="text-[11px] text-slate-400 mt-0.5 font-sinhala-body" data-i18n="pos.hero.trust2Sub">Your sales on your phone</div>
               </div>
-              <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800/70">
+              <div class="pos-trust-tile p-3 rounded-xl bg-slate-900/60 border border-slate-800/70">
                 <div class="text-xs sm:text-sm font-semibold text-white font-sinhala-heading" data-i18n="pos.hero.trust3">Set up by Citadel</div>
                 <div class="text-[11px] text-slate-400 mt-0.5 font-sinhala-body" data-i18n="pos.hero.trust3Sub">Installed, trained, supported</div>
               </div>
@@ -608,20 +608,18 @@
             <div class="pos-config-card space-y-4">
               <div class="flex items-center justify-between pb-3 border-b border-slate-800">
                 <h3 class="text-sm font-semibold text-white font-display font-sinhala-heading" data-i18n="pos.quote.summaryHeading">Configuration Summary</h3>
-                <span class="text-[10px] font-mono-tech text-[#38BDF8] bg-[#2563EB]/15 border border-[#2563EB]/30 px-2 py-0.5 rounded">
-                  LIVE ESTIMATE
-                </span>
+                <span class="text-[10px] font-mono-tech text-[#38BDF8] bg-[#2563EB]/15 border border-[#2563EB]/30 px-2 py-0.5 rounded" data-i18n="pos.quote.summaryBadge">YOUR SELECTION</span>
               </div>
 
               <div class="space-y-3 text-xs">
                 <div class="flex justify-between items-center py-1 border-b border-slate-800/60">
                   <span class="text-slate-400 font-sinhala-body" data-i18n="pos.quote.summaryBranches">Branches</span>
-                  <span id="summaryBranchesVal" class="font-mono-tech font-semibold text-white">1 Outlets</span>
+                  <span id="summaryBranchesVal" class="font-mono-tech font-semibold text-white">1 outlet</span>
                 </div>
 
                 <div class="flex justify-between items-center py-1 border-b border-slate-800/60">
                   <span class="text-slate-400 font-sinhala-body" data-i18n="pos.quote.summaryTerminals">Total POS Terminals</span>
-                  <span id="summaryTerminalsVal" class="font-mono-tech font-semibold text-[#38BDF8]">1 POS Terminals</span>
+                  <span id="summaryTerminalsVal" class="font-mono-tech font-semibold text-[#38BDF8]">1 terminal</span>
                 </div>
 
                 <div class="flex justify-between items-center py-1 border-b border-slate-800/60">
@@ -642,14 +640,12 @@
             </div>
 
             <!-- Direct Hotline Callout -->
-            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs flex items-center justify-between">
+            <div class="pos-call-tile p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs flex items-center justify-between">
               <div>
                 <div class="text-[11px] text-slate-400 font-sinhala-body" data-i18n="pos.quote.callNow">Or call us:</div>
                 <div class="font-mono-tech text-sm font-semibold text-white mt-0.5" data-contact-text="phoneDisplay">076 244 1238</div>
               </div>
-              <a data-contact-href="phone" href="tel:+94762441238" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold hover:bg-emerald-500/30 transition">
-                Call Team
-              </a>
+              <a data-contact-href="phone" href="tel:+94762441238" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold hover:bg-emerald-500/30 transition" data-i18n="pos.quote.callBtn">Call us</a>
             </div>
 
             <!-- Structured WhatsApp Brief Preview Box (Initially Hidden) -->

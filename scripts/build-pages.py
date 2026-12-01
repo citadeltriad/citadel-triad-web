@@ -248,7 +248,7 @@ IT_ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Ci
           "address": {"@type": "PostalAddress", "addressLocality": "Colombo", "addressCountry": "LK"}}
 
 def company_cards():
-    return '<div class="grp-companies">' + card('g.co.it', 'it/', 'it', ('Operating', 'ක්‍රියාත්මකයි'), 'is-live',
+    return '<div class="grp-companies">' + card('g.co.it', IT + '/', 'it', ('Operating', 'ක්‍රියාත්මකයි'), 'is-live',
         ('Citadel IT Solutions', 'Citadel IT Solutions'),
         ('The group\'s technology company. Its first product is Citadel POS, followed by digital marketing, business automation and IT infrastructure management.',
          'සමූහයේ තාක්ෂණ සමාගම. එහි පළමු නිෂ්පාදනය Citadel POS වන අතර, ඩිජිටල් අලෙවිකරණය, ව්‍යාපාර ස්වයංක්‍රීයකරණය සහ IT යටිතල පහසුකම් කළමනාකරණය ද සපයයි.'),
@@ -308,7 +308,7 @@ def build_group():
     main = (hero('g.cos.hero', ('OUR COMPANIES', 'අපගේ සමාගම්'), ('The Citadel Triad Group', 'Citadel Triad සමූහය'),
                  ('Citadel Triad is the parent company. Each business it starts is a separate company with its own focus, team and website.',
                   'Citadel Triad යනු මව් සමාගමයි. එය ආරම්භ කරන සෑම ව්‍යාපාරයක්ම තමන්ගේම අවධානය, කණ්ඩායම සහ වෙබ් අඩවිය සහිත වෙනම සමාගමකි.'),
-                 btn('it/', 'g.cos.hero.cta1', 'Citadel IT Solutions', 'Citadel IT Solutions') + btn('contact.html', 'g.cos.hero.cta2', 'Contact us', 'අප අමතන්න', kind='ghost'))
+                 btn(IT + '/', 'g.cos.hero.cta1', 'Citadel IT Solutions', 'Citadel IT Solutions') + btn('contact.html', 'g.cos.hero.cta2', 'Contact us', 'අප අමතන්න', kind='ghost'))
         + section(head_block('g.cos.struct', ('GROUP STRUCTURE', 'සමූහ ව්‍යුහය'), ('How the group is organised', 'සමූහය සංවිධානය වී ඇති ආකාරය'), None)
               + '<div class="grp-org"><div class="grp-parent"><div class="grp-parent-logo"><img src="assets/images/CTWH1.png" alt="" width="40" height="40" loading="lazy" decoding="async"></div><div>'
               + tx('div', 'g.cos.parent.label', 'Parent company', 'මව් සමාගම', cls='grp-parent-label font-sinhala-heading')

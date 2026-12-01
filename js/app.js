@@ -1104,7 +1104,7 @@ function getSiteConfig() {
     brandLabel: '',
     nav: [
       { key: 'companies', href: 'companies.html', i18n: 'chrome.group.nav.companies', label: 'Our Companies' },
-      { key: 'it', href: 'it/', i18n: 'chrome.group.nav.it', label: 'Citadel IT Solutions' },
+      { key: 'it', href: 'https://it.citadeltriad.com/', i18n: 'chrome.group.nav.it', label: 'Citadel IT Solutions' },
       { key: 'about', href: 'about.html', i18n: 'chrome.group.nav.about', label: 'About' }
     ],
     crossLink: null,
@@ -1116,7 +1116,7 @@ function getSiteConfig() {
     copyright: '© 2026 Citadel Triad. All rights reserved. Colombo, Sri Lanka.',
     footer: [
       { i18n: 'chrome.group.footer.companiesTitle', title: 'Our companies', links: [
-        { href: 'it/', i18n: 'chrome.group.footer.it', label: 'Citadel IT Solutions' },
+        { href: 'https://it.citadeltriad.com/', i18n: 'chrome.group.footer.it', label: 'Citadel IT Solutions' },
         { href: null, i18n: 'chrome.group.footer.realEstate', label: 'Citadel Real Estate (coming soon)' }
       ] },
       { i18n: 'chrome.group.footer.groupTitle', title: 'The group', links: [

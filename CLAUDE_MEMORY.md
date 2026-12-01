@@ -83,3 +83,10 @@ A copy lives in the project files (`/mnt/project-files/CLAUDE_MEMORY.md`); keep 
 - Build fixes: removed empty `package-lock.json` (made Cloudflare run npm ci); `_headers` must use `#` comments; CSS/JS cache shortened to 1 hour because file names are not versioned.
 - New logo: `assets/images/CTIT-BL-HRZ.png` / `CTIT-WH-HRZ.png` (Citadel tower + CITADEL wordmark + "IT SOLUTIONS"), used in the IT site header/footer. Copies in project files `brand/`.
 - Owner wanted the earlier rich POS page back (live register mock-up, industry tabs, hardware cards, quote builder, sample register). Restored on it/pos.html from history (commit e1d16b4) with honest wording; body in `scripts/pages/it-pos.body.html`, text in `scripts/pages/pos-translations.json`, logic in `js/pos.js`, styles in `css/pos.css`. Lesson: don't replace a page the owner built without asking.
+
+### 2026-12-01 — Full check after PR #9 (PR #10)
+- PR #9 merged; both production builds succeeded. The owner saw an unstyled POS page: browser cache of old CSS/JS (1 hour cache). Fix: `scripts/cache-bust.py` adds `?v=<hash>` to CSS/JS links on every build.
+- POS page polish: light-mode trust tiles and call box, "Get a quote" double arrow removed, summary says "1 outlet / 1 terminal", "Live estimate" badge (no price shown) renamed "Your selection".
+- Group site now links to https://it.citadeltriad.com/ instead of `it/`. `_redirects` points old URLs and `/it/*` to it.citadeltriad.com.
+- Preview (non-production) builds still fail in both workers; production builds work. Owner to open the failed build log or disable preview builds (Settings → Builds → "Previews Base" tab).
+- Still to do: move citadeltriad.com from the old Pages project to worker `citadel-group`.

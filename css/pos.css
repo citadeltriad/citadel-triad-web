@@ -617,3 +617,12 @@ html[data-theme="light"] .pos-sim-item-btn {
     display: flex;
   }
 }
+
+/* Hero trust tiles: light backgrounds and readable text in light mode */
+html[data-theme="light"] .pos-trust-tile { background: #ffffff; border-color: #e2e8f0; }
+html[data-theme="light"] .pos-trust-tile .text-white { color: #0f172a; }
+html[data-theme="light"] .pos-trust-tile .text-slate-400 { color: #475569; }
+html[data-theme="light"] .pos-call-tile { background: #ffffff; border-color: #e2e8f0; }
+html[data-theme="light"] .pos-call-tile .text-white { color: #0f172a; }
+html[data-theme="light"] .pos-call-tile .text-slate-400 { color: #475569; }
+html[data-theme="light"] .pos-call-tile a { color: #047857; }

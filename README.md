@@ -36,7 +36,8 @@ Each site is a Cloudflare Worker that serves static files, connected to this rep
 - Config lives in `wrangler.jsonc` (root) and `it/wrangler.jsonc`. The Worker name in the dashboard must match `name` in that file.
 - `.assetsignore` keeps repo files (scripts, docs, Markdown, config) off the public site.
 - `_headers` and `_redirects` work the same as on Pages.
-- Until `it.citadeltriad.com` is live, the IT site also works at `citadeltriad.com/it/`, and `_redirects` sends old URLs there. Once it is live, change the targets in `_redirects` to `https://it.citadeltriad.com/...` and add `/it/* https://it.citadeltriad.com/:splat 301`.
+- `it.citadeltriad.com` is live. `_redirects` on the group site sends old URLs and anything under `/it/` to it.
+- `scripts/build.sh` ends with `scripts/cache-bust.py`, which adds `?v=<hash>` to CSS and JS links so visitors get new files after each deploy.
 - The older Pages project `citadel-triad-web` deploys from a different repo (`Citadel-Triad-Org/citadel-triad-web`). Move `citadeltriad.com` from it to `citadel-group` once `citadel-group` is checked.
 
 ### Adding a new company (for example Citadel Real Estate)
