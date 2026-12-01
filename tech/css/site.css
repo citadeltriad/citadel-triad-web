@@ -1,0 +1,201 @@
+/* Citadel sites: small additions on top of group.css
+   (company label in the header, footer extras, 4-up cards, contact page). */
+
+/* Company name next to the Citadel Triad logo (IT site) */
+.brand-dock { gap: 0.65rem; }
+.brand-company-label {
+  display: inline-block;
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--border-strong);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.site-footer .brand-company-label { display: none; }
+@media (max-width: 479px) { .site-header .brand-company-label { display: none; } }
+
+/* Group note: white logo needs a dark tile */
+.grp-note img { box-sizing: content-box; width: 28px; height: 28px; padding: 8px; border-radius: 12px; background: #0A0A0B; }
+
+/* Footer */
+@media (min-width: 1024px) {
+  .footer-grid.footer-grid-site { grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); }
+}
+.footer-link-muted { display: inline-block; font-size: 0.8125rem; color: rgba(148,163,184,0.6); }
+.footer-cross-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 999px;
+  color: rgba(255,255,255,0.8);
+  font-size: 0.75rem;
+  text-decoration: none;
+  transition: border-color var(--motion-ui), color var(--motion-ui);
+}
+.footer-cross-link:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
+
+/* Lead service card (Citadel POS) */
+.cap-card.is-lead .cap-by { color: var(--accent-blue); }
+
+/* 4-up card grid (industries) */
+.grp-companies.grp-companies-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1099px) { .grp-companies.grp-companies-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .grp-companies.grp-companies-4 { grid-template-columns: 1fr; } }
+
+/* Contact page */
+.contact-intro { padding-top: clamp(1.5rem, 4vw, 3rem); }
+.contact-intro .grp-title { font-size: clamp(2.2rem, 5vw, 3.75rem); }
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: start;
+}
+@media (max-width: 899px) { .contact-layout { grid-template-columns: 1fr; } }
+.contact-form-wrap {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+}
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 640px) { .contact-row { grid-template-columns: 1fr; } }
+.contact-field { display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.85rem; font-weight: 500; color: var(--text-primary); }
+.contact-field input, .contact-field select, .contact-field textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--canvas-bg);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+.contact-field textarea { resize: vertical; min-height: 130px; }
+.contact-field input:focus, .contact-field select:focus, .contact-field textarea:focus {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+.contact-field [aria-invalid="true"] { border-color: #DC2626; }
+.contact-error { margin: 0; font-size: 0.85rem; color: #DC2626; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.contact-actions .grp-btn { cursor: pointer; font: inherit; }
+.contact-hint { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+.contact-cards { display: grid; gap: 0.75rem; }
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.2rem 1.35rem;
+  border-radius: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: border-color var(--motion-ui);
+}
+a.contact-card:hover { border-color: var(--accent-blue); }
+.contact-card-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.contact-card-value { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 500; }
+
+/* Page heroes: sunset image in light mode, night image in dark mode */
+.grp-hero-media img { opacity: 0.78; }
+.grp-hero-img-dark { display: none; }
+html[data-theme="dark"] .grp-hero-img-light { display: none; }
+html[data-theme="dark"] .grp-hero-img-dark { display: block; }
+
+/* Group at a glance */
+.grp-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.grp-fact { padding: 1.35rem 1.25rem 1.35rem 0; }
+.grp-fact + .grp-fact { padding-left: 1.25rem; border-left: 1px solid var(--border-subtle); }
+.grp-fact dt {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.grp-fact dd {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+.grp-facts-band { padding-top: 0.25rem; }
+@media (max-width: 899px) {
+  .grp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grp-fact:nth-child(3) { padding-left: 0; border-left: 0; }
+  .grp-fact:nth-child(n+3) { border-top: 1px solid var(--border-subtle); }
+}
+
+/* About intro: text with a facts panel */
+.grp-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+}
+.grp-intro .grp-head { margin-bottom: 0; }
+.grp-facts.grp-facts-panel {
+  grid-template-columns: 1fr;
+  padding: 0.25rem 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  background: var(--card-bg);
+}
+.grp-facts-panel .grp-fact,
+.grp-facts-panel .grp-fact + .grp-fact { padding: 1.1rem 0; border-left: 0; }
+.grp-facts-panel .grp-fact + .grp-fact { border-top: 1px solid var(--border-subtle); }
+@media (max-width: 899px) { .grp-intro { grid-template-columns: 1fr; } }
+
+/* Sector cards: sector label above the company name */
+.grp-card-sector { display: block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 0.3rem; }
+
+/* News and blog listings */
+.post-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1099px) { .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .post-grid { grid-template-columns: 1fr; } }
+.post-card .grp-card-name { font-size: 1.15rem; line-height: 1.35; }
+.post-card .grp-card-link { margin-top: auto; }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.post-date { font-size: 0.8rem; color: var(--text-muted); }
+.post-tag { font-size: 0.72rem; font-weight: 500; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(37, 99, 235, 0.08); color: var(--accent-blue); }
+
+/* Article pages */
+.post-article { max-width: 760px; margin-inline: auto; padding-top: clamp(1.5rem, 4vw, 3rem); }
+.post-article .grp-title { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.12; margin: 0.6rem 0 0.8rem; }
+.post-back { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.88rem; color: var(--text-muted); text-decoration: none; margin-bottom: 1.25rem; }
+.post-back::before { content: ""; width: 0.5rem; height: 0.5rem; border-left: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); }
+.post-back:hover { color: var(--accent-blue); }
+.post-byline { font-size: 0.88rem; color: var(--text-muted); margin: 0 0 1rem; }
+.post-body { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--border-subtle); }
+.post-body p, .post-body li { font-size: 1.04rem; line-height: 1.75; color: var(--text-body); }
+.post-body p { margin: 0 0 1.15rem; }
+.post-body h2 { font-family: var(--font-heading); font-size: clamp(1.3rem, 2.4vw, 1.6rem); font-weight: 600; letter-spacing: -0.015em; color: var(--text-primary); margin: 2rem 0 0.8rem; }
+.post-body ul { margin: 0 0 1.25rem; padding-left: 1.25rem; list-style: disc; }
+.post-body li { margin-bottom: 0.55rem; }
+.post-body li::marker { color: var(--accent-blue); }
+
+/* Feature grids with 2 or 4 items: avoid a lone card on the last row */
+@media (min-width: 900px) {
+  .grp-features:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grp-features:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.post-back { display: flex; width: fit-content; }

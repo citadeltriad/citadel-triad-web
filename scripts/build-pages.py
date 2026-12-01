@@ -6,6 +6,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
 GROUP = 'https://citadeltriad.com'
 IT = 'https://it.citadeltriad.com'
+TECH = 'https://technologies.citadeltriad.com'
 TR = {'en': {}, 'si': {}}
 
 def _set(lang, key, val):
@@ -133,10 +134,10 @@ def note(key, title, lead, href, button):
 BOOT = re.search(r'(  <script>\n    /\* -- Citadel Triad: Theme.*?</script>\n)', open('about.html').read(), re.S).group(1)
 
 def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='', ld=None, noindex=False, extra_css='', raw_body=False, pre_js=''):
-    base = GROUP if site == 'group' else IT
-    rel = path[3:] if path.startswith('it/') else path
+    base = {'group': GROUP, 'it': IT, 'tech': TECH}[site]
+    rel = path.split('/', 1)[1] if path.startswith(('it/', 'tech/')) else path
     url = base + '/' + ('' if rel == 'index.html' else rel)
-    site_name = 'Citadel Triad' if site == 'group' else 'Citadel IT Solutions'
+    site_name = {'group': 'Citadel Triad', 'it': 'Citadel IT Solutions', 'tech': 'Citadel Triad Technologies'}[site]
     _set('en', f'pageTitles.{page_id}', title[0]); _set('si', f'pageTitles.{page_id}', title[1])
     seo = (f'  <meta name="description" content="{html.escape(desc)}" />\n'
            + ('  <meta name="robots" content="noindex" />\n' if noindex else f'  <link rel="canonical" href="{url}" />\n')
@@ -225,12 +226,12 @@ def contact_page(path, site, ns, topics, intro_title, intro_lead, desc, ld):
             + tx('h1', f'{ns}.contact.title', *intro_title, cls='grp-title font-sinhala-heading')
             + tx('p', f'{ns}.contact.lead', *intro_lead, cls='grp-lead font-sinhala-body') + '</section>'
             + f'<section class="grp-section"><div class="contact-layout"><div class="contact-form-wrap">{form}</div><div class="contact-cards">{cards}</div></div></section>')
-    page_id = 'contact' if site == 'group' else 'it-contact'
-    title = ('Contact Citadel Triad', 'Citadel Triad අමතන්න') if site == 'group' else ('Contact Citadel IT Solutions', 'Citadel IT Solutions අමතන්න')
+    page_id = {'group': 'contact', 'it': 'it-contact', 'tech': 'tc-contact'}[site]
+    title = intro_title if site == 'tech' else ('Contact Citadel Triad', 'Citadel Triad අමතන්න') if site == 'group' else ('Contact Citadel IT Solutions', 'Citadel IT Solutions අමතන්න')
     page(path, site, page_id, title, desc, main, extra_js='\n  <script src="js/contact.js" defer></script>', ld=ld)
 
 def page_404(path, site):
-    pid = '404' if site == 'group' else 'it-404'
+    pid = {'group': '404', 'it': 'it-404', 'tech': 'tc-404'}[site]
     main = ('<section class="grp-404">' + '<span class="grp-404-code">404</span>'
             + tx('h1', 'chrome.notFound.title', 'This page could not be found', 'මෙම පිටුව සොයාගත නොහැක', cls='grp-title font-sinhala-heading')
             + tx('p', 'chrome.notFound.lead', 'The page may have moved. Use the links below to find your way.', 'පිටුව වෙනත් තැනකට ගෙන ගොස් ඇති විය හැක. පහත සබැඳි භාවිතා කරන්න.', cls='grp-lead font-sinhala-body')
@@ -256,12 +257,12 @@ SECTOR_CARDS = [
     'සෑම ප්‍රමාණයකම ව්‍යාපාර සඳහා විකුණුම් පද්ධති, ඩිජිටල් අලෙවිකරණය, ව්‍යාපාර ස්වයංක්‍රීයකරණය සහ IT යටිතල පහසුකම් කළමනාකරණය.'),
    [('Citadel POS', 'Citadel POS'), ('Digital marketing', 'ඩිජිටල් අලෙවිකරණය'), ('Automation', 'ස්වයංක්‍රීයකරණය'), ('IT infrastructure', 'IT යටිතල පහසුකම්')],
    ('Visit Citadel IT Solutions', 'Citadel IT Solutions වෙත පිවිසෙන්න'), True, False),
-  ('g.sec.tech', 'technologies.html', 'tech', ('Launching', 'දියත් කෙරෙමින්'), 'is-group',
+  ('g.sec.tech', TECH + '/', 'tech', ('Launching', 'දියත් කෙරෙමින්'), 'is-group',
    ('IoT and Innovation', 'IoT සහ නවෝත්පාදන'), ('Citadel Triad Technologies', 'Citadel Triad Technologies'),
    ('Connected devices, sensors and software products designed and built by the group, starting with solutions for businesses.',
     'ව්‍යාපාර සඳහා විසඳුම්වලින් ආරම්භ කරමින්, සමූහය විසින් නිර්මාණය කර ගොඩනගන සම්බන්ධිත උපාංග, සංවේදක සහ මෘදුකාංග නිෂ්පාදන.'),
    [('IoT', 'IoT'), ('Monitoring', 'නිරීක්ෂණය'), ('Own products', 'අපේම නිෂ්පාදන')],
-   ('Explore Citadel Triad Technologies', 'Citadel Triad Technologies ගවේෂණය කරන්න'), False, False),
+   ('Visit Citadel Triad Technologies', 'Citadel Triad Technologies වෙත පිවිසෙන්න'), False, False),
   ('g.sec.re', None, 'estate', ('Planned', 'සැලසුම් කර ඇත'), '',
    ('Real Estate', 'නිශ්චල දේපළ'), ('Citadel Real Estate', 'Citadel Real Estate'),
    ('A planned company for real estate. Details will be announced on our news page when it launches.',
@@ -333,8 +334,8 @@ NEWS = [
          ('ul', [('Monitoring products that track conditions such as temperature, power and equipment status', 'උෂ්ණත්වය, විදුලිය සහ උපකරණ තත්ත්වය වැනි තත්ත්වයන් නිරීක්ෂණය කරන නිෂ්පාදන'),
                  ('Dashboards and alerts that let owners see what is happening from their phone', 'අයිතිකරුවන්ට තම දුරකථනයෙන් සිදුවන දේ බැලීමට ඉඩ දෙන උපකරණ පුවරු සහ ඇඟවීම්'),
                  ('Pilot projects with businesses before any product is released', 'ඕනෑම නිෂ්පාදනයක් නිකුත් කිරීමට පෙර ව්‍යාපාර සමඟ පරීක්ෂණ ව්‍යාපෘති')]),
-         ('p', 'Businesses interested in taking part in a pilot can contact the group through citadeltriad.com.',
-               'පරීක්ෂණ ව්‍යාපෘතියකට සහභාගී වීමට කැමති ව්‍යාපාරවලට citadeltriad.com හරහා සමූහය අමතන්න පුළුවන්.'),
+         ('p', 'The company has its own website at technologies.citadeltriad.com. Businesses interested in taking part in a pilot can apply there.',
+               'සමාගමට technologies.citadeltriad.com හි තමන්ගේම වෙබ් අඩවියක් ඇත. පරීක්ෂණ ව්‍යාපෘතියකට සහභාගී වීමට කැමති ව්‍යාපාරවලට එහිදී අයදුම් කළ හැක.'),
        ]),
   dict(slug='news-group-website.html', date=('1 December 2026', '2026 දෙසැම්බර් 1'), icon='it',
        title=('Citadel Triad launches its new group website', 'Citadel Triad සිය නව සමූහ වෙබ් අඩවිය දියත් කරයි'),
@@ -495,7 +496,7 @@ def build_group():
     main = (hero('g.sec.hero', ('OUR SECTORS', 'අපගේ ක්ෂේත්‍ර'), ('One group, dedicated companies for each sector', 'එක් සමූහයක්, එක් එක් ක්ෂේත්‍රයට කැපවූ සමාගම්'),
                  ('Citadel Triad serves customers through a separate company in each sector. Each has its own specialists, its own website and the backing of the group.',
                   'Citadel Triad එක් එක් ක්ෂේත්‍රයේ වෙනම සමාගමක් හරහා ගනුදෙනුකරුවන්ට සේවය කරයි. සෑම එකකටම තමන්ගේම විශේෂඥයන්, තමන්ගේම වෙබ් අඩවිය සහ සමූහයේ සහාය ඇත.'),
-                 btn(IT + '/', 'g.sec.hero.cta1', 'Citadel IT Solutions', 'Citadel IT Solutions') + btn('technologies.html', 'g.sec.hero.cta2', 'Citadel Triad Technologies', 'Citadel Triad Technologies', kind='ghost'))
+                 btn(IT + '/', 'g.sec.hero.cta1', 'Citadel IT Solutions', 'Citadel IT Solutions') + btn(TECH + '/', 'g.sec.hero.cta2', 'Citadel Triad Technologies', 'Citadel Triad Technologies', kind='ghost'))
         + section(head_block('g.sec.list', ('SECTORS AND COMPANIES', 'ක්ෂේත්‍ර සහ සමාගම්'), ('Our sectors', 'අපගේ ක්ෂේත්‍ර'), None) + sector_cards())
         + section(head_block('g.home.why', ('WHY CITADEL', 'ඇයි Citadel'), ('What you can expect from every Citadel company', 'සෑම Citadel සමාගමකින්ම ඔබට බලාපොරොත්තු විය හැකි දේ'), None)
               + features('g.why', WHY))
@@ -584,37 +585,6 @@ def build_group():
         ('Contact Citadel Triad', 'Citadel Triad අමතන්න'),
         ('Send us a message and we will pass it to the right Citadel company.', 'අපට පණිවිඩයක් එවන්න. අපි එය නිවැරදි Citadel සමාගම වෙත යොමු කරන්නෙමු.'),
         'Contact the Citadel Triad Group in Colombo, Sri Lanka, by WhatsApp, phone or email.', ORG)
-
-    # ---------------- Citadel Triad Technologies landing page
-    main = (hero('g.tech.hero', ('CITADEL TRIAD TECHNOLOGIES · IOT AND INNOVATION', 'CITADEL TRIAD TECHNOLOGIES · IOT සහ නවෝත්පාදන'),
-                 ('Connected products that help businesses see and act sooner.', 'ව්‍යාපාරවලට ඉක්මනින් දැක ක්‍රියා කිරීමට උදව් වන සම්බන්ධිත නිෂ්පාදන.'),
-                 ('Citadel Triad Technologies designs and builds the group\'s own IoT and software products: devices that measure what matters in a business and tell the right person in time.',
-                  'Citadel Triad Technologies සමූහයේම IoT සහ මෘදුකාංග නිෂ්පාදන නිර්මාණය කර ගොඩනගයි: ව්‍යාපාරයක වැදගත් දේ මැන, නියමිත වේලාවට නිවැරදි පුද්ගලයාට දන්වන උපාංග.'),
-                 btn('contact.html?topic=technologies', 'g.tech.hero.cta1', 'Become a pilot partner', 'පරීක්ෂණ හවුල්කරුවෙකු වන්න') + btn('sectors.html', 'g.tech.hero.cta2', 'Our sectors', 'අපගේ ක්ෂේත්‍ර', kind='ghost'))
-        + f'<section class="grp-section grp-facts-band" aria-label="Citadel Triad Technologies at a glance">' + facts('g.tech.facts', [
-              (('Status', 'තත්ත්වය'), ('Launching, pilots open', 'දියත් කෙරෙමින්, පරීක්ෂණ විවෘතයි')),
-              (('Sector', 'ක්ෂේත්‍රය'), ('IoT and innovation', 'IoT සහ නවෝත්පාදන')),
-              (('Part of', 'අයත් වන්නේ'), ('Citadel Triad Group', 'Citadel Triad සමූහය')),
-              (('Based in', 'පිහිටීම'), ('Colombo, Sri Lanka', 'කොළඹ, ශ්‍රී ලංකාව'))]) + '</section>'
-        + section(head_block('g.tech.what', ('WHAT WE BUILD', 'අප ගොඩනගන දේ'), ('Product areas', 'නිෂ්පාදන ක්ෂේත්‍ර'),
-              ('Each product starts from a problem a business already has, and is tested with real users before release.',
-               'සෑම නිෂ්පාදනයක්ම ආරම්භ වන්නේ ව්‍යාපාරයකට දැනටමත් ඇති ගැටලුවකින් වන අතර, නිකුත් කිරීමට පෙර සැබෑ පරිශීලකයන් සමඟ පරීක්ෂා කෙරේ.'))
-              + features('g.tech.areas', [
-                  (('Monitoring', 'නිරීක්ෂණය'), ('Sensors for temperature, humidity, power and equipment status, with alerts to your phone.', 'ඔබේ දුරකථනයට ඇඟවීම් සහිතව, උෂ්ණත්වය, ආර්ද්‍රතාවය, විදුලිය සහ උපකරණ තත්ත්වය සඳහා සංවේදක.')),
-                  (('Dashboards and alerts', 'උපකරණ පුවරු සහ ඇඟවීම්'), ('One view of every connected site, with history and reports.', 'ඉතිහාසය සහ වාර්තා සහිතව, සෑම සම්බන්ධිත ස්ථානයකම එක් දසුනක්.')),
-                  (('Innovation projects', 'නවෝත්පාදන ව්‍යාපෘති'), ('New ideas tested as small pilots with partner businesses before they become products.', 'නිෂ්පාදන බවට පත් වීමට පෙර හවුල්කාර ව්‍යාපාර සමඟ කුඩා පරීක්ෂණ ලෙස අත්හදා බලන නව අදහස්.')),
-              ]), cls='home-section')
-        + section(head_block('g.tech.how', ('HOW PILOTS WORK', 'පරීක්ෂණ ක්‍රියා කරන ආකාරය'), ('From problem to product', 'ගැටලුවේ සිට නිෂ්පාදනය දක්වා'), None)
-              + steps('g.tech.steps', [
-                  (('Choose a problem', 'ගැටලුවක් තෝරන්න'), ('We agree one problem that costs your business time or money.', 'ඔබේ ව්‍යාපාරයට කාලය හෝ මුදල් වැය කරන එක් ගැටලුවක් අපි එකඟ වෙමු.')),
-                  (('Install and measure', 'ස්ථාපනය කර මනින්න'), ('We install a small set of devices and measure for an agreed period.', 'අපි උපාංග කුඩා කට්ටලයක් ස්ථාපනය කර එකඟ වූ කාලයක් මනිමු.')),
-                  (('Review the results', 'ප්‍රතිඵල සමාලෝචනය කරන්න'), ('Together we review the data and decide what to keep and improve.', 'අපි එක්ව දත්ත සමාලෝචනය කර තබා ගත යුතු සහ වැඩිදියුණු කළ යුතු දේ තීරණය කරමු.')),
-              ]))
-        + cta('g.tech.cta', ('Have a problem IoT could solve?', 'IoT මගින් විසඳිය හැකි ගැටලුවක් තිබේද?'),
-              ('Tell us about it. Pilot partners help shape our first products.', 'ඒ ගැන අපට කියන්න. පරීක්ෂණ හවුල්කරුවන් අපගේ පළමු නිෂ්පාදන හැඩගැස්වීමට උදව් කරයි.'),
-              'contact.html?topic=technologies', ('Contact us', 'අප අමතන්න')))
-    page('technologies.html', 'group', 'technologies', ('Citadel Triad Technologies | IoT and Innovation', 'Citadel Triad Technologies | IoT සහ නවෝත්පාදන'),
-         'Citadel Triad Technologies, part of the Citadel Triad Group in Colombo, Sri Lanka, designs and builds IoT and software products for businesses.', main, ld=ORG)
 
     page_404('404.html', 'group')
 
@@ -811,6 +781,11 @@ def chrome_strings():
      ('chrome.it.footer.groupTitle', 'Citadel Triad Group', 'Citadel Triad සමූහය'), ('chrome.it.footer.howWeWork', 'How we work', 'අප වැඩ කරන ආකාරය'),
      ('chrome.it.footer.groupHome', 'Group home', 'සමූහයේ මුල් පිටුව'), ('chrome.it.footer.groupCompanies', 'Group sectors', 'සමූහ ක්ෂේත්‍ර'), ('chrome.it.footer.groupNews', 'Group news', 'සමූහ පුවත්'),
      ('chrome.it.footer.groupAbout', 'About the group', 'සමූහය ගැන'),
+     ('chrome.tc.brandLabel', 'Technologies', 'Technologies'), ('chrome.tc.nav.solutions', 'Solutions', 'විසඳුම්'), ('chrome.tc.nav.pilot', 'Pilot Program', 'පරීක්ෂණ වැඩසටහන'),
+     ('chrome.tc.summary', 'Citadel Triad Technologies is the IoT and innovation company of the Citadel Triad Group, based in Colombo, Sri Lanka.', 'Citadel Triad Technologies යනු කොළඹ, ශ්‍රී ලංකාවේ පිහිටි Citadel Triad සමූහයේ IoT සහ නවෝත්පාදන සමාගමයි.'),
+     ('chrome.tc.tagline', 'See it sooner. Act in time.', 'ඉක්මනින් දකින්න. නියමිත වේලාවට ක්‍රියා කරන්න.'),
+     ('chrome.tc.copyright', '© 2026 Citadel Triad Technologies, a Citadel Triad company. All rights reserved.', '© 2026 Citadel Triad Technologies, Citadel Triad සමාගමකි. සියලු හිමිකම් ඇවිරිණි.'),
+     ('chrome.tc.footer.solutionsTitle', 'Solutions', 'විසඳුම්'), ('chrome.tc.footer.companyTitle', 'Company', 'සමාගම'),
      ('chrome.contact.waGreeting', 'Hello Citadel, I am contacting you from your website.', 'ආයුබෝවන් Citadel, මම ඔබේ වෙබ් අඩවියෙන් සම්බන්ධ වෙමි.'),
      ('chrome.contact.waName', 'Name', 'නම'), ('chrome.contact.waCompany', 'Business', 'ව්‍යාපාරය'), ('chrome.contact.waTopic', 'Topic', 'මාතෘකාව'),
      ('chrome.contact.emailSubject', 'Website enquiry', 'වෙබ් අඩවි විමසීම'),
@@ -823,13 +798,125 @@ def write_sitemaps():
     def sm(base, pages):
         urls = ''.join(f'  <url><loc>{base}/{p}</loc></url>\n' for p in pages)
         return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
-    open('sitemap.xml', 'w').write(sm(GROUP, ['', 'sectors.html', 'technologies.html', 'about.html', 'investors.html', 'news.html', 'blog.html', 'contact.html'] + [x['slug'] for x in NEWS + BLOG]))
+    open('sitemap.xml', 'w').write(sm(GROUP, ['', 'sectors.html', 'about.html', 'investors.html', 'news.html', 'blog.html', 'contact.html'] + [x['slug'] for x in NEWS + BLOG]))
     open('it/sitemap.xml', 'w').write(sm(IT, ['', 'pos.html', 'digital-marketing.html', 'automation.html', 'it-infrastructure.html', 'industries.html', 'how-we-work.html', 'contact.html']))
+    open('tech/sitemap.xml', 'w').write(sm(TECH, ['', 'solutions.html', 'pilot-program.html', 'contact.html']))
+    open('tech/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {TECH}/sitemap.xml\n')
     open('it/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {IT}/sitemap.xml\n')
+
+# ================================================================== TECHNOLOGIES SITE (technologies.citadeltriad.com, folder tech/)
+TECH_ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Citadel Triad Technologies", "url": TECH + "/",
+            "logo": TECH + "/assets/images/CTBL1.png", "email": "hello@citadeltriad.com", "telephone": "+94762441238",
+            "parentOrganization": {"@type": "Organization", "name": "Citadel Triad", "url": GROUP + "/"},
+            "address": {"@type": "PostalAddress", "addressLocality": "Colombo", "addressCountry": "LK"}}
+
+TC_CTA = lambda: cta('tc.cta', ('Have a problem IoT could solve?', 'IoT මගින් විසඳිය හැකි ගැටලුවක් තිබේද?'),
+    ('Tell us about it. Pilot partners help shape our first products.', 'ඒ ගැන අපට කියන්න. පරීක්ෂණ හවුල්කරුවන් අපගේ පළමු නිෂ්පාදන හැඩගැස්වීමට උදව් කරයි.'),
+    'contact.html', ('Contact us', 'අප අමතන්න'))
+
+TC_NOTE = lambda: note('tc.groupNote', ('Part of the Citadel Triad Group', 'Citadel Triad සමූහයේ කොටසකි'),
+    ('Citadel Triad Technologies is the IoT and innovation company of Citadel Triad, a Sri Lankan group of companies headquartered in Colombo.',
+     'Citadel Triad Technologies යනු කොළඹ මූලස්ථානය පිහිටි ශ්‍රී ලාංකේය සමාගම් සමූහයක් වන Citadel Triad හි IoT සහ නවෝත්පාදන සමාගමයි.'),
+    GROUP + '/', ('Visit the group', 'සමූහයට පිවිසෙන්න'))
+
+TC_AREAS = [
+  (('Cold chain monitoring', 'ශීත දාම නිරීක්ෂණය'), ('Temperature and humidity sensors for fridges, freezers and cold rooms, with an alert before stock is at risk.', 'තොග අවදානමට ලක් වීමට පෙර ඇඟවීමක් සහිතව, ශීතකරණ, අධිශීතකරණ සහ ශීත කාමර සඳහා උෂ්ණත්ව සහ ආර්ද්‍රතා සංවේදක.')),
+  (('Energy monitoring', 'බලශක්ති නිරීක්ෂණය'), ('Meters that show how much electricity each area or machine uses, and when, so you can cut waste.', 'අපතේ යාම අඩු කිරීමට හැකි වන සේ, එක් එක් ප්‍රදේශය හෝ යන්ත්‍රය කොපමණ විදුලිය භාවිතා කරන්නේද, කවදාද යන්න පෙන්වන මීටර.')),
+  (('Equipment health', 'උපකරණ සෞඛ්‍යය'), ('Status and run-time tracking for pumps, generators and machines, so faults are found before a breakdown.', 'බිඳවැටීමකට පෙර දෝෂ සොයා ගැනීමට, පොම්ප, ජනක සහ යන්ත්‍ර සඳහා තත්ත්වය සහ ක්‍රියාකාරී කාලය නිරීක්ෂණය.')),
+  (('Security and safety', 'ආරක්ෂාව සහ සුරක්ෂිතභාවය'), ('Door, motion, smoke and water-leak sensors that notify the right person straight away.', 'නිවැරදි පුද්ගලයාට වහාම දැනුම් දෙන දොර, චලන, දුම් සහ ජල කාන්දු සංවේදක.')),
+]
+
+def build_tech():
+    # ---------------- home
+    main = (hero('tc.home.hero', ('CITADEL TRIAD TECHNOLOGIES · IOT AND INNOVATION', 'CITADEL TRIAD TECHNOLOGIES · IOT සහ නවෝත්පාදන'),
+                 ('Connected products that help businesses see and act sooner.', 'ව්‍යාපාරවලට ඉක්මනින් දැක ක්‍රියා කිරීමට උදව් වන සම්බන්ධිත නිෂ්පාදන.'),
+                 ('Citadel Triad Technologies designs and builds IoT and software products: devices that measure what matters in a business and tell the right person in time.',
+                  'Citadel Triad Technologies IoT සහ මෘදුකාංග නිෂ්පාදන නිර්මාණය කර ගොඩනගයි: ව්‍යාපාරයක වැදගත් දේ මැන, නියමිත වේලාවට නිවැරදි පුද්ගලයාට දන්වන උපාංග.'),
+                 btn('pilot-program.html', 'tc.home.hero.cta1', 'Become a pilot partner', 'පරීක්ෂණ හවුල්කරුවෙකු වන්න') + btn('solutions.html', 'tc.home.hero.cta2', 'Our solutions', 'අපගේ විසඳුම්', kind='ghost'))
+        + '<section class="grp-section grp-facts-band" aria-label="Citadel Triad Technologies at a glance">' + facts('tc.facts', [
+              (('Status', 'තත්ත්වය'), ('Launching, pilots open', 'දියත් කෙරෙමින්, පරීක්ෂණ විවෘතයි')),
+              (('Sector', 'ක්ෂේත්‍රය'), ('IoT and innovation', 'IoT සහ නවෝත්පාදන')),
+              (('Part of', 'අයත් වන්නේ'), ('Citadel Triad Group', 'Citadel Triad සමූහය')),
+              (('Based in', 'පිහිටීම'), ('Colombo, Sri Lanka', 'කොළඹ, ශ්‍රී ලංකාව'))]) + '</section>'
+        + section(head_block('tc.home.what', ('WHAT WE BUILD', 'අප ගොඩනගන දේ'), ('Solution areas', 'විසඳුම් ක්ෂේත්‍ර'),
+              ('Each solution starts from a problem a business already has, and is tested with real users before release.',
+               'සෑම විසඳුමක්ම ආරම්භ වන්නේ ව්‍යාපාරයකට දැනටමත් ඇති ගැටලුවකින් වන අතර, නිකුත් කිරීමට පෙර සැබෑ පරිශීලකයන් සමඟ පරීක්ෂා කෙරේ.'),
+              row_btn=btn('solutions.html', 'tc.home.what.all', 'All solutions', 'සියලු විසඳුම්', kind='outline'))
+              + features('tc.areas', TC_AREAS), cls='home-section')
+        + section(head_block('tc.home.who', ('WHO IT IS FOR', 'කා සඳහාද'), ('Built for Sri Lankan businesses', 'ශ්‍රී ලාංකේය ව්‍යාපාර සඳහා ගොඩනගා'), None)
+              + '<div class="grp-companies grp-companies-4">'
+              + card('tc.who.retail', None, 'cart', ('Retail', 'සිල්ලර'), '', ('Supermarkets and shops', 'සුපිරි වෙළඳසැල් සහ සාප්පු'),
+                     ('Cold chain, energy use and after-hours security.', 'ශීත දාමය, බලශක්ති භාවිතය සහ වැඩ වේලාවෙන් පසු ආරක්ෂාව.'))
+              + card('tc.who.food', None, 'food', ('Food', 'ආහාර'), '', ('Restaurants and bakeries', 'අවන්හල් සහ බේකරි'),
+                     ('Fridge and freezer temperatures, gas and smoke alerts.', 'ශීතකරණ සහ අධිශීතකරණ උෂ්ණත්වය, ගෑස් සහ දුම් ඇඟවීම්.'))
+              + card('tc.who.pharma', None, 'pharma', ('Health', 'සෞඛ්‍ය'), '', ('Pharmacies and clinics', 'ෆාමසි සහ සායන'),
+                     ('Temperature records for medicines that must be kept cool.', 'සිසිල්ව තබා ගත යුතු ඖෂධ සඳහා උෂ්ණත්ව වාර්තා.'))
+              + card('tc.who.ops', None, 'it', ('Operations', 'මෙහෙයුම්'), '', ('Offices, warehouses and factories', 'කාර්යාල, ගබඩා සහ කර්මාන්තශාලා'),
+                     ('Power, equipment health and water-leak detection.', 'විදුලිය, උපකරණ සෞඛ්‍යය සහ ජල කාන්දු හඳුනා ගැනීම.'))
+              + '</div>')
+        + split('tc.home.pilot', ('PILOT PROGRAM', 'පරීක්ෂණ වැඩසටහන'), ('Start with one problem', 'එක් ගැටලුවකින් ආරම්භ කරන්න'),
+              ('We are working with a small number of partner businesses on pilots. You help shape the product and see results in your own business first.',
+               'අපි පරීක්ෂණ සඳහා හවුල්කාර ව්‍යාපාර කුඩා සංඛ්‍යාවක් සමඟ කටයුතු කරමු. ඔබ නිෂ්පාදනය හැඩගැස්වීමට උදව් කරන අතර, ප්‍රතිඵල මුලින්ම ඔබේම ව්‍යාපාරයේ දකියි.'),
+              None, btn('pilot-program.html', 'tc.home.pilot.cta', 'How the pilot program works', 'පරීක්ෂණ වැඩසටහන ක්‍රියා කරන ආකාරය'),
+              [(('Choose a problem', 'ගැටලුවක් තෝරන්න'), ('We agree one problem that costs your business time or money.', 'ඔබේ ව්‍යාපාරයට කාලය හෝ මුදල් වැය කරන එක් ගැටලුවක් අපි එකඟ වෙමු.')),
+               (('Install and measure', 'ස්ථාපනය කර මනින්න'), ('We install a small set of devices and measure for an agreed period.', 'අපි උපාංග කුඩා කට්ටලයක් ස්ථාපනය කර එකඟ වූ කාලයක් මනිමු.')),
+               (('Review the results', 'ප්‍රතිඵල සමාලෝචනය කරන්න'), ('Together we review the data and decide what to keep and improve.', 'අපි එක්ව දත්ත සමාලෝචනය කර තබා ගත යුතු සහ වැඩිදියුණු කළ යුතු දේ තීරණය කරමු.'))])
+        + TC_NOTE() + TC_CTA())
+    page('tech/index.html', 'tech', 'tc-home', ('Citadel Triad Technologies | IoT and Innovation, Sri Lanka', 'Citadel Triad Technologies | IoT සහ නවෝත්පාදන, ශ්‍රී ලංකාව'),
+         'Citadel Triad Technologies, part of the Citadel Triad Group in Colombo, Sri Lanka, designs and builds IoT and software products for businesses.', main, ld=TECH_ORG)
+
+    # ---------------- solutions
+    main = (hero('tc.sol.hero', ('SOLUTIONS', 'විසඳුම්'), ('IoT solutions for businesses', 'ව්‍යාපාර සඳහා IoT විසඳුම්'),
+                 ('Sensors, devices and software that watch the things that cost money when they go wrong.',
+                  'වැරදුණු විට මුදල් වැය වන දේ නිරීක්ෂණය කරන සංවේදක, උපාංග සහ මෘදුකාංග.'),
+                 btn('contact.html', 'tc.sol.hero.cta1', 'Talk to us', 'අප අමතන්න'))
+        + section(head_block('tc.sol.areas', ('SOLUTION AREAS', 'විසඳුම් ක්ෂේත්‍ර'), ('What we monitor', 'අප නිරීක්ෂණය කරන දේ'), None) + features('tc.areas', TC_AREAS))
+        + section(head_block('tc.sol.plat', ('ONE PLATFORM', 'එක් වේදිකාවක්'), ('Every device, one view', 'සෑම උපාංගයක්ම, එක් දසුනක්'),
+              ('All our devices report to the same software, so you see every site in one place.', 'අපගේ සියලු උපාංග එකම මෘදුකාංගයට වාර්තා කරන නිසා, ඔබට සෑම ස්ථානයක්ම එක තැනකින් දැකිය හැක.'))
+              + features('tc.sol.platf', [
+                  (('Dashboard', 'උපකරණ පුවරුව'), ('Live readings and history for every sensor, on a computer or phone.', 'පරිගණකයක හෝ දුරකථනයක, සෑම සංවේදකයක් සඳහාම සජීවී කියවීම් සහ ඉතිහාසය.')),
+                  (('Alerts', 'ඇඟවීම්'), ('Notifications by app, SMS or WhatsApp when a reading goes outside the limits you set.', 'ඔබ සකසන සීමාවෙන් කියවීමක් පිටතට ගිය විට යෙදුම, SMS හෝ WhatsApp හරහා දැනුම්දීම්.')),
+                  (('Reports', 'වාර්තා'), ('Daily and monthly reports you can share with managers, auditors or inspectors.', 'කළමනාකරුවන්, විගණකයන් හෝ පරීක්ෂකයන් සමඟ බෙදා ගත හැකි දෛනික සහ මාසික වාර්තා.')),
+              ]))
+        + TC_CTA())
+    page('tech/solutions.html', 'tech', 'tc-solutions', ('Solutions | Citadel Triad Technologies', 'විසඳුම් | Citadel Triad Technologies'),
+         'IoT solutions from Citadel Triad Technologies: cold chain, energy, equipment health and security monitoring for businesses in Sri Lanka.', main, ld=TECH_ORG)
+
+    # ---------------- pilot program
+    main = (hero('tc.pilot.hero', ('PILOT PROGRAM', 'පරීක්ෂණ වැඩසටහන'), ('Help shape our first products', 'අපගේ පළමු නිෂ්පාදන හැඩගැස්වීමට උදව් කරන්න'),
+                 ('Pilot partners test our solutions in their own business, with our team, before general release.',
+                  'පරීක්ෂණ හවුල්කරුවන් සාමාන්‍ය නිකුතුවට පෙර, අපගේ කණ්ඩායම සමඟ, තමන්ගේම ව්‍යාපාරය තුළ අපගේ විසඳුම් අත්හදා බලයි.'),
+                 btn('contact.html?topic=pilot', 'tc.pilot.hero.cta1', 'Apply to be a pilot partner', 'පරීක්ෂණ හවුල්කරුවෙකු වීමට අයදුම් කරන්න'))
+        + section(head_block('tc.pilot.how', ('HOW IT WORKS', 'එය ක්‍රියා කරන ආකාරය'), ('Four steps', 'පියවර හතරක්'), None)
+              + steps('tc.pilot.steps', [
+                  (('Talk to us', 'අප සමඟ කතා කරන්න'), ('Tell us about your business and the problem you want to solve.', 'ඔබේ ව්‍යාපාරය සහ ඔබට විසඳීමට අවශ්‍ය ගැටලුව ගැන අපට කියන්න.')),
+                  (('Agree the pilot', 'පරීක්ෂණය එකඟ වන්න'), ('We agree in writing what we will measure, where, and for how long.', 'අප මනින්නේ කුමක්ද, කොතැනද, කොපමණ කාලයක්ද යන්න අපි ලිඛිතව එකඟ වෙමු.')),
+                  (('Install and measure', 'ස්ථාපනය කර මනින්න'), ('Our team installs the devices and checks that every reading arrives.', 'අපගේ කණ්ඩායම උපාංග ස්ථාපනය කර සෑම කියවීමක්ම ලැබෙන බව පරීක්ෂා කරයි.')),
+                  (('Review together', 'එක්ව සමාලෝචනය කරන්න'), ('We share the results and decide with you what happens next.', 'අපි ප්‍රතිඵල බෙදා ගෙන ඊළඟට කුමක් කළ යුතුද යන්න ඔබ සමඟ තීරණය කරමු.')),
+              ]))
+        + section(head_block('tc.pilot.get', ('WHAT PARTNERS GET', 'හවුල්කරුවන්ට ලැබෙන දේ'), ('Why take part', 'සහභාගී විය යුත්තේ ඇයි'), None)
+              + features('tc.pilot.gets', [
+                  (('Early access', 'කලින් ප්‍රවේශය'), ('Use the solution in your business before it is generally available.', 'සාමාන්‍යයෙන් ලබා ගත හැකි වීමට පෙර ඔබේ ව්‍යාපාරයේ විසඳුම භාවිතා කරන්න.')),
+                  (('A say in the product', 'නිෂ්පාදනයේ හඬක්'), ('Your feedback decides what we build next.', 'අප ඊළඟට ගොඩනගන්නේ කුමක්ද යන්න ඔබේ ප්‍රතිචාර තීරණය කරයි.')),
+                  (('Clear terms on data', 'දත්ත පිළිබඳ පැහැදිලි කොන්දේසි'), ('We agree with you in writing how readings from your business are used.', 'ඔබේ ව්‍යාපාරයේ කියවීම් භාවිතා කරන ආකාරය අපි ඔබ සමඟ ලිඛිතව එකඟ වෙමු.')),
+              ]))
+        + TC_CTA())
+    page('tech/pilot-program.html', 'tech', 'tc-pilot', ('Pilot Program | Citadel Triad Technologies', 'පරීක්ෂණ වැඩසටහන | Citadel Triad Technologies'),
+         'Join the Citadel Triad Technologies pilot program and test IoT solutions in your own business in Sri Lanka.', main, ld=TECH_ORG)
+
+    contact_page('tech/contact.html', 'tech', 'tc', [
+        ('Pilot program', 'පරීක්ෂණ වැඩසටහන'), ('Cold chain monitoring', 'ශීත දාම නිරීක්ෂණය'), ('Energy monitoring', 'බලශක්ති නිරීක්ෂණය'),
+        ('Equipment health', 'උපකරණ සෞඛ්‍යය'), ('Security and safety', 'ආරක්ෂාව සහ සුරක්ෂිතභාවය'), ('Partnerships', 'හවුල්කාරිත්ව'), ('Something else', 'වෙනත් දෙයක්')],
+        ('Contact Citadel Triad Technologies', 'Citadel Triad Technologies අමතන්න'),
+        ('Tell us about your business and the problem you want to solve.', 'ඔබේ ව්‍යාපාරය සහ ඔබට විසඳීමට අවශ්‍ය ගැටලුව ගැන අපට කියන්න.'),
+        'Contact Citadel Triad Technologies in Colombo, Sri Lanka, by WhatsApp, phone or email.', TECH_ORG)
+    page_404('tech/404.html', 'tech')
+
 
 chrome_strings()
 build_group()
 build_it()
+build_tech()
 
 # ------------------------------------------------------------------ write translations
 POS2_TR = json.load(open('scripts/pages/pos2-translations.json'))  # POS page copy (from the owner's original site)
@@ -838,7 +925,7 @@ src = open(p).read()
 prefix = src[:src.index('=') + 1]
 data = json.loads(src[src.index('=') + 1:].strip().rstrip(';'))
 DROP = ['home', 'hero', 'metrics', 'tickerAndIntro', 'solutionsSection', 'industriesSection', 'methodologySection', 'aboutSection',
-        'flexy', 'itSolutions', 'software', 'bpo', 'industriesPage', 'servicesPage', 'group', 'home2', 'g', 'it', 'chrome', 'pos']
+        'flexy', 'itSolutions', 'software', 'bpo', 'industriesPage', 'servicesPage', 'group', 'home2', 'g', 'it', 'tc', 'chrome', 'pos']
 for lang in ('en', 'si'):
     for k in DROP: data[lang].pop(k, None)
     data[lang]['pageTitles'] = {}

@@ -117,3 +117,9 @@ A copy lives in the project files (`/mnt/project-files/CLAUDE_MEMORY.md`); keep 
 - About now has vision, mission, values, group structure and journey. Home has sectors, why Citadel, latest news, blog, investor note.
 - Contact topics: IT Solutions, Technologies, Real Estate, Investor relations, Media enquiries, Careers, Something else (`?topic=investor|media|technologies` preselects).
 - Still needed from the owner: leadership names/photos, founding year, real investor documents, real photos.
+
+### 2026-12-01 — Citadel Triad Technologies gets its own site (PR #16)
+- Owner: move Technologies to **technologies.citadeltriad.com**. Built like the IT site: folder `tech/` (site id `tech`, i18n prefix `tc.*`, chrome `chrome.tc.*`), own `tech/wrangler.jsonc` (Worker **citadel-tech**, path `tech`), shared files synced by sync-shared.sh, cache-bust covers it.
+- Pages: index, solutions, pilot-program, contact, 404. Nav: Solutions, Pilot Program. Logo: group logo + "Technologies" label (no Technologies logo yet).
+- Group `technologies.html` removed; `/technologies.html`, `/technologies` and `/tech/*` 301 to the new site. Sector card, footer and the news article link there.
+- Owner must create the `citadel-tech` Worker in Cloudflare (repo citadeltriad/citadel-triad-web, root directory `tech`, deploy command `npx wrangler deploy`) and add the custom domain technologies.citadeltriad.com.

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="site" content="tech" />
+  <meta name="page-id" content="tc-contact" />
+  <meta id="themeColorMeta" name="theme-color" content="#FFFFFF" />
+  <title data-i18n="pageTitles.tc-contact">Contact Citadel Triad Technologies</title>
+
+  <meta name="description" content="Contact Citadel Triad Technologies in Colombo, Sri Lanka, by WhatsApp, phone or email." />
+  <link rel="canonical" href="https://technologies.citadeltriad.com/contact.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Citadel Triad Technologies" />
+  <meta property="og:title" content="Contact Citadel Triad Technologies" />
+  <meta property="og:description" content="Contact Citadel Triad Technologies in Colombo, Sri Lanka, by WhatsApp, phone or email." />
+  <meta property="og:url" content="https://technologies.citadeltriad.com/contact.html" />
+  <meta property="og:image" content="https://technologies.citadeltriad.com/assets/images/599396.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Citadel Triad Technologies", "url": "https://technologies.citadeltriad.com/", "logo": "https://technologies.citadeltriad.com/assets/images/CTBL1.png", "email": "hello@citadeltriad.com", "telephone": "+94762441238", "parentOrganization": {"@type": "Organization", "name": "Citadel Triad", "url": "https://citadeltriad.com/"}, "address": {"@type": "PostalAddress", "addressLocality": "Colombo", "addressCountry": "LK"}}</script>
+
+  <link rel="icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
+  <link rel="apple-touch-icon" href="assets/images/CTFAVICON.png?v=2" />
+  <link rel="preload" as="image" href="assets/images/599396.webp" type="image/webp" fetchpriority="high" />
+
+  <script>
+    /* -- Citadel Triad: Theme + Language + Perf-Lite bootstrap -- */
+    (function () {
+      var root = document.documentElement;
+      try { if (localStorage.getItem('citadel-theme') === 'dark') root.dataset.theme = 'dark'; } catch (e) {}
+      try {
+        var lang = localStorage.getItem('citadel-lang');
+        if (lang === 'en' || lang === 'si') { root.dataset.lang = lang; root.lang = lang; }
+      } catch (e) {}
+      try {
+        if (localStorage.getItem('citadel-lang') === 'si') {
+          var lk = document.createElement('link');
+          lk.rel = 'stylesheet'; lk.id = 'sinhala-fonts';
+          lk.href = 'https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap';
+          document.head.appendChild(lk);
+        }
+      } catch (e) {}
+      var lite = false;
+      try { lite = sessionStorage.getItem('perf-lite') === '1'; } catch (e) {}
+      try { if (localStorage.getItem('citadel-motion') === 'off') lite = true; } catch (e) {}
+      if (!lite) {
+        try {
+          var conn = navigator.connection;
+          if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === '3g' || conn.effectiveType === 'slow-2g')) lite = true;
+        } catch (e) {}
+        if (!lite && navigator.hardwareConcurrency <= 2) lite = true;
+        if (!lite && navigator.deviceMemory <= 2) lite = true;
+        if (!lite && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) lite = true;
+        if (!lite && window.location.search.indexOf('lite') !== -1) lite = true;
+      }
+      if (lite) root.classList.add('perf-lite');
+      if (window.location.search.indexOf('novanta') !== -1) root.classList.add('novanta');
+      if (window.location.search.indexOf('perf') !== -1) root.classList.add('perf-hud');
+      if (!lite) root.classList.add('hero-anim-pending');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/tailwind.css?v=8879c908" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=f2aeec71" />
+  <link rel="stylesheet" href="css/components.css?v=9153355e" />
+  <link rel="stylesheet" href="css/group.css?v=ff77b6a3" />
+  <link rel="stylesheet" href="css/site.css?v=3adfc537" />
+</head>
+<body>
+  <div id="siteHeaderMount"></div>
+
+  <div id="appFrame" class="site-frame">
+    <main id="main" class="grp-page"><section class="grp-section contact-intro"><span class="grp-kicker font-sinhala-heading" data-i18n="tc.contact.kicker">CONTACT</span><h1 class="grp-title font-sinhala-heading" data-i18n="tc.contact.title">Contact Citadel Triad Technologies</h1><p class="grp-lead font-sinhala-body" data-i18n="tc.contact.lead">Tell us about your business and the problem you want to solve.</p></section><section class="grp-section"><div class="contact-layout"><div class="contact-form-wrap"><form id="enquiryForm" class="contact-form" novalidate data-site="tech">
+          <div class="contact-row">
+            <label class="contact-field"><span data-i18n="chrome.contact.name">Your name</span><input id="enqName" name="name" type="text" autocomplete="name" required></label>
+            <label class="contact-field"><span data-i18n="chrome.contact.company">Business name (optional)</span><input id="enqCompany" name="company" type="text" autocomplete="organization"></label>
+          </div>
+          <label class="contact-field"><span data-i18n="chrome.contact.topic">What is it about?</span><select id="enqTopic" name="topic"><option value="Pilot program" data-i18n="tc.contact.topics.0">Pilot program</option><option value="Cold chain monitoring" data-i18n="tc.contact.topics.1">Cold chain monitoring</option><option value="Energy monitoring" data-i18n="tc.contact.topics.2">Energy monitoring</option><option value="Equipment health" data-i18n="tc.contact.topics.3">Equipment health</option><option value="Security and safety" data-i18n="tc.contact.topics.4">Security and safety</option><option value="Partnerships" data-i18n="tc.contact.topics.5">Partnerships</option><option value="Something else" data-i18n="tc.contact.topics.6">Something else</option></select></label>
+          <label class="contact-field"><span data-i18n="chrome.contact.message">Message</span><textarea id="enqMessage" name="message" rows="5" required></textarea></label>
+          <p id="enqError" class="contact-error" hidden data-i18n="chrome.contact.error">Please add your name and a short message.</p>
+          <div class="contact-actions">
+            <button type="submit" class="grp-btn grp-btn-primary" data-send="whatsapp"><span data-i18n="chrome.contact.sendWhatsapp">Send on WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button type="button" class="grp-btn grp-btn-outline" data-send="email"><span data-i18n="chrome.contact.sendEmail">Send by email</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="contact-hint" data-i18n="chrome.contact.hint">Your message opens in WhatsApp or your email app, ready to send. Nothing is stored on this website.</p>
+        </form></div><div class="contact-cards"><a class="contact-card" data-contact-href="whatsapp" href="https://wa.me/94762441238" target="_blank" rel="noopener noreferrer"><span class="contact-card-label" data-i18n="chrome.contact.whatsapp">WhatsApp</span><span class="contact-card-value" data-contact-text="phoneDisplay">076 244 1238</span></a><a class="contact-card" data-contact-href="phone" href="tel:+94762441238"><span class="contact-card-label" data-i18n="chrome.contact.phone">Phone</span><span class="contact-card-value" data-contact-text="phoneDisplay">076 244 1238</span></a><a class="contact-card" data-contact-href="email" href="mailto:hello@citadeltriad.com"><span class="contact-card-label" data-i18n="chrome.contact.email">Email</span><span class="contact-card-value" data-contact-text="email">hello@citadeltriad.com</span></a><div class="contact-card"><span class="contact-card-label" data-i18n="chrome.contact.office">Office</span><span class="contact-card-value" data-i18n="chrome.contact.city">Colombo, Sri Lanka</span></div></div></div></section></main>
+  </div>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="js/translations.js?v=72a7c502" defer></script>
+  <script src="js/motion.js?v=ba0535a1" defer></script>
+  <script src="js/app.js?v=afdaf755" defer></script>
+  <script src="js/contact.js?v=9a744745" defer></script>
+</body>
+</html>

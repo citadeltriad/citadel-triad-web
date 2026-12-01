@@ -10,6 +10,7 @@ docs
 *.md
 tailwind.config.js
 it/
+tech/
 .vscode
 .gitattributes
 .wrangler

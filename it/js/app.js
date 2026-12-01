@@ -1100,6 +1100,38 @@ function getSiteConfig() {
       ]
     };
   }
+  if (siteId === 'tech') {
+    return {
+      id: 'tech',
+      brandLabel: 'Technologies',
+      brandLabelKey: 'chrome.tc.brandLabel',
+      nav: [
+        { key: 'tc-solutions', href: 'solutions.html', i18n: 'chrome.tc.nav.solutions', label: 'Solutions' },
+        { key: 'tc-pilot', href: 'pilot-program.html', i18n: 'chrome.tc.nav.pilot', label: 'Pilot Program' }
+      ],
+      crossLink: { href: CITADEL_GROUP_URL, i18n: 'chrome.it.groupLink', label: 'A Citadel Triad company' },
+      summaryKey: 'chrome.tc.summary',
+      summary: 'Citadel Triad Technologies is the IoT and innovation company of the Citadel Triad Group, based in Colombo, Sri Lanka.',
+      taglineKey: 'chrome.tc.tagline',
+      tagline: 'See it sooner. Act in time.',
+      copyrightKey: 'chrome.tc.copyright',
+      copyright: '© 2026 Citadel Triad Technologies, a Citadel Triad company. All rights reserved.',
+      footer: [
+        { i18n: 'chrome.tc.footer.solutionsTitle', title: 'Solutions', links: [
+          { href: 'solutions.html', i18n: 'chrome.tc.nav.solutions', label: 'Solutions' },
+          { href: 'pilot-program.html', i18n: 'chrome.tc.nav.pilot', label: 'Pilot Program' }
+        ] },
+        { i18n: 'chrome.tc.footer.companyTitle', title: 'Company', links: [
+          { href: 'contact.html', i18n: 'nav.contactUs', label: 'Contact us' }
+        ] },
+        { i18n: 'chrome.it.footer.groupTitle', title: 'Citadel Triad Group', links: [
+          { href: CITADEL_GROUP_URL, i18n: 'chrome.it.footer.groupHome', label: 'Group home' },
+          { href: CITADEL_GROUP_URL + 'sectors.html', i18n: 'chrome.it.footer.groupCompanies', label: 'Group sectors' },
+          { href: CITADEL_GROUP_URL + 'news.html', i18n: 'chrome.it.footer.groupNews', label: 'Group news' }
+        ] }
+      ]
+    };
+  }
   return {
     id: 'group',
     brandLabel: '',
@@ -1120,7 +1152,7 @@ function getSiteConfig() {
     footer: [
       { i18n: 'chrome.group.footer.companiesTitle', title: 'Our sectors', links: [
         { href: 'https://it.citadeltriad.com/', i18n: 'chrome.group.footer.it', label: 'Citadel IT Solutions' },
-        { href: 'technologies.html', i18n: 'chrome.group.footer.tech', label: 'Citadel Triad Technologies' },
+        { href: 'https://technologies.citadeltriad.com/', i18n: 'chrome.group.footer.tech', label: 'Citadel Triad Technologies' },
         { href: null, i18n: 'chrome.group.footer.realEstate', label: 'Citadel Real Estate (planned)' }
       ] },
       { i18n: 'chrome.group.footer.groupTitle', title: 'The group', links: [
