@@ -8,8 +8,6 @@ node_modules
 scripts
 docs
 *.md
-package.json
-package-lock.json
 tailwind.config.js
 it/wrangler.jsonc
 it/.assetsignore
