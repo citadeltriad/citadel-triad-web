@@ -1,8 +1,10 @@
 # Usage: python3 scripts/build-pages.py   (then scripts/sync-shared.sh)
 # Generates the Citadel Triad group site (repo root) and the Citadel IT Solutions site (it/).
 # Every visible string is registered with T() in English and Sinhala and written to js/translations.js.
-import json, os, re, html
+import json, os, re, html, sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, 'scripts/pages')
+import pos_packages  # Citadel POS packages, modules and hardware (edit prices there)
 
 GROUP = 'https://citadeltriad.com'
 IT = 'https://it.citadeltriad.com'
@@ -432,8 +434,8 @@ def build_it():
     # Body lives in scripts/pages/it-pos.body.html; its text lives under "posx" in js/pos-i18n.js.
     page('it/pos.html', 'it', 'pos', ('Citadel POS | Point of Sale by Citadel IT Solutions', 'Citadel POS | Citadel IT Solutions විසින් විකුණුම් පද්ධතිය'),
          'Citadel POS is a point-of-sale system for retail shops, supermarkets, restaurants and pharmacies in Sri Lanka, set up, installed and supported by Citadel IT Solutions.',
-         open('scripts/pages/it-pos.body.html').read(), ld=IT_ORG, raw_body=True,
-         extra_css='\n  <link rel="stylesheet" href="css/pos.css" />', extra_js='\n  <script src="js/pos.js" defer></script>',
+         open('scripts/pages/it-pos.body.html').read().replace('<!-- POS_PACKAGES: generated from scripts/pages/pos_packages.py -->', pos_packages.build(T, e)), ld=IT_ORG, raw_body=True,
+         extra_css='\n  <link rel="stylesheet" href="css/pos.css" />', extra_js='\n  <script src="js/pos.js" defer></script>\n  <script src="js/pos-packages.js" defer></script>',
          pre_js='\n  <script src="js/pos-i18n.js" defer></script>')
 
     service_page('it/digital-marketing.html', 'digital-marketing', 'dm', ('Digital Marketing | Citadel IT Solutions', 'ඩිජිටල් අලෙවිකරණය | Citadel IT Solutions'),

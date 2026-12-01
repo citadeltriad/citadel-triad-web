@@ -98,3 +98,10 @@ A copy lives in the project files (`/mnt/project-files/CLAUDE_MEMORY.md`); keep 
 - Its claims ("Highest selling", AI chatbot/agent, lifetime warranty) are kept as the owner wrote them; asked the owner whether to keep them. Not yet answered.
 - Animated headings (`data-split data-split-scroll`, words slide up) added to every hero h1 and section h2 on both sites.
 - Lesson: before rebuilding any page, ask the owner which live URL is "the" version. The Org repo had newer work than ours.
+
+### 2026-12-01 — POS packages, modules and hardware (PR #12)
+- Owner: Citadel POS is a SaaS; packages like Free / Pro / Plus / Enterprise (as on Claude, ChatGPT, Gemini pricing pages), plus hardware and modules on the POS page.
+- `scripts/pages/pos_packages.py` holds all package, comparison, module, industry pack and hardware data, and generates the section that replaces the old "Choose the right POS" plans (which had the unbacked claims). Prices go in `PRICES` there; until set, paid packages say "Price on request" and the monthly/yearly switch is hidden.
+- Modules and industry packs come from POS.CITADELTRIAD `migrations/0002_seed_catalog.sql`; hardware from `pos-app/README.md`.
+- Which modules and how many tills each package gets is Claude's proposal; owner to confirm. The control panel's `licences.plan` is still free text ('standard'); packages are not enforced in the software yet, and a self-service Free signup does not exist yet.
+- `js/pos-packages.js`: billing switch, "Choose X" picks a package, hardware "Add to my list", and a WhatsApp brief with both.

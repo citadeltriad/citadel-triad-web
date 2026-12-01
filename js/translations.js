@@ -287,6 +287,284 @@ window.EXACT_SITE_TRANSLATIONS = {
         "lead": "Tell us about your shop. We reply with a plan and a price."
       }
     },
+    "posp": {
+      "tier": {
+        "yes": "Included",
+        "no": "Not included"
+      },
+      "kicker": "Packages",
+      "title": "Pick the package that fits your shop",
+      "lead": "Start free on one till. Move up when you add tills, stock, customers or your industry modules. Your data stays with you when you change package.",
+      "price": {
+        "forever": "free, no time limit",
+        "request": "Price on request",
+        "custom": "Custom",
+        "perY": "/ year"
+      },
+      "free": {
+        "name": "Free",
+        "tag": "Start selling on one till.",
+        "limits": "1 outlet · 1 till",
+        "intro": "Includes:",
+        "f0": "Sales and billing: cash, card and split payments",
+        "f1": "Products, prices and categories",
+        "f2": "Daily, cashier and tax reports, Z report",
+        "f3": "Keeps working through power and internet cuts",
+        "f4": "Any receipt printer and barcode scanner",
+        "f5": "Setup guide and email support",
+        "cta": "Start free"
+      },
+      "pro": {
+        "name": "Pro",
+        "tag": "For a growing shop.",
+        "limits": "1 outlet · up to 2 tills",
+        "intro": "Everything in Free, plus:",
+        "f0": "Stock control and low-stock list",
+        "f1": "Barcode price labels",
+        "f2": "Customers and credit sales",
+        "f3": "Loyalty points",
+        "f4": "Owner dashboard on your phone",
+        "f5": "Cloud backup, restore onto a new PC",
+        "f6": "Set up by our team, WhatsApp and phone support",
+        "cta": "Choose Pro"
+      },
+      "plus": {
+        "badge": "Recommended",
+        "name": "Plus",
+        "tag": "Your industry, fully set up.",
+        "limits": "1 outlet · up to 5 tills",
+        "intro": "Everything in Pro, plus:",
+        "f0": "Your industry pack: supermarket, restaurant, pharmacy or retail",
+        "f1": "Weighing scale, tables and kitchen orders, or batch and expiry",
+        "f2": "Suppliers and purchasing: purchase orders and GRN",
+        "f3": "On-site installation and staff training",
+        "f4": "Priority support",
+        "cta": "Choose Plus"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "tag": "For chains and groups.",
+        "limits": "Multiple outlets · tills as you need",
+        "intro": "Everything in Plus, plus:",
+        "f0": "Several outlets under one business",
+        "f1": "Every module, for every industry",
+        "f2": "Setup planned with you, outlet by outlet",
+        "f3": "A named contact at Citadel",
+        "cta": "Talk to us"
+      },
+      "cmp": {
+        "feature": "Feature",
+        "g1": "Outlets and tills",
+        "r1": {
+          "v0": "1",
+          "v1": "1",
+          "v2": "1",
+          "v3": "Several",
+          "t": "Outlets"
+        },
+        "r2": {
+          "v0": "1",
+          "v1": "Up to 2",
+          "v2": "Up to 5",
+          "v3": "As you need",
+          "t": "Tills"
+        },
+        "g2": "At the counter",
+        "r4": {
+          "t": "Sales and billing"
+        },
+        "r5": {
+          "t": "Returns and voids with manager PIN"
+        },
+        "r6": {
+          "t": "Products and prices"
+        },
+        "r7": {
+          "t": "Reports and Z report, export to Excel"
+        },
+        "r8": {
+          "t": "Staff roles and PIN sign-in"
+        },
+        "r9": {
+          "t": "Works offline"
+        },
+        "r10": {
+          "t": "Stock control"
+        },
+        "r11": {
+          "t": "Barcode price labels"
+        },
+        "r12": {
+          "t": "Customers and credit sales"
+        },
+        "r13": {
+          "t": "Loyalty points"
+        },
+        "r14": {
+          "t": "Industry pack"
+        },
+        "r15": {
+          "t": "Suppliers and purchasing"
+        },
+        "r16": {
+          "t": "Several outlets under one business"
+        },
+        "g3": "Cloud",
+        "r18": {
+          "t": "Owner dashboard on your phone"
+        },
+        "r19": {
+          "t": "Cloud backup and restore onto a new PC"
+        },
+        "g4": "Setup and support",
+        "r21": {
+          "v0": "You, with our guide",
+          "v1": "Our team, remotely",
+          "v2": "Our team, on site",
+          "v3": "Planned with you",
+          "t": "Setup"
+        },
+        "r22": {
+          "t": "Staff training"
+        },
+        "r23": {
+          "v0": "Email",
+          "v1": "WhatsApp and phone",
+          "v2": "Priority",
+          "v3": "Named contact",
+          "t": "Support"
+        },
+        "open": "Compare all features"
+      },
+      "mod": {
+        "kicker": "Modules",
+        "title": "Switch on only what your business uses",
+        "lead": "Every till has the same core. Our team switches modules on for your shop from our control panel, so your staff only see what they need.",
+        "g": {
+          "core": "In every package",
+          "business": "Business modules",
+          "industry": "Industry modules"
+        },
+        "sales": {
+          "t": "Sales and billing",
+          "d": "Checkout, receipts, returns, cash, card and split payments."
+        },
+        "from": "From",
+        "products": {
+          "t": "Products",
+          "d": "Product list, prices and categories."
+        },
+        "reports": {
+          "t": "Reports",
+          "d": "Daily sales, cashier, tax and stock reports."
+        },
+        "inventory": {
+          "t": "Inventory",
+          "d": "Stock levels, adjustments and low-stock alerts."
+        },
+        "barcode": {
+          "t": "Barcode and labels",
+          "d": "Scan barcodes and print price labels."
+        },
+        "customers": {
+          "t": "Customers",
+          "d": "Customer list, credit sales and history."
+        },
+        "loyalty": {
+          "t": "Loyalty points",
+          "d": "Customers earn and redeem points."
+        },
+        "cloud": {
+          "t": "Owner dashboard and cloud backup",
+          "d": "Your sales on your phone, and a copy in the cloud to restore onto a new PC."
+        },
+        "purchasing": {
+          "t": "Suppliers and purchasing",
+          "d": "Purchase orders, GRN and supplier payments."
+        },
+        "multi_outlet": {
+          "t": "Multiple outlets",
+          "d": "Several branches under one business."
+        },
+        "weighing": {
+          "t": "Weighing scale",
+          "d": "Sell loose goods by weight from the scale."
+        },
+        "tables": {
+          "t": "Tables",
+          "d": "Floor plan, dine-in orders and split bills."
+        },
+        "kitchen": {
+          "t": "Kitchen orders (KOT)",
+          "d": "Send orders to kitchen printers or screens."
+        },
+        "recipes": {
+          "t": "Recipes",
+          "d": "Menu items use up ingredient stock."
+        },
+        "batch_expiry": {
+          "t": "Batch and expiry",
+          "d": "Track batches and expiry dates, with alerts."
+        },
+        "prescriptions": {
+          "t": "Prescriptions",
+          "d": "Record prescriptions and controlled drugs."
+        },
+        "packs": "Industry packs in Plus"
+      },
+      "pack": {
+        "supermarket": "Supermarket",
+        "restaurant": "Restaurant and cafe",
+        "pharmacy": "Pharmacy",
+        "retail": "Retail shop"
+      },
+      "hw": {
+        "kicker": "Hardware",
+        "title": "Counter hardware that works with Citadel POS",
+        "lead": "Use what you already have, or add items to your list and we will quote a full kit with your package.",
+        "pc": {
+          "t": "Counter PC or touch PC",
+          "d": "A Windows PC or all-in-one touch screen. Citadel POS runs on it and keeps your data on it."
+        },
+        "add": "Add to my list",
+        "added": "Added",
+        "printer": {
+          "t": "Receipt printer",
+          "d": "80 mm or 58 mm thermal printer, on USB or network. Cuts the paper and opens the drawer."
+        },
+        "scanner": {
+          "t": "Barcode scanner",
+          "d": "USB scanner, works with no setup. Scan to add items to the bill."
+        },
+        "drawer": {
+          "t": "Cash drawer",
+          "d": "Connects to the receipt printer and opens for cash sales and refunds."
+        },
+        "scale": {
+          "t": "Weighing scale",
+          "d": "For loose goods in supermarkets and groceries, with the Weighing scale module."
+        },
+        "labels": {
+          "t": "Label printer",
+          "d": "Prints barcode price labels for your shelves and products."
+        },
+        "kitchen": {
+          "t": "Kitchen printer",
+          "d": "Prints kitchen orders (KOT) for restaurants and cafes."
+        }
+      },
+      "b": {
+        "title": "Your list",
+        "package": "Package:",
+        "hardware": "Hardware:",
+        "none": "Not chosen yet",
+        "send": "Send my list on WhatsApp",
+        "contact": "Contact us",
+        "msgHello": "Hello Citadel IT Solutions, I would like a quote for Citadel POS.",
+        "msgPackage": "Package",
+        "msgHardware": "Hardware"
+      }
+    },
     "chrome": {
       "group": {
         "nav": {
@@ -1203,6 +1481,284 @@ window.EXACT_SITE_TRANSLATIONS = {
         "kicker": "අදම අරඹන්න",
         "title": "ඔබේ POS ඇස්තමේන්තුව ලබාගන්න",
         "lead": "ඔබේ ව්‍යාපාරය ගැන අපට කියන්න. අපි සැලැස්මක් සහ මිල ගණන් එවන්නෙමු."
+      }
+    },
+    "posp": {
+      "tier": {
+        "yes": "ඇතුළත්",
+        "no": "ඇතුළත් නැත"
+      },
+      "kicker": "පැකේජ",
+      "title": "ඔබේ කඩයට ගැළපෙන පැකේජය තෝරන්න",
+      "lead": "එක් ටිල් එකකින් නොමිලේ අරඹන්න. ටිල්, තොග, ගනුදෙනුකරුවන් හෝ ඔබේ ක්ෂේත්‍ර මොඩියුල එක් කරන විට ඉහළ පැකේජයකට යන්න. පැකේජය වෙනස් කළත් ඔබේ දත්ත ඔබ සමඟ රැඳේ.",
+      "price": {
+        "forever": "නොමිලේ, කාල සීමාවක් නැත",
+        "request": "මිල ඉල්ලීමෙන්",
+        "custom": "අභිරුචි",
+        "perY": "/ වසරකට"
+      },
+      "free": {
+        "name": "නොමිලේ",
+        "tag": "එක් ටිල් එකකින් විකිණීම අරඹන්න.",
+        "limits": "ශාඛා 1 · ටිල් 1",
+        "intro": "ඇතුළත්:",
+        "f0": "බිල්පත්: මුදල්, කාඩ්පත් සහ බෙදූ ගෙවීම්",
+        "f1": "භාණ්ඩ, මිල ගණන් සහ කාණ්ඩ",
+        "f2": "දෛනික, කැෂියර් සහ බදු වාර්තා, Z වාර්තාව",
+        "f3": "විදුලිය හෝ අන්තර්ජාලය නැති වුවද ක්‍රියා කරයි",
+        "f4": "ඕනෑම රිසිට් මුද්‍රණ යන්ත්‍රයක් සහ බාර්කෝඩ් ස්කෑනරයක්",
+        "f5": "සැකසුම් මාර්ගෝපදේශය සහ ඊමේල් සහාය",
+        "cta": "නොමිලේ අරඹන්න"
+      },
+      "pro": {
+        "name": "Pro",
+        "tag": "වර්ධනය වන කඩයකට.",
+        "limits": "ශාඛා 1 · ටිල් 2 දක්වා",
+        "intro": "Free හි සියල්ල, සමඟ:",
+        "f0": "තොග පාලනය සහ අඩු තොග ලැයිස්තුව",
+        "f1": "බාර්කෝඩ් මිල ලේබල",
+        "f2": "ගනුදෙනුකරුවන් සහ ණය විකුණුම්",
+        "f3": "ලෝයල්ටි ලකුණු",
+        "f4": "ඔබේ දුරකථනයේ හිමිකරු පුවරුව",
+        "f5": "Cloud උපස්ථය, නව පරිගණකයකට ප්‍රතිස්ථාපනය",
+        "f6": "අපේ කණ්ඩායම විසින් සකසයි, WhatsApp සහ දුරකථන සහාය",
+        "cta": "Pro තෝරන්න"
+      },
+      "plus": {
+        "badge": "නිර්දේශිතයි",
+        "name": "Plus",
+        "tag": "ඔබේ ක්ෂේත්‍රයට සම්පූර්ණයෙන් සකසා.",
+        "limits": "ශාඛා 1 · ටිල් 5 දක්වා",
+        "intro": "Pro හි සියල්ල, සමඟ:",
+        "f0": "ඔබේ ක්ෂේත්‍ර පැකේජය: සුපිරි වෙළඳසැල, අවන්හල, ෆාමසිය හෝ සිල්ලර",
+        "f1": "තරාදි, මේස සහ කුස්සියට ඇණවුම්, හෝ බැච් සහ කල් ඉකුත්වීම",
+        "f2": "සැපයුම්කරුවන් සහ මිලදී ගැනීම්: ඇණවුම් සහ GRN",
+        "f3": "ස්ථානයේම ස්ථාපනය සහ කාර්ය මණ්ඩල පුහුණුව",
+        "f4": "ප්‍රමුඛතා සහාය",
+        "cta": "Plus තෝරන්න"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "tag": "ශාඛා ජාල සහ සමූහ සඳහා.",
+        "limits": "ශාඛා කිහිපයක් · අවශ්‍ය තරම් ටිල්",
+        "intro": "Plus හි සියල්ල, සමඟ:",
+        "f0": "එක් ව්‍යාපාරයක් යටතේ ශාඛා කිහිපයක්",
+        "f1": "සෑම ක්ෂේත්‍රයකටම සෑම මොඩියුලයක්ම",
+        "f2": "ශාඛාවෙන් ශාඛාව ඔබ සමඟ සැලසුම් කළ සැකසුම",
+        "f3": "Citadel හි නම් කළ සම්බන්ධීකරුවෙක්",
+        "cta": "අප අමතන්න"
+      },
+      "cmp": {
+        "feature": "විශේෂාංගය",
+        "g1": "ශාඛා සහ ටිල්",
+        "r1": {
+          "v0": "1",
+          "v1": "1",
+          "v2": "1",
+          "v3": "කිහිපයක්",
+          "t": "ශාඛා"
+        },
+        "r2": {
+          "v0": "1",
+          "v1": "2 දක්වා",
+          "v2": "5 දක්වා",
+          "v3": "අවශ්‍ය තරම්",
+          "t": "ටිල්"
+        },
+        "g2": "කවුන්ටරයේ",
+        "r4": {
+          "t": "බිල්පත්"
+        },
+        "r5": {
+          "t": "කළමනාකරු PIN සමඟ ආපසු ගැනීම් සහ අවලංගු කිරීම්"
+        },
+        "r6": {
+          "t": "භාණ්ඩ සහ මිල"
+        },
+        "r7": {
+          "t": "වාර්තා සහ Z වාර්තාව, Excel වෙත"
+        },
+        "r8": {
+          "t": "කාර්ය මණ්ඩල භූමිකා සහ PIN පිවිසුම"
+        },
+        "r9": {
+          "t": "අන්තර්ජාලය නැතිවද ක්‍රියා කරයි"
+        },
+        "r10": {
+          "t": "තොග පාලනය"
+        },
+        "r11": {
+          "t": "බාර්කෝඩ් මිල ලේබල"
+        },
+        "r12": {
+          "t": "ගනුදෙනුකරුවන් සහ ණය විකුණුම්"
+        },
+        "r13": {
+          "t": "ලෝයල්ටි ලකුණු"
+        },
+        "r14": {
+          "t": "ක්ෂේත්‍ර පැකේජය"
+        },
+        "r15": {
+          "t": "සැපයුම්කරුවන් සහ මිලදී ගැනීම්"
+        },
+        "r16": {
+          "t": "එක් ව්‍යාපාරයක් යටතේ ශාඛා කිහිපයක්"
+        },
+        "g3": "Cloud",
+        "r18": {
+          "t": "දුරකථනයේ හිමිකරු පුවරුව"
+        },
+        "r19": {
+          "t": "Cloud උපස්ථය සහ නව පරිගණකයකට ප්‍රතිස්ථාපනය"
+        },
+        "g4": "සැකසුම සහ සහාය",
+        "r21": {
+          "v0": "ඔබ, අපේ මාර්ගෝපදේශය සමඟ",
+          "v1": "අපේ කණ්ඩායම, දුරස්ථව",
+          "v2": "අපේ කණ්ඩායම, ස්ථානයේම",
+          "v3": "ඔබ සමඟ සැලසුම් කර",
+          "t": "සැකසුම"
+        },
+        "r22": {
+          "t": "කාර්ය මණ්ඩල පුහුණුව"
+        },
+        "r23": {
+          "v0": "ඊමේල්",
+          "v1": "WhatsApp සහ දුරකථන",
+          "v2": "ප්‍රමුඛතා",
+          "v3": "නම් කළ සම්බන්ධීකරු",
+          "t": "සහාය"
+        },
+        "open": "සියලු විශේෂාංග සසඳන්න"
+      },
+      "mod": {
+        "kicker": "මොඩියුල",
+        "title": "ඔබේ ව්‍යාපාරය භාවිත කරන දේ පමණක් සක්‍රිය කරන්න",
+        "lead": "සෑම ටිල් එකකටම එකම මූලික කොටස ඇත. අපේ කණ්ඩායම අපේ පාලක පුවරුවෙන් ඔබේ කඩයට මොඩියුල සක්‍රිය කරයි, එබැවින් ඔබේ කාර්ය මණ්ඩලයට පෙනෙන්නේ අවශ්‍ය දේ පමණි.",
+        "g": {
+          "core": "සෑම පැකේජයකම",
+          "business": "ව්‍යාපාර මොඩියුල",
+          "industry": "ක්ෂේත්‍ර මොඩියුල"
+        },
+        "sales": {
+          "t": "බිල්පත්",
+          "d": "ගෙවීම, රිසිට්, ආපසු ගැනීම්, මුදල්, කාඩ් සහ බෙදූ ගෙවීම්."
+        },
+        "from": "සිට",
+        "products": {
+          "t": "භාණ්ඩ",
+          "d": "භාණ්ඩ ලැයිස්තුව, මිල සහ කාණ්ඩ."
+        },
+        "reports": {
+          "t": "වාර්තා",
+          "d": "දෛනික විකුණුම්, කැෂියර්, බදු සහ තොග වාර්තා."
+        },
+        "inventory": {
+          "t": "තොග",
+          "d": "තොග මට්ටම්, ගැලපීම් සහ අඩු තොග දැනුම්දීම්."
+        },
+        "barcode": {
+          "t": "බාර්කෝඩ් සහ ලේබල",
+          "d": "බාර්කෝඩ් ස්කෑන් කර මිල ලේබල මුද්‍රණය කරන්න."
+        },
+        "customers": {
+          "t": "ගනුදෙනුකරුවන්",
+          "d": "ගනුදෙනුකරු ලැයිස්තුව, ණය විකුණුම් සහ ඉතිහාසය."
+        },
+        "loyalty": {
+          "t": "ලෝයල්ටි ලකුණු",
+          "d": "ගනුදෙනුකරුවන් ලකුණු උපයා භාවිත කරයි."
+        },
+        "cloud": {
+          "t": "හිමිකරු පුවරුව සහ cloud උපස්ථය",
+          "d": "ඔබේ විකුණුම් දුරකථනයේ, සහ නව පරිගණකයකට ප්‍රතිස්ථාපනයට cloud පිටපතක්."
+        },
+        "purchasing": {
+          "t": "සැපයුම්කරුවන් සහ මිලදී ගැනීම්",
+          "d": "මිලදී ගැනීමේ ඇණවුම්, GRN සහ සැපයුම්කරු ගෙවීම්."
+        },
+        "multi_outlet": {
+          "t": "ශාඛා කිහිපයක්",
+          "d": "එක් ව්‍යාපාරයක් යටතේ ශාඛා කිහිපයක්."
+        },
+        "weighing": {
+          "t": "තරාදිය",
+          "d": "තරාදියෙන් බර අනුව බඩු විකුණන්න."
+        },
+        "tables": {
+          "t": "මේස",
+          "d": "මේස සැලැස්ම, ඇතුළත ඇණවුම් සහ බෙදූ බිල්."
+        },
+        "kitchen": {
+          "t": "කුස්සියට ඇණවුම් (KOT)",
+          "d": "ඇණවුම් කුස්සියේ මුද්‍රණ යන්ත්‍ර හෝ තිර වෙත යවන්න."
+        },
+        "recipes": {
+          "t": "වට්ටෝරු",
+          "d": "මෙනු අයිතම අමුද්‍රව්‍ය තොගයෙන් අඩු කරයි."
+        },
+        "batch_expiry": {
+          "t": "බැච් සහ කල් ඉකුත්වීම",
+          "d": "බැච් සහ කල් ඉකුත් දින, දැනුම්දීම් සමඟ."
+        },
+        "prescriptions": {
+          "t": "බෙහෙත් වට්ටෝරු",
+          "d": "බෙහෙත් වට්ටෝරු සහ පාලිත ඖෂධ සටහන් කරන්න."
+        },
+        "packs": "Plus හි ක්ෂේත්‍ර පැකේජ"
+      },
+      "pack": {
+        "supermarket": "සුපිරි වෙළඳසැල",
+        "restaurant": "අවන්හල සහ කැෆේ",
+        "pharmacy": "ෆාමසිය",
+        "retail": "සිල්ලර කඩය"
+      },
+      "hw": {
+        "kicker": "දෘඩාංග",
+        "title": "Citadel POS සමඟ ක්‍රියා කරන කවුන්ටර දෘඩාංග",
+        "lead": "ඔබ සතු දේ භාවිත කරන්න, නැතහොත් අයිතම ඔබේ ලැයිස්තුවට එක් කරන්න, අපි ඔබේ පැකේජය සමඟ සම්පූර්ණ කට්ටලයක් සඳහා මිල ගණනක් දෙන්නෙමු.",
+        "pc": {
+          "t": "කවුන්ටර පරිගණකය හෝ ස්පර්ශ පරිගණකය",
+          "d": "Windows පරිගණකයක් හෝ all-in-one ස්පර්ශ තිරයක්. Citadel POS එහි ක්‍රියා කරන අතර දත්ත එහි තබා ගනී."
+        },
+        "add": "මගේ ලැයිස්තුවට එක් කරන්න",
+        "added": "එක් කළා",
+        "printer": {
+          "t": "රිසිට් මුද්‍රණ යන්ත්‍රය",
+          "d": "80 mm හෝ 58 mm තාප මුද්‍රණ යන්ත්‍රය, USB හෝ ජාලය හරහා. කඩදාසිය කපා ලාච්චුව විවෘත කරයි."
+        },
+        "scanner": {
+          "t": "බාර්කෝඩ් ස්කෑනරය",
+          "d": "USB ස්කෑනරය, සැකසුමකින් තොරව ක්‍රියා කරයි. බිලට අයිතම එක් කිරීමට ස්කෑන් කරන්න."
+        },
+        "drawer": {
+          "t": "මුදල් ලාච්චුව",
+          "d": "රිසිට් මුද්‍රණ යන්ත්‍රයට සම්බන්ධ වී මුදල් විකුණුම් සහ ආපසු ගෙවීම් සඳහා විවෘත වේ."
+        },
+        "scale": {
+          "t": "තරාදිය",
+          "d": "සුපිරි වෙළඳසැල් සහ සිල්ලර කඩවල ලිහිල් බඩු සඳහා, තරාදි මොඩියුලය සමඟ."
+        },
+        "labels": {
+          "t": "ලේබල් මුද්‍රණ යන්ත්‍රය",
+          "d": "රාක්ක සහ භාණ්ඩ සඳහා බාර්කෝඩ් මිල ලේබල මුද්‍රණය කරයි."
+        },
+        "kitchen": {
+          "t": "කුස්සියේ මුද්‍රණ යන්ත්‍රය",
+          "d": "අවන්හල් සහ කැෆේ සඳහා කුස්සියේ ඇණවුම් (KOT) මුද්‍රණය කරයි."
+        }
+      },
+      "b": {
+        "title": "ඔබේ ලැයිස්තුව",
+        "package": "පැකේජය:",
+        "hardware": "දෘඩාංග:",
+        "none": "තවම තෝරා නැත",
+        "send": "මගේ ලැයිස්තුව WhatsApp හි යවන්න",
+        "contact": "අප අමතන්න",
+        "msgHello": "ආයුබෝවන් Citadel IT Solutions, මට Citadel POS සඳහා මිල ගණනක් අවශ්‍යයි.",
+        "msgPackage": "පැකේජය",
+        "msgHardware": "දෘඩාංග"
       }
     },
     "chrome": {
