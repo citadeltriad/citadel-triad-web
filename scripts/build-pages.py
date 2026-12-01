@@ -100,9 +100,16 @@ def facts(key, items, cls='grp-facts'):
     return f'<dl class="{cls}">' + ''.join(
         f'<div class="grp-fact">' + tx('dt', f'{key}.{i}.l', *l) + tx('dd', f'{key}.{i}.v', *v) + '</div>' for i, (l, v) in enumerate(items)) + '</dl>'
 
-def section(inner, cls='grp-section', reveal=True):
+# Anchor ids for sections the dropdown menus link to, keyed by the section's head_block key.
+SECTION_IDS = {'g.about.who': 'overview', 'g.about.vm': 'vision', 'g.about.org': 'structure', 'g.about.jr': 'journey',
+               'g.inv.ov': 'overview', 'g.inv.app': 'approach', 'g.inv.opp': 'opportunities',
+               'tc.home.who': 'industries', 'tc.sol.areas': 'areas', 'tc.sol.plat': 'platform', 'tc.pilot.how': 'how', 'tc.pilot.get': 'benefits'}
+
+def section(inner, cls='grp-section', reveal=True, sid=None):
     r = ' data-reveal="up"' if reveal else ''
-    return f'<section class="{cls}"{r}>{inner}</section>'
+    sid = sid or next((v for k, v in SECTION_IDS.items() if f'data-i18n="{k}.kicker"' in inner), None)
+    i = f' id="{sid}"' if sid else ''
+    return f'<section{i} class="{cls}"{r}>{inner}</section>'
 
 def cta(key, title, lead, href, button):
     return ('<section class="grp-cta" data-reveal="up"><div>' + tx('h2', key+'.title', *title, cls='font-sinhala-heading')
@@ -124,8 +131,9 @@ def split(key, kicker, title, lead, tag_items, actions, step_items):
         + tx('p', f'{key}.s.{i}.d', *d, cls='font-sinhala-body') + '</div></li>' for i, (t, d) in enumerate(step_items)) + '</ol>'
     return f'<section class="grp-section" data-reveal="up"><div class="grp-split">{left}{right}</div></section>'
 
-def note(key, title, lead, href, button):
-    return ('<section class="grp-section" data-reveal="up"><div class="grp-note">'
+def note(key, title, lead, href, button, sid=None):
+    i = f' id="{sid}"' if sid else ''
+    return (f'<section{i} class="grp-section" data-reveal="up"><div class="grp-note">'
             '<img src="assets/images/CTWH1.png" alt="" width="40" height="40" loading="lazy" decoding="async"><div>'
             + tx('h2', key+'.title', *title, cls='font-sinhala-heading') + tx('p', key+'.lead', *lead, cls='font-sinhala-body')
             + '</div>' + btn(href, key+'.button', *button, kind='outline') + '</div></section>')
@@ -568,7 +576,7 @@ def build_group():
         + section(post_cards(NEWS, 'g.news', 'news'))
         + note('g.media', ('Media enquiries', 'මාධ්‍ය විමසීම්'),
                ('Journalists can contact the group at hello@citadeltriad.com or on 076 244 1238.', 'මාධ්‍යවේදීන්ට hello@citadeltriad.com හරහා හෝ 076 244 1238 අමතා සමූහය හා සම්බන්ධ විය හැක.'),
-               'contact.html?topic=media', ('Contact the media team', 'මාධ්‍ය කණ්ඩායම අමතන්න')))
+               'contact.html?topic=media', ('Contact the media team', 'මාධ්‍ය කණ්ඩායම අමතන්න'), sid='media'))
     page('news.html', 'group', 'news', ('News | Citadel Triad', 'පුවත් | Citadel Triad'), 'News and announcements from the Citadel Triad Group and its companies.', main, ld=ORG)
     for i, it in enumerate(NEWS): article_page(it, 'g.news', i, 'news')
 
@@ -781,6 +789,46 @@ def chrome_strings():
      ('chrome.it.footer.groupTitle', 'Citadel Triad Group', 'Citadel Triad සමූහය'), ('chrome.it.footer.howWeWork', 'How we work', 'අප වැඩ කරන ආකාරය'),
      ('chrome.it.footer.groupHome', 'Group home', 'සමූහයේ මුල් පිටුව'), ('chrome.it.footer.groupCompanies', 'Group sectors', 'සමූහ ක්ෂේත්‍ර'), ('chrome.it.footer.groupNews', 'Group news', 'සමූහ පුවත්'),
      ('chrome.it.footer.groupAbout', 'About the group', 'සමූහය ගැන'),
+     ('chrome.dd.about.overview', 'Who we are', 'අපි කවුද'),
+     ('chrome.dd.about.overviewD', 'The group and how it works', 'සමූහය සහ එය ක්\u200dරියා කරන ආකාරය'),
+     ('chrome.dd.about.vision', 'Vision and values', 'දැක්ම සහ වටිනාකම්'),
+     ('chrome.dd.about.visionD', 'What we work towards and stand for', 'අප වැඩ කරන්නේ කුමක් සඳහාද, අප පෙනී සිටින්නේ කුමක් සඳහාද'),
+     ('chrome.dd.about.structure', 'Group structure', 'සමූහ ව්\u200dයුහය'),
+     ('chrome.dd.about.structureD', 'The parent company and its companies', 'මව් සමාගම සහ එහි සමාගම්'),
+     ('chrome.dd.about.journey', 'Our journey', 'අපගේ ගමන'),
+     ('chrome.dd.about.journeyD', 'How the group is growing', 'සමූහය වර්ධනය වන ආකාරය'),
+     ('chrome.dd.sec.it', 'Citadel IT Solutions', 'Citadel IT Solutions'),
+     ('chrome.dd.sec.itD', 'Information technology', 'තොරතුරු තාක්ෂණය'),
+     ('chrome.dd.sec.tech', 'Citadel Triad Technologies', 'Citadel Triad Technologies'),
+     ('chrome.dd.sec.techD', 'IoT and innovation', 'IoT සහ නවෝත්පාදන'),
+     ('chrome.dd.sec.re', 'Citadel Real Estate', 'Citadel Real Estate'),
+     ('chrome.dd.sec.reD', 'Real estate, planned', 'නිශ්චල දේපළ, සැලසුම් කර ඇත'),
+     ('chrome.dd.sec.all', 'All sectors', 'සියලු ක්ෂේත්\u200dර'),
+     ('chrome.dd.sec.allD', "Overview of the group's sectors", 'සමූහයේ ක්ෂේත්\u200dර පිළිබඳ දළ විශ්ලේෂණය'),
+     ('chrome.dd.inv.overview', 'Overview', 'දළ විශ්ලේෂණය'),
+     ('chrome.dd.inv.overviewD', 'The group at a glance', 'සමූහය එක බැල්මකින්'),
+     ('chrome.dd.inv.approach', 'Our approach', 'අපගේ ප්\u200dරවේශය'),
+     ('chrome.dd.inv.approachD', 'How the group grows', 'සමූහය වර්ධනය වන ආකාරය'),
+     ('chrome.dd.inv.opp', 'Opportunities', 'අවස්ථා'),
+     ('chrome.dd.inv.oppD', 'Ways to work with the group', 'සමූහය සමඟ කටයුතු කළ හැකි ආකාර'),
+     ('chrome.dd.inv.contact', 'Investor contact', 'ආයෝජක සම්බන්ධතා'),
+     ('chrome.dd.inv.contactD', 'Discuss an investment or partnership', 'ආයෝජනයක් හෝ හවුල්කාරිත්වයක් ගැන සාකච්ඡා කරන්න'),
+     ('chrome.dd.tc.areas', 'Solution areas', 'විසඳුම් ක්ෂේත්\u200dර'),
+     ('chrome.dd.tc.areasD', 'Cold chain, energy, equipment and security', 'ශීත දාමය, බලශක්තිය, උපකරණ සහ ආරක්ෂාව'),
+     ('chrome.dd.tc.platform', 'Platform', 'වේදිකාව'),
+     ('chrome.dd.tc.platformD', 'Dashboard, alerts and reports', 'උපකරණ පුවරුව, ඇඟවීම් සහ වාර්තා'),
+     ('chrome.dd.tc.who', 'Who it is for', 'කා සඳහාද'),
+     ('chrome.dd.tc.whoD', 'Retail, food, health and operations', 'සිල්ලර, ආහාර, සෞඛ්\u200dය සහ මෙහෙයුම්'),
+     ('chrome.dd.tc.how', 'How it works', 'එය ක්\u200dරියා කරන ආකාරය'),
+     ('chrome.dd.tc.howD', 'Four steps from problem to results', 'ගැටලුවේ සිට ප්\u200dරතිඵල දක්වා පියවර හතරක්'),
+     ('chrome.dd.tc.benefits', 'What partners get', 'හවුල්කරුවන්ට ලැබෙන දේ'),
+     ('chrome.dd.tc.benefitsD', 'Early access and a say in the product', 'කලින් ප්\u200dරවේශය සහ නිෂ්පාදනයේ හඬක්'),
+     ('chrome.dd.tc.apply', 'Apply', 'අයදුම් කරන්න'),
+     ('chrome.dd.tc.applyD', 'Become a pilot partner', 'පරීක්ෂණ හවුල්කරුවෙකු වන්න'),
+     ('chrome.dd.tc.groupD', 'The parent company', 'මව් සමාගම'),
+     ('chrome.dd.tc.sectorsD', 'All Citadel companies', 'සියලු Citadel සමාගම්'),
+     ('chrome.dd.tc.newsD', 'Announcements from the group', 'සමූහයෙන් නිවේදන'),
+     ('chrome.tc.nav.group', 'Citadel Triad Group', 'Citadel Triad සමූහය'),
      ('chrome.tc.brandLabel', 'Technologies', 'Technologies'), ('chrome.tc.nav.solutions', 'Solutions', 'විසඳුම්'), ('chrome.tc.nav.pilot', 'Pilot Program', 'පරීක්ෂණ වැඩසටහන'),
      ('chrome.tc.summary', 'Citadel Triad Technologies is the IoT and innovation company of the Citadel Triad Group, based in Colombo, Sri Lanka.', 'Citadel Triad Technologies යනු කොළඹ, ශ්‍රී ලංකාවේ පිහිටි Citadel Triad සමූහයේ IoT සහ නවෝත්පාදන සමාගමයි.'),
      ('chrome.tc.tagline', 'See it sooner. Act in time.', 'ඉක්මනින් දකින්න. නියමිත වේලාවට ක්‍රියා කරන්න.'),
@@ -828,7 +876,7 @@ TC_AREAS = [
 
 def build_tech():
     # ---------------- home
-    main = (hero('tc.home.hero', ('CITADEL TRIAD TECHNOLOGIES · IOT AND INNOVATION', 'CITADEL TRIAD TECHNOLOGIES · IOT සහ නවෝත්පාදන'),
+    main = (home_hero('tc.home.hero', ('CITADEL TRIAD TECHNOLOGIES · IOT AND INNOVATION', 'CITADEL TRIAD TECHNOLOGIES · IOT සහ නවෝත්පාදන'),
                  ('Connected products that help businesses see and act sooner.', 'ව්‍යාපාරවලට ඉක්මනින් දැක ක්‍රියා කිරීමට උදව් වන සම්බන්ධිත නිෂ්පාදන.'),
                  ('Citadel Triad Technologies designs and builds IoT and software products: devices that measure what matters in a business and tell the right person in time.',
                   'Citadel Triad Technologies IoT සහ මෘදුකාංග නිෂ්පාදන නිර්මාණය කර ගොඩනගයි: ව්‍යාපාරයක වැදගත් දේ මැන, නියමිත වේලාවට නිවැරදි පුද්ගලයාට දන්වන උපාංග.'),
@@ -863,7 +911,7 @@ def build_tech():
                (('Review the results', 'ප්‍රතිඵල සමාලෝචනය කරන්න'), ('Together we review the data and decide what to keep and improve.', 'අපි එක්ව දත්ත සමාලෝචනය කර තබා ගත යුතු සහ වැඩිදියුණු කළ යුතු දේ තීරණය කරමු.'))])
         + TC_NOTE() + TC_CTA())
     page('tech/index.html', 'tech', 'tc-home', ('Citadel Triad Technologies | IoT and Innovation, Sri Lanka', 'Citadel Triad Technologies | IoT සහ නවෝත්පාදන, ශ්‍රී ලංකාව'),
-         'Citadel Triad Technologies, part of the Citadel Triad Group in Colombo, Sri Lanka, designs and builds IoT and software products for businesses.', main, ld=TECH_ORG)
+         'Citadel Triad Technologies, part of the Citadel Triad Group in Colombo, Sri Lanka, designs and builds IoT and software products for businesses.', main, main_cls='home-page', ld=TECH_ORG)
 
     # ---------------- solutions
     main = (hero('tc.sol.hero', ('SOLUTIONS', 'විසඳුම්'), ('IoT solutions for businesses', 'ව්‍යාපාර සඳහා IoT විසඳුම්'),

@@ -345,12 +345,62 @@ window.EXACT_SITE_TRANSLATIONS = {
           "groupAbout": "About the group"
         }
       },
+      "dd": {
+        "about": {
+          "overview": "Who we are",
+          "overviewD": "The group and how it works",
+          "vision": "Vision and values",
+          "visionD": "What we work towards and stand for",
+          "structure": "Group structure",
+          "structureD": "The parent company and its companies",
+          "journey": "Our journey",
+          "journeyD": "How the group is growing"
+        },
+        "sec": {
+          "it": "Citadel IT Solutions",
+          "itD": "Information technology",
+          "tech": "Citadel Triad Technologies",
+          "techD": "IoT and innovation",
+          "re": "Citadel Real Estate",
+          "reD": "Real estate, planned",
+          "all": "All sectors",
+          "allD": "Overview of the group's sectors"
+        },
+        "inv": {
+          "overview": "Overview",
+          "overviewD": "The group at a glance",
+          "approach": "Our approach",
+          "approachD": "How the group grows",
+          "opp": "Opportunities",
+          "oppD": "Ways to work with the group",
+          "contact": "Investor contact",
+          "contactD": "Discuss an investment or partnership"
+        },
+        "tc": {
+          "areas": "Solution areas",
+          "areasD": "Cold chain, energy, equipment and security",
+          "platform": "Platform",
+          "platformD": "Dashboard, alerts and reports",
+          "who": "Who it is for",
+          "whoD": "Retail, food, health and operations",
+          "how": "How it works",
+          "howD": "Four steps from problem to results",
+          "benefits": "What partners get",
+          "benefitsD": "Early access and a say in the product",
+          "apply": "Apply",
+          "applyD": "Become a pilot partner",
+          "groupD": "The parent company",
+          "sectorsD": "All Citadel companies",
+          "newsD": "Announcements from the group"
+        }
+      },
       "tc": {
-        "brandLabel": "Technologies",
         "nav": {
+          "group": "Citadel Triad Group",
           "solutions": "Solutions",
           "pilot": "Pilot Program"
         },
+        "brandLabel": "Technologies",
         "summary": "Citadel Triad Technologies is the IoT and innovation company of the Citadel Triad Group, based in Colombo, Sri Lanka.",
         "tagline": "See it sooner. Act in time.",
         "copyright": "© 2026 Citadel Triad Technologies, a Citadel Triad company. All rights reserved.",
@@ -1738,12 +1788,62 @@ window.EXACT_SITE_TRANSLATIONS = {
           "groupAbout": "සමූහය ගැන"
         }
       },
+      "dd": {
+        "about": {
+          "overview": "අපි කවුද",
+          "overviewD": "සමූහය සහ එය ක්‍රියා කරන ආකාරය",
+          "vision": "දැක්ම සහ වටිනාකම්",
+          "visionD": "අප වැඩ කරන්නේ කුමක් සඳහාද, අප පෙනී සිටින්නේ කුමක් සඳහාද",
+          "structure": "සමූහ ව්‍යුහය",
+          "structureD": "මව් සමාගම සහ එහි සමාගම්",
+          "journey": "අපගේ ගමන",
+          "journeyD": "සමූහය වර්ධනය වන ආකාරය"
+        },
+        "sec": {
+          "it": "Citadel IT Solutions",
+          "itD": "තොරතුරු තාක්ෂණය",
+          "tech": "Citadel Triad Technologies",
+          "techD": "IoT සහ නවෝත්පාදන",
+          "re": "Citadel Real Estate",
+          "reD": "නිශ්චල දේපළ, සැලසුම් කර ඇත",
+          "all": "සියලු ක්ෂේත්‍ර",
+          "allD": "සමූහයේ ක්ෂේත්‍ර පිළිබඳ දළ විශ්ලේෂණය"
+        },
+        "inv": {
+          "overview": "දළ විශ්ලේෂණය",
+          "overviewD": "සමූහය එක බැල්මකින්",
+          "approach": "අපගේ ප්‍රවේශය",
+          "approachD": "සමූහය වර්ධනය වන ආකාරය",
+          "opp": "අවස්ථා",
+          "oppD": "සමූහය සමඟ කටයුතු කළ හැකි ආකාර",
+          "contact": "ආයෝජක සම්බන්ධතා",
+          "contactD": "ආයෝජනයක් හෝ හවුල්කාරිත්වයක් ගැන සාකච්ඡා කරන්න"
+        },
+        "tc": {
+          "areas": "විසඳුම් ක්ෂේත්‍ර",
+          "areasD": "ශීත දාමය, බලශක්තිය, උපකරණ සහ ආරක්ෂාව",
+          "platform": "වේදිකාව",
+          "platformD": "උපකරණ පුවරුව, ඇඟවීම් සහ වාර්තා",
+          "who": "කා සඳහාද",
+          "whoD": "සිල්ලර, ආහාර, සෞඛ්‍ය සහ මෙහෙයුම්",
+          "how": "එය ක්‍රියා කරන ආකාරය",
+          "howD": "ගැටලුවේ සිට ප්‍රතිඵල දක්වා පියවර හතරක්",
+          "benefits": "හවුල්කරුවන්ට ලැබෙන දේ",
+          "benefitsD": "කලින් ප්‍රවේශය සහ නිෂ්පාදනයේ හඬක්",
+          "apply": "අයදුම් කරන්න",
+          "applyD": "පරීක්ෂණ හවුල්කරුවෙකු වන්න",
+          "groupD": "මව් සමාගම",
+          "sectorsD": "සියලු Citadel සමාගම්",
+          "newsD": "සමූහයෙන් නිවේදන"
+        }
+      },
       "tc": {
-        "brandLabel": "Technologies",
         "nav": {
+          "group": "Citadel Triad සමූහය",
           "solutions": "විසඳුම්",
           "pilot": "පරීක්ෂණ වැඩසටහන"
         },
+        "brandLabel": "Technologies",
         "summary": "Citadel Triad Technologies යනු කොළඹ, ශ්‍රී ලංකාවේ පිහිටි Citadel Triad සමූහයේ IoT සහ නවෝත්පාදන සමාගමයි.",
         "tagline": "ඉක්මනින් දකින්න. නියමිත වේලාවට ක්‍රියා කරන්න.",
         "copyright": "© 2026 Citadel Triad Technologies, Citadel Triad සමාගමකි. සියලු හිමිකම් ඇවිරිණි.",

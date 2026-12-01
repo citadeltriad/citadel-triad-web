@@ -554,7 +554,7 @@ function highlightCurrentNav() {
   // Also highlight any matching mega-menu items or mobile sublinks
   document.querySelectorAll('.mega-item, .mobile-nav-sublink').forEach(item => {
     const href = item.getAttribute('href') || '';
-    const isCurrent = pageKey !== 'home' && href.includes(`${pageKey}.html`);
+    const isCurrent = pageKey !== 'home' && !href.includes('#') && !href.includes('?') && href.includes(`${pageKey}.html`);
     item.classList.toggle('active', isCurrent);
     if (isCurrent) {
       item.setAttribute('aria-current', 'page');
@@ -1106,8 +1106,21 @@ function getSiteConfig() {
       brandLabel: 'Technologies',
       brandLabelKey: 'chrome.tc.brandLabel',
       nav: [
-        { key: 'tc-solutions', href: 'solutions.html', i18n: 'chrome.tc.nav.solutions', label: 'Solutions' },
-        { key: 'tc-pilot', href: 'pilot-program.html', i18n: 'chrome.tc.nav.pilot', label: 'Pilot Program' }
+        { key: 'tc-solutions', href: 'solutions.html', i18n: 'chrome.tc.nav.solutions', label: 'Solutions', children: [
+          { href: 'solutions.html#areas', i18n: 'chrome.dd.tc.areas', label: 'Solution areas', di: 'chrome.dd.tc.areasD', desc: 'Cold chain, energy, equipment and security' },
+          { href: 'solutions.html#platform', i18n: 'chrome.dd.tc.platform', label: 'Platform', di: 'chrome.dd.tc.platformD', desc: 'Dashboard, alerts and reports' },
+          { href: 'index.html#industries', i18n: 'chrome.dd.tc.who', label: 'Who it is for', di: 'chrome.dd.tc.whoD', desc: 'Retail, food, health and operations' }
+        ] },
+        { key: 'tc-pilot', href: 'pilot-program.html', i18n: 'chrome.tc.nav.pilot', label: 'Pilot Program', children: [
+          { href: 'pilot-program.html#how', i18n: 'chrome.dd.tc.how', label: 'How it works', di: 'chrome.dd.tc.howD', desc: 'Four steps from problem to results' },
+          { href: 'pilot-program.html#benefits', i18n: 'chrome.dd.tc.benefits', label: 'What partners get', di: 'chrome.dd.tc.benefitsD', desc: 'Early access and a say in the product' },
+          { href: 'contact.html?topic=pilot', i18n: 'chrome.dd.tc.apply', label: 'Apply', di: 'chrome.dd.tc.applyD', desc: 'Become a pilot partner' }
+        ] },
+        { key: 'tc-group', href: 'https://citadeltriad.com/', i18n: 'chrome.tc.nav.group', label: 'Citadel Triad Group', children: [
+          { href: 'https://citadeltriad.com/', ext: true, i18n: 'chrome.it.footer.groupHome', label: 'Group home', di: 'chrome.dd.tc.groupD', desc: 'The parent company' },
+          { href: 'https://citadeltriad.com/sectors.html', ext: true, i18n: 'chrome.it.footer.groupCompanies', label: 'Group sectors', di: 'chrome.dd.tc.sectorsD', desc: 'All Citadel companies' },
+          { href: 'https://citadeltriad.com/news.html', ext: true, i18n: 'chrome.it.footer.groupNews', label: 'Group news', di: 'chrome.dd.tc.newsD', desc: 'Announcements from the group' }
+        ] }
       ],
       crossLink: { href: CITADEL_GROUP_URL, i18n: 'chrome.it.groupLink', label: 'A Citadel Triad company' },
       summaryKey: 'chrome.tc.summary',
@@ -1136,9 +1149,24 @@ function getSiteConfig() {
     id: 'group',
     brandLabel: '',
     nav: [
-      { key: 'about', href: 'about.html', i18n: 'chrome.group.nav.about', label: 'About Us' },
-      { key: 'sectors', href: 'sectors.html', i18n: 'chrome.group.nav.sectors', label: 'Sectors' },
-      { key: 'investors', href: 'investors.html', i18n: 'chrome.group.nav.investors', label: 'Investors' },
+      { key: 'about', href: 'about.html', i18n: 'chrome.group.nav.about', label: 'About Us', children: [
+        { href: 'about.html#overview', i18n: 'chrome.dd.about.overview', label: 'Who we are', di: 'chrome.dd.about.overviewD', desc: 'The group and how it works' },
+        { href: 'about.html#vision', i18n: 'chrome.dd.about.vision', label: 'Vision and values', di: 'chrome.dd.about.visionD', desc: 'What we work towards and stand for' },
+        { href: 'about.html#structure', i18n: 'chrome.dd.about.structure', label: 'Group structure', di: 'chrome.dd.about.structureD', desc: 'The parent company and its companies' },
+        { href: 'about.html#journey', i18n: 'chrome.dd.about.journey', label: 'Our journey', di: 'chrome.dd.about.journeyD', desc: 'How the group is growing' }
+      ] },
+      { key: 'sectors', href: 'sectors.html', i18n: 'chrome.group.nav.sectors', label: 'Sectors', wide: true, children: [
+        { href: 'https://it.citadeltriad.com/', ext: true, i18n: 'chrome.dd.sec.it', label: 'Citadel IT Solutions', di: 'chrome.dd.sec.itD', desc: 'Information technology' },
+        { href: 'https://technologies.citadeltriad.com/', ext: true, i18n: 'chrome.dd.sec.tech', label: 'Citadel Triad Technologies', di: 'chrome.dd.sec.techD', desc: 'IoT and innovation' },
+        { href: null, i18n: 'chrome.dd.sec.re', label: 'Citadel Real Estate', di: 'chrome.dd.sec.reD', desc: 'Real estate, planned' },
+        { href: 'sectors.html', i18n: 'chrome.dd.sec.all', label: 'All sectors', di: 'chrome.dd.sec.allD', desc: 'Overview of the group\'s sectors' }
+      ] },
+      { key: 'investors', href: 'investors.html', i18n: 'chrome.group.nav.investors', label: 'Investors', children: [
+        { href: 'investors.html#overview', i18n: 'chrome.dd.inv.overview', label: 'Overview', di: 'chrome.dd.inv.overviewD', desc: 'The group at a glance' },
+        { href: 'investors.html#approach', i18n: 'chrome.dd.inv.approach', label: 'Our approach', di: 'chrome.dd.inv.approachD', desc: 'How the group grows' },
+        { href: 'investors.html#opportunities', i18n: 'chrome.dd.inv.opp', label: 'Opportunities', di: 'chrome.dd.inv.oppD', desc: 'Ways to work with the group' },
+        { href: 'contact.html?topic=investor', i18n: 'chrome.dd.inv.contact', label: 'Investor contact', di: 'chrome.dd.inv.contactD', desc: 'Discuss an investment or partnership' }
+      ] },
       { key: 'news', href: 'news.html', i18n: 'chrome.group.nav.news', label: 'News' },
       { key: 'blog', href: 'blog.html', i18n: 'chrome.group.nav.blog', label: 'Blog' }
     ],
@@ -1165,6 +1193,66 @@ function getSiteConfig() {
       ] }
     ]
   };
+}
+
+const NAV_CHEVRON = '<svg class="nav-dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const NAV_EXT = '<svg class="nav-dd-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+function navChildHtml(c, cls) {
+  const body = `<span class="nav-dd-title" data-i18n="${c.i18n}">${c.label}</span>${c.di ? `<span class="nav-dd-desc font-sinhala-body" data-i18n="${c.di}">${c.desc}</span>` : ''}`;
+  if (!c.href) return `<span class="${cls} is-muted">${body}</span>`;
+  return `<a class="${cls}" href="${c.href}"${c.ext ? ' target="_blank" rel="noopener"' : ''}>${body}${c.ext ? NAV_EXT : ''}</a>`;
+}
+
+function desktopNavItemHtml(item) {
+  if (!item.children) {
+    return `<a href="${item.href}" data-nav="${item.key}" class="nav-pill-item font-sinhala-heading"><span data-i18n="${item.i18n}">${item.label}</span></a>`;
+  }
+  return `<div class="nav-dd${item.wide ? ' nav-dd-wide' : ''}" data-nav-dd>
+    <button type="button" class="nav-pill-item nav-dd-trigger font-sinhala-heading" data-nav="${item.key}" aria-expanded="false" aria-controls="navdd-${item.key}"><span data-i18n="${item.i18n}">${item.label}</span>${NAV_CHEVRON}</button>
+    <div class="nav-dd-panel" id="navdd-${item.key}">
+      <div class="nav-dd-list font-sinhala-heading">${item.children.map(c => navChildHtml(c, 'nav-dd-link')).join('')}</div>
+    </div>
+  </div>`;
+}
+
+function mobileNavItemHtml(item) {
+  if (!item.children) {
+    return `<a href="${item.href}" data-nav="${item.key}" data-i18n="${item.i18n}" class="mobile-nav-link font-sinhala-heading">${item.label}</a>`;
+  }
+  return `<details class="mobile-nav-group">
+    <summary class="mobile-nav-link mobile-nav-summary font-sinhala-heading" data-nav="${item.key}"><span data-i18n="${item.i18n}">${item.label}</span>${NAV_CHEVRON}</summary>
+    <div class="mobile-nav-sublinks">${item.children.map(c => navChildHtml(c, 'mobile-nav-sublink')).join('')}</div>
+  </details>`;
+}
+
+function initializeNavMenus() {
+  const menus = [...document.querySelectorAll('[data-nav-dd]')];
+  if (!menus.length) return;
+  const setOpen = (dd, open) => {
+    dd.classList.toggle('is-open', open);
+    dd.querySelector('.nav-dd-trigger')?.setAttribute('aria-expanded', String(open));
+  };
+  const closeAll = (except) => menus.forEach(m => { if (m !== except) setOpen(m, false); });
+  menus.forEach(dd => {
+    const trigger = dd.querySelector('.nav-dd-trigger');
+    let timer;
+    dd.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(timer); closeAll(dd); setOpen(dd, true); });
+    dd.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; timer = setTimeout(() => setOpen(dd, false), 160); });
+    trigger.addEventListener('click', () => { const open = !dd.classList.contains('is-open'); closeAll(dd); setOpen(dd, open); });
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); closeAll(dd); setOpen(dd, true); dd.querySelector('.nav-dd-link[href]')?.focus(); }
+    });
+    dd.addEventListener('keydown', (e) => {
+      const links = [...dd.querySelectorAll('.nav-dd-link[href]')];
+      const i = links.indexOf(document.activeElement);
+      if (e.key === 'Escape') { setOpen(dd, false); trigger.focus(); }
+      else if (e.key === 'ArrowDown' && i > -1) { e.preventDefault(); links[(i + 1) % links.length].focus(); }
+      else if (e.key === 'ArrowUp' && i > -1) { e.preventDefault(); (i === 0 ? trigger : links[i - 1]).focus(); }
+    });
+    dd.addEventListener('focusout', (e) => { if (!dd.contains(e.relatedTarget)) setOpen(dd, false); });
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('[data-nav-dd]')) closeAll(); });
 }
 
 function renderChrome(pageId) {
@@ -1215,7 +1303,7 @@ function renderChrome(pageId) {
 
           <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel">
             <div class="primary-nav-links">
-              ${site.nav.map(item => `<a href="${item.href}" data-nav="${item.key}" class="nav-pill-item font-sinhala-heading"><span data-i18n="${item.i18n}">${item.label}</span></a>`).join('')}
+              ${site.nav.map(desktopNavItemHtml).join('')}
             </div>
           </nav>
 
@@ -1273,7 +1361,7 @@ function renderChrome(pageId) {
         </div>
 
         <div class="mobile-nav-links-wrap">
-          ${site.nav.map(item => `<a href="${item.href}" data-nav="${item.key}" data-i18n="${item.i18n}" class="mobile-nav-link font-sinhala-heading">${item.label}</a>`).join('')}
+          ${site.nav.map(mobileNavItemHtml).join('')}
           ${site.crossLink ? `<a href="${site.crossLink.href}" class="mobile-nav-sublink font-sinhala-heading" data-i18n="${site.crossLink.i18n}">${site.crossLink.label}</a>` : ''}
         </div>
 
@@ -1405,6 +1493,7 @@ window.addEventListener('DOMContentLoaded', () => {
   initializeLanguage();
   initializeSmartNavigation();
   highlightCurrentNav();
+  initializeNavMenus();
   initializeHeroBackground();
   initializeHeroFeatures();
   initializeMarquees();
