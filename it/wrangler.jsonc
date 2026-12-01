@@ -1,0 +1,10 @@
+// Citadel IT Solutions site (it.citadeltriad.com), served as static assets by a Cloudflare Worker.
+// Cloudflare dashboard: Workers & Pages > citadel-it, path "it", deploy command "npx wrangler deploy".
+{
+  "name": "citadel-it",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}

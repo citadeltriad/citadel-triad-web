@@ -1,0 +1,18 @@
+# Files in the repo that must not be published on citadeltriad.com
+wrangler.jsonc
+.assetsignore
+.git/
+**/.git/**
+.github
+node_modules
+scripts
+docs
+*.md
+package.json
+package-lock.json
+tailwind.config.js
+it/wrangler.jsonc
+it/.assetsignore
+.vscode
+.gitattributes
+.wrangler
