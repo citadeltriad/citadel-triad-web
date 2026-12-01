@@ -537,7 +537,7 @@ function highlightCurrentNav() {
     const href = item.getAttribute('href') || '';
     let isCurrent = false;
 
-    if (navKey === pageKey) {
+    if (navKey === pageKey || (navKey && pageKey.indexOf(navKey + '-') === 0)) {
       isCurrent = true;
     } else if (pageKey !== 'home' && href.includes(`${pageKey}.html`)) {
       isCurrent = true;
@@ -1093,7 +1093,8 @@ function getSiteConfig() {
         ] },
         { i18n: 'chrome.it.footer.groupTitle', title: 'Citadel Triad Group', links: [
           { href: CITADEL_GROUP_URL, i18n: 'chrome.it.footer.groupHome', label: 'Group home' },
-          { href: CITADEL_GROUP_URL + 'companies.html', i18n: 'chrome.it.footer.groupCompanies', label: 'Our companies' },
+          { href: CITADEL_GROUP_URL + 'sectors.html', i18n: 'chrome.it.footer.groupCompanies', label: 'Group sectors' },
+          { href: CITADEL_GROUP_URL + 'news.html', i18n: 'chrome.it.footer.groupNews', label: 'Group news' },
           { href: CITADEL_GROUP_URL + 'about.html', i18n: 'chrome.it.footer.groupAbout', label: 'About the group' }
         ] }
       ]
@@ -1103,9 +1104,11 @@ function getSiteConfig() {
     id: 'group',
     brandLabel: '',
     nav: [
-      { key: 'companies', href: 'companies.html', i18n: 'chrome.group.nav.companies', label: 'Our Companies' },
-      { key: 'it', href: 'https://it.citadeltriad.com/', i18n: 'chrome.group.nav.it', label: 'Citadel IT Solutions' },
-      { key: 'about', href: 'about.html', i18n: 'chrome.group.nav.about', label: 'About' }
+      { key: 'about', href: 'about.html', i18n: 'chrome.group.nav.about', label: 'About Us' },
+      { key: 'sectors', href: 'sectors.html', i18n: 'chrome.group.nav.sectors', label: 'Sectors' },
+      { key: 'investors', href: 'investors.html', i18n: 'chrome.group.nav.investors', label: 'Investors' },
+      { key: 'news', href: 'news.html', i18n: 'chrome.group.nav.news', label: 'News' },
+      { key: 'blog', href: 'blog.html', i18n: 'chrome.group.nav.blog', label: 'Blog' }
     ],
     crossLink: null,
     summaryKey: 'chrome.group.summary',
@@ -1115,14 +1118,17 @@ function getSiteConfig() {
     copyrightKey: 'chrome.group.copyright',
     copyright: '© 2026 Citadel Triad. All rights reserved. Colombo, Sri Lanka.',
     footer: [
-      { i18n: 'chrome.group.footer.companiesTitle', title: 'Our companies', links: [
+      { i18n: 'chrome.group.footer.companiesTitle', title: 'Our sectors', links: [
         { href: 'https://it.citadeltriad.com/', i18n: 'chrome.group.footer.it', label: 'Citadel IT Solutions' },
         { href: 'technologies.html', i18n: 'chrome.group.footer.tech', label: 'Citadel Triad Technologies' },
         { href: null, i18n: 'chrome.group.footer.realEstate', label: 'Citadel Real Estate (planned)' }
       ] },
       { i18n: 'chrome.group.footer.groupTitle', title: 'The group', links: [
-        { href: 'about.html', i18n: 'chrome.group.nav.about', label: 'About' },
-        { href: 'companies.html', i18n: 'chrome.group.nav.companies', label: 'Our Companies' },
+        { href: 'about.html', i18n: 'chrome.group.nav.about', label: 'About Us' },
+        { href: 'sectors.html', i18n: 'chrome.group.nav.sectors', label: 'Sectors' },
+        { href: 'investors.html', i18n: 'chrome.group.nav.investors', label: 'Investors' },
+        { href: 'news.html', i18n: 'chrome.group.nav.news', label: 'News' },
+        { href: 'blog.html', i18n: 'chrome.group.nav.blog', label: 'Blog' },
         { href: 'contact.html', i18n: 'nav.contactUs', label: 'Contact us' }
       ] }
     ]

@@ -164,3 +164,38 @@ html[data-theme="dark"] .grp-hero-img-dark { display: block; }
 .grp-facts-panel .grp-fact + .grp-fact { padding: 1.1rem 0; border-left: 0; }
 .grp-facts-panel .grp-fact + .grp-fact { border-top: 1px solid var(--border-subtle); }
 @media (max-width: 899px) { .grp-intro { grid-template-columns: 1fr; } }
+
+/* Sector cards: sector label above the company name */
+.grp-card-sector { display: block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 0.3rem; }
+
+/* News and blog listings */
+.post-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1099px) { .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .post-grid { grid-template-columns: 1fr; } }
+.post-card .grp-card-name { font-size: 1.15rem; line-height: 1.35; }
+.post-card .grp-card-link { margin-top: auto; }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.post-date { font-size: 0.8rem; color: var(--text-muted); }
+.post-tag { font-size: 0.72rem; font-weight: 500; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(37, 99, 235, 0.08); color: var(--accent-blue); }
+
+/* Article pages */
+.post-article { max-width: 760px; margin-inline: auto; padding-top: clamp(1.5rem, 4vw, 3rem); }
+.post-article .grp-title { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.12; margin: 0.6rem 0 0.8rem; }
+.post-back { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.88rem; color: var(--text-muted); text-decoration: none; margin-bottom: 1.25rem; }
+.post-back::before { content: ""; width: 0.5rem; height: 0.5rem; border-left: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); }
+.post-back:hover { color: var(--accent-blue); }
+.post-byline { font-size: 0.88rem; color: var(--text-muted); margin: 0 0 1rem; }
+.post-body { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--border-subtle); }
+.post-body p, .post-body li { font-size: 1.04rem; line-height: 1.75; color: var(--text-body); }
+.post-body p { margin: 0 0 1.15rem; }
+.post-body h2 { font-family: var(--font-heading); font-size: clamp(1.3rem, 2.4vw, 1.6rem); font-weight: 600; letter-spacing: -0.015em; color: var(--text-primary); margin: 2rem 0 0.8rem; }
+.post-body ul { margin: 0 0 1.25rem; padding-left: 1.25rem; list-style: disc; }
+.post-body li { margin-bottom: 0.55rem; }
+.post-body li::marker { color: var(--accent-blue); }
+
+/* Feature grids with 2 or 4 items: avoid a lone card on the last row */
+@media (min-width: 900px) {
+  .grp-features:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grp-features:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.post-back { display: flex; width: fit-content; }

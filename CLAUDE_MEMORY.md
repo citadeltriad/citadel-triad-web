@@ -108,3 +108,12 @@ A copy lives in the project files (`/mnt/project-files/CLAUDE_MEMORY.md`); keep 
 - Landing page for now: `technologies.html` on the group site (citadeltriad.com/technologies). It will move to its own subdomain when the company has its own website.
 - To keep the two apart, Citadel IT Solutions is now called "the group's IT company" (not "technology company").
 - Group home, Our Companies (4 cards), roadmap, facts, footer and contact form all list Technologies.
+
+### 2026-12-01 — Corporate restructure of the group site (PR #15)
+- Owner: the group site is for customers and must read like a professional corporate site. "Our Companies" became **Sectors** (`sectors.html`; `/companies.html` 301s to it).
+- Group nav: About Us · Sectors · Investors · News · Blog, plus the Contact us button. Footer: Our sectors / The group.
+- Sectors: Information Technology (Citadel IT Solutions, operating), IoT and Innovation (Citadel Triad Technologies, launching), Real Estate (Citadel Real Estate, planned), Future sectors.
+- New pages: `investors.html`, `news.html` + 3 `news-*.html`, `blog.html` + 3 `blog-*.html`. Articles live in `NEWS` / `BLOG` lists in build-pages.py (body blocks p/h2/ul, en + si). To add an article, append to the list and rebuild.
+- About now has vision, mission, values, group structure and journey. Home has sectors, why Citadel, latest news, blog, investor note.
+- Contact topics: IT Solutions, Technologies, Real Estate, Investor relations, Media enquiries, Careers, Something else (`?topic=investor|media|technologies` preselects).
+- Still needed from the owner: leadership names/photos, founding year, real investor documents, real photos.
