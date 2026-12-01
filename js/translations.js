@@ -5,6 +5,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "companies": "Our Companies | Citadel Triad",
       "about": "About | Citadel Triad",
       "contact": "Contact Citadel Triad",
+      "technologies": "Citadel Triad Technologies | IoT and Innovation",
       "404": "Page not found",
       "it-home": "Citadel IT Solutions | Citadel POS and Business Technology, Sri Lanka",
       "pos": "Citadel POS | Point of Sale by Citadel IT Solutions",
@@ -301,7 +302,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "companiesTitle": "Our companies",
           "groupTitle": "The group",
           "it": "Citadel IT Solutions",
-          "realEstate": "Citadel Real Estate (coming next)"
+          "tech": "Citadel Triad Technologies",
+          "realEstate": "Citadel Real Estate (planned)"
         }
       },
       "it": {
@@ -314,7 +316,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           "industries": "Industries"
         },
         "groupLink": "A Citadel Triad company",
-        "summary": "Citadel IT Solutions is the technology company of the Citadel Triad Group, based in Colombo, Sri Lanka.",
+        "summary": "Citadel IT Solutions is the IT company of the Citadel Triad Group, based in Colombo, Sri Lanka.",
         "tagline": "Technology that runs your business.",
         "copyright": "© 2026 Citadel IT Solutions, a Citadel Triad company. All rights reserved.",
         "footer": {
@@ -367,7 +369,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           "all": "Group structure",
           "kicker": "OUR COMPANIES",
           "title": "The companies of Citadel Triad",
-          "lead": "Each company has its own website. Citadel IT Solutions is operating now, and Citadel Real Estate is next."
+          "lead": "Each company has its own website. Citadel IT Solutions is operating now, Citadel Triad Technologies is next, and Citadel Real Estate is planned."
         },
         "dir": {
           "cta": "About the group",
@@ -380,10 +382,14 @@ window.EXACT_SITE_TRANSLATIONS = {
               "d": "Technology for businesses, starting with Citadel POS."
             },
             "1": {
-              "t": "Citadel Real Estate: next",
-              "d": "The group's second company. Details will be published when it launches."
+              "t": "Citadel Triad Technologies: next",
+              "d": "The group's own products in IoT and innovation."
             },
             "2": {
+              "t": "Citadel Real Estate: planned",
+              "d": "Real estate. Details will be published when it launches."
+            },
+            "3": {
               "t": "Further companies: planned",
               "d": "New companies will be announced as they are ready."
             }
@@ -405,7 +411,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         },
         "2": {
           "l": "Next company",
-          "v": "Citadel Real Estate"
+          "v": "Citadel Triad Technologies"
         },
         "3": {
           "l": "Every company has",
@@ -416,7 +422,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "it": {
           "status": "Operating",
           "name": "Citadel IT Solutions",
-          "desc": "The group's technology company. Its first product is Citadel POS, followed by digital marketing, business automation and IT infrastructure management.",
+          "desc": "The group's IT company for businesses. Its first product is Citadel POS, followed by digital marketing, business automation and IT infrastructure management.",
           "tags": {
             "0": "Citadel POS",
             "1": "Digital marketing",
@@ -425,10 +431,21 @@ window.EXACT_SITE_TRANSLATIONS = {
           },
           "link": "Visit the company website"
         },
-        "re": {
+        "tech": {
           "status": "Next company",
+          "name": "Citadel Triad Technologies",
+          "desc": "The group's next company, building its own products in IoT and innovation.",
+          "tags": {
+            "0": "IoT",
+            "1": "Innovation",
+            "2": "Own products"
+          },
+          "link": "See the landing page"
+        },
+        "re": {
+          "status": "Planned",
           "name": "Citadel Real Estate",
-          "desc": "The group's next company, focused on real estate. It will have its own website when it launches."
+          "desc": "A planned company focused on real estate. It will have its own website when it launches."
         },
         "next": {
           "status": "Planned",
@@ -462,10 +479,14 @@ window.EXACT_SITE_TRANSLATIONS = {
             "d": "Technology for businesses, starting with Citadel POS."
           },
           "1": {
-            "t": "Citadel Real Estate: next",
-            "d": "The group's second company. Details will be published when it launches."
+            "t": "Citadel Triad Technologies: next",
+            "d": "The group's own products in IoT and innovation."
           },
           "2": {
+            "t": "Citadel Real Estate: planned",
+            "d": "Real estate. Details will be published when it launches."
+          },
+          "3": {
             "t": "Further companies: planned",
             "d": "New companies will be announced as they are ready."
           },
@@ -526,14 +547,70 @@ window.EXACT_SITE_TRANSLATIONS = {
       "contact": {
         "topics": {
           "0": "Citadel IT Solutions",
-          "1": "Citadel Real Estate",
-          "2": "Partnerships and investment",
-          "3": "Careers",
-          "4": "Something else"
+          "1": "Citadel Triad Technologies",
+          "2": "Citadel Real Estate",
+          "3": "Partnerships and investment",
+          "4": "Careers",
+          "5": "Something else"
         },
         "kicker": "CONTACT",
         "title": "Contact Citadel Triad",
         "lead": "Send us a message and we will pass it to the right Citadel company."
+      },
+      "tech": {
+        "hero": {
+          "cta1": "Talk to us",
+          "cta2": "Our companies",
+          "kicker": "CITADEL TRIAD TECHNOLOGIES · NEXT COMPANY",
+          "title": "IoT and innovation, built as our own products.",
+          "lead": "Citadel Triad Technologies is the next company of the Citadel Triad Group. It will design and build its own products in IoT and innovation. This page will grow as the first products are ready."
+        },
+        "facts": {
+          "0": {
+            "l": "Status",
+            "v": "Next company, in preparation"
+          },
+          "1": {
+            "l": "Focus",
+            "v": "IoT and innovation"
+          },
+          "2": {
+            "l": "Part of",
+            "v": "Citadel Triad Group"
+          },
+          "3": {
+            "l": "Based in",
+            "v": "Colombo, Sri Lanka"
+          }
+        },
+        "what": {
+          "kicker": "WHAT WE WILL WORK ON",
+          "title": "Our own products, from idea to device",
+          "lead": "Citadel IT Solutions serves businesses with IT services. Citadel Triad Technologies is different: it builds products that Citadel owns."
+        },
+        "areas": {
+          "0": {
+            "t": "IoT products",
+            "d": "Connected devices and sensors that measure, monitor and report, with the software and apps to run them."
+          },
+          "1": {
+            "t": "Innovation",
+            "d": "New ideas tested as small pilots with real users before they become products."
+          },
+          "2": {
+            "t": "Built in Sri Lanka",
+            "d": "Designed and built by the group in Colombo, for local needs first."
+          }
+        },
+        "group": {
+          "kicker": "IN THE GROUP",
+          "title": "Where Citadel Triad Technologies fits"
+        },
+        "cta": {
+          "title": "Interested in what we are building?",
+          "lead": "Partners, pilot customers and people who want to join the team can reach us now.",
+          "button": "Contact us"
+        }
       }
     },
     "it": {
@@ -623,7 +700,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       },
       "groupNote": {
         "title": "Part of the Citadel Triad Group",
-        "lead": "Citadel IT Solutions is the technology company of Citadel Triad, a Sri Lankan group of companies headquartered in Colombo.",
+        "lead": "Citadel IT Solutions is the IT company of Citadel Triad, a Sri Lankan group of companies headquartered in Colombo.",
         "button": "Visit the group"
       },
       "cta": {
@@ -923,6 +1000,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "companies": "අපගේ සමාගම් | Citadel Triad",
       "about": "අප ගැන | Citadel Triad",
       "contact": "Citadel Triad අමතන්න",
+      "technologies": "Citadel Triad Technologies | IoT සහ නවෝත්පාදන",
       "404": "පිටුව හමු නොවීය",
       "it-home": "Citadel IT Solutions | Citadel POS සහ ව්‍යාපාර තාක්ෂණය, ශ්‍රී ලංකාව",
       "pos": "Citadel POS | Citadel IT Solutions විසින් විකුණුම් පද්ධතිය",
@@ -1219,7 +1297,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "companiesTitle": "අපගේ සමාගම්",
           "groupTitle": "සමූහය",
           "it": "Citadel IT Solutions",
-          "realEstate": "Citadel Real Estate (ඊළඟට)"
+          "tech": "Citadel Triad Technologies",
+          "realEstate": "Citadel Real Estate (සැලසුම් කර ඇත)"
         }
       },
       "it": {
@@ -1232,7 +1311,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           "industries": "කර්මාන්ත"
         },
         "groupLink": "Citadel Triad සමාගමක්",
-        "summary": "Citadel IT Solutions යනු කොළඹ, ශ්‍රී ලංකාවේ පිහිටි Citadel Triad සමූහයේ තාක්ෂණ සමාගමයි.",
+        "summary": "Citadel IT Solutions යනු කොළඹ, ශ්‍රී ලංකාවේ පිහිටි Citadel Triad සමූහයේ IT සමාගමයි.",
         "tagline": "ඔබේ ව්‍යාපාරය ක්‍රියාත්මක කරන තාක්ෂණය.",
         "copyright": "© 2026 Citadel IT Solutions, Citadel Triad සමාගමක්. සියලු හිමිකම් ඇවිරිණි.",
         "footer": {
@@ -1285,7 +1364,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           "all": "සමූහ ව්‍යුහය",
           "kicker": "අපගේ සමාගම්",
           "title": "Citadel Triad හි සමාගම්",
-          "lead": "සෑම සමාගමකටම තමන්ගේම වෙබ් අඩවියක් ඇත. Citadel IT Solutions දැනට ක්‍රියාත්මක වන අතර, ඊළඟට Citadel Real Estate පැමිණේ."
+          "lead": "සෑම සමාගමකටම තමන්ගේම වෙබ් අඩවියක් ඇත. Citadel IT Solutions දැනට ක්‍රියාත්මකයි, ඊළඟට Citadel Triad Technologies පැමිණෙන අතර, Citadel Real Estate සැලසුම් කර ඇත."
         },
         "dir": {
           "cta": "සමූහය ගැන",
@@ -1298,10 +1377,14 @@ window.EXACT_SITE_TRANSLATIONS = {
               "d": "Citadel POS වලින් ආරම්භ වන, ව්‍යාපාර සඳහා තාක්ෂණය."
             },
             "1": {
-              "t": "Citadel Real Estate: ඊළඟට",
-              "d": "සමූහයේ දෙවන සමාගම. දියත් කළ විට විස්තර ප්‍රකාශයට පත් කෙරේ."
+              "t": "Citadel Triad Technologies: ඊළඟට",
+              "d": "IoT සහ නවෝත්පාදන ක්ෂේත්‍රයේ සමූහයේම නිෂ්පාදන."
             },
             "2": {
+              "t": "Citadel Real Estate: සැලසුම් කර ඇත",
+              "d": "නිශ්චල දේපළ. දියත් කළ විට විස්තර ප්‍රකාශයට පත් කෙරේ."
+            },
+            "3": {
               "t": "තවත් සමාගම්: සැලසුම් කර ඇත",
               "d": "නව සමාගම් සූදානම් වූ විට නිවේදනය කෙරේ."
             }
@@ -1323,7 +1406,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         },
         "2": {
           "l": "ඊළඟ සමාගම",
-          "v": "Citadel Real Estate"
+          "v": "Citadel Triad Technologies"
         },
         "3": {
           "l": "සෑම සමාගමකටම ඇත",
@@ -1334,7 +1417,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         "it": {
           "status": "ක්‍රියාත්මකයි",
           "name": "Citadel IT Solutions",
-          "desc": "සමූහයේ තාක්ෂණ සමාගම. එහි පළමු නිෂ්පාදනය Citadel POS වන අතර, ඩිජිටල් අලෙවිකරණය, ව්‍යාපාර ස්වයංක්‍රීයකරණය සහ IT යටිතල පහසුකම් කළමනාකරණය ද සපයයි.",
+          "desc": "ව්‍යාපාර සඳහා සමූහයේ IT සමාගම. එහි පළමු නිෂ්පාදනය Citadel POS වන අතර, ඩිජිටල් අලෙවිකරණය, ව්‍යාපාර ස්වයංක්‍රීයකරණය සහ IT යටිතල පහසුකම් කළමනාකරණය ද සපයයි.",
           "tags": {
             "0": "Citadel POS",
             "1": "ඩිජිටල් අලෙවිකරණය",
@@ -1343,10 +1426,21 @@ window.EXACT_SITE_TRANSLATIONS = {
           },
           "link": "සමාගමේ වෙබ් අඩවියට පිවිසෙන්න"
         },
-        "re": {
+        "tech": {
           "status": "ඊළඟ සමාගම",
+          "name": "Citadel Triad Technologies",
+          "desc": "IoT සහ නවෝත්පාදන ක්ෂේත්‍රයේ තමන්ගේම නිෂ්පාදන ගොඩනගන සමූහයේ ඊළඟ සමාගම.",
+          "tags": {
+            "0": "IoT",
+            "1": "නවෝත්පාදන",
+            "2": "තමන්ගේම නිෂ්පාදන"
+          },
+          "link": "පිවිසුම් පිටුව බලන්න"
+        },
+        "re": {
+          "status": "සැලසුම් කර ඇත",
           "name": "Citadel Real Estate",
-          "desc": "නිශ්චල දේපළ කෙරෙහි අවධානය යොමු කරන සමූහයේ ඊළඟ සමාගම. එය දියත් කළ විට එයටම වෙනම වෙබ් අඩවියක් ලැබේ."
+          "desc": "නිශ්චල දේපළ කෙරෙහි අවධානය යොමු කරන සැලසුම් කළ සමාගමකි. එය දියත් කළ විට එයටම වෙනම වෙබ් අඩවියක් ලැබේ."
         },
         "next": {
           "status": "සැලසුම් කර ඇත",
@@ -1380,10 +1474,14 @@ window.EXACT_SITE_TRANSLATIONS = {
             "d": "Citadel POS වලින් ආරම්භ වන, ව්‍යාපාර සඳහා තාක්ෂණය."
           },
           "1": {
-            "t": "Citadel Real Estate: ඊළඟට",
-            "d": "සමූහයේ දෙවන සමාගම. දියත් කළ විට විස්තර ප්‍රකාශයට පත් කෙරේ."
+            "t": "Citadel Triad Technologies: ඊළඟට",
+            "d": "IoT සහ නවෝත්පාදන ක්ෂේත්‍රයේ සමූහයේම නිෂ්පාදන."
           },
           "2": {
+            "t": "Citadel Real Estate: සැලසුම් කර ඇත",
+            "d": "නිශ්චල දේපළ. දියත් කළ විට විස්තර ප්‍රකාශයට පත් කෙරේ."
+          },
+          "3": {
             "t": "තවත් සමාගම්: සැලසුම් කර ඇත",
             "d": "නව සමාගම් සූදානම් වූ විට නිවේදනය කෙරේ."
           },
@@ -1444,14 +1542,70 @@ window.EXACT_SITE_TRANSLATIONS = {
       "contact": {
         "topics": {
           "0": "Citadel IT Solutions",
-          "1": "Citadel Real Estate",
-          "2": "හවුල්කාරිත්ව සහ ආයෝජන",
-          "3": "රැකියා",
-          "4": "වෙනත් දෙයක්"
+          "1": "Citadel Triad Technologies",
+          "2": "Citadel Real Estate",
+          "3": "හවුල්කාරිත්ව සහ ආයෝජන",
+          "4": "රැකියා",
+          "5": "වෙනත් දෙයක්"
         },
         "kicker": "සම්බන්ධ වන්න",
         "title": "Citadel Triad අමතන්න",
         "lead": "අපට පණිවිඩයක් එවන්න. අපි එය නිවැරදි Citadel සමාගම වෙත යොමු කරන්නෙමු."
+      },
+      "tech": {
+        "hero": {
+          "cta1": "අප අමතන්න",
+          "cta2": "අපගේ සමාගම්",
+          "kicker": "CITADEL TRIAD TECHNOLOGIES · ඊළඟ සමාගම",
+          "title": "IoT සහ නවෝත්පාදන, අපේම නිෂ්පාදන ලෙස ගොඩනගා.",
+          "lead": "Citadel Triad Technologies යනු Citadel Triad සමූහයේ ඊළඟ සමාගමයි. එය IoT සහ නවෝත්පාදන ක්ෂේත්‍රයේ තමන්ගේම නිෂ්පාදන නිර්මාණය කර ගොඩනගනු ඇත. පළමු නිෂ්පාදන සූදානම් වන විට මෙම පිටුව වර්ධනය වේ."
+        },
+        "facts": {
+          "0": {
+            "l": "තත්ත්වය",
+            "v": "ඊළඟ සමාගම, සූදානම් වෙමින්"
+          },
+          "1": {
+            "l": "අවධානය",
+            "v": "IoT සහ නවෝත්පාදන"
+          },
+          "2": {
+            "l": "අයත් වන්නේ",
+            "v": "Citadel Triad සමූහය"
+          },
+          "3": {
+            "l": "පිහිටීම",
+            "v": "කොළඹ, ශ්‍රී ලංකාව"
+          }
+        },
+        "what": {
+          "kicker": "අප කටයුතු කරන්නේ",
+          "title": "අදහසේ සිට උපාංගය දක්වා, අපේම නිෂ්පාදන",
+          "lead": "Citadel IT Solutions ව්‍යාපාරවලට IT සේවා සපයයි. Citadel Triad Technologies වෙනස් ය: එය Citadel සතු නිෂ්පාදන ගොඩනගයි."
+        },
+        "areas": {
+          "0": {
+            "t": "IoT නිෂ්පාදන",
+            "d": "මැනීම, නිරීක්ෂණය සහ වාර්තා කිරීම සිදු කරන සම්බන්ධිත උපාංග සහ සංවේදක, ඒවා ක්‍රියාත්මක කිරීමට මෘදුකාංග සහ යෙදුම් සමඟ."
+          },
+          "1": {
+            "t": "නවෝත්පාදන",
+            "d": "නිෂ්පාදන බවට පත් වීමට පෙර සැබෑ පරිශීලකයන් සමඟ කුඩා පරීක්ෂණ ලෙස අත්හදා බලන නව අදහස්."
+          },
+          "2": {
+            "t": "ශ්‍රී ලංකාවේ ගොඩනගා",
+            "d": "පළමුව දේශීය අවශ්‍යතා සඳහා, කොළඹ සමූහය විසින් නිර්මාණය කර ගොඩනගා."
+          }
+        },
+        "group": {
+          "kicker": "සමූහය තුළ",
+          "title": "Citadel Triad Technologies ගැළපෙන තැන"
+        },
+        "cta": {
+          "title": "අප ගොඩනගන දේ ගැන උනන්දුද?",
+          "lead": "හවුල්කරුවන්, පරීක්ෂණ ගනුදෙනුකරුවන් සහ කණ්ඩායමට එක්වීමට කැමති අයට දැන් අප හා සම්බන්ධ විය හැක.",
+          "button": "අප අමතන්න"
+        }
       }
     },
     "it": {

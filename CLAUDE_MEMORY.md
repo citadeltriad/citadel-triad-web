@@ -102,3 +102,9 @@ A copy lives in the project files (`/mnt/project-files/CLAUDE_MEMORY.md`); keep 
 ### 2026-12-01 — PR #12 undone (PR #13)
 - Built a packages section (Free/Pro/Plus/Enterprise, modules, hardware) in PR #12; the owner said "undo" right after it went live, so PR #13 reverts it. The POS page is back to the PR #11 state (owner's original page).
 - The design still exists in git history (PR #12, `scripts/pages/pos_packages.py`) if the owner wants it back or wants it changed.
+
+### 2026-12-01 — Citadel Triad Technologies (PR #14)
+- Owner: the next company is **Citadel Triad Technologies**, for IoT and innovation, the group's own products. Citadel Real Estate stays, now marked "Planned" (after Technologies). Order: IT Solutions (operating) → Technologies (next) → Real Estate (planned) → further companies.
+- Landing page for now: `technologies.html` on the group site (citadeltriad.com/technologies). It will move to its own subdomain when the company has its own website.
+- To keep the two apart, Citadel IT Solutions is now called "the group's IT company" (not "technology company").
+- Group home, Our Companies (4 cards), roadmap, facts, footer and contact form all list Technologies.

@@ -1117,7 +1117,8 @@ function getSiteConfig() {
     footer: [
       { i18n: 'chrome.group.footer.companiesTitle', title: 'Our companies', links: [
         { href: 'https://it.citadeltriad.com/', i18n: 'chrome.group.footer.it', label: 'Citadel IT Solutions' },
-        { href: null, i18n: 'chrome.group.footer.realEstate', label: 'Citadel Real Estate (coming soon)' }
+        { href: 'technologies.html', i18n: 'chrome.group.footer.tech', label: 'Citadel Triad Technologies' },
+        { href: null, i18n: 'chrome.group.footer.realEstate', label: 'Citadel Real Estate (planned)' }
       ] },
       { i18n: 'chrome.group.footer.groupTitle', title: 'The group', links: [
         { href: 'about.html', i18n: 'chrome.group.nav.about', label: 'About' },

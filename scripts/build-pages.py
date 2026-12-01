@@ -33,6 +33,7 @@ ICONS = {
  'estate': ic('<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/>'),
  'people': ic('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14.6c1.7.6 2.7 2.4 3 5.4"/>'),
  'plus': ic('<path d="M12 5v14M5 12h14"/>'),
+ 'tech': ic('<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>'),
  'pos': ic('<rect x="4" y="3" width="16" height="11" rx="2"/><path d="M4 18h16v3H4zM8 7h8M8 10h5"/>'),
  'shop': ic('<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3"/>'),
  'cart': ic('<circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11h11l2-8H6.3"/>'),
@@ -248,15 +249,20 @@ IT_ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Ci
           "address": {"@type": "PostalAddress", "addressLocality": "Colombo", "addressCountry": "LK"}}
 
 def company_cards():
-    return '<div class="grp-companies">' + card('g.co.it', IT + '/', 'it', ('Operating', 'ක්‍රියාත්මකයි'), 'is-live',
+    return '<div class="grp-companies grp-companies-4">' + card('g.co.it', IT + '/', 'it', ('Operating', 'ක්‍රියාත්මකයි'), 'is-live',
         ('Citadel IT Solutions', 'Citadel IT Solutions'),
-        ('The group\'s technology company. Its first product is Citadel POS, followed by digital marketing, business automation and IT infrastructure management.',
-         'සමූහයේ තාක්ෂණ සමාගම. එහි පළමු නිෂ්පාදනය Citadel POS වන අතර, ඩිජිටල් අලෙවිකරණය, ව්‍යාපාර ස්වයංක්‍රීයකරණය සහ IT යටිතල පහසුකම් කළමනාකරණය ද සපයයි.'),
+        ('The group\'s IT company for businesses. Its first product is Citadel POS, followed by digital marketing, business automation and IT infrastructure management.',
+         'ව්‍යාපාර සඳහා සමූහයේ IT සමාගම. එහි පළමු නිෂ්පාදනය Citadel POS වන අතර, ඩිජිටල් අලෙවිකරණය, ව්‍යාපාර ස්වයංක්‍රීයකරණය සහ IT යටිතල පහසුකම් කළමනාකරණය ද සපයයි.'),
         [('Citadel POS', 'Citadel POS'), ('Digital marketing', 'ඩිජිටල් අලෙවිකරණය'), ('Business automation', 'ව්‍යාපාර ස්වයංක්‍රීයකරණය'), ('IT infrastructure', 'IT යටිතල පහසුකම්')],
         ('Visit the company website', 'සමාගමේ වෙබ් අඩවියට පිවිසෙන්න'), featured=True) \
-      + card('g.co.re', None, 'estate', ('Next company', 'ඊළඟ සමාගම'), 'is-group', ('Citadel Real Estate', 'Citadel Real Estate'),
-        ('The group\'s next company, focused on real estate. It will have its own website when it launches.',
-         'නිශ්චල දේපළ කෙරෙහි අවධානය යොමු කරන සමූහයේ ඊළඟ සමාගම. එය දියත් කළ විට එයටම වෙනම වෙබ් අඩවියක් ලැබේ.')) \
+      + card('g.co.tech', 'technologies.html', 'tech', ('Next company', 'ඊළඟ සමාගම'), 'is-group', ('Citadel Triad Technologies', 'Citadel Triad Technologies'),
+        ('The group\'s next company, building its own products in IoT and innovation.',
+         'IoT සහ නවෝත්පාදන ක්ෂේත්‍රයේ තමන්ගේම නිෂ්පාදන ගොඩනගන සමූහයේ ඊළඟ සමාගම.'),
+        [('IoT', 'IoT'), ('Innovation', 'නවෝත්පාදන'), ('Own products', 'තමන්ගේම නිෂ්පාදන')],
+        ('See the landing page', 'පිවිසුම් පිටුව බලන්න')) \
+      + card('g.co.re', None, 'estate', ('Planned', 'සැලසුම් කර ඇත'), '', ('Citadel Real Estate', 'Citadel Real Estate'),
+        ('A planned company focused on real estate. It will have its own website when it launches.',
+         'නිශ්චල දේපළ කෙරෙහි අවධානය යොමු කරන සැලසුම් කළ සමාගමකි. එය දියත් කළ විට එයටම වෙනම වෙබ් අඩවියක් ලැබේ.')) \
       + card('g.co.next', None, 'plus', ('Planned', 'සැලසුම් කර ඇත'), '', ('Further companies', 'තවත් සමාගම්'),
         ('More Citadel companies are planned, each with its own focus, team and website.',
          'තවත් Citadel සමාගම් සැලසුම් කර ඇත. සෑම එකකටම තමන්ගේම අවධානය, කණ්ඩායම සහ වෙබ් අඩවිය ඇත.'), placeholder=True) + '</div>'
@@ -270,13 +276,14 @@ SHARED_FEATURES = [
 GROUP_FACTS = [
   (('Headquarters', 'මූලස්ථානය'), ('Colombo, Sri Lanka', 'කොළඹ, ශ්‍රී ලංකාව')),
   (('Operating company', 'ක්‍රියාත්මක සමාගම'), ('Citadel IT Solutions', 'Citadel IT Solutions')),
-  (('Next company', 'ඊළඟ සමාගම'), ('Citadel Real Estate', 'Citadel Real Estate')),
+  (('Next company', 'ඊළඟ සමාගම'), ('Citadel Triad Technologies', 'Citadel Triad Technologies')),
   (('Every company has', 'සෑම සමාගමකටම ඇත'), ('Its own team and website', 'තමන්ගේම කණ්ඩායමක් සහ වෙබ් අඩවියක්')),
 ]
 
 ROADMAP = [
   (('Citadel IT Solutions: operating', 'Citadel IT Solutions: ක්‍රියාත්මකයි'), ('Technology for businesses, starting with Citadel POS.', 'Citadel POS වලින් ආරම්භ වන, ව්‍යාපාර සඳහා තාක්ෂණය.')),
-  (('Citadel Real Estate: next', 'Citadel Real Estate: ඊළඟට'), ('The group\'s second company. Details will be published when it launches.', 'සමූහයේ දෙවන සමාගම. දියත් කළ විට විස්තර ප්‍රකාශයට පත් කෙරේ.')),
+  (('Citadel Triad Technologies: next', 'Citadel Triad Technologies: ඊළඟට'), ('The group\'s own products in IoT and innovation.', 'IoT සහ නවෝත්පාදන ක්ෂේත්‍රයේ සමූහයේම නිෂ්පාදන.')),
+  (('Citadel Real Estate: planned', 'Citadel Real Estate: සැලසුම් කර ඇත'), ('Real estate. Details will be published when it launches.', 'නිශ්චල දේපළ. දියත් කළ විට විස්තර ප්‍රකාශයට පත් කෙරේ.')),
   (('Further companies: planned', 'තවත් සමාගම්: සැලසුම් කර ඇත'), ('New companies will be announced as they are ready.', 'නව සමාගම් සූදානම් වූ විට නිවේදනය කෙරේ.')),
 ]
 
@@ -288,8 +295,8 @@ def build_group():
               btn('companies.html', 'g.home.hero.cta1', 'Our companies', 'අපගේ සමාගම්') + btn('contact.html', 'g.home.hero.cta2', 'Contact the group', 'සමූහය අමතන්න', kind='ghost'))
         + f'<section class="grp-section grp-facts-band" aria-label="Citadel Triad at a glance">{facts("g.facts", GROUP_FACTS)}</section>'
         + section(head_block('g.home.cos', ('OUR COMPANIES', 'අපගේ සමාගම්'), ('The companies of Citadel Triad', 'Citadel Triad හි සමාගම්'),
-              ('Each company has its own website. Citadel IT Solutions is operating now, and Citadel Real Estate is next.',
-               'සෑම සමාගමකටම තමන්ගේම වෙබ් අඩවියක් ඇත. Citadel IT Solutions දැනට ක්‍රියාත්මක වන අතර, ඊළඟට Citadel Real Estate පැමිණේ.'),
+              ('Each company has its own website. Citadel IT Solutions is operating now, Citadel Triad Technologies is next, and Citadel Real Estate is planned.',
+               'සෑම සමාගමකටම තමන්ගේම වෙබ් අඩවියක් ඇත. Citadel IT Solutions දැනට ක්‍රියාත්මකයි, ඊළඟට Citadel Triad Technologies පැමිණෙන අතර, Citadel Real Estate සැලසුම් කර ඇත.'),
               row_btn=btn('companies.html', 'g.home.cos.all', 'Group structure', 'සමූහ ව්‍යුහය', kind='outline')) + company_cards(), cls='home-section')
         + split('g.home.dir', ('OUR DIRECTION', 'අපගේ දිශාව'), ('Growing one company at a time', 'වරකට එක් සමාගමක් බැගින් වර්ධනය වීම'),
               ('Citadel Triad enters one field at a time. Each new company is set up with its own team and website, and joins the group only when it is ready to serve clients well.',
@@ -320,7 +327,7 @@ def build_group():
               ('Tell us what you need and we will connect you with the right Citadel company.', 'ඔබට අවශ්‍ය දේ අපට කියන්න. අපි ඔබව නිවැරදි Citadel සමාගම සමඟ සම්බන්ධ කරන්නෙමු.'),
               'contact.html', ('Contact us', 'අප අමතන්න')))
     page('companies.html', 'group', 'companies', ('Our Companies | Citadel Triad', 'අපගේ සමාගම් | Citadel Triad'),
-         'The companies of the Citadel Triad Group: Citadel IT Solutions, operating now, and Citadel Real Estate, the group\'s next company.', main, ld=ORG)
+         'The companies of the Citadel Triad Group: Citadel IT Solutions, operating now; Citadel Triad Technologies, the next company, for IoT and innovation; and Citadel Real Estate, planned.', main, ld=ORG)
 
     main = (hero('g.about.hero', ('ABOUT THE GROUP', 'සමූහය ගැන'), ('About Citadel Triad', 'Citadel Triad ගැන'),
                  ('A group of companies headquartered in Colombo, Sri Lanka, building specialist businesses one field at a time.',
@@ -343,11 +350,37 @@ def build_group():
          'About Citadel Triad, a Sri Lankan group of companies headquartered in Colombo, and the principles every Citadel company shares.', main, ld=ORG)
 
     contact_page('contact.html', 'group', 'g', [
-        ('Citadel IT Solutions', 'Citadel IT Solutions'), ('Citadel Real Estate', 'Citadel Real Estate'),
+        ('Citadel IT Solutions', 'Citadel IT Solutions'), ('Citadel Triad Technologies', 'Citadel Triad Technologies'), ('Citadel Real Estate', 'Citadel Real Estate'),
         ('Partnerships and investment', 'හවුල්කාරිත්ව සහ ආයෝජන'), ('Careers', 'රැකියා'), ('Something else', 'වෙනත් දෙයක්')],
         ('Contact Citadel Triad', 'Citadel Triad අමතන්න'),
         ('Send us a message and we will pass it to the right Citadel company.', 'අපට පණිවිඩයක් එවන්න. අපි එය නිවැරදි Citadel සමාගම වෙත යොමු කරන්නෙමු.'),
         'Contact the Citadel Triad Group in Colombo, Sri Lanka, by WhatsApp, phone or email.', ORG)
+    # ---- Citadel Triad Technologies: landing page until the company has its own website.
+    main = (hero('g.tech.hero', ('CITADEL TRIAD TECHNOLOGIES · NEXT COMPANY', 'CITADEL TRIAD TECHNOLOGIES · ඊළඟ සමාගම'),
+                 ('IoT and innovation, built as our own products.', 'IoT සහ නවෝත්පාදන, අපේම නිෂ්පාදන ලෙස ගොඩනගා.'),
+                 ('Citadel Triad Technologies is the next company of the Citadel Triad Group. It will design and build its own products in IoT and innovation. This page will grow as the first products are ready.',
+                  'Citadel Triad Technologies යනු Citadel Triad සමූහයේ ඊළඟ සමාගමයි. එය IoT සහ නවෝත්පාදන ක්ෂේත්‍රයේ තමන්ගේම නිෂ්පාදන නිර්මාණය කර ගොඩනගනු ඇත. පළමු නිෂ්පාදන සූදානම් වන විට මෙම පිටුව වර්ධනය වේ.'),
+                 btn('contact.html', 'g.tech.hero.cta1', 'Talk to us', 'අප අමතන්න') + btn('companies.html', 'g.tech.hero.cta2', 'Our companies', 'අපගේ සමාගම්', kind='ghost'))
+        + f'<section class="grp-section grp-facts-band" aria-label="Citadel Triad Technologies at a glance">' + facts('g.tech.facts', [
+              (('Status', 'තත්ත්වය'), ('Next company, in preparation', 'ඊළඟ සමාගම, සූදානම් වෙමින්')),
+              (('Focus', 'අවධානය'), ('IoT and innovation', 'IoT සහ නවෝත්පාදන')),
+              (('Part of', 'අයත් වන්නේ'), ('Citadel Triad Group', 'Citadel Triad සමූහය')),
+              (('Based in', 'පිහිටීම'), ('Colombo, Sri Lanka', 'කොළඹ, ශ්‍රී ලංකාව'))]) + '</section>'
+        + section(head_block('g.tech.what', ('WHAT WE WILL WORK ON', 'අප කටයුතු කරන්නේ'), ('Our own products, from idea to device', 'අදහසේ සිට උපාංගය දක්වා, අපේම නිෂ්පාදන'),
+              ('Citadel IT Solutions serves businesses with IT services. Citadel Triad Technologies is different: it builds products that Citadel owns.',
+               'Citadel IT Solutions ව්‍යාපාරවලට IT සේවා සපයයි. Citadel Triad Technologies වෙනස් ය: එය Citadel සතු නිෂ්පාදන ගොඩනගයි.'))
+              + features('g.tech.areas', [
+                  (('IoT products', 'IoT නිෂ්පාදන'), ('Connected devices and sensors that measure, monitor and report, with the software and apps to run them.', 'මැනීම, නිරීක්ෂණය සහ වාර්තා කිරීම සිදු කරන සම්බන්ධිත උපාංග සහ සංවේදක, ඒවා ක්‍රියාත්මක කිරීමට මෘදුකාංග සහ යෙදුම් සමඟ.')),
+                  (('Innovation', 'නවෝත්පාදන'), ('New ideas tested as small pilots with real users before they become products.', 'නිෂ්පාදන බවට පත් වීමට පෙර සැබෑ පරිශීලකයන් සමඟ කුඩා පරීක්ෂණ ලෙස අත්හදා බලන නව අදහස්.')),
+                  (('Built in Sri Lanka', 'ශ්‍රී ලංකාවේ ගොඩනගා'), ('Designed and built by the group in Colombo, for local needs first.', 'පළමුව දේශීය අවශ්‍යතා සඳහා, කොළඹ සමූහය විසින් නිර්මාණය කර ගොඩනගා.')),
+              ]), cls='home-section')
+        + section(head_block('g.tech.group', ('IN THE GROUP', 'සමූහය තුළ'), ('Where Citadel Triad Technologies fits', 'Citadel Triad Technologies ගැළපෙන තැන'), None) + steps('g.cos.road', ROADMAP))
+        + cta('g.tech.cta', ('Interested in what we are building?', 'අප ගොඩනගන දේ ගැන උනන්දුද?'),
+              ('Partners, pilot customers and people who want to join the team can reach us now.', 'හවුල්කරුවන්, පරීක්ෂණ ගනුදෙනුකරුවන් සහ කණ්ඩායමට එක්වීමට කැමති අයට දැන් අප හා සම්බන්ධ විය හැක.'),
+              'contact.html', ('Contact us', 'අප අමතන්න')))
+    page('technologies.html', 'group', 'technologies', ('Citadel Triad Technologies | IoT and Innovation', 'Citadel Triad Technologies | IoT සහ නවෝත්පාදන'),
+         'Citadel Triad Technologies is the next company of the Citadel Triad Group in Colombo, Sri Lanka, building its own products in IoT and innovation.', main, ld=ORG)
+
     page_404('404.html', 'group')
 
 # ================================================================== IT SITE
@@ -367,7 +400,7 @@ IT_CTA = lambda: cta('it.cta', ('Tell us about your business', 'ඔබේ ව්
                      'contact.html', ('Contact us', 'අප අමතන්න'))
 
 GROUP_NOTE = lambda: note('it.groupNote', ('Part of the Citadel Triad Group', 'Citadel Triad සමූහයේ කොටසකි'),
-                          ('Citadel IT Solutions is the technology company of Citadel Triad, a Sri Lankan group of companies headquartered in Colombo.',
+                          ('Citadel IT Solutions is the IT company of Citadel Triad, a Sri Lankan group of companies headquartered in Colombo.',
                            'Citadel IT Solutions යනු කොළඹ මූලස්ථානය පිහිටි ශ්‍රී ලාංකේය සමාගම් සමූහයක් වන Citadel Triad හි තාක්ෂණ සමාගමයි.'),
                           GROUP + '/', ('Visit the group', 'සමූහයට පිවිසෙන්න'))
 
@@ -531,12 +564,12 @@ def chrome_strings():
      ('chrome.group.tagline', 'Specialist companies. One trusted group.', 'විශේෂඥ සමාගම්. විශ්වාසනීය එක් සමූහයක්.'),
      ('chrome.group.copyright', '© 2026 Citadel Triad. All rights reserved. Colombo, Sri Lanka.', '© 2026 Citadel Triad. සියලු හිමිකම් ඇවිරිණි. කොළඹ, ශ්‍රී ලංකාව.'),
      ('chrome.group.footer.companiesTitle', 'Our companies', 'අපගේ සමාගම්'), ('chrome.group.footer.groupTitle', 'The group', 'සමූහය'),
-     ('chrome.group.footer.it', 'Citadel IT Solutions', 'Citadel IT Solutions'), ('chrome.group.footer.realEstate', 'Citadel Real Estate (coming next)', 'Citadel Real Estate (ඊළඟට)'),
+     ('chrome.group.footer.it', 'Citadel IT Solutions', 'Citadel IT Solutions'), ('chrome.group.footer.tech', 'Citadel Triad Technologies', 'Citadel Triad Technologies'), ('chrome.group.footer.realEstate', 'Citadel Real Estate (planned)', 'Citadel Real Estate (සැලසුම් කර ඇත)'),
      ('chrome.it.brandLabel', 'IT Solutions', 'IT Solutions'), ('chrome.it.nav.pos', 'Citadel POS', 'Citadel POS'),
      ('chrome.it.nav.marketing', 'Digital Marketing', 'ඩිජිටල් අලෙවිකරණය'), ('chrome.it.nav.automation', 'Automation', 'ස්වයංක්‍රීයකරණය'),
      ('chrome.it.nav.infrastructure', 'IT Infrastructure', 'IT යටිතල පහසුකම්'), ('chrome.it.nav.industries', 'Industries', 'කර්මාන්ත'),
      ('chrome.it.groupLink', 'A Citadel Triad company', 'Citadel Triad සමාගමක්'),
-     ('chrome.it.summary', 'Citadel IT Solutions is the technology company of the Citadel Triad Group, based in Colombo, Sri Lanka.', 'Citadel IT Solutions යනු කොළඹ, ශ්‍රී ලංකාවේ පිහිටි Citadel Triad සමූහයේ තාක්ෂණ සමාගමයි.'),
+     ('chrome.it.summary', 'Citadel IT Solutions is the IT company of the Citadel Triad Group, based in Colombo, Sri Lanka.', 'Citadel IT Solutions යනු කොළඹ, ශ්‍රී ලංකාවේ පිහිටි Citadel Triad සමූහයේ IT සමාගමයි.'),
      ('chrome.it.tagline', 'Technology that runs your business.', 'ඔබේ ව්‍යාපාරය ක්‍රියාත්මක කරන තාක්ෂණය.'),
      ('chrome.it.copyright', '© 2026 Citadel IT Solutions, a Citadel Triad company. All rights reserved.', '© 2026 Citadel IT Solutions, Citadel Triad සමාගමක්. සියලු හිමිකම් ඇවිරිණි.'),
      ('chrome.it.footer.servicesTitle', 'Services', 'සේවා'), ('chrome.it.footer.companyTitle', 'Company', 'සමාගම'),
@@ -555,7 +588,7 @@ def write_sitemaps():
     def sm(base, pages):
         urls = ''.join(f'  <url><loc>{base}/{p}</loc></url>\n' for p in pages)
         return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
-    open('sitemap.xml', 'w').write(sm(GROUP, ['', 'companies.html', 'about.html', 'contact.html']))
+    open('sitemap.xml', 'w').write(sm(GROUP, ['', 'companies.html', 'technologies.html', 'about.html', 'contact.html']))
     open('it/sitemap.xml', 'w').write(sm(IT, ['', 'pos.html', 'digital-marketing.html', 'automation.html', 'it-infrastructure.html', 'industries.html', 'how-we-work.html', 'contact.html']))
     open('it/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {IT}/sitemap.xml\n')
 
