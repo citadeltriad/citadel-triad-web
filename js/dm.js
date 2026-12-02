@@ -2,11 +2,12 @@
    CITADEL IT SOLUTIONS — DIGITAL MARKETING PAGE
    js/dm.js
 
-   Four small enhancements, no libraries:
+   Five small enhancements, no libraries:
    1. "At a glance" number slider (Previous / Next buttons, Left / Right keys)
    2. Industries list (click, hover, focus and arrow keys)
    3. Floating tiles pause while they are off screen or the tab is hidden
    4. Hub connectors drawn as one inline SVG that follows the card positions
+   5. Package prices switch between monthly and yearly billing
    Loaded on it/digital-marketing.html only; exits quietly everywhere else.
    ========================================================================== */
 (function () {
@@ -24,6 +25,7 @@
     initIndustries(page);
     initFloatPause(page);
     initHubLines(page);
+    initPlans(page);
   });
 
   function initStats(page) {
@@ -104,7 +106,7 @@
   }
 
   function initFloatPause(page) {
-    var zones = Array.prototype.slice.call(page.querySelectorAll('.dm-hero, .dm-tools'));
+    var zones = Array.prototype.slice.call(page.querySelectorAll('.dm-tools'));
     if (!zones.length) return;
     var onScreen = new Map();
 
@@ -125,6 +127,67 @@
     document.addEventListener('visibilitychange', function () {
       zones.forEach(apply);
     });
+  }
+
+  /* Monthly / Yearly switch. Each card keeps its two prices in
+     data-price-monthly / data-price-yearly; this only formats and shows them. */
+  function initPlans(page) {
+    var root = page.querySelector('[data-dm-plans]');
+    if (!root) return;
+    var buttons = root.querySelectorAll('[data-billing-choice]');
+    var cards = root.querySelectorAll('[data-price-monthly]');
+    var row = root.querySelector('.dm-plan-scroll');
+    var featured = root.querySelector('.dm-plan.is-featured');
+    if (!buttons.length || !cards.length) return;
+
+    var billing = 'monthly';
+
+    function groupByThousands(value) {
+      return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+    function plansCopy() {
+      var language = document.documentElement.dataset.lang === 'si' ? 'si' : 'en';
+      var bank = (window.EXACT_SITE_TRANSLATIONS || {})[language] || {};
+      return (bank.it && bank.it.dm && bank.it.dm.plans) || {};
+    }
+    function render() {
+      var copy = plansCopy();
+      var attribute = billing === 'yearly' ? 'data-price-yearly' : 'data-price-monthly';
+      var period = billing === 'yearly'
+        ? (copy.perYear || '/ year')
+        : (copy.perMonth || '/ month');
+
+      cards.forEach(function (card) {
+        var raw = parseInt(card.getAttribute(attribute), 10);
+        var amount = card.querySelector('[data-price-amount]');
+        var periodEl = card.querySelector('[data-price-period]');
+        if (amount) amount.textContent = isFinite(raw) ? 'LKR ' + groupByThousands(raw) : '';
+        if (periodEl) periodEl.textContent = period;
+      });
+
+      buttons.forEach(function (button) {
+        var isActive = button.getAttribute('data-billing-choice') === billing;
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+      });
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var next = button.getAttribute('data-billing-choice') === 'yearly' ? 'yearly' : 'monthly';
+        if (next === billing) return;
+        billing = next;
+        render();
+      });
+    });
+
+    render();
+    window.addEventListener('langchange', render);
+
+    /* Phones: start with the featured plan in view. */
+    if (row && featured && window.matchMedia && window.matchMedia('(max-width: 639px)').matches) {
+      row.scrollLeft = featured.offsetLeft - 16;
+    }
   }
 
   function initHubLines(page) {

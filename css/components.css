@@ -1375,6 +1375,7 @@ html[data-theme="dark"] .methodology-step-card {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  background: #0a1126; /* matches the photo's sky */
 }
 
 .footer-bg-picture {
@@ -1385,55 +1386,32 @@ html[data-theme="dark"] .methodology-step-card {
   height: 100%;
 }
 
+/* one night photo serves both themes */
 .footer-bg-image {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%;
-  transform: scaleX(-1);
-  filter: contrast(1.1) brightness(0.9);
-  will-change: opacity;
-  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-:root .footer-bg-image-light,
-html[data-theme="light"] .footer-bg-image-light {
-  opacity: 1;
-}
-
-:root .footer-bg-image-dark,
-html[data-theme="light"] .footer-bg-image-dark {
-  opacity: 0;
-}
-
-html[data-theme="dark"] .footer-bg-image-light {
-  opacity: 0;
-}
-
-html[data-theme="dark"] .footer-bg-image-dark {
-  opacity: 1;
+  object-position: 70% 55%; /* fortress on the right, city lights bottom left */
 }
 
 .footer-bg-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(18, 12, 16, 0.72) 0%, rgba(10, 8, 12, 0.88) 100%);
+  background:
+    linear-gradient(90deg, rgba(6, 9, 20, 0.86) 0%, rgba(6, 9, 20, 0.66) 42%, rgba(6, 9, 20, 0.12) 100%),
+    linear-gradient(180deg, rgba(6, 9, 20, 0) 55%, rgba(6, 9, 20, 0.55) 100%);
 }
 
-.footer-bg-overlay::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(8, 11, 20, 0.76) 0%, rgba(5, 7, 12, 0.92) 100%);
-  opacity: 0;
-  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-html[data-theme="dark"] .footer-bg-overlay::after {
-  opacity: 1;
+@media (max-width: 767px) {
+  /* Phones: the photo becomes a band in the lower 58%, the top is plain sky colour */
+  .footer-bg-picture { top: auto; height: 58%; }
+  .footer-bg-image { object-position: 80% 50%; }
+  .footer-bg-overlay {
+    background: linear-gradient(180deg, #0a1126 0%, #0a1126 42%,
+      rgba(10, 17, 38, 0.62) 62%, rgba(10, 17, 38, 0.5) 82%, rgba(10, 17, 38, 0.8) 100%);
+  }
 }
 
 .footer-marquee-band {

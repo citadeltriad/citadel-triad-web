@@ -1389,13 +1389,11 @@ function renderChrome(pageId) {
     footerMount.innerHTML = `
       <footer class="site-footer" id="siteFooter">
         <div class="footer-bg-stack" aria-hidden="true">
-          <picture class="footer-bg-picture footer-bg-picture-light">
-            <source srcset="assets/images/599396.webp" type="image/webp">
-            <img src="assets/images/599396.webp" alt="" width="2048" height="1365" loading="lazy" decoding="async" class="footer-bg-image footer-bg-image-light" />
-          </picture>
-          <picture class="footer-bg-picture footer-bg-picture-dark">
-            <source srcset="assets/images/590915.webp" type="image/webp">
-            <img src="assets/images/590915.webp" alt="" width="2048" height="1365" loading="lazy" decoding="async" class="footer-bg-image footer-bg-image-dark" />
+          <picture class="footer-bg-picture">
+            <img src="assets/images/fortress-blue-hour.webp"
+              srcset="assets/images/fortress-blue-hour-960.webp 960w, assets/images/fortress-blue-hour.webp 1536w"
+              sizes="100vw" alt="" width="1536" height="864"
+              loading="lazy" decoding="async" class="footer-bg-image" />
           </picture>
           <div class="footer-bg-overlay"></div>
         </div>

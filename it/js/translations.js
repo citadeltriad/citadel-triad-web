@@ -959,8 +959,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "pill": "Digital Marketing",
           "l1": "Your Marketing Team",
           "l2": "on Call",
-          "lead": "From your website to your weekly posts and ads, one Citadel team plans, builds and runs your digital presence, in English and Sinhala.",
-          "cta1": "Explore services",
+          "lead": "We plan, build and run your website, social media and ads, in English and Sinhala.",
+          "cta1": "See packages",
           "cta2": "Talk to us",
           "notch": "Scroll for more"
         },
@@ -995,27 +995,87 @@ window.EXACT_SITE_TRANSLATIONS = {
           "title": "Everything online, in one place",
           "0": {
             "t": "Websites",
-            "d": "Fast, mobile-friendly company websites in English and Sinhala."
+            "d": "Fast, mobile-ready sites in English and Sinhala."
           },
           "1": {
             "t": "Social media",
-            "d": "Planning, posting and managing your Facebook, Instagram, TikTok and LinkedIn pages."
+            "d": "Posts and pages on Facebook, Instagram and TikTok."
           },
           "2": {
             "t": "Search and maps",
-            "d": "Search engine optimisation and a complete Google Business Profile so customers find you."
+            "d": "SEO and Google Maps, so customers find you."
           },
           "3": {
             "t": "Online advertising",
-            "d": "Google and Meta ad campaigns with clear budgets and results."
+            "d": "Google and Meta ads with a clear budget."
           },
           "4": {
             "t": "Content and design",
-            "d": "Photos, graphics, short videos and copy that match your brand."
+            "d": "Photos, graphics and short videos for your brand."
           },
           "5": {
             "t": "Monthly reporting",
-            "d": "A simple monthly report on what was done and what it achieved."
+            "d": "One clear report every month."
+          }
+        },
+        "plans": {
+          "perYear": "/ year",
+          "title": "Packages",
+          "switchLabel": "Billing period",
+          "monthly": "Monthly",
+          "yearly": "Yearly",
+          "yearlyHint": "2 months free",
+          "region": "Packages",
+          "starter": {
+            "f0": "Facebook and Instagram",
+            "f1": "12 posts a month",
+            "f2": "Google Business Profile set up and kept current",
+            "f3": "Monthly report",
+            "name": "Starter",
+            "sub": "Small shops getting started online"
+          },
+          "perMonth": "/ month",
+          "cta": "Get started",
+          "growth": {
+            "badge": "Most popular",
+            "first": "Everything in Starter, plus:",
+            "f0": "Facebook, Instagram and TikTok",
+            "f1": "20 posts and 4 short videos a month",
+            "f2": "Meta ads managed (ad spend up to LKR 100,000)",
+            "f3": "Local search and Google Maps",
+            "f4": "Monthly report and review call",
+            "name": "Growth",
+            "sub": "Businesses ready to advertise"
+          },
+          "premium": {
+            "first": "Everything in Growth, plus:",
+            "f0": "Up to 5 channels including LinkedIn and YouTube",
+            "f1": "30 posts and 8 short videos a month",
+            "f2": "Google and Meta ads managed (ad spend up to LKR 300,000)",
+            "f3": "Website SEO and 2 blog articles a month",
+            "f4": "Report every two weeks",
+            "name": "Premium",
+            "sub": "Growing brands on every channel"
+          },
+          "note": "Prices are a guide and do not include ad spend, which you pay to Google or Meta directly. We confirm the final price after a short call about your business."
+        },
+        "addons": {
+          "title": "Also available",
+          "0": {
+            "n": "Business website (5 pages, English and Sinhala)",
+            "p": "from LKR 89,000"
+          },
+          "1": {
+            "n": "Logo and brand kit",
+            "p": "LKR 35,000"
+          },
+          "2": {
+            "n": "Product photo shoot (half day)",
+            "p": "LKR 25,000"
+          },
+          "3": {
+            "n": "Extra short video",
+            "p": "LKR 6,500 each"
           }
         },
         "why": {
@@ -1042,7 +1102,8 @@ window.EXACT_SITE_TRANSLATIONS = {
             "d": "One simple report: what we did, what it cost and what it brought in."
           },
           "pill": "Why Citadel",
-          "title": "Why businesses choose us"
+          "title": "Why businesses choose us",
+          "region": "Why choose us cards"
         },
         "tools": {
           "pill": "Channels",
@@ -1105,6 +1166,29 @@ window.EXACT_SITE_TRANSLATIONS = {
           "title": "Marketing for the businesses we know",
           "note": "Many of these businesses also run Citadel POS.",
           "noteLink": "See Citadel POS"
+        },
+        "faq": {
+          "title": "Frequently asked questions",
+          "0": {
+            "q": "Is ad spend included?",
+            "a": "No. You pay Google or Meta directly, so you always see the spend. Our fee covers planning, design and management."
+          },
+          "1": {
+            "q": "Is there a contract?",
+            "a": "Plans run month to month. Paying yearly gives you two months free."
+          },
+          "2": {
+            "q": "Can I change plans later?",
+            "a": "Yes, from the next month."
+          },
+          "3": {
+            "q": "Who creates the content?",
+            "a": "Our team writes, designs and posts. You approve the monthly plan before anything goes out."
+          },
+          "4": {
+            "q": "When will I see results?",
+            "a": "Ads usually bring enquiries soon after launch. Search and social media take longer, usually a few months."
+          }
         }
       },
       "auto": {
@@ -2495,8 +2579,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "pill": "ඩිජිටල් අලෙවිකරණය",
           "l1": "ඔබේ අලෙවිකරණ කණ්ඩායම",
           "l2": "ඕනෑම වේලාවක",
-          "lead": "ඔබේ වෙබ් අඩවියේ සිට සතිපතා පළ කිරීම් සහ දැන්වීම් දක්වා, එක් Citadel කණ්ඩායමක් ඔබේ ඩිජිටල් පැවැත්ම ඉංග්‍රීසි සහ සිංහල භාෂාවෙන් සැලසුම් කර, ගොඩනගා, පවත්වාගෙන යයි.",
-          "cta1": "සේවා ගවේෂණය කරන්න",
+          "lead": "ඔබේ වෙබ් අඩවිය, සමාජ මාධ්‍ය සහ දැන්වීම් අපි ඉංග්‍රීසි සහ සිංහලෙන් සැලසුම් කර, ගොඩනගා, පවත්වාගෙන යමු.",
+          "cta1": "පැකේජ බලන්න",
           "cta2": "අප සමඟ කතා කරන්න",
           "notch": "තවත් බලන්න"
         },
@@ -2531,27 +2615,87 @@ window.EXACT_SITE_TRANSLATIONS = {
           "title": "මාර්ගගත සියල්ල, එකම තැනක",
           "0": {
             "t": "වෙබ් අඩවි",
-            "d": "ඉංග්‍රීසි සහ සිංහල භාෂාවෙන් වේගවත්, ජංගම දුරකථනයට ගැළපෙන සමාගම් වෙබ් අඩවි."
+            "d": "ඉංග්‍රීසි සහ සිංහලෙන් වේගවත්, ජංගමයට ගැළපෙන වෙබ් අඩවි."
           },
           "1": {
             "t": "සමාජ මාධ්‍ය",
-            "d": "ඔබේ Facebook, Instagram, TikTok සහ LinkedIn පිටු සැලසුම් කිරීම, පළ කිරීම සහ කළමනාකරණය."
+            "d": "Facebook, Instagram සහ TikTok හි පළ කිරීම් සහ පිටු."
           },
           "2": {
             "t": "සෙවුම් සහ සිතියම්",
-            "d": "ගනුදෙනුකරුවන්ට ඔබව සොයාගත හැකි වන සේ සෙවුම් යන්ත්‍ර ප්‍රශස්තකරණය සහ සම්පූර්ණ Google Business Profile."
+            "d": "ගනුදෙනුකරුවන් ඔබව සොයා ගන්නා සේ SEO සහ Google Maps."
           },
           "3": {
             "t": "මාර්ගගත දැන්වීම්",
-            "d": "පැහැදිලි අයවැය සහ ප්‍රතිඵල සහිත Google සහ Meta දැන්වීම් ව්‍යාපාර."
+            "d": "පැහැදිලි අයවැයක් සහිත Google සහ Meta දැන්වීම්."
           },
           "4": {
             "t": "අන්තර්ගතය සහ නිර්මාණය",
-            "d": "ඔබේ සන්නාමයට ගැළපෙන ඡායාරූප, ග්‍රැෆික්, කෙටි වීඩියෝ සහ පිටපත්."
+            "d": "ඔබේ සන්නාමය සඳහා ඡායාරූප, ග්‍රැෆික් සහ කෙටි වීඩියෝ."
           },
           "5": {
             "t": "මාසික වාර්තා",
-            "d": "කළ දේ සහ එයින් ලැබූ ප්‍රතිඵල පිළිබඳ සරල මාසික වාර්තාවක්."
+            "d": "සෑම මසකම එක් පැහැදිලි වාර්තාවක්."
+          }
+        },
+        "plans": {
+          "perYear": "/ වසරකට",
+          "title": "පැකේජ",
+          "switchLabel": "බිල්පත් කාලය",
+          "monthly": "මාසික",
+          "yearly": "වාර්ෂික",
+          "yearlyHint": "මාස 2ක් නොමිලේ",
+          "region": "පැකේජ",
+          "starter": {
+            "f0": "Facebook සහ Instagram",
+            "f1": "මසකට පළ කිරීම් 12ක්",
+            "f2": "Google Business Profile සකසා යාවත්කාලීනව තබමු",
+            "f3": "මාසික වාර්තාව",
+            "name": "ආරම්භක",
+            "sub": "මාර්ගගතව ආරම්භ කරන කුඩා ව්‍යාපාර සඳහා"
+          },
+          "perMonth": "/ මසකට",
+          "cta": "ආරම්භ කරන්න",
+          "growth": {
+            "badge": "වඩාත් ජනප්‍රිය",
+            "first": "ආරම්භක සියල්ල, සමඟ:",
+            "f0": "Facebook, Instagram සහ TikTok",
+            "f1": "මසකට පළ කිරීම් 20ක් සහ කෙටි වීඩියෝ 4ක්",
+            "f2": "Meta දැන්වීම් කළමනාකරණය (දැන්වීම් වියදම LKR 100,000 දක්වා)",
+            "f3": "ප්‍රාදේශීය සෙවුම් සහ Google Maps",
+            "f4": "මාසික වාර්තාව සහ සමාලෝචන ඇමතුම",
+            "name": "වර්ධන",
+            "sub": "දැන්වීම් පළ කිරීමට සූදානම් ව්‍යාපාර සඳහා"
+          },
+          "premium": {
+            "first": "වර්ධන සියල්ල, සමඟ:",
+            "f0": "LinkedIn සහ YouTube ඇතුළුව නාලිකා 5ක් දක්වා",
+            "f1": "මසකට පළ කිරීම් 30ක් සහ කෙටි වීඩියෝ 8ක්",
+            "f2": "Google සහ Meta දැන්වීම් කළමනාකරණය (දැන්වීම් වියදම LKR 300,000 දක්වා)",
+            "f3": "වෙබ් අඩවි SEO සහ මසකට බ්ලොග් ලිපි 2ක්",
+            "f4": "සති දෙකකට වරක් වාර්තාව",
+            "name": "ප්‍රිමියම්",
+            "sub": "සෑම නාලිකාවකම වර්ධනය වන සන්නාම සඳහා"
+          },
+          "note": "මිල ගණන් මාර්ගෝපදේශයක් පමණි. දැන්වීම් වියදම ඇතුළත් නොවේ; එය ඔබ Google හෝ Meta වෙත කෙලින්ම ගෙවයි. ඔබේ ව්‍යාපාරය ගැන කෙටි ඇමතුමකින් පසු අවසන් මිල තහවුරු කරමු."
+        },
+        "addons": {
+          "title": "මෙයද ලබා ගත හැක",
+          "0": {
+            "n": "ව්‍යාපාරික වෙබ් අඩවිය (පිටු 5, ඉංග්‍රීසි සහ සිංහල)",
+            "p": "LKR 89,000 සිට"
+          },
+          "1": {
+            "n": "ලාංඡනය සහ සන්නාම කට්ටලය",
+            "p": "LKR 35,000"
+          },
+          "2": {
+            "n": "නිෂ්පාදන ඡායාරූප සැසිය (දින භාගයක්)",
+            "p": "LKR 25,000"
+          },
+          "3": {
+            "n": "අමතර කෙටි වීඩියෝවක්",
+            "p": "එකකට LKR 6,500"
           }
         },
         "why": {
@@ -2578,7 +2722,8 @@ window.EXACT_SITE_TRANSLATIONS = {
             "d": "එක් සරල වාර්තාවක්: අප කළ දේ, එහි වියදම සහ එයින් ලැබුණු දේ."
           },
           "pill": "ඇයි Citadel",
-          "title": "ව්‍යාපාර අප තෝරා ගන්නේ ඇයි"
+          "title": "ව්‍යාපාර අප තෝරා ගන්නේ ඇයි",
+          "region": "අපව තෝරා ගැනීමට හේතු"
         },
         "tools": {
           "pill": "නාලිකා",
@@ -2641,6 +2786,29 @@ window.EXACT_SITE_TRANSLATIONS = {
           "title": "අප හොඳින් දන්නා ව්‍යාපාර සඳහා අලෙවිකරණය",
           "note": "මෙම ව්‍යාපාර බොහොමයක් Citadel POS ද භාවිතා කරයි.",
           "noteLink": "Citadel POS බලන්න"
+        },
+        "faq": {
+          "title": "නිතර අසන ප්‍රශ්න",
+          "0": {
+            "q": "දැන්වීම් වියදම ඇතුළත්ද?",
+            "a": "නැත. ඔබ Google හෝ Meta වෙත කෙලින්ම ගෙවන නිසා වියදම ඔබට සැමවිටම පෙනේ. අපගේ ගාස්තුවට සැලසුම, නිර්මාණය සහ කළමනාකරණය ඇතුළත් වේ."
+          },
+          "1": {
+            "q": "ගිවිසුමක් තිබේද?",
+            "a": "සැලසුම් මාසයෙන් මාසයට ක්‍රියාත්මක වේ. වාර්ෂිකව ගෙවීමෙන් මාස දෙකක් නොමිලේ ලැබේ."
+          },
+          "2": {
+            "q": "පසුව සැලසුම වෙනස් කළ හැකිද?",
+            "a": "ඔව්, ඊළඟ මාසයේ සිට."
+          },
+          "3": {
+            "q": "අන්තර්ගතය නිර්මාණය කරන්නේ කවුද?",
+            "a": "අපගේ කණ්ඩායම ලියා, නිර්මාණය කර, පළ කරයි. කිසිවක් පළ කිරීමට පෙර ඔබ මාසික සැලැස්ම අනුමත කරයි."
+          },
+          "4": {
+            "q": "ප්‍රතිඵල පෙනෙන්නේ කවදාද?",
+            "a": "දැන්වීම් සාමාන්‍යයෙන් ආරම්භයෙන් ටික කලකින් විමසීම් ගෙන එයි. සෙවුම් සහ සමාජ මාධ්‍ය සඳහා වැඩි කාලයක්, සාමාන්‍යයෙන් මාස කිහිපයක් ගතවේ."
+          }
         }
       },
       "auto": {

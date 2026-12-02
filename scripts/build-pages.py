@@ -662,17 +662,17 @@ def service_page(path, pid, key, title, desc_meta, kicker, h1, lead, what_title,
 # own blue. Every visible string is registered here in English and Sinhala.
 DM_SERVICES = [  # icon, (en, si) title, (en, si) text
   ('globe', ('Websites', 'වෙබ් අඩවි'),
-   ('Fast, mobile-friendly company websites in English and Sinhala.', 'ඉංග්‍රීසි සහ සිංහල භාෂාවෙන් වේගවත්, ජංගම දුරකථනයට ගැළපෙන සමාගම් වෙබ් අඩවි.')),
+   ('Fast, mobile-ready sites in English and Sinhala.', 'ඉංග්‍රීසි සහ සිංහලෙන් වේගවත්, ජංගමයට ගැළපෙන වෙබ් අඩවි.')),
   ('chat', ('Social media', 'සමාජ මාධ්‍ය'),
-   ('Planning, posting and managing your Facebook, Instagram, TikTok and LinkedIn pages.', 'ඔබේ Facebook, Instagram, TikTok සහ LinkedIn පිටු සැලසුම් කිරීම, පළ කිරීම සහ කළමනාකරණය.')),
+   ('Posts and pages on Facebook, Instagram and TikTok.', 'Facebook, Instagram සහ TikTok හි පළ කිරීම් සහ පිටු.')),
   ('map', ('Search and maps', 'සෙවුම් සහ සිතියම්'),
-   ('Search engine optimisation and a complete Google Business Profile so customers find you.', 'ගනුදෙනුකරුවන්ට ඔබව සොයාගත හැකි වන සේ සෙවුම් යන්ත්‍ර ප්‍රශස්තකරණය සහ සම්පූර්ණ Google Business Profile.')),
+   ('SEO and Google Maps, so customers find you.', 'ගනුදෙනුකරුවන් ඔබව සොයා ගන්නා සේ SEO සහ Google Maps.')),
   ('ads', ('Online advertising', 'මාර්ගගත දැන්වීම්'),
-   ('Google and Meta ad campaigns with clear budgets and results.', 'පැහැදිලි අයවැය සහ ප්‍රතිඵල සහිත Google සහ Meta දැන්වීම් ව්‍යාපාර.')),
+   ('Google and Meta ads with a clear budget.', 'පැහැදිලි අයවැයක් සහිත Google සහ Meta දැන්වීම්.')),
   ('camera', ('Content and design', 'අන්තර්ගතය සහ නිර්මාණය'),
-   ('Photos, graphics, short videos and copy that match your brand.', 'ඔබේ සන්නාමයට ගැළපෙන ඡායාරූප, ග්‍රැෆික්, කෙටි වීඩියෝ සහ පිටපත්.')),
+   ('Photos, graphics and short videos for your brand.', 'ඔබේ සන්නාමය සඳහා ඡායාරූප, ග්‍රැෆික් සහ කෙටි වීඩියෝ.')),
   ('chart', ('Monthly reporting', 'මාසික වාර්තා'),
-   ('A simple monthly report on what was done and what it achieved.', 'කළ දේ සහ එයින් ලැබූ ප්‍රතිඵල පිළිබඳ සරල මාසික වාර්තාවක්.')),
+   ('One clear report every month.', 'සෑම මසකම එක් පැහැදිලි වාර්තාවක්.')),
 ]
 
 DM_STEPS = [  # (en, si) title, (en, si) text
@@ -707,6 +707,85 @@ DM_INDUSTRIES = [  # icon, (en, si) name, (en, si) focus, (en, si) description
    ('A complete Google Business Profile with the services and hours you offer. Local search helps nearby customers find the right pharmacy.',
     'ඔබ ලබා දෙන සේවා සහ වේලාවන් සහිත සම්පූර්ණ Google Business Profile. ප්‍රාදේශීය සෙවුම් අවට ගනුදෙනුකරුවන්ට නිවැරදි ෆාමසිය සොයා ගැනීමට උපකාරී වේ.')),
 ]
+
+DM_PLANS = [  # key, (en, si) name, (en, si) for, monthly, yearly, (en, si) badge, (en, si) first line, features
+  dict(key='starter', name=('Starter', 'ආරම්භක'),
+       sub=('Small shops getting started online', 'මාර්ගගතව ආරම්භ කරන කුඩා ව්‍යාපාර සඳහා'),
+       monthly=24900, yearly=249000, badge=None, first=None,
+       features=[('Facebook and Instagram', 'Facebook සහ Instagram'),
+                 ('12 posts a month', 'මසකට පළ කිරීම් 12ක්'),
+                 ('Google Business Profile set up and kept current', 'Google Business Profile සකසා යාවත්කාලීනව තබමු'),
+                 ('Monthly report', 'මාසික වාර්තාව')]),
+  dict(key='growth', name=('Growth', 'වර්ධන'),
+       sub=('Businesses ready to advertise', 'දැන්වීම් පළ කිරීමට සූදානම් ව්‍යාපාර සඳහා'),
+       monthly=54900, yearly=549000, badge=('Most popular', 'වඩාත් ජනප්‍රිය'),
+       first=('Everything in Starter, plus:', 'ආරම්භක සියල්ල, සමඟ:'),
+       features=[('Facebook, Instagram and TikTok', 'Facebook, Instagram සහ TikTok'),
+                 ('20 posts and 4 short videos a month', 'මසකට පළ කිරීම් 20ක් සහ කෙටි වීඩියෝ 4ක්'),
+                 ('Meta ads managed (ad spend up to LKR 100,000)', 'Meta දැන්වීම් කළමනාකරණය (දැන්වීම් වියදම LKR 100,000 දක්වා)'),
+                 ('Local search and Google Maps', 'ප්‍රාදේශීය සෙවුම් සහ Google Maps'),
+                 ('Monthly report and review call', 'මාසික වාර්තාව සහ සමාලෝචන ඇමතුම')]),
+  dict(key='premium', name=('Premium', 'ප්‍රිමියම්'),
+       sub=('Growing brands on every channel', 'සෑම නාලිකාවකම වර්ධනය වන සන්නාම සඳහා'),
+       monthly=94900, yearly=949000, badge=None,
+       first=('Everything in Growth, plus:', 'වර්ධන සියල්ල, සමඟ:'),
+       features=[('Up to 5 channels including LinkedIn and YouTube', 'LinkedIn සහ YouTube ඇතුළුව නාලිකා 5ක් දක්වා'),
+                 ('30 posts and 8 short videos a month', 'මසකට පළ කිරීම් 30ක් සහ කෙටි වීඩියෝ 8ක්'),
+                 ('Google and Meta ads managed (ad spend up to LKR 300,000)', 'Google සහ Meta දැන්වීම් කළමනාකරණය (දැන්වීම් වියදම LKR 300,000 දක්වා)'),
+                 ('Website SEO and 2 blog articles a month', 'වෙබ් අඩවි SEO සහ මසකට බ්ලොග් ලිපි 2ක්'),
+                 ('Report every two weeks', 'සති දෙකකට වරක් වාර්තාව')]),
+]
+
+DM_ADDONS = [  # (en, si) name, (en, si) price
+  (('Business website (5 pages, English and Sinhala)', 'ව්‍යාපාරික වෙබ් අඩවිය (පිටු 5, ඉංග්‍රීසි සහ සිංහල)'),
+   ('from LKR 89,000', 'LKR 89,000 සිට')),
+  (('Logo and brand kit', 'ලාංඡනය සහ සන්නාම කට්ටලය'), ('LKR 35,000', 'LKR 35,000')),
+  (('Product photo shoot (half day)', 'නිෂ්පාදන ඡායාරූප සැසිය (දින භාගයක්)'), ('LKR 25,000', 'LKR 25,000')),
+  (('Extra short video', 'අමතර කෙටි වීඩියෝවක්'), ('LKR 6,500 each', 'එකකට LKR 6,500')),
+]
+
+DM_FAQ = [  # (en, si) question, (en, si) answer
+  (('Is ad spend included?', 'දැන්වීම් වියදම ඇතුළත්ද?'),
+   ('No. You pay Google or Meta directly, so you always see the spend. Our fee covers planning, design and management.',
+    'නැත. ඔබ Google හෝ Meta වෙත කෙලින්ම ගෙවන නිසා වියදම ඔබට සැමවිටම පෙනේ. අපගේ ගාස්තුවට සැලසුම, නිර්මාණය සහ කළමනාකරණය ඇතුළත් වේ.')),
+  (('Is there a contract?', 'ගිවිසුමක් තිබේද?'),
+   ('Plans run month to month. Paying yearly gives you two months free.',
+    'සැලසුම් මාසයෙන් මාසයට ක්‍රියාත්මක වේ. වාර්ෂිකව ගෙවීමෙන් මාස දෙකක් නොමිලේ ලැබේ.')),
+  (('Can I change plans later?', 'පසුව සැලසුම වෙනස් කළ හැකිද?'),
+   ('Yes, from the next month.', 'ඔව්, ඊළඟ මාසයේ සිට.')),
+  (('Who creates the content?', 'අන්තර්ගතය නිර්මාණය කරන්නේ කවුද?'),
+   ('Our team writes, designs and posts. You approve the monthly plan before anything goes out.',
+    'අපගේ කණ්ඩායම ලියා, නිර්මාණය කර, පළ කරයි. කිසිවක් පළ කිරීමට පෙර ඔබ මාසික සැලැස්ම අනුමත කරයි.')),
+  (('When will I see results?', 'ප්‍රතිඵල පෙනෙන්නේ කවදාද?'),
+   ('Ads usually bring enquiries soon after launch. Search and social media take longer, usually a few months.',
+    'දැන්වීම් සාමාන්‍යයෙන් ආරම්භයෙන් ටික කලකින් විමසීම් ගෙන එයි. සෙවුම් සහ සමාජ මාධ්‍ය සඳහා වැඩි කාලයක්, සාමාන්‍යයෙන් මාස කිහිපයක් ගතවේ.')),
+]
+
+DM_CHECK = '<svg class="dm-plan-check" aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="10"/><path d="m7 11 3 3 5-5"/></svg>'
+
+def dm_plan_card(plan):
+    key = 'it.dm.plans.' + plan['key']
+    featured = bool(plan.get('badge'))
+    badge = ''
+    if featured:
+        badge = f'<span class="dm-plan-badge font-sinhala-heading" {T(key + ".badge", *plan["badge"])}>{e(plan["badge"][0])}</span>'
+    first = ''
+    if plan.get('first'):
+        first = f'<p class="dm-plan-first" {T(key + ".first", *plan["first"])}>{e(plan["first"][0])}</p>'
+    feats = ''.join(f'<li>{DM_CHECK}<span {T(f"{key}.f{i}", *f)}>{e(f[0])}</span></li>'
+                    for i, f in enumerate(plan['features']))
+    return ('<li class="dm-plan-item">'
+            + f'<article class="dm-plan{" is-featured" if featured else ""}" data-plan="{plan["key"]}" data-price-monthly="{plan["monthly"]}" data-price-yearly="{plan["yearly"]}" aria-labelledby="dmPlan-{plan["key"]}">'
+            + badge
+            + f'<h3 class="dm-plan-title font-sinhala-heading" id="dmPlan-{plan["key"]}" {T(key + ".name", *plan["name"])}>{e(plan["name"][0])}</h3>'
+            + f'<p class="dm-plan-sub font-sinhala-body" {T(key + ".sub", *plan["sub"])}>{e(plan["sub"][0])}</p>'
+            + f'<p class="dm-plan-price"><span class="dm-plan-amount" data-price-amount>LKR {plan["monthly"]:,}</span>'
+            + f'<span class="dm-plan-period" data-price-period {T("it.dm.plans.perMonth", "/ month", "/ මසකට")}>/ month</span></p>'
+            + first
+            + f'<ul class="dm-plan-list" role="list">{feats}</ul>'
+            + '<div class="dm-plan-cta">'
+            + btn(f'contact.html?plan={plan["key"]}', 'it.dm.plans.cta', 'Get started', 'ආරම්භ කරන්න', kind='primary' if featured else 'outline')
+            + '</div></article></li>')
 
 DM_CHANNELS = ['Google', 'Facebook', 'Instagram', 'TikTok', 'LinkedIn', 'YouTube', 'WhatsApp Business']
 
@@ -763,28 +842,22 @@ def dm_hub_card(i, icon, t, d):
 
 def build_dm():
     # ---- 1. Hero
-    chip = ''.join(
-        f'<span class="dm-float" style="--d:{delay}s"><span class="dm-hero-chip-tile" style="--r:{rot}deg">{DM_ICONS[name]}</span></span>'
-        for name, delay, rot in (('mega', 0, -12), ('search', 0.4, 8), ('chart', 0.8, -4)))
     hero_html = (
       '<section id="top" class="dm-hero">'
       '<div class="dm-hero-media" aria-hidden="true">'
       '<img src="assets/images/autumn.webp" srcset="assets/images/autumn-960.webp 960w, assets/images/autumn.webp 1920w" sizes="(max-width: 960px) 100vw, 1392px" alt="" width="1920" height="1279" fetchpriority="high" decoding="async">'
       '</div>'
       '<div class="dm-hero-inner">'
-      + pill('it.dm.hero.pill', 'Digital Marketing', 'ඩිජිටල් අලෙවිකරණය', icon=DM_ICONS['mega'])
+      + pill('it.dm.hero.pill', 'Digital Marketing', 'ඩිජිටල් අලෙවිකරණය')
       + '<h1 class="dm-hero-title font-sinhala-heading" id="pageHeading">'
         + tx('span', 'it.dm.hero.l1', 'Your Marketing Team', 'ඔබේ අලෙවිකරණ කණ්ඩායම', cls='dm-hero-line', extra='data-split data-split-scroll')
-        + '<span class="dm-hero-line2">'
-          + tx('span', 'it.dm.hero.l2', 'on Call', 'ඕනෑම වේලාවක', cls='dm-hero-line', extra='data-split data-split-scroll')
-          + f'<span class="dm-hero-chip" aria-hidden="true">{chip}</span>'
-        + '</span>'
+        + tx('span', 'it.dm.hero.l2', 'on Call', 'ඕනෑම වේලාවක', cls='dm-hero-line', extra='data-split data-split-scroll')
       + '</h1>'
-      + tx('p', 'it.dm.hero.lead', 'From your website to your weekly posts and ads, one Citadel team plans, builds and runs your digital presence, in English and Sinhala.',
-           'ඔබේ වෙබ් අඩවියේ සිට සතිපතා පළ කිරීම් සහ දැන්වීම් දක්වා, එක් Citadel කණ්ඩායමක් ඔබේ ඩිජිටල් පැවැත්ම ඉංග්‍රීසි සහ සිංහල භාෂාවෙන් සැලසුම් කර, ගොඩනගා, පවත්වාගෙන යයි.',
+      + tx('p', 'it.dm.hero.lead', 'We plan, build and run your website, social media and ads, in English and Sinhala.',
+           'ඔබේ වෙබ් අඩවිය, සමාජ මාධ්‍ය සහ දැන්වීම් අපි ඉංග්‍රීසි සහ සිංහලෙන් සැලසුම් කර, ගොඩනගා, පවත්වාගෙන යමු.',
            cls='dm-hero-lead font-sinhala-body')
       + '<div class="dm-actions">'
-      + btn('#services', 'it.dm.hero.cta1', 'Explore services', 'සේවා ගවේෂණය කරන්න')
+      + btn('#packages', 'it.dm.hero.cta1', 'See packages', 'පැකේජ බලන්න')
       + dm_soft_btn('contact.html', 'it.dm.hero.cta2', 'Talk to us', 'අප සමඟ කතා කරන්න')
       + '</div></div>'
       + '<a class="dm-notch" href="#about"><span ' + T('it.dm.hero.notch', 'Scroll for more', 'තවත් බලන්න') + '>Scroll for more</span>'
@@ -857,7 +930,43 @@ def build_dm():
                 + ''.join(dm_hub_card(i, *DM_SERVICES[i]) for i in range(3, 6))
                 + '</div></div></section>')
 
-    # ---- 5. Why choose us
+    # ---- 5. Packages
+    T('it.dm.plans.perYear', '/ year', '/ වසරකට')  # js/dm.js shows this once Yearly is chosen
+    plans_html = (
+      '<section id="packages" class="dm-plans" data-reveal="up" aria-labelledby="dmPlansHeading">'
+      '<div class="dm-plans-shell" data-dm-plans>'
+      '<div class="dm-plans-head">'
+      + tx('h2', 'it.dm.plans.title', 'Packages', 'පැකේජ', cls='grp-title font-sinhala-heading',
+           extra='id="dmPlansHeading" data-split data-split-scroll')
+      + '<div class="dm-plans-switch-wrap"><div class="dm-plans-switch" role="group" '
+      + aria('it.dm.plans.switchLabel', 'Billing period', 'බිල්පත් කාලය') + '>'
+      + '<button type="button" class="dm-billing-option is-active" data-billing-choice="monthly" aria-pressed="true"><span '
+      + T('it.dm.plans.monthly', 'Monthly', 'මාසික') + '>Monthly</span></button>'
+      + '<button type="button" class="dm-billing-option" data-billing-choice="yearly" aria-pressed="false"><span '
+      + T('it.dm.plans.yearly', 'Yearly', 'වාර්ෂික') + '>Yearly</span><span class="dm-billing-hint" '
+      + T('it.dm.plans.yearlyHint', '2 months free', 'මාස 2ක් නොමිලේ') + '>2 months free</span></button>'
+      + '</div></div></div>'
+      + '<div class="dm-plan-scroll" role="region" tabindex="0" '
+      + aria('it.dm.plans.region', 'Packages', 'පැකේජ') + '>'
+      + '<ul class="dm-plan-grid" role="list">' + ''.join(dm_plan_card(p) for p in DM_PLANS) + '</ul></div>'
+      + tx('p', 'it.dm.plans.note',
+           'Prices are a guide and do not include ad spend, which you pay to Google or Meta directly. We confirm the final price after a short call about your business.',
+           'මිල ගණන් මාර්ගෝපදේශයක් පමණි. දැන්වීම් වියදම ඇතුළත් නොවේ; එය ඔබ Google හෝ Meta වෙත කෙලින්ම ගෙවයි. ඔබේ ව්‍යාපාරය ගැන කෙටි ඇමතුමකින් පසු අවසන් මිල තහවුරු කරමු.',
+           cls='dm-plans-note font-sinhala-body')
+      + '</div></section>')
+
+    # ---- 6. Add-ons
+    addons_html = (
+      '<section class="dm-addons" data-reveal="up">'
+      + tx('h2', 'it.dm.addons.title', 'Also available', 'මෙයද ලබා ගත හැක', cls='grp-title font-sinhala-heading')
+      + '<div class="dm-addons-grid">'
+      + ''.join('<a class="dm-addon" href="contact.html">'
+                + f'<span class="dm-addon-name font-sinhala-heading" {T(f"it.dm.addons.{i}.n", *name)}>{e(name[0])}</span>'
+                + f'<span class="dm-addon-price font-sinhala-body" {T(f"it.dm.addons.{i}.p", *price)}>{e(price[0])}</span>'
+                + '</a>' for i, (name, price) in enumerate(DM_ADDONS))
+      + '</div></section>')
+
+    # ---- 7. Why choose us
     why_cards = ''.join(
         '<article class="dm-why-card" data-reveal="up" data-reveal-delay="' + str(80 * i) + '">'
         + dm_why_art(art)
@@ -869,9 +978,10 @@ def build_dm():
                 + pill('it.dm.why.pill', 'Why Citadel', 'ඇයි Citadel')
                 + tx('h2', 'it.dm.why.title', 'Why businesses choose us', 'ව්‍යාපාර අප තෝරා ගන්නේ ඇයි',
                      cls='grp-title font-sinhala-heading', extra='data-split data-split-scroll')
-                + '</div><div class="dm-why-grid">' + why_cards + '</div></section>')
+                + '</div><div class="dm-why-grid" role="region" tabindex="0" '
+                + aria('it.dm.why.region', 'Why choose us cards', 'අපව තෝරා ගැනීමට හේතු') + '>' + why_cards + '</div></section>')
 
-    # ---- 6. Channels panel
+    # ---- 8. Channels panel
     floats = [('search', 'var(--val-blue)', -12, 5, 20, 0), ('map', 'var(--val-cyan)', 8, 12, 52, 0.7), ('chat', 'var(--val-indigo)', -6, 5, 80, 1.3),
               ('send', 'var(--val-green)', 10, 95, 18, 0.35), ('play', '#0A0A0B', -8, 88, 55, 1.9), ('camera', 'var(--val-purple)', 6, 95, 82, 2.5)]
     float_tiles = ''.join(
@@ -894,7 +1004,7 @@ def build_dm():
                   + '<div class="dm-actions">' + btn('contact.html', 'it.dm.tools.cta', 'Get started', 'ආරම්භ කරන්න') + '</div>'
                   '</div></section>')
 
-    # ---- 7 to 9. One continuous dark band
+    # ---- 9. One continuous dark band
     step_cards = ''.join(
         f'<article class="dm-step-card" data-reveal="up" data-reveal-delay="{80 * i}">'
         f'<span class="dm-step-tile" aria-hidden="true">{i + 1:02d}</span>'
@@ -958,7 +1068,21 @@ def build_dm():
 
     dark_html = ('<div class="dm-dark" data-reveal="up">' + steps_html + stats_html + ind_html + '</div>')
 
-    main = hero_html + about_html + strip_html + hub_html + why_html + tools_html + dark_html + IT_CTA()
+    # ---- 10. FAQ
+    faq_html = (
+      '<section id="faq" class="dm-faq" data-reveal="up" aria-labelledby="dmFaqHeading">'
+      + tx('h2', 'it.dm.faq.title', 'Frequently asked questions', 'නිතර අසන ප්‍රශ්න',
+           cls='grp-title font-sinhala-heading', extra='id="dmFaqHeading"')
+      + '<div class="dm-faq-list">'
+      + ''.join('<details class="dm-faq-item"><summary class="dm-faq-q font-sinhala-heading">'
+                + f'<span {T(f"it.dm.faq.{i}.q", *q)}>{e(q[0])}</span>'
+                + '<span class="dm-faq-icon" aria-hidden="true"></span></summary>'
+                + f'<p class="dm-faq-a font-sinhala-body" {T(f"it.dm.faq.{i}.a", *a)}>{e(a[0])}</p></details>'
+                for i, (q, a) in enumerate(DM_FAQ))
+      + '</div></section>')
+
+    main = (hero_html + about_html + strip_html + hub_html + plans_html + addons_html
+            + why_html + tools_html + dark_html + faq_html + IT_CTA())
     page('it/digital-marketing.html', 'it', 'digital-marketing',
          ('Digital Marketing | Citadel IT Solutions', 'ඩිජිටල් අලෙවිකරණය | Citadel IT Solutions'),
          'Digital marketing from Citadel IT Solutions: websites, social media, search, online advertising and content for businesses in Sri Lanka.',
