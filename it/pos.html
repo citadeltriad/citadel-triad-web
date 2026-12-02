@@ -19,12 +19,13 @@
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Citadel IT Solutions", "url": "https://it.citadeltriad.com/", "logo": "https://it.citadeltriad.com/assets/images/logo-citadel-blue.png", "email": "hello@citadeltriad.com", "telephone": "+94762441238", "parentOrganization": {"@type": "Organization", "name": "Citadel Triad", "url": "https://citadeltriad.com/"}, "address": {"@type": "PostalAddress", "addressLocality": "Colombo", "addressCountry": "LK"}}</script>
 
-  <link rel="icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
-  <link rel="apple-touch-icon" href="assets/images/CTFAVICON.png?v=2" />
-  <link rel="preload" as="image" href="assets/images/599396.webp" type="image/webp" fetchpriority="high" />
-
+  <link rel="icon" type="image/png" href="assets/images/CTFAVICON.png?v=6383b26b" />
+  <link rel="apple-touch-icon" href="assets/images/CTFAVICON.png?v=6383b26b" />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-400.woff2?v=260c81a4" crossorigin />
+  <meta name="i18n-si" data-src="js/translations-si.js?v=43a77b95" />
+  <link rel="preload" as="script" href="assets/vendor/three.min.js?v=8524cd01" />
   <script>
-    /* -- Citadel Triad: Theme + Language + Perf-Lite bootstrap -- */
+    /* -- Citadel Triad: Theme + Language + Perf-Lite + Hero preload bootstrap -- */
     (function () {
       var root = document.documentElement;
       try { if (localStorage.getItem('citadel-theme') === 'dark') root.dataset.theme = 'dark'; } catch (e) {}
@@ -54,24 +55,81 @@
         if (!lite && window.location.search.indexOf('lite') !== -1) lite = true;
       }
       if (lite) root.classList.add('perf-lite');
-      if (window.location.search.indexOf('novanta') !== -1) root.classList.add('novanta');
       if (window.location.search.indexOf('perf') !== -1) root.classList.add('perf-hud');
       if (!lite) root.classList.add('hero-anim-pending');
+      /* Only the hero photo for the current theme is fetched first. Pages with
+         no hero photo (POS) carry no data attributes and preload nothing. */
+      var srcset = root.dataset.theme === 'dark' ? root.dataset.heroDark : root.dataset.heroLight;
+      if (srcset) {
+        var parts = srcset.split(',');
+        var biggest = parts[parts.length - 1].trim().split(' ')[0];
+        var p = document.createElement('link');
+        p.rel = 'preload'; p.as = 'image'; p.type = 'image/webp';
+        p.href = biggest;
+        p.setAttribute('imagesrcset', srcset);
+        p.setAttribute('imagesizes', '100vw');
+        p.fetchPriority = 'high';
+        document.head.appendChild(p);
+      }
     })();
   </script>
 
-  <link rel="stylesheet" href="css/tailwind.css?v=8879c908" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=e205f132" />
-  <link rel="stylesheet" href="css/components.css?v=e4211d77" />
+  <link rel="stylesheet" href="css/tailwind.css?v=531b12ce" />
+  <link rel="stylesheet" href="css/styles.css?v=1a66e877" />
+  <link rel="stylesheet" href="css/components.css?v=4b934b4d" />
   <link rel="stylesheet" href="css/group.css?v=a6547ae1" />
   <link rel="stylesheet" href="css/site.css?v=96a898a2" />
-  <link rel="stylesheet" href="css/pos.css?v=ac550a4f" />
+  <link rel="stylesheet" href="css/pos.css?v=7acfddfe" />
+  <script type="speculationrules">{"prefetch":[{"source":"document","where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
-  <div id="siteHeaderMount"></div>
+  <div id="siteHeaderMount">
+      <a href="#main" class="skip-to-content" data-i18n="runtime.skipToContent">Skip to main content</a>
+      <header class="site-header" id="siteHeader">
+        <div class="nav-capsule">
+          <a href="index.html" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel"><picture class="brand-logo-picture"><source type="image/webp" srcset="assets/images/logo-citadel-blue-400.webp?v=d889f3c4"><img class="brand-logo brand-logo-hrz brand-logo-blue brand-logo-company" src="assets/images/logo-citadel-blue.png?v=04fdc8fb" alt="Citadel Triad" width="400" height="75" decoding="async"></picture><picture class="brand-logo-picture"><source type="image/webp" srcset="assets/images/logo-citadel-white-400.webp?v=90f1b60a"><img class="brand-logo brand-logo-hrz brand-logo-white brand-logo-company" src="assets/images/logo-citadel-white.png?v=a8e94517" alt="Citadel Triad" width="400" height="75" decoding="async"></picture><span class="brand-company-label" data-i18n="chrome.it.brandLabel">IT Solutions</span></a>
+          <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel">
+            <div class="primary-nav-links"><a href="pos.html" data-nav="pos" class="nav-pill-item font-sinhala-heading"><span data-i18n="chrome.it.nav.pos">Citadel POS</span></a><a href="digital-marketing.html" data-nav="digital-marketing" class="nav-pill-item font-sinhala-heading"><span data-i18n="chrome.it.nav.marketing">Digital Marketing</span></a><a href="automation.html" data-nav="automation" class="nav-pill-item font-sinhala-heading"><span data-i18n="chrome.it.nav.automation">Automation</span></a><a href="it-infrastructure.html" data-nav="it-infrastructure" class="nav-pill-item font-sinhala-heading"><span data-i18n="chrome.it.nav.infrastructure">IT Infrastructure</span></a><a href="industries.html" data-nav="industries" class="nav-pill-item font-sinhala-heading"><span data-i18n="chrome.it.nav.industries">Industries</span></a></div>
+          </nav>
+          <div class="utility-dock">
+            <a href="contact.html" data-nav="contact" class="roll-btn roll-btn-outline roll-btn-sm nav-roll-cta">
+              <span class="roll-btn-inner"><span class="roll-btn-label font-sinhala-heading" data-i18n="nav.contactUs">Contact us</span><span class="roll-btn-label roll-btn-duplicate font-sinhala-heading" aria-hidden="true" data-i18n="nav.contactUs">Contact us</span></span>
+            </a>
+            <div class="header-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
+              <button type="button" class="language-switch-option" data-language-choice="en" lang="en" aria-label="English">EN</button>
+              <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල">සිං</button>
+            </div>
+            <button type="button" class="theme-toggle-header" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="true" title="Switch to dark mode"><span class="sr-only">Switch to dark mode</span><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+            <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-controls="mobileNavPanel" aria-expanded="false">
+              <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Mobile Navigation" data-i18n-aria-label="runtime.navLabel" data-lenis-prevent hidden>
+        <div class="mobile-nav-header">
+          <a href="index.html" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel"><picture class="brand-logo-picture"><source type="image/webp" srcset="assets/images/logo-citadel-blue-400.webp?v=d889f3c4"><img class="brand-logo brand-logo-hrz brand-logo-blue brand-logo-company" src="assets/images/logo-citadel-blue.png?v=04fdc8fb" alt="Citadel Triad" width="400" height="75" decoding="async"></picture><picture class="brand-logo-picture"><source type="image/webp" srcset="assets/images/logo-citadel-white-400.webp?v=90f1b60a"><img class="brand-logo brand-logo-hrz brand-logo-white brand-logo-company" src="assets/images/logo-citadel-white.png?v=a8e94517" alt="Citadel Triad" width="400" height="75" decoding="async"></picture><span class="brand-company-label" data-i18n="chrome.it.brandLabel">IT Solutions</span></a>
+          <div class="mobile-nav-header-controls">
+            <button type="button" class="theme-toggle-header" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="true" title="Switch to dark mode"><span class="sr-only">Switch to dark mode</span><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+            <button type="button" id="mobileNavCloseBtn" class="mobile-nav-close-btn" aria-label="Close navigation menu" data-i18n-aria-label="runtime.mobileMenuClose">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="mobile-nav-links-wrap"><a href="pos.html" data-nav="pos" data-i18n="chrome.it.nav.pos" class="mobile-nav-link font-sinhala-heading">Citadel POS</a><a href="digital-marketing.html" data-nav="digital-marketing" data-i18n="chrome.it.nav.marketing" class="mobile-nav-link font-sinhala-heading">Digital Marketing</a><a href="automation.html" data-nav="automation" data-i18n="chrome.it.nav.automation" class="mobile-nav-link font-sinhala-heading">Automation</a><a href="it-infrastructure.html" data-nav="it-infrastructure" data-i18n="chrome.it.nav.infrastructure" class="mobile-nav-link font-sinhala-heading">IT Infrastructure</a><a href="industries.html" data-nav="industries" data-i18n="chrome.it.nav.industries" class="mobile-nav-link font-sinhala-heading">Industries</a><a href="https://citadeltriad.com/" class="mobile-nav-sublink font-sinhala-heading" data-i18n="chrome.it.groupLink">A Citadel Triad company</a></div>
+        <div class="mobile-nav-footer-dock">
+          <div class="header-lang-switch mobile-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
+            <button type="button" class="language-switch-option" data-language-choice="en" lang="en" aria-label="English">EN</button>
+            <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල">සිං</button>
+          </div>
+          <a href="contact.html" data-nav="contact" class="roll-btn roll-btn-primary" style="width:100%">
+            <span class="roll-btn-inner"><span class="roll-btn-label font-sinhala-heading" data-i18n="nav.contactUs">Contact us</span><span class="roll-btn-label roll-btn-duplicate font-sinhala-heading" aria-hidden="true" data-i18n="nav.contactUs">Contact us</span></span><svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </nav>
+
+  </div>
 
   <div id="appFrame" class="site-frame">
         <main id="main" class="pos-page">
@@ -138,94 +196,28 @@
 
               <div id="posScene" class="pos-scene" aria-hidden="true">
 
-                <!-- Static isometric fallback: JS off, no WebGL, Save-Data or reduced motion -->
+                <!-- Still render of the real 3D scene: first paint, and the fallback for
+                     no WebGL, Save-Data, slow phones or reduced motion. -->
                 <div class="pos-fallback">
-                  <svg viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
-                    <ellipse cx="320" cy="404" rx="246" ry="74" fill="var(--pos-scene-ground)"/>
-
-                    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M320 366H472q20 0 20-20V318" stroke="var(--pos-scene-edge)" stroke-width="14"/>
-                      <path d="M320 366H178q-20 0-20-20V340" stroke="var(--pos-scene-edge)" stroke-width="14"/>
-                      <path d="M320 366H448q20 0 20 20V420" stroke="var(--pos-scene-edge)" stroke-width="14"/>
-                      <path d="M320 366H230q-20 0-20 20V420" stroke="var(--pos-scene-edge)" stroke-width="14"/>
-                      <path d="M320 366H472q20 0 20-20V318" stroke="var(--pos-scene-body)" stroke-width="8"/>
-                      <path d="M320 366H178q-20 0-20-20V340" stroke="var(--pos-scene-body)" stroke-width="8"/>
-                      <path d="M320 366H448q20 0 20 20V420" stroke="var(--pos-scene-body)" stroke-width="8"/>
-                      <path d="M320 366H230q-20 0-20 20V420" stroke="var(--pos-scene-body)" stroke-width="8"/>
-                    </g>
-
-                    <!-- hub platform -->
-                    <ellipse cx="320" cy="374" rx="118" ry="42" fill="var(--pos-scene-body-2)"/>
-                    <ellipse cx="320" cy="365" rx="106" ry="34" fill="var(--pos-scene-body)"/>
-                    <ellipse cx="320" cy="365" rx="76" ry="23" fill="none" stroke="var(--pos-scene-red)" stroke-width="7" opacity=".92"/>
-
-                    <!-- terminal -->
-                    <ellipse cx="320" cy="300" rx="50" ry="11" fill="var(--pos-scene-ground)"/>
-                    <rect x="296" y="330" width="48" height="14" rx="6" fill="var(--pos-scene-body-2)"/>
-                    <rect x="312" y="292" width="16" height="42" rx="7" fill="var(--pos-scene-edge)"/>
-                    <polygon points="252,198 272,186 388,186 368,198" fill="var(--pos-scene-body)"/>
-                    <polygon points="368,198 388,186 388,270 368,282" fill="var(--pos-scene-body-2)"/>
-                    <rect x="252" y="198" width="116" height="84" rx="16" fill="var(--pos-scene-body)" stroke="var(--pos-scene-edge)" stroke-width="2"/>
-                    <rect x="262" y="208" width="96" height="56" rx="9" fill="var(--pos-scene-body-2)"/>
-                    <rect x="270" y="218" width="26" height="16" rx="4" fill="var(--pos-scene-accent)" opacity=".85"/>
-                    <rect x="300" y="218" width="26" height="16" rx="4" fill="var(--pos-scene-accent)" opacity=".55"/>
-                    <rect x="270" y="240" width="56" height="6" rx="3" fill="var(--pos-scene-ink)" opacity=".28"/>
-                    <rect x="270" y="252" width="36" height="5" rx="2.5" fill="var(--pos-scene-ink)" opacity=".18"/>
-                    <rect x="330" y="218" width="20" height="34" rx="6" fill="var(--pos-scene-accent)"/>
-                    <circle cx="340" cy="275" r="3" fill="var(--pos-scene-red)"/>
-
-                    <!-- printer -->
-                    <ellipse cx="472" cy="318" rx="48" ry="12" fill="var(--pos-scene-ground)"/>
-                    <rect x="428" y="268" width="88" height="50" rx="10" fill="var(--pos-scene-body)" stroke="var(--pos-scene-edge)" stroke-width="2"/>
-                    <rect x="436" y="262" width="72" height="10" rx="4" fill="var(--pos-scene-body-2)"/>
-                    <rect x="452" y="265" width="40" height="4" rx="2" fill="var(--pos-scene-ink)" opacity=".45"/>
-                    <g transform="rotate(-3 470 240)">
-                      <rect x="448" y="212" width="44" height="56" rx="3" fill="var(--pos-scene-body)" stroke="var(--pos-scene-edge)" stroke-width="2"/>
-                      <rect x="456" y="222" width="28" height="4" rx="2" fill="var(--pos-scene-ink)" opacity=".2"/>
-                      <rect x="456" y="232" width="20" height="4" rx="2" fill="var(--pos-scene-ink)" opacity=".2"/>
-                      <rect x="456" y="244" width="28" height="5" rx="2.5" fill="var(--pos-scene-accent)" opacity=".8"/>
-                    </g>
-                    <circle cx="500" cy="300" r="4" fill="var(--pos-scene-red)"/>
-
-                    <!-- scanner -->
-                    <ellipse cx="178" cy="342" rx="42" ry="10" fill="var(--pos-scene-ground)"/>
-                    <rect x="150" y="316" width="56" height="20" rx="8" fill="var(--pos-scene-body-2)"/>
-                    <polygon points="160,318 172,252 196,246 196,312" fill="var(--pos-scene-body)" stroke="var(--pos-scene-edge)" stroke-width="2"/>
-                    <polygon points="168,262 190,256 190,268 170,272" fill="var(--pos-scene-red)" opacity=".9"/>
-                    <rect x="176" y="278" width="14" height="4" rx="2" fill="var(--pos-scene-ink)" opacity=".2"/>
-
-                    <!-- card reader -->
-                    <ellipse cx="448" cy="438" rx="44" ry="10" fill="var(--pos-scene-ground)"/>
-                    <rect x="412" y="408" width="74" height="34" rx="10" fill="var(--pos-scene-body)" stroke="var(--pos-scene-edge)" stroke-width="2"/>
-                    <rect x="424" y="415" width="50" height="14" rx="5" fill="var(--pos-scene-accent)" opacity=".85"/>
-                    <g transform="rotate(-14 462 386)">
-                      <rect x="432" y="372" width="60" height="34" rx="6" fill="var(--pos-scene-accent)"/>
-                      <rect x="440" y="380" width="26" height="5" rx="2.5" fill="var(--pos-scene-body)" opacity=".9"/>
-                      <rect x="440" y="392" width="12" height="8" rx="2" fill="var(--pos-scene-yellow)"/>
-                    </g>
-
-                    <!-- coins -->
-                    <ellipse cx="230" cy="440" rx="36" ry="10" fill="var(--pos-scene-ground)"/>
-                    <ellipse cx="230" cy="430" rx="27" ry="9" fill="var(--pos-scene-yellow)"/>
-                    <ellipse cx="230" cy="421" rx="27" ry="9" fill="var(--pos-scene-yellow)" opacity=".92"/>
-                    <ellipse cx="230" cy="412" rx="27" ry="9" fill="var(--pos-scene-yellow)" opacity=".84"/>
-                    <ellipse cx="230" cy="412" rx="16" ry="5" fill="var(--pos-scene-body)" opacity=".35"/>
-
-                    <!-- cloud -->
-                    <g>
-                      <circle cx="146" cy="196" r="17" fill="var(--pos-scene-body)"/>
-                      <circle cx="170" cy="184" r="24" fill="var(--pos-scene-body)"/>
-                      <circle cx="196" cy="197" r="15" fill="var(--pos-scene-body)"/>
-                      <rect x="146" y="190" width="52" height="16" rx="8" fill="var(--pos-scene-body)"/>
-                      <circle cx="170" cy="196" r="4" fill="var(--pos-scene-accent)"/>
-                    </g>
-
-                    <!-- floating accents -->
-                    <rect x="520" y="204" width="14" height="14" rx="3" fill="var(--pos-scene-red)" transform="rotate(28 527 211)" opacity=".9"/>
-                    <circle cx="104" cy="268" r="6" fill="var(--pos-scene-yellow)"/>
-                    <rect x="560" y="352" width="12" height="12" rx="3" fill="var(--pos-scene-accent)" transform="rotate(18 566 358)" opacity=".75"/>
-                  </svg>
+                  <img id="posPoster"
+                       src="assets/images/pos-hero-light.webp?v=34933641"
+                       srcset="assets/images/pos-hero-light-600.webp?v=8bcba2d2 600w, assets/images/pos-hero-light.webp?v=34933641 1100w"
+                       sizes="(max-width: 899px) 100vw, 56vw"
+                       data-dark="assets/images/pos-hero-dark.webp"
+                       data-dark-srcset="assets/images/pos-hero-dark-600.webp?v=f97970e9 600w, assets/images/pos-hero-dark.webp?v=297c1e92 1100w"
+                       alt="" width="1100" height="982" fetchpriority="high" decoding="async">
                 </div>
+                <script>
+                  /* Pick the still that matches the theme before it paints. */
+                  (function () {
+                    var still = document.getElementById('posPoster');
+                    if (still && document.documentElement.dataset.theme === 'dark') {
+                      still.src = still.getAttribute('data-dark');
+                      var darkSet = still.getAttribute('data-dark-srcset');
+                      if (darkSet) still.setAttribute('srcset', darkSet);
+                    }
+                  })();
+                </script>
 
                 <!-- i18n'd hover labels, positioned over 3D objects by js/pos.js -->
                 <span class="pos-tooltip" data-tip="terminal"><i></i><span data-i18n="pos2.scene.terminal">Terminal</span></span>
@@ -646,15 +638,44 @@
 
   </div>
 
-  <div id="siteFooterMount"></div>
+  <div id="siteFooterMount"><footer class="site-footer" id="siteFooter">
+        <div class="footer-bg-stack" aria-hidden="true">
+          <picture class="footer-bg-picture">
+            <img src="assets/images/fortress-blue-hour.webp?v=cf98ac7a"
+              srcset="assets/images/fortress-blue-hour-960.webp?v=84579704 960w, assets/images/fortress-blue-hour.webp?v=cf98ac7a 1536w"
+              sizes="100vw" alt="" width="1536" height="864"
+              loading="lazy" decoding="async" class="footer-bg-image" />
+          </picture>
+          <div class="footer-bg-overlay"></div>
+        </div>
+        <div class="footer-top">
+          <a href="index.html" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel"><picture class="brand-logo-picture"><source type="image/webp" srcset="assets/images/logo-citadel-blue-400.webp?v=d889f3c4"><img class="brand-logo brand-logo-hrz brand-logo-blue brand-logo-company" src="assets/images/logo-citadel-blue.png?v=04fdc8fb" alt="Citadel Triad" width="400" height="75" decoding="async"></picture><picture class="brand-logo-picture"><source type="image/webp" srcset="assets/images/logo-citadel-white-400.webp?v=90f1b60a"><img class="brand-logo brand-logo-hrz brand-logo-white brand-logo-company" src="assets/images/logo-citadel-white.png?v=a8e94517" alt="Citadel Triad" width="400" height="75" decoding="async"></picture><span class="brand-company-label" data-i18n="chrome.it.brandLabel">IT Solutions</span></a>
+        </div>
+        <div class="footer-main-container">
+          <div class="footer-cta-row">
+            <span class="footer-tagline font-sinhala-heading" data-i18n="chrome.it.tagline">Technology that runs your business.</span>
+            <a href="contact.html" class="roll-btn roll-btn-light"><span class="roll-btn-inner"><span class="roll-btn-label font-sinhala-heading" data-i18n="nav.contactUs">Contact us</span><span class="roll-btn-label roll-btn-duplicate font-sinhala-heading" aria-hidden="true" data-i18n="nav.contactUs">Contact us</span></span><svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="footer-grid footer-grid-site">
+            <div><p class="footer-brand-summary font-sinhala-body" data-i18n="chrome.it.summary">Citadel IT Solutions is the technology company of the Citadel Triad Group, based in Colombo, Sri Lanka.</p></div>
+            <div><div class="footer-col-title font-sinhala-heading" data-i18n="chrome.it.footer.servicesTitle">Services</div><ul class="footer-links-list font-sinhala-body"><li><a href="pos.html" data-i18n="chrome.it.nav.pos">Citadel POS</a></li><li><a href="digital-marketing.html" data-i18n="chrome.it.nav.marketing">Digital Marketing</a></li><li><a href="automation.html" data-i18n="chrome.it.nav.automation">Automation</a></li><li><a href="it-infrastructure.html" data-i18n="chrome.it.nav.infrastructure">IT Infrastructure</a></li></ul></div><div><div class="footer-col-title font-sinhala-heading" data-i18n="chrome.it.footer.companyTitle">Company</div><ul class="footer-links-list font-sinhala-body"><li><a href="industries.html" data-i18n="chrome.it.nav.industries">Industries</a></li><li><a href="how-we-work.html" data-i18n="chrome.it.footer.howWeWork">How we work</a></li><li><a href="contact.html" data-i18n="nav.contactUs">Contact us</a></li></ul></div><div><div class="footer-col-title font-sinhala-heading" data-i18n="chrome.it.footer.groupTitle">Citadel Triad Group</div><ul class="footer-links-list font-sinhala-body"><li><a href="https://citadeltriad.com/" data-i18n="chrome.it.footer.groupHome">Group home</a></li><li><a href="https://citadeltriad.com/sectors.html" data-i18n="chrome.it.footer.groupCompanies">Group sectors</a></li><li><a href="https://citadeltriad.com/news.html" data-i18n="chrome.it.footer.groupNews">Group news</a></li><li><a href="https://citadeltriad.com/about.html" data-i18n="chrome.it.footer.groupAbout">About the group</a></li></ul></div>
+          </div>
+          <div class="footer-bottom-bar">
+            <div class="font-sinhala-body" data-i18n="chrome.it.copyright">© 2026 Citadel IT Solutions, a Citadel Triad company. All rights reserved.</div>
+            <div class="footer-badges font-sinhala-body"><a href="https://citadeltriad.com/" class="footer-cross-link" data-i18n="chrome.it.groupLink">A Citadel Triad company</a>
+              <button type="button" id="reduceMotionToggle" class="footer-reduce-motion-btn" aria-pressed="false" data-i18n="runtime.reduceMotion">Reduce motion</button>
+            </div>
+          </div>
+        </div>
+      </footer></div>
 
-  <script src="assets/vendor/gsap.min.js" defer></script>
-  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="js/translations.js?v=8183dc27" defer></script>
-  <script src="js/pos-i18n.js?v=2df6afbd" defer></script>
-  <script src="js/motion.js?v=555688f3" defer></script>
-  <script src="js/app.js?v=98fb4cd4" defer></script>
-  <script src="js/pos.js?v=63b967ca" defer></script>
+  <script src="assets/vendor/gsap.min.js?v=8931cf8f" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js?v=7c53b58b" defer></script>
+  <script src="assets/vendor/lenis.min.js?v=4a32c003" defer></script>
+
+  <script src="js/pos-i18n.js?v=8dc0808f" defer></script>
+  <script src="js/motion.js?v=16442a3c" defer></script>
+  <script src="js/app.js?v=78e7a01e" defer></script>
+  <script src="js/pos.js?v=c0f7f795" defer></script>
 </body>
 </html>

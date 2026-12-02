@@ -87,8 +87,8 @@ def card(key, href, icon, status, status_cls, name, desc, tag_items=None, link=N
 
 def hero(key, kicker, title, lead, actions='', img='590915'):
     return (f'<section class="grp-hero" aria-labelledby="pageHeading"><div class="grp-hero-media" aria-hidden="true">'
-            '<img class="grp-hero-img-light" src="assets/images/599396.webp" alt="" width="1920" height="1080" decoding="async" fetchpriority="high">'
-            '<img class="grp-hero-img-dark" src="assets/images/590915.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>'
+            '<img class="grp-hero-img-light" src="assets/images/599396.webp" srcset="assets/images/599396-960.webp 960w, assets/images/599396.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async" fetchpriority="high">'
+            '<img class="grp-hero-img-dark" src="assets/images/590915.webp" srcset="assets/images/590915-960.webp 960w, assets/images/590915.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async"></div>'
             '<div class="grp-hero-inner">'
             + tx('span', key+'.kicker', *kicker, cls='grp-kicker font-sinhala-heading')
             + tx('h1', key+'.title', *title, cls='font-sinhala-heading', extra='id="pageHeading" data-split data-split-scroll')
@@ -97,8 +97,8 @@ def hero(key, kicker, title, lead, actions='', img='590915'):
 
 def home_hero(key, kicker, title, lead, actions):
     return ('<section id="top" class="home-hero" aria-labelledby="homeHeading"><div class="home-hero-media" aria-hidden="true">'
-            '<img class="home-hero-img home-hero-img-light" src="assets/images/599396.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">'
-            '<img class="home-hero-img home-hero-img-dark" src="assets/images/590915.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>'
+            '<img class="home-hero-img home-hero-img-light" src="assets/images/599396.webp" srcset="assets/images/599396-960.webp 960w, assets/images/599396.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">'
+            '<img class="home-hero-img home-hero-img-dark" src="assets/images/590915.webp" srcset="assets/images/590915-960.webp 960w, assets/images/590915.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async"></div>'
             '<div class="home-hero-inner">'
             + tx('span', key+'.kicker', *kicker, cls='grp-kicker font-sinhala-heading')
             + tx('h1', key+'.title', *title, cls='font-sinhala-heading', extra='id="homeHeading" data-split data-split-scroll')
@@ -148,11 +148,338 @@ def note(key, title, lead, href, button, sid=None):
             + '</div>' + btn(href, key+'.button', *button, kind='outline') + '</div></section>')
 
 # ------------------------------------------------------------------ page shell
-BOOT = re.search(r'(  <script>\n    /\* -- Citadel Triad: Theme.*?</script>\n)', open('about.html').read(), re.S).group(1)
+# The theme/language/perf-lite bootstrap runs in <head> before the CSS paints.
+# scripts/cache-bust.py writes the SHA-256 of this block into _headers.
+BOOT = '''  <script>
+    /* -- Citadel Triad: Theme + Language + Perf-Lite + Hero preload bootstrap -- */
+    (function () {
+      var root = document.documentElement;
+      try { if (localStorage.getItem('citadel-theme') === 'dark') root.dataset.theme = 'dark'; } catch (e) {}
+      try {
+        var lang = localStorage.getItem('citadel-lang');
+        if (lang === 'en' || lang === 'si') { root.dataset.lang = lang; root.lang = lang; }
+      } catch (e) {}
+      try {
+        if (localStorage.getItem('citadel-lang') === 'si') {
+          var lk = document.createElement('link');
+          lk.rel = 'stylesheet'; lk.id = 'sinhala-fonts';
+          lk.href = 'https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap';
+          document.head.appendChild(lk);
+        }
+      } catch (e) {}
+      var lite = false;
+      try { lite = sessionStorage.getItem('perf-lite') === '1'; } catch (e) {}
+      try { if (localStorage.getItem('citadel-motion') === 'off') lite = true; } catch (e) {}
+      if (!lite) {
+        try {
+          var conn = navigator.connection;
+          if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === '3g' || conn.effectiveType === 'slow-2g')) lite = true;
+        } catch (e) {}
+        if (!lite && navigator.hardwareConcurrency <= 2) lite = true;
+        if (!lite && navigator.deviceMemory <= 2) lite = true;
+        if (!lite && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) lite = true;
+        if (!lite && window.location.search.indexOf('lite') !== -1) lite = true;
+      }
+      if (lite) root.classList.add('perf-lite');
+      if (window.location.search.indexOf('perf') !== -1) root.classList.add('perf-hud');
+      if (!lite) root.classList.add('hero-anim-pending');
+      /* Only the hero photo for the current theme is fetched first. Pages with
+         no hero photo (POS) carry no data attributes and preload nothing. */
+      var srcset = root.dataset.theme === 'dark' ? root.dataset.heroDark : root.dataset.heroLight;
+      if (srcset) {
+        var parts = srcset.split(',');
+        var biggest = parts[parts.length - 1].trim().split(' ')[0];
+        var p = document.createElement('link');
+        p.rel = 'preload'; p.as = 'image'; p.type = 'image/webp';
+        p.href = biggest;
+        p.setAttribute('imagesrcset', srcset);
+        p.setAttribute('imagesizes', '100vw');
+        p.fetchPriority = 'high';
+        document.head.appendChild(p);
+      }
+    })();
+  </script>
+'''
 
-DEFAULT_PRELOAD = '  <link rel="preload" as="image" href="assets/images/599396.webp" type="image/webp" fetchpriority="high" />\n'
+SPECULATION = '  <script type="speculationrules">{"prefetch":[{"source":"document","where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>\n'
 
-def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='', ld=None, noindex=False, extra_css='', raw_body=False, pre_js='', preload_html=''):
+def _hero_attrs(main):
+    """Pass the hero photo candidates to <head> for a per-theme preload."""
+    if 'autumn.webp' in main:
+        return (' data-hero-light="assets/images/autumn-960.webp 960w, assets/images/autumn.webp 1920w"'
+                ' data-hero-dark="assets/images/autumn-960.webp 960w, assets/images/autumn.webp 1920w"')
+    if 'grp-hero-img-light' in main or 'home-hero-img-light' in main:
+        return (' data-hero-light="assets/images/599396-960.webp 960w, assets/images/599396.webp 1920w"'
+                ' data-hero-dark="assets/images/590915-960.webp 960w, assets/images/590915.webp 1920w"')
+    return ''
+
+# ------------------------------------------------------------------ shared chrome
+# Header and footer are written into every page here, so the logo, menu and
+# footer paint with the HTML. js/app.js only attaches behaviour.
+GROUP_URL = 'https://citadeltriad.com/'
+NAV_EXT = '<svg class="nav-dd-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
+NAV_CHEVRON = '<svg class="nav-dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+
+def c(href, i18n, label, di=None, desc=None, ext=False):
+    return dict(href=href, i18n=i18n, label=label, di=di, desc=desc, ext=ext)
+
+NAV = {
+ 'group': [
+    dict(key='about', href='about.html', i18n='chrome.group.nav.about', label='About Us', children=[
+        c('about.html#overview', 'chrome.dd.about.overview', 'Who we are', 'chrome.dd.about.overviewD', 'The group and how it works'),
+        c('about.html#vision', 'chrome.dd.about.vision', 'Vision and values', 'chrome.dd.about.visionD', 'What we work towards and stand for'),
+        c('about.html#structure', 'chrome.dd.about.structure', 'Group structure', 'chrome.dd.about.structureD', 'The parent company and its companies'),
+        c('about.html#journey', 'chrome.dd.about.journey', 'Our journey', 'chrome.dd.about.journeyD', 'How the group is growing')]),
+    dict(key='sectors', href='sectors.html', i18n='chrome.group.nav.sectors', label='Sectors', wide=True, children=[
+        c('https://it.citadeltriad.com/', 'chrome.dd.sec.it', 'Citadel IT Solutions', 'chrome.dd.sec.itD', 'Information technology', ext=True),
+        c('https://technologies.citadeltriad.com/', 'chrome.dd.sec.tech', 'Citadel Triad Technologies', 'chrome.dd.sec.techD', 'IoT and innovation', ext=True),
+        c(None, 'chrome.dd.sec.re', 'Citadel Real Estate', 'chrome.dd.sec.reD', 'Real estate, planned'),
+        c('sectors.html', 'chrome.dd.sec.all', 'All sectors', 'chrome.dd.sec.allD', "Overview of the group's sectors")]),
+    dict(key='investors', href='investors.html', i18n='chrome.group.nav.investors', label='Investors', children=[
+        c('investors.html#overview', 'chrome.dd.inv.overview', 'Overview', 'chrome.dd.inv.overviewD', 'The group at a glance'),
+        c('investors.html#approach', 'chrome.dd.inv.approach', 'Our approach', 'chrome.dd.inv.approachD', 'How the group grows'),
+        c('investors.html#opportunities', 'chrome.dd.inv.opp', 'Opportunities', 'chrome.dd.inv.oppD', 'Ways to work with the group'),
+        c('contact.html?topic=investor', 'chrome.dd.inv.contact', 'Investor contact', 'chrome.dd.inv.contactD', 'Discuss an investment or partnership')]),
+    dict(key='news', href='news.html', i18n='chrome.group.nav.news', label='News'),
+    dict(key='blog', href='blog.html', i18n='chrome.group.nav.blog', label='Blog'),
+ ],
+ 'it': [
+    dict(key='pos', href='pos.html', i18n='chrome.it.nav.pos', label='Citadel POS'),
+    dict(key='digital-marketing', href='digital-marketing.html', i18n='chrome.it.nav.marketing', label='Digital Marketing'),
+    dict(key='automation', href='automation.html', i18n='chrome.it.nav.automation', label='Automation'),
+    dict(key='it-infrastructure', href='it-infrastructure.html', i18n='chrome.it.nav.infrastructure', label='IT Infrastructure'),
+    dict(key='industries', href='industries.html', i18n='chrome.it.nav.industries', label='Industries'),
+ ],
+ 'tech': [
+    dict(key='tc-solutions', href='solutions.html', i18n='chrome.tc.nav.solutions', label='Solutions', children=[
+        c('solutions.html#areas', 'chrome.dd.tc.areas', 'Solution areas', 'chrome.dd.tc.areasD', 'Cold chain, energy, equipment and security'),
+        c('solutions.html#platform', 'chrome.dd.tc.platform', 'Platform', 'chrome.dd.tc.platformD', 'Dashboard, alerts and reports'),
+        c('index.html#industries', 'chrome.dd.tc.who', 'Who it is for', 'chrome.dd.tc.whoD', 'Retail, food, health and operations')]),
+    dict(key='tc-pilot', href='pilot-program.html', i18n='chrome.tc.nav.pilot', label='Pilot Program', children=[
+        c('pilot-program.html#how', 'chrome.dd.tc.how', 'How it works', 'chrome.dd.tc.howD', 'Four steps from problem to results'),
+        c('pilot-program.html#benefits', 'chrome.dd.tc.benefits', 'What partners get', 'chrome.dd.tc.benefitsD', 'Early access and a say in the product'),
+        c('contact.html?topic=pilot', 'chrome.dd.tc.apply', 'Apply', 'chrome.dd.tc.applyD', 'Become a pilot partner')]),
+    dict(key='tc-group', href='https://citadeltriad.com/', i18n='chrome.tc.nav.group', label='Citadel Triad Group', children=[
+        c('https://citadeltriad.com/', 'chrome.it.footer.groupHome', 'Group home', 'chrome.dd.tc.groupD', 'The parent company', ext=True),
+        c('https://citadeltriad.com/sectors.html', 'chrome.it.footer.groupCompanies', 'Group sectors', 'chrome.dd.tc.sectorsD', 'All Citadel companies', ext=True),
+        c('https://citadeltriad.com/news.html', 'chrome.it.footer.groupNews', 'Group news', 'chrome.dd.tc.newsD', 'Announcements from the group', ext=True)]),
+ ],
+}
+
+FOOTER = {
+ 'group': dict(brandLabel='', brandKey=None, crossLink=None, taglineKey='chrome.group.tagline',
+    tagline='Specialist companies. One trusted group.', summaryKey='chrome.group.summary',
+    summary='Citadel Triad is a Sri Lankan group of companies, headquartered in Colombo.',
+    copyrightKey='chrome.group.copyright', copyright='© 2026 Citadel Triad. All rights reserved. Colombo, Sri Lanka.',
+    cols=[
+      dict(i18n='chrome.group.footer.companiesTitle', title='Our sectors', links=[
+        c('https://it.citadeltriad.com/', 'chrome.group.footer.it', 'Citadel IT Solutions'),
+        c('https://technologies.citadeltriad.com/', 'chrome.group.footer.tech', 'Citadel Triad Technologies'),
+        c(None, 'chrome.group.footer.realEstate', 'Citadel Real Estate (planned)')]),
+      dict(i18n='chrome.group.footer.groupTitle', title='The group', links=[
+        c('about.html', 'chrome.group.nav.about', 'About Us'),
+        c('sectors.html', 'chrome.group.nav.sectors', 'Sectors'),
+        c('investors.html', 'chrome.group.nav.investors', 'Investors'),
+        c('news.html', 'chrome.group.nav.news', 'News'),
+        c('blog.html', 'chrome.group.nav.blog', 'Blog'),
+        c('contact.html', 'nav.contactUs', 'Contact us')])]),
+ 'it': dict(brandLabel='IT Solutions', brandKey='chrome.it.brandLabel',
+    crossLink=c(GROUP_URL, 'chrome.it.groupLink', 'A Citadel Triad company'), taglineKey='chrome.it.tagline',
+    tagline='Technology that runs your business.', summaryKey='chrome.it.summary',
+    summary='Citadel IT Solutions is the technology company of the Citadel Triad Group, based in Colombo, Sri Lanka.',
+    copyrightKey='chrome.it.copyright', copyright='© 2026 Citadel IT Solutions, a Citadel Triad company. All rights reserved.',
+    cols=[
+      dict(i18n='chrome.it.footer.servicesTitle', title='Services', links=[
+        c('pos.html', 'chrome.it.nav.pos', 'Citadel POS'),
+        c('digital-marketing.html', 'chrome.it.nav.marketing', 'Digital Marketing'),
+        c('automation.html', 'chrome.it.nav.automation', 'Automation'),
+        c('it-infrastructure.html', 'chrome.it.nav.infrastructure', 'IT Infrastructure')]),
+      dict(i18n='chrome.it.footer.companyTitle', title='Company', links=[
+        c('industries.html', 'chrome.it.nav.industries', 'Industries'),
+        c('how-we-work.html', 'chrome.it.footer.howWeWork', 'How we work'),
+        c('contact.html', 'nav.contactUs', 'Contact us')]),
+      dict(i18n='chrome.it.footer.groupTitle', title='Citadel Triad Group', links=[
+        c(GROUP_URL, 'chrome.it.footer.groupHome', 'Group home'),
+        c(GROUP_URL + 'sectors.html', 'chrome.it.footer.groupCompanies', 'Group sectors'),
+        c(GROUP_URL + 'news.html', 'chrome.it.footer.groupNews', 'Group news'),
+        c(GROUP_URL + 'about.html', 'chrome.it.footer.groupAbout', 'About the group')])]),
+ 'tech': dict(brandLabel='Technologies', brandKey='chrome.tc.brandLabel',
+    crossLink=c(GROUP_URL, 'chrome.it.groupLink', 'A Citadel Triad company'), taglineKey='chrome.tc.tagline',
+    tagline='See it sooner. Act in time.', summaryKey='chrome.tc.summary',
+    summary='Citadel Triad Technologies is the IoT and innovation company of the Citadel Triad Group, based in Colombo, Sri Lanka.',
+    copyrightKey='chrome.tc.copyright', copyright='© 2026 Citadel Triad Technologies, a Citadel Triad company. All rights reserved.',
+    cols=[
+      dict(i18n='chrome.tc.footer.solutionsTitle', title='Solutions', links=[
+        c('solutions.html', 'chrome.tc.nav.solutions', 'Solutions'),
+        c('pilot-program.html', 'chrome.tc.nav.pilot', 'Pilot Program')]),
+      dict(i18n='chrome.tc.footer.companyTitle', title='Company', links=[
+        c('contact.html', 'nav.contactUs', 'Contact us')]),
+      dict(i18n='chrome.it.footer.groupTitle', title='Citadel Triad Group', links=[
+        c(GROUP_URL, 'chrome.it.footer.groupHome', 'Group home'),
+        c(GROUP_URL + 'sectors.html', 'chrome.it.footer.groupCompanies', 'Group sectors'),
+        c(GROUP_URL + 'news.html', 'chrome.it.footer.groupNews', 'Group news')])]),
+}
+
+def _nav_child(child, cls):
+    body = f'<span class="nav-dd-title" data-i18n="{child["i18n"]}">{e(child["label"])}</span>'
+    if child.get('di'):
+        body += f'<span class="nav-dd-desc font-sinhala-body" data-i18n="{child["di"]}">{e(child["desc"])}</span>'
+    if not child.get('href'):
+        return f'<span class="{cls} is-muted">{body}</span>'
+    ext = ' target="_blank" rel="noopener"' if child.get('ext') else ''
+    return f'<a class="{cls}" href="{child["href"]}"{ext}>{body}{NAV_EXT if child.get("ext") else ""}</a>'
+
+def _desktop_item(item):
+    if not item.get('children'):
+        return (f'<a href="{item["href"]}" data-nav="{item["key"]}" class="nav-pill-item font-sinhala-heading">'
+                f'<span data-i18n="{item["i18n"]}">{e(item["label"])}</span></a>')
+    wide = ' nav-dd-wide' if item.get('wide') else ''
+    kids = ''.join(_nav_child(k, 'nav-dd-link') for k in item['children'])
+    return (f'<div class="nav-dd{wide}" data-nav-dd>'
+            f'<button type="button" class="nav-pill-item nav-dd-trigger font-sinhala-heading" data-nav="{item["key"]}" aria-expanded="false" aria-controls="navdd-{item["key"]}">'
+            f'<span data-i18n="{item["i18n"]}">{e(item["label"])}</span>{NAV_CHEVRON}</button>'
+            f'<div class="nav-dd-panel" id="navdd-{item["key"]}">'
+            f'<div class="nav-dd-list font-sinhala-heading">{kids}</div></div></div>')
+
+def _mobile_item(item):
+    if not item.get('children'):
+        return (f'<a href="{item["href"]}" data-nav="{item["key"]}" data-i18n="{item["i18n"]}" '
+                f'class="mobile-nav-link font-sinhala-heading">{e(item["label"])}</a>')
+    kids = ''.join(_nav_child(k, 'mobile-nav-sublink') for k in item['children'])
+    return (f'<details class="mobile-nav-group">'
+            f'<summary class="mobile-nav-link mobile-nav-summary font-sinhala-heading" data-nav="{item["key"]}">'
+            f'<span data-i18n="{item["i18n"]}">{e(item["label"])}</span>{NAV_CHEVRON}</summary>'
+            f'<div class="mobile-nav-sublinks">{kids}</div></details>')
+
+def brand_logo(site):
+    f = FOOTER[site]
+    company = ' brand-logo-company' if f['brandLabel'] else ''
+    def one(kind):
+        base = f'assets/images/logo-citadel-{kind}'
+        return ('<picture class="brand-logo-picture">'
+                f'<source type="image/webp" srcset="{base}-400.webp">'
+                f'<img class="brand-logo brand-logo-hrz brand-logo-{kind}{company}" src="{base}.png" '
+                'alt="Citadel Triad" width="400" height="75" decoding="async">'
+                '</picture>')
+    label = (f'<span class="brand-company-label" data-i18n="{f["brandKey"]}">{e(f["brandLabel"])}</span>'
+             if f['brandLabel'] else '')
+    return one('blue') + one('white') + label
+
+def header_html(site):
+    logo = brand_logo(site)
+    nav = NAV[site]
+    footer = FOOTER[site]
+    desktop = ''.join(_desktop_item(i) for i in nav)
+    mobile = ''.join(_mobile_item(i) for i in nav)
+    cross = (f'<a href="{footer["crossLink"]["href"]}" class="mobile-nav-sublink font-sinhala-heading" '
+             f'data-i18n="{footer["crossLink"]["i18n"]}">{e(footer["crossLink"]["label"])}</a>') if footer['crossLink'] else ''
+    moon = ('<svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+            '<path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>')
+    sun = ('<svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+           '<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>'
+           '<path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>')
+    theme_btn = (f'<button type="button" class="theme-toggle-header" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="true" title="Switch to dark mode">'
+                 f'<span class="sr-only">Switch to dark mode</span>{moon}{sun}</button>')
+    arrow = '<svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    label = '<span class="roll-btn-label font-sinhala-heading" data-i18n="nav.contactUs">Contact us</span>'
+    dup = '<span class="roll-btn-label roll-btn-duplicate font-sinhala-heading" aria-hidden="true" data-i18n="nav.contactUs">Contact us</span>'
+    return f'''
+      <a href="#main" class="skip-to-content" data-i18n="runtime.skipToContent">Skip to main content</a>
+      <header class="site-header" id="siteHeader">
+        <div class="nav-capsule">
+          <a href="index.html" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">{logo}</a>
+          <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel">
+            <div class="primary-nav-links">{desktop}</div>
+          </nav>
+          <div class="utility-dock">
+            <a href="contact.html" data-nav="contact" class="roll-btn roll-btn-outline roll-btn-sm nav-roll-cta">
+              <span class="roll-btn-inner">{label}{dup}</span>
+            </a>
+            <div class="header-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
+              <button type="button" class="language-switch-option" data-language-choice="en" lang="en" aria-label="English">EN</button>
+              <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල">සිං</button>
+            </div>
+            {theme_btn}
+            <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-controls="mobileNavPanel" aria-expanded="false">
+              <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Mobile Navigation" data-i18n-aria-label="runtime.navLabel" data-lenis-prevent hidden>
+        <div class="mobile-nav-header">
+          <a href="index.html" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">{logo}</a>
+          <div class="mobile-nav-header-controls">
+            {theme_btn}
+            <button type="button" id="mobileNavCloseBtn" class="mobile-nav-close-btn" aria-label="Close navigation menu" data-i18n-aria-label="runtime.mobileMenuClose">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="mobile-nav-links-wrap">{mobile}{cross}</div>
+        <div class="mobile-nav-footer-dock">
+          <div class="header-lang-switch mobile-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
+            <button type="button" class="language-switch-option" data-language-choice="en" lang="en" aria-label="English">EN</button>
+            <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල">සිං</button>
+          </div>
+          <a href="contact.html" data-nav="contact" class="roll-btn roll-btn-primary" style="width:100%">
+            <span class="roll-btn-inner">{label}{dup}</span>{arrow}
+          </a>
+        </div>
+      </nav>
+'''
+
+def footer_html(site):
+    logo = brand_logo(site)
+    f = FOOTER[site]
+    cols = ''
+    for col in f['cols']:
+        links = ''
+        for lk in col['links']:
+            if lk.get('href'):
+                links += f'<li><a href="{lk["href"]}" data-i18n="{lk["i18n"]}">{e(lk["label"])}</a></li>'
+            else:
+                links += f'<li><span class="footer-link-muted" data-i18n="{lk["i18n"]}">{e(lk["label"])}</span></li>'
+        cols += (f'<div><div class="footer-col-title font-sinhala-heading" data-i18n="{col["i18n"]}">{e(col["title"])}</div>'
+                 f'<ul class="footer-links-list font-sinhala-body">{links}</ul></div>')
+    cross = (f'<a href="{f["crossLink"]["href"]}" class="footer-cross-link" data-i18n="{f["crossLink"]["i18n"]}">'
+             f'{e(f["crossLink"]["label"])}</a>') if f['crossLink'] else ''
+    arrow = '<svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    label = '<span class="roll-btn-label font-sinhala-heading" data-i18n="nav.contactUs">Contact us</span>'
+    dup = '<span class="roll-btn-label roll-btn-duplicate font-sinhala-heading" aria-hidden="true" data-i18n="nav.contactUs">Contact us</span>'
+    return f'''<footer class="site-footer" id="siteFooter">
+        <div class="footer-bg-stack" aria-hidden="true">
+          <picture class="footer-bg-picture">
+            <img src="assets/images/fortress-blue-hour.webp"
+              srcset="assets/images/fortress-blue-hour-960.webp 960w, assets/images/fortress-blue-hour.webp 1536w"
+              sizes="100vw" alt="" width="1536" height="864"
+              loading="lazy" decoding="async" class="footer-bg-image" />
+          </picture>
+          <div class="footer-bg-overlay"></div>
+        </div>
+        <div class="footer-top">
+          <a href="index.html" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">{logo}</a>
+        </div>
+        <div class="footer-main-container">
+          <div class="footer-cta-row">
+            <span class="footer-tagline font-sinhala-heading" data-i18n="{f["taglineKey"]}">{e(f["tagline"])}</span>
+            <a href="contact.html" class="roll-btn roll-btn-light"><span class="roll-btn-inner">{label}{dup}</span>{arrow}</a>
+          </div>
+          <div class="footer-grid footer-grid-site">
+            <div><p class="footer-brand-summary font-sinhala-body" data-i18n="{f["summaryKey"]}">{e(f["summary"])}</p></div>
+            {cols}
+          </div>
+          <div class="footer-bottom-bar">
+            <div class="font-sinhala-body" data-i18n="{f["copyrightKey"]}">{e(f["copyright"])}</div>
+            <div class="footer-badges font-sinhala-body">{cross}
+              <button type="button" id="reduceMotionToggle" class="footer-reduce-motion-btn" aria-pressed="false" data-i18n="runtime.reduceMotion">Reduce motion</button>
+            </div>
+          </div>
+        </div>
+      </footer>'''
+
+def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='', ld=None, noindex=False, extra_css='', raw_body=False, pre_js='', head_extra=''):
     base = {'group': GROUP, 'it': IT, 'tech': TECH}[site]
     rel = path.split('/', 1)[1] if path.startswith(('it/', 'tech/')) else path
     url = base + '/' + ('' if rel == 'index.html' else rel)
@@ -166,8 +493,11 @@ def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='
            '  <meta name="twitter:card" content="summary_large_image" />\n')
     if ld:
         seo += '  <script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n'
+    chrome_header = header_html(site)
+    chrome_footer = footer_html(site)
+    hero_attrs = _hero_attrs(main)
     doc = f'''<!DOCTYPE html>
-<html lang="en" data-theme="light" data-lang="en">
+<html lang="en" data-theme="light" data-lang="en"{hero_attrs}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -179,30 +509,29 @@ def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='
 {seo}
   <link rel="icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
   <link rel="apple-touch-icon" href="assets/images/CTFAVICON.png?v=2" />
-{preload_html or DEFAULT_PRELOAD}
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-400.woff2" crossorigin />
+  <meta name="i18n-si" data-src="js/translations-si.js" />{head_extra}
 {BOOT}
   <link rel="stylesheet" href="css/tailwind.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/group.css" />
   <link rel="stylesheet" href="css/site.css" />{extra_css}
-</head>
+{SPECULATION}</head>
 <body>
-  <div id="siteHeaderMount"></div>
+  <div id="siteHeaderMount">{chrome_header}
+  </div>
 
   <div id="appFrame" class="site-frame">
     {main if raw_body else f'<main id="main" class="{main_cls}">{main}</main>'}
   </div>
 
-  <div id="siteFooterMount"></div>
+  <div id="siteFooterMount">{chrome_footer}</div>
 
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="js/translations.js" defer></script>{pre_js}
+{pre_js}
   <script src="js/motion.js" defer></script>
   <script src="js/app.js" defer></script>{extra_js}
 </body>
@@ -1088,8 +1417,7 @@ def build_dm():
          'Digital marketing from Citadel IT Solutions: websites, social media, search, online advertising and content for businesses in Sri Lanka.',
          main, main_cls='dm-page', ld=IT_ORG,
          extra_css='\n  <link rel="stylesheet" href="css/dm.css" />',
-         extra_js='\n  <script src="js/dm.js" defer></script>',
-         preload_html='  <link rel="preload" as="image" href="assets/images/autumn.webp" type="image/webp" imagesrcset="assets/images/autumn-960.webp 960w, assets/images/autumn.webp 1920w" imagesizes="(max-width: 960px) 100vw, 1392px" fetchpriority="high" />\n')
+         extra_js='\n  <script src="js/dm.js" defer></script>')
 
 def build_it():
     cap = '<div class="cap-grid">' + ''.join(
@@ -1124,7 +1452,8 @@ def build_it():
          'Citadel POS is a point-of-sale system for retail shops, supermarkets, restaurants and pharmacies in Sri Lanka, set up, installed and supported by Citadel IT Solutions.',
          open('scripts/pages/it-pos.body.html').read(), ld=IT_ORG, raw_body=True,
          extra_css='\n  <link rel="stylesheet" href="css/pos.css" />', extra_js='\n  <script src="js/pos.js" defer></script>',
-         pre_js='\n  <script src="js/pos-i18n.js" defer></script>')
+         pre_js='\n  <script src="js/pos-i18n.js" defer></script>',
+         head_extra='\n  <link rel="preload" as="script" href="assets/vendor/three.min.js" />')
 
     build_dm()
 
@@ -1413,5 +1742,24 @@ for lang in ('en', 'si'):
         else:
             data[lang][k] = v
 open(p, 'w').write(prefix + ' ' + json.dumps(data, indent=2, ensure_ascii=False) + ';\n')
+
+# Sinhala copy, loaded on demand by js/app.js when the visitor picks Sinhala.
+# It merges into the existing bank so per-page copy (js/pos-i18n.js) survives.
+si_only = json.dumps(data['si'], indent=2, ensure_ascii=False)
+open('js/translations-si.js', 'w', encoding='utf-8').write(
+    '/* Generated by scripts/build-pages.py: Sinhala copy, loaded only when Sinhala is chosen. */\n'
+    '(function () {\n'
+    '  var root = window.EXACT_SITE_TRANSLATIONS = window.EXACT_SITE_TRANSLATIONS || { en: {}, si: {} };\n'
+    '  var data = ' + si_only + ';\n'
+    '  (function merge(target, source) {\n'
+    '    for (var k in source) {\n'
+    '      if (!Object.prototype.hasOwnProperty.call(source, k)) continue;\n'
+    '      var v = source[k];\n'
+    "      if (v && typeof v === 'object' && !Array.isArray(v) && target[k] && typeof target[k] === 'object' && !Array.isArray(target[k])) merge(target[k], v);\n"
+    '      else target[k] = v;\n'
+    '    }\n'
+    '    return target;\n'
+    '  })(root.si, data);\n'
+    '})();\n')
 write_sitemaps()
 print('Pages and translations written.')

@@ -6,8 +6,7 @@
 (function () {
   'use strict';
 
-  var root = window.EXACT_SITE_TRANSLATIONS;
-  if (!root || typeof root !== 'object') return;
+  var root = window.EXACT_SITE_TRANSLATIONS = window.EXACT_SITE_TRANSLATIONS || { en: {}, si: {} };
 
   root.en = root.en || {};
   root.si = root.si || {};

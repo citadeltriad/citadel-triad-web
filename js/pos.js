@@ -27,6 +27,18 @@
   var POS_WHATSAPP_NUMBER = '94762441238';
   var POS_WHATSAPP_TEXT = "Hello Citadel Triad, I'd like to know more about Citadel POS.";
 
+  /* Still-poster mode: renders the scene once at its final pose so the build can
+     save assets/images/pos-hero-*.webp. Never used by visitors. */
+  var POSTER_MATCH = /[?&]poster=(light|dark)/.exec(window.location.search);
+  var POSTER = POSTER_MATCH ? POSTER_MATCH[1] : null;
+  var POSTER_W = POSTER ? (parseInt(new URLSearchParams(window.location.search).get('w'), 10) || 1100) : 0;
+  var POSTER_H = POSTER ? (parseInt(new URLSearchParams(window.location.search).get('h'), 10) || 1040) : 0;
+  var POSTER_SMALL = POSTER ? /[?&]small=1/.test(window.location.search) : false;
+  if (POSTER) {
+    docEl.dataset.theme = POSTER;
+    docEl.classList.remove('perf-lite');
+  }
+
   function initWhatsAppLinks() {
     var links = document.querySelectorAll('[data-pos-whatsapp]');
     if (!links || !links.length) return;
@@ -41,6 +53,9 @@
     else fn();
   }
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function nextFrame() {
+    return new Promise(function (resolve) { window.requestAnimationFrame(function () { resolve(); }); });
+  }
   function prefersReduced() { return !!(reducedQuery && reducedQuery.matches); }
   function liteMode() { return prefersReduced() || docEl.classList.contains('perf-lite'); }
 
@@ -194,12 +209,6 @@
         var progress = clamp((vh - r.top) / (vh + r.height), 0, 1) - 0.5;
         showcase.style.setProperty('--pos-parallax-y', (progress * -52).toFixed(1) + 'px');
       }
-      if (stageInner && hero && !staticMotion && window.innerWidth >= 900) {
-        var h = hero.getBoundingClientRect();
-        var p = clamp(-h.top / Math.max(1, h.height), 0, 1);
-        stageInner.style.transform = 'translate3d(0,' + (-p * 42).toFixed(1) + 'px,0)';
-        stageInner.style.opacity = String(1 - p * 0.5);
-      }
     }
     function onScroll() {
       if (ticking) return;
@@ -211,11 +220,36 @@
     apply();
   }
 
+  /* Hero lift/fade runs inside the same GSAP/ScrollTrigger frame loop as Lenis.
+     The wrapper fades, never the canvas itself. */
+  function initHeroScroll() {
+    var stage = document.querySelector('.pos-stage');
+    if (!stage || !hero || liteMode() || !window.gsap || !window.ScrollTrigger) return;
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    window.gsap.to(stage, {
+      y: -42,
+      opacity: 0.5,
+      ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
+    });
+  }
+
+  function initMarquee() {
+    var tracks = document.querySelectorAll('.pos-marquee-track');
+    if (!tracks.length || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+      });
+    }, { rootMargin: '80px 0px' });
+    tracks.forEach(function (track) { io.observe(track); });
+  }
+
   /* ------------------------------------------------------------ 3D scene */
-  var THREE_SOURCES = [
-    'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
-    'assets/vendor/three.min.js'
-  ];
+  function threeUrl() {
+    var link = document.querySelector('link[rel="preload"][as="script"][href*="three"]');
+    return link ? link.getAttribute('href') : 'assets/vendor/three.min.js';
+  }
   var sceneBooted = false;
   var sceneDispose = null;
 
@@ -235,48 +269,51 @@
     return canWebGL();
   }
 
-  function loadThree(index, done) {
+  function loadThree(done) {
     if (window.THREE) { done(window.THREE); return; }
-    if (index >= THREE_SOURCES.length) return;
     var s = document.createElement('script');
-    s.src = THREE_SOURCES[index];
+    s.src = threeUrl();
     s.async = true;
     s.onload = function () { if (window.THREE) done(window.THREE); };
-    s.onerror = function () {
-      if (s.parentNode) s.parentNode.removeChild(s);
-      loadThree(index + 1, done);
-    };
     document.head.appendChild(s);
   }
 
   function bootScene() {
     if (sceneBooted || !sceneEligible()) return;
     sceneBooted = true;
-    loadThree(0, function (THREE) {
+    loadThree(function (THREE) {
       if (!sceneEligible()) { sceneBooted = false; return; }
-      try { buildWorld(THREE); }
-      catch (err) {
+      /* Build in chunks across frames so no single task blocks the page. */
+      buildWorld(THREE).catch(function (err) {
         sceneBooted = false;
         if (window.console && console.warn) console.warn('POS 3D scene disabled:', err);
-      }
+      });
     });
   }
 
-  function buildWorld(THREE) {
-    var small = (window.innerWidth || 1024) < 768;
+  async function buildWorld(THREE) {
+    var small = POSTER ? POSTER_SMALL : (window.innerWidth || 1024) < 768;
     var coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-    var W = Math.max(280, host.clientWidth);
-    var H = Math.max(260, host.clientHeight);
+    var W = POSTER ? POSTER_W : Math.max(280, host.clientWidth);
+    var H = POSTER ? POSTER_H : Math.max(260, host.clientHeight);
     var disposed = false;
 
-    var renderer = new THREE.WebGLRenderer({ antialias: !small, alpha: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+    var renderer = new THREE.WebGLRenderer({
+      antialias: !small,
+      alpha: true,
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: !!POSTER
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(W, H, false);
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.02;
     renderer.shadowMap.enabled = !small;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    /* Shadows only refresh while something moves (intro, drag, hover, sale). */
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
     renderer.domElement.setAttribute('aria-hidden', 'true');
     host.insertBefore(renderer.domElement, host.firstChild);
 
@@ -305,6 +342,7 @@
       camera.updateProjectionMatrix();
     }
     placeCamera();
+    await nextFrame();
 
     /* ---- palette ---- */
     function readPalette() {
@@ -349,7 +387,7 @@
     key.position.set(7, 13, 9);
     if (!small) {
       key.castShadow = true;
-      key.shadow.mapSize.set(2048, 2048);
+      key.shadow.mapSize.set(1024, 1024);
       key.shadow.camera.left = -8;
       key.shadow.camera.right = 8;
       key.shadow.camera.top = 8;
@@ -418,6 +456,7 @@
 
     /* ---- canvas textures ---- */
     var CW = 520, CH = 300;
+    await nextFrame();
     var screenCanvas = document.createElement('canvas');
     screenCanvas.width = CW;
     screenCanvas.height = CH;
@@ -513,6 +552,7 @@
       screenTex.needsUpdate = true;
     }
     drawScreen(false);
+    await nextFrame();
 
     var paperCanvas = document.createElement('canvas');
     paperCanvas.width = 128;
@@ -795,6 +835,7 @@
       return { group: g, mats: [body, body2] };
     }
 
+await nextFrame();
     var hubBuilt = makeHub();
     hubHolder = new THREE.Group();
     hubHolder.add(hubBuilt.group);
@@ -819,8 +860,11 @@
       }
     });
 
-    /* ---- satellites ---- */
-    activeSpecs.forEach(function (spec, index) {
+    /* ---- satellites (half, then the rest, on separate frames) ---- */
+await nextFrame();
+    for (var si = 0; si < activeSpecs.length; si++) {
+      var spec = activeSpecs[si];
+      var index = si;
       var built = spec.make();
       var holder = new THREE.Group();
       holder.position.set(spec.x, 0, spec.z);
@@ -869,9 +913,11 @@
         }
       });
       satellites.push(sat);
-    });
+      if (si === 4) await nextFrame();
+    }
 
     /* ---- pipes + packets ---- */
+await nextFrame();
     var pipeMat = std('body', { roughness: 0.38, transparent: true, opacity: 0 });
     var jointMat = std('edge');
     var packetMat = basic('accent');
@@ -936,6 +982,7 @@
     world.add(salePacket);
 
     /* ---- interaction ---- */
+await nextFrame();
     var raycaster = new THREE.Raycaster();
     var ndc = new THREE.Vector2(-2, -2);
     var pointer = { x: 0, y: 0, active: false };
@@ -949,6 +996,7 @@
     var pinnedSat = null;
     var tipTimer = 0;
     var hoverDirty = false;
+    var lastPointerAt = window.performance.now();
     var sale = { t: -1, paid: false };
     var flashColor = new THREE.Color(pal.accent);
     var tmpV = new THREE.Vector3();
@@ -990,6 +1038,7 @@
     }
     function activate(sat) {
       if (!sat) return;
+      lastPointerAt = window.performance.now();
       sat.pop = 1;
       pinnedSat = sat;
       showTip(sat);
@@ -1002,6 +1051,7 @@
     }
 
     function onPointerDown(e) {
+      lastPointerAt = window.performance.now();
       if (e.pointerType !== 'mouse' || e.button !== 0) {
         dragStartX = e.clientX;
         dragDistance = 0;
@@ -1015,6 +1065,7 @@
       try { host.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
     }
     function onPointerMove(e) {
+      lastPointerAt = window.performance.now();
       var r = host.getBoundingClientRect();
       if (e.pointerType === 'mouse') {
         pointer.x = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
@@ -1103,7 +1154,8 @@
     function update(dt, now) {
       if (!isFinite(now)) now = window.performance.now();
       if (!startedAt) startedAt = now;
-      var t = Math.max(0, (now - startedAt) / 1000);
+      var t = POSTER ? 10 : Math.max(0, (now - startedAt) / 1000);
+      if (POSTER) pipeMat.opacity = 1;
       var i, sat;
 
       var hubP = easeOutBack(clamp(t / 0.6, 0, 1));
@@ -1205,12 +1257,20 @@
       }
     }
 
+    var lastDraw = 0;
     function frame(now) {
       if (!running || disposed) return;
       raf = window.requestAnimationFrame(frame);
+      /* Gentle idle float at ~30 fps once the pointer has been still for 2 s. */
+      var idle = (now - lastPointerAt) > 2000 && !dragging && sale.t < 0;
+      if (idle && now - lastDraw < 33) { last = now; return; }
+      lastDraw = now;
       var dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       update(dt, now);
+      if (dragging || sale.t >= 0 || hoverDirty || pointer.active || (now - startedAt) < 2200) {
+        renderer.shadowMap.needsUpdate = true;
+      }
       renderer.render(scene, camera);
 
       frames.push(dt * 1000);
@@ -1237,14 +1297,14 @@
     }
 
     function resize() {
-      if (disposed) return;
+      if (disposed || POSTER) return;
       var w = Math.max(280, host.clientWidth);
       var h = Math.max(260, host.clientHeight);
       if (!w || !h) return;
       W = w;
       H = h;
       if (!governed) {
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, (window.innerWidth || 1024) < 768 ? 1.5 : 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       }
       renderer.setSize(w, h, false);
       placeCamera();
@@ -1331,7 +1391,20 @@
 
     drawScreen(false);
     update(0.016, window.performance.now());
+    renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
+
+    if (POSTER) {
+      document.documentElement.dataset.posterReady = '1';
+      var img = renderer.domElement.toDataURL('image/png');
+      var out = document.createElement('a');
+      out.id = 'posPosterData';
+      out.setAttribute('data-png', img);
+      out.hidden = true;
+      document.body.appendChild(out);
+      return;
+    }
+
     host.classList.add('is-live');
     var stageEl = host.closest ? host.closest('.pos-stage') : null;
     if (stageEl) stageEl.classList.add('is-live');
@@ -1339,24 +1412,28 @@
   }
 
   /* --------------------------------------------------------------- boot */
+  if (POSTER) {
+    ready(function () {
+      if (!host) return;
+      try { bootScene(); } catch (e) { console.warn('POS poster failed:', e); }
+    });
+    return;
+  }
+
   ready(function () {
     initWhatsAppLinks();
     initSticky();
     initSteps();
     initPricing();
     initScroll();
+    initHeroScroll();
+    initMarquee();
 
-    if (!host || !sceneEligible()) return;
-
-    var kick = function () {
-      if (window.requestIdleCallback) window.requestIdleCallback(bootScene, { timeout: 1800 });
-      else setTimeout(bootScene, 350);
-    };
-    if (document.readyState === 'complete') kick();
-    else window.addEventListener('load', kick, { once: true });
+    /* Boot on DOMContentLoaded (ready()) instead of window load + idle. */
+    if (host && sceneEligible()) bootScene();
 
     window.addEventListener('pageshow', function (e) {
-      if (e.persisted && !sceneBooted && sceneEligible()) kick();
+      if (e.persisted && !sceneBooted && sceneEligible()) bootScene();
     });
   });
 })();

@@ -94,7 +94,9 @@
 
   /* Split every [data-split]. Already-revealed headings stay revealed after a
      language switch so nothing flashes. */
+  var splitIO = null;
   function splitAll() {
+    var pending = [];
     qsa('[data-split]').forEach(function (el) {
       var wasRevealed = el.dataset.revealed === '1';
       splitEl(el);
@@ -103,21 +105,30 @@
 
       if (el.hasAttribute('data-split-scroll') && !wasRevealed) {
         gsapRef.set(words, { yPercent: 115 });
-        if (ST) {
-          var trigger = ST.create({
-            trigger: el,
-            start: 'top 88%',
-            once: true,
-            onEnter: function () { animateWords(el, 0); }
-          });
-          splitTriggers.set(el, trigger);
-        } else {
-          animateWords(el, 0);
-        }
+        pending.push(el);
       } else {
         gsapRef.set(words, { yPercent: 0 });
+        el.dataset.revealed = '1';
       }
     });
+
+    if (!pending.length) return;
+    if (!('IntersectionObserver' in window)) {
+      pending.forEach(function (el) { animateWords(el, 0); });
+      return;
+    }
+    /* One observer for every heading: each animates once, on screen only,
+       and no layout is read per word. */
+    if (!splitIO) {
+      splitIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          splitIO.unobserve(entry.target);
+          animateWords(entry.target, 0);
+        });
+      }, { rootMargin: '0px 0px -12% 0px' });
+    }
+    pending.forEach(function (el) { splitIO.observe(el); });
   }
 
   function animateWords(el, delay) {
@@ -376,258 +387,6 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Hero-Scoped Animated 3D Vanta Fog (Home page only)                 */
-  /* ------------------------------------------------------------------ */
-  var vantaEffect = null;
-  var vantaPaused = false;
-  var vantaGovernorRaf = null;
-  var vantaHeroIO = null;
-  var vantaScriptsLoaded = false;
-  var vantaActivePage = null;
-
-  var VANTA_LIGHT_COLORS = {
-    highlightColor: 0xfff3e4,
-    midtoneColor: 0xe8bd8b,
-    lowlightColor: 0xff006a,
-    baseColor: 0xfafafa
-  };
-
-  var VANTA_DARK_COLORS = {
-    highlightColor: 0x1b1636,
-    midtoneColor: 0xe8bd8b,
-    lowlightColor: 0xff006a,
-    baseColor: 0x05070a
-  };
-
-  function isVantaEligible() {
-    var root = document.documentElement;
-    if (root.classList.contains('perf-lite') || root.classList.contains('novanta')) return false;
-    if (reduced || prefersReduced()) return false;
-    if (document.prerendering) return false;
-    if (window.innerWidth < 768 || isCoarsePointer()) return false;
-    try {
-      var c = document.createElement('canvas');
-      return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function loadScriptOnce(src) {
-    return new Promise(function (resolve, reject) {
-      var existing = document.querySelector('script[src="' + src + '"]');
-      if (existing) {
-        if (existing.dataset.loaded === '1') return resolve();
-        existing.addEventListener('load', resolve, { once: true });
-        existing.addEventListener('error', reject, { once: true });
-        return;
-      }
-      var s = document.createElement('script');
-      s.src = src;
-      s.async = true;
-      s.onload = function () { s.dataset.loaded = '1'; resolve(); };
-      s.onerror = reject;
-      document.head.appendChild(s);
-    });
-  }
-
-  function pauseVanta() {
-    if (!vantaEffect || vantaPaused) return;
-    vantaPaused = true;
-    if (vantaGovernorRaf) { cancelAnimationFrame(vantaGovernorRaf); vantaGovernorRaf = null; }
-    if (vantaEffect.options) vantaEffect.options.speed = 0;
-    if (vantaEffect.req) {
-      cancelAnimationFrame(vantaEffect.req);
-      vantaEffect.req = null;
-    }
-    document.documentElement.classList.remove('vanta-active');
-  }
-
-  function resumeVanta() {
-    if (!vantaEffect || !vantaPaused || document.hidden) return;
-    if (document.documentElement.classList.contains('perf-lite')) return;
-    vantaPaused = false;
-    if (vantaEffect.options) vantaEffect.options.speed = 0.9;
-    if (typeof vantaEffect.onUpdate === 'function' && !vantaEffect.req) {
-      vantaEffect.req = requestAnimationFrame(vantaEffect.onUpdate);
-    }
-    document.documentElement.classList.add('vanta-active');
-    startVantaGovernor();
-  }
-
-  function destroyVanta(markLite) {
-    if (vantaGovernorRaf) { cancelAnimationFrame(vantaGovernorRaf); vantaGovernorRaf = null; }
-    if (vantaHeroIO) { vantaHeroIO.disconnect(); vantaHeroIO = null; }
-    document.documentElement.classList.remove('vanta-active');
-    if (vantaEffect && typeof vantaEffect.destroy === 'function') {
-      try { vantaEffect.destroy(); } catch (e) {}
-    }
-    vantaEffect = null;
-    vantaPaused = false;
-    if (markLite) {
-      document.documentElement.classList.add('perf-lite');
-      try { sessionStorage.setItem('perf-lite', '1'); } catch (e) {}
-    }
-  }
-
-  function startVantaGovernor() {
-    if (vantaGovernorRaf || !vantaEffect) return;
-    var step = 0;
-    var frames = [];
-    var last = performance.now();
-
-    function tick(now) {
-      if (!vantaEffect || vantaPaused) { vantaGovernorRaf = null; return; }
-      var dt = now - last;
-      last = now;
-      if (dt > 0 && dt < 500) {
-        frames.push(dt);
-        if (frames.length > 60) frames.shift();
-      }
-      if (frames.length === 60) {
-        var avg = frames.reduce(function (a, b) { return a + b; }, 0) / 60;
-        if (avg > 28) {
-          step += 1;
-          frames.length = 0;
-          if (step === 1 && vantaEffect.renderer) {
-            vantaEffect.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
-            if (typeof vantaEffect.resize === 'function') vantaEffect.resize();
-          } else if (step === 2 && vantaEffect.renderer) {
-            vantaEffect.renderer.setPixelRatio(1.0);
-            if (typeof vantaEffect.resize === 'function') vantaEffect.resize();
-          } else if (step === 3 && typeof vantaEffect.setOptions === 'function') {
-            vantaEffect.setOptions({ speed: 0.45, blurFactor: 0.45 });
-          } else if (step >= 4) {
-            destroyVanta(true);
-            return;
-          }
-        }
-      }
-      vantaGovernorRaf = requestAnimationFrame(tick);
-    }
-    vantaGovernorRaf = requestAnimationFrame(tick);
-  }
-
-  function createVantaEffect() {
-    var container = document.getElementById('vantaHeroBg');
-    var hero = document.getElementById('hero');
-    if (!container || !hero || vantaEffect || !isVantaEligible()) return;
-    if (typeof window.VANTA === 'undefined' || typeof window.VANTA.FOG !== 'function') return;
-
-    var isDark = document.documentElement.dataset.theme === 'dark';
-    var themeColors = isDark ? VANTA_DARK_COLORS : VANTA_LIGHT_COLORS;
-
-    try {
-      vantaEffect = window.VANTA.FOG({
-        el: '#vantaHeroBg',
-        mouseControls: false,
-        touchControls: false,
-        gyroControls: false,
-        minHeight: 200.0,
-        minWidth: 200.0,
-        scale: 1.0,
-        scaleMobile: 1.0,
-        blurFactor: 0.65,
-        speed: 0.9,
-        zoom: 0.85,
-        highlightColor: themeColors.highlightColor,
-        midtoneColor: themeColors.midtoneColor,
-        lowlightColor: themeColors.lowlightColor,
-        baseColor: themeColors.baseColor
-      });
-
-      if (vantaEffect && vantaEffect.renderer) {
-        vantaEffect.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-        if (typeof vantaEffect.resize === 'function') vantaEffect.resize();
-      }
-
-      container.classList.add('is-ready');
-      document.documentElement.classList.add('vanta-active');
-      startVantaGovernor();
-
-      if ('IntersectionObserver' in window) {
-        vantaHeroIO = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) resumeVanta();
-            else pauseVanta();
-          });
-        }, { threshold: 0.05 });
-        vantaHeroIO.observe(hero);
-      }
-    } catch (err) {
-      console.warn('Vanta Fog skipped:', err);
-    }
-  }
-
-  function bootVantaLazy() {
-    if (!isVantaEligible() || vantaEffect) return;
-    if (vantaScriptsLoaded && typeof window.VANTA !== 'undefined') {
-      createVantaEffect();
-      return;
-    }
-    loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js')
-      .then(function () {
-        return loadScriptOnce('https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js');
-      })
-      .then(function () {
-        vantaScriptsLoaded = true;
-        createVantaEffect();
-      })
-      .catch(function (err) {
-        console.warn('Vanta scripts failed to load:', err);
-      });
-  }
-
-  function initVantaFog(pageId) {
-    vantaActivePage = pageId;
-    var container = document.getElementById('vantaHeroBg');
-    if (!container || pageId !== 'home') return;
-
-    // Theme switch updates options without destroy/recreate
-    window.addEventListener('themechange', function (event) {
-      if (!vantaEffect || typeof vantaEffect.setOptions !== 'function') return;
-      var theme = (event && event.detail && event.detail.theme) || document.documentElement.dataset.theme || 'light';
-      vantaEffect.setOptions(theme === 'dark' ? VANTA_DARK_COLORS : VANTA_LIGHT_COLORS);
-    });
-
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) pauseVanta();
-      else resumeVanta();
-    });
-
-    window.addEventListener('pagehide', function () {
-      destroyVanta(false);
-    });
-
-    window.addEventListener('pageshow', function (event) {
-      if (event.persisted && vantaActivePage === 'home' && isVantaEligible() && !vantaEffect) {
-        bootVantaLazy();
-      }
-    });
-
-    var scheduleVanta = function () {
-      if ('requestIdleCallback' in window) {
-        requestIdleCallback(bootVantaLazy, { timeout: 2000 });
-      } else {
-        setTimeout(bootVantaLazy, 1500);
-      }
-    };
-
-    if (document.prerendering) {
-      document.addEventListener('prerenderingchange', scheduleVanta, { once: true });
-      return;
-    }
-
-    if (!isVantaEligible()) return;
-
-    if (document.readyState === 'complete') {
-      scheduleVanta();
-    } else {
-      window.addEventListener('load', scheduleVanta, { once: true });
-    }
-  }
-
-  /* ------------------------------------------------------------------ */
   /* Public API                                                          */
   /* ------------------------------------------------------------------ */
   function unsplitAll() {
@@ -665,7 +424,6 @@
     reduced = prefersReduced();
 
     var metaPage = document.querySelector('meta[name="page-id"]');
-    var activePage = pageId || (metaPage ? metaPage.getAttribute('content') : 'home') || 'home';
 
     gsapRef = window.gsap || null;
     if (gsapRef && window.ScrollTrigger) {
@@ -683,7 +441,6 @@
     initHero();
     initResponsiveMotion();
     initPillarTabs();
-    initVantaFog(activePage);
 
     window.addEventListener('langchange', onLangChange);
 
