@@ -73,7 +73,7 @@ function initPerfHUD() {
       fps = Math.round((frames * 1000) / (now - last));
       frames = 0;
       last = now;
-      const mode = document.documentElement.classList.contains('perf-lite') ? 'LITE' : (document.documentElement.classList.contains('vanta-active') ? 'VANTA' : 'STD');
+      const mode = document.documentElement.classList.contains('perf-lite') ? 'LITE' : 'STD';
       hud.textContent = `${fps} FPS | LT:${longTasks} | ${mode}`;
     }
     requestAnimationFrame(tick);
@@ -81,7 +81,53 @@ function initPerfHUD() {
   requestAnimationFrame(tick);
 }
 
-const EXACT_SITE_TRANSLATIONS = window.EXACT_SITE_TRANSLATIONS || { en: {}, si: {} };
+// Seeded on window so the on-demand Sinhala file merges into the same object.
+const EXACT_SITE_TRANSLATIONS = window.EXACT_SITE_TRANSLATIONS = window.EXACT_SITE_TRANSLATIONS || { en: {}, si: {} };
+// The English title is the one written in the HTML shell; remember it so switching back restores it.
+const INITIAL_TITLE = document.title;
+
+// English copy lives in the HTML. Only the few strings app.js needs at runtime
+// are kept here, so English visitors never download the Sinhala translations.
+const EN_RUNTIME = {
+  nav: { switchToDark: 'Switch to dark mode', switchToLight: 'Switch to light mode', contactUs: 'Contact us' },
+  runtime: {
+    mobileMenuOpen: 'Open navigation menu',
+    mobileMenuClose: 'Close navigation menu',
+    reduceMotion: 'Reduce motion',
+    motionEnabled: 'Motion enabled',
+    skipToContent: 'Skip to main content',
+    navLabel: 'Primary navigation',
+    brandHomeLabel: 'Citadel Triad home',
+    languageGroupLabel: 'Language'
+  }
+};
+
+let siTranslationsPromise = null;
+function ensureTranslations(language) {
+  if (language !== 'si') return Promise.resolve();
+  if (EXACT_SITE_TRANSLATIONS.si && EXACT_SITE_TRANSLATIONS.si.nav) return Promise.resolve();
+  if (siTranslationsPromise) return siTranslationsPromise;
+  const meta = document.querySelector('meta[name="i18n-si"]');
+  const src = meta?.getAttribute('data-src') || 'js/translations-si.js';
+  siTranslationsPromise = new Promise(resolve => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => {
+      siTranslationsPromise = null;
+      console.warn('Sinhala translations could not be loaded; English text stays on screen.');
+      resolve();
+    };
+    document.head.appendChild(script);
+  });
+  return siTranslationsPromise;
+}
+
+function runtimeString(language, key, fallback) {
+  const value = getTranslation(language, key);
+  return typeof value === 'string' ? value : fallback;
+}
 
 const LANGUAGE_OPTIONS = ['en', 'si'];
 const ENGLISH_TO_SINHALA = new Map();
@@ -146,7 +192,7 @@ function formatMetricCount(value, format) {
   if (format === 'decimal') return value.toFixed(1);
   if (format === 'metric-index') {
     const metricNumber = Math.round(value);
-    const metrics = EXACT_SITE_TRANSLATIONS[currentLanguage].metrics;
+    const metrics = EXACT_SITE_TRANSLATIONS[currentLanguage]?.metrics || {};
     const badge = metrics[`m${metricNumber}Badge`];
     const prefix = (metrics.m1Badge || 'METRIC 01').replace(/\s+01$/, '');
     return badge || `${prefix} ${String(metricNumber).padStart(2, '0')}`;
@@ -239,7 +285,7 @@ function initializeThemeToggle() {
     }
 
     const labelKey = theme === 'light' ? 'switchToDark' : 'switchToLight';
-    const label = EXACT_SITE_TRANSLATIONS[currentLanguage].nav[labelKey];
+    const label = runtimeString(currentLanguage, 'nav.' + labelKey, EN_RUNTIME.nav[labelKey]);
     toggles.forEach(toggle => {
       toggle.setAttribute('aria-label', label);
       toggle.setAttribute('aria-pressed', String(theme === 'light'));
@@ -266,11 +312,20 @@ function initializeThemeToggle() {
 }
 
 function getTranslation(language, key) {
-  return key.split('.').reduce((value, part) => value?.[part], EXACT_SITE_TRANSLATIONS[language]);
+  const found = key.split('.').reduce((value, part) => value?.[part], EXACT_SITE_TRANSLATIONS[language]);
+  if (typeof found === 'string') return found;
+  if (language === 'en') {
+    const fallback = key.split('.').reduce((value, part) => value?.[part], EN_RUNTIME);
+    if (typeof fallback === 'string') return fallback;
+  }
+  return found;
 }
 
 const originalTextNodeValues = new WeakMap();
 const originalAttributeValues = new WeakMap();
+// document.title rewrites the <title> node before text translation runs, so keep the English one.
+const titleNode = document.querySelector('title[data-i18n]');
+if (titleNode) originalTextNodeValues.set(titleNode, titleNode.textContent);
 const i18nDataKeys = {
   'aria-label': 'i18nAriaLabel',
   placeholder: 'i18nPlaceholder',
@@ -372,6 +427,8 @@ function initializeLanguage() {
     const resolvedTitle = EXACT_SITE_TRANSLATIONS[language]?.pageTitles?.[pageKey] || EXACT_SITE_TRANSLATIONS[language]?.runtime?.pageTitle;
     if (resolvedTitle) {
       document.title = resolvedTitle;
+    } else if (language === 'en') {
+      document.title = INITIAL_TITLE;
     }
 
     translateDocumentText(language);
@@ -386,7 +443,7 @@ function initializeLanguage() {
     });
 
     const themeLabelKey = root.dataset.theme === 'light' ? 'switchToDark' : 'switchToLight';
-    const themeLabel = EXACT_SITE_TRANSLATIONS[language].nav[themeLabelKey];
+    const themeLabel = runtimeString(language, 'nav.' + themeLabelKey, EN_RUNTIME.nav[themeLabelKey]);
     document.querySelectorAll('[data-theme-toggle]').forEach(toggle => {
       toggle.setAttribute('aria-label', themeLabel);
       toggle.title = themeLabel;
@@ -397,7 +454,7 @@ function initializeLanguage() {
     const mobileNavToggle = document.getElementById('mobileNavToggle');
     if (mobileNavToggle) {
       const isOpen = mobileNavToggle.getAttribute('aria-expanded') === 'true';
-      mobileNavToggle.setAttribute('aria-label', EXACT_SITE_TRANSLATIONS[language].runtime[isOpen ? 'mobileMenuClose' : 'mobileMenuOpen']);
+      mobileNavToggle.setAttribute('aria-label', runtimeString(language, 'runtime.' + (isOpen ? 'mobileMenuClose' : 'mobileMenuOpen'), EN_RUNTIME.runtime[isOpen ? 'mobileMenuClose' : 'mobileMenuOpen']));
     }
 
     languageOptions.forEach(option => {
@@ -443,7 +500,10 @@ function initializeLanguage() {
   };
 
   languageOptions.forEach(option => {
-    option.addEventListener('click', () => applyLanguage(option.dataset.languageChoice, { persist: true, animate: true }));
+    option.addEventListener('click', () => {
+    const choice = option.dataset.languageChoice;
+    ensureTranslations(choice).then(() => applyLanguage(choice, { persist: true, animate: true }));
+  });
   });
 
   applyLanguage(root.dataset.lang, { persist: false, animate: false });
@@ -478,7 +538,7 @@ function initializeSmartNavigation() {
   function closeMobileNavigation(restoreFocus = true) {
     if (!mobileNavToggle || !mobileNavPanel) return;
     mobileNavToggle.setAttribute('aria-expanded', 'false');
-    mobileNavToggle.setAttribute('aria-label', EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.mobileMenuOpen);
+    mobileNavToggle.setAttribute('aria-label', runtimeString(currentLanguage, 'runtime.mobileMenuOpen', EN_RUNTIME.runtime.mobileMenuOpen));
     mobileNavPanel.hidden = true;
     lockScroll(false);
     if (restoreFocus) {
@@ -494,7 +554,7 @@ function initializeSmartNavigation() {
       mobileNavToggle.setAttribute('aria-expanded', String(willOpen));
       mobileNavToggle.setAttribute(
         'aria-label',
-        EXACT_SITE_TRANSLATIONS[currentLanguage].runtime[willOpen ? 'mobileMenuClose' : 'mobileMenuOpen']
+        runtimeString(currentLanguage, 'runtime.' + (willOpen ? 'mobileMenuClose' : 'mobileMenuOpen'), EN_RUNTIME.runtime[willOpen ? 'mobileMenuClose' : 'mobileMenuOpen'])
       );
       mobileNavPanel.hidden = !willOpen;
       lockScroll(willOpen);
@@ -683,9 +743,10 @@ function renderIndustries(query = '') {
   if (!grid) return;
 
   currentIndustryQuery = query;
+  if (!EXACT_SITE_TRANSLATIONS[currentLanguage]?.industriesSection?.sectors) return;
   const q = query.trim().toLowerCase();
-  const industries = EXACT_SITE_TRANSLATIONS[currentLanguage].industriesSection.sectors;
-  const englishIndustries = EXACT_SITE_TRANSLATIONS.en.industriesSection.sectors;
+  const industries = EXACT_SITE_TRANSLATIONS[currentLanguage]?.industriesSection?.sectors || [];
+  const englishIndustries = EXACT_SITE_TRANSLATIONS.en?.industriesSection?.sectors || industries;
   const sinhalaIndustries = EXACT_SITE_TRANSLATIONS.si.industriesSection.sectors;
   const filtered = industries
     .map((industry, index) => ({
@@ -705,7 +766,7 @@ function renderIndustries(query = '') {
     );
 
   if (filtered.length === 0) {
-    grid.innerHTML = `<div class="industry-empty">${EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.noIndustryResults}</div>`;
+    grid.innerHTML = `<div class="industry-empty">${EXACT_SITE_TRANSLATIONS[currentLanguage]?.runtime?.noIndustryResults || 'No industries match your search.'}</div>`;
     return;
   }
 
@@ -717,7 +778,7 @@ function renderIndustries(query = '') {
         <p class="industry-desc font-sinhala-body">${ind.desc}</p>
       </div>
       <button type="button" data-industry-index="${ind.index}" class="industry-inquire-btn font-sinhala-heading">
-        <span>${EXACT_SITE_TRANSLATIONS[currentLanguage].industriesSection.requestPodCta}</span>
+        <span>${EXACT_SITE_TRANSLATIONS[currentLanguage]?.industriesSection?.requestPodCta || 'Request a proposal'}</span>
       </button>
     </article>
   `).join('');
@@ -734,12 +795,12 @@ function initializeIndustries() {
     const btn = e.target.closest('.industry-inquire-btn');
     if (!btn) return;
     const sectorIndex = Number(btn.getAttribute('data-industry-index'));
-    const industries = EXACT_SITE_TRANSLATIONS[currentLanguage].industriesSection.sectors;
-    const englishIndustries = EXACT_SITE_TRANSLATIONS.en.industriesSection.sectors;
+    const industries = EXACT_SITE_TRANSLATIONS[currentLanguage]?.industriesSection?.sectors || [];
+    const englishIndustries = EXACT_SITE_TRANSLATIONS.en?.industriesSection?.sectors || industries;
     const sector = industries[sectorIndex]?.title || englishIndustries[sectorIndex]?.title;
     const msg = document.getElementById('formMessage');
     if (msg && sector) {
-      msg.value = EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.inquiryMessage.replace('{sector}', sector);
+      msg.value = (EXACT_SITE_TRANSLATIONS[currentLanguage]?.runtime?.inquiryMessage || '').replace('{sector}', sector);
       scrollToSection('section-contact');
     } else if (sector) {
       window.location.href = `contact.html?sector=${encodeURIComponent(sector)}`;
@@ -756,8 +817,11 @@ function initializeIndustries() {
 
 // Pillar switcher in the hero (orb click or chips)
 function setPillar(pillarKey, { animate = false } = {}) {
-  currentPillarKey = Object.prototype.hasOwnProperty.call(EXACT_SITE_TRANSLATIONS.en.hero.pillarContent, pillarKey) ? pillarKey : 'all';
-  const data = EXACT_SITE_TRANSLATIONS[currentLanguage].hero.pillarContent[currentPillarKey];
+  const pillarContent = EXACT_SITE_TRANSLATIONS[currentLanguage]?.hero?.pillarContent;
+  if (!pillarContent) return;
+  currentPillarKey = Object.prototype.hasOwnProperty.call(pillarContent, pillarKey) ? pillarKey : 'all';
+  const data = pillarContent[currentPillarKey];
+  if (!data) return;
   const actionEl = document.getElementById('heroActionPhrase');
   const descEl = document.getElementById('heroDescription');
   const ctaLabels = document.querySelectorAll('#heroExploreBtn .roll-btn-label');
@@ -785,6 +849,7 @@ function formatTemplate(template, values) {
 
 function renderConsultationBrief(data) {
   const translation = EXACT_SITE_TRANSLATIONS[currentLanguage];
+  if (!translation?.runtime?.brief) return;
   const briefLabels = translation.runtime.brief;
   const serviceSelect = document.getElementById('formService');
   const selectedService = serviceSelect?.selectedOptions[0]?.textContent.trim() || '';
@@ -926,7 +991,7 @@ function initializeContactForm() {
           ? `${sectorParam} ක්ෂේත්‍රය සඳහා ${serviceName} පිළිබඳ උපදේශනයක් ලබා ගැනීමට කැමැත්තෙමු.`
           : `Interested in Citadel Triad ${serviceName} solutions for the ${sectorParam} sector.`;
       } else if (sectorParam) {
-        messageInput.value = EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.inquiryMessage.replace('{sector}', sectorParam);
+        messageInput.value = (EXACT_SITE_TRANSLATIONS[currentLanguage]?.runtime?.inquiryMessage || '').replace('{sector}', sectorParam);
       } else if (serviceParam) {
         const serviceName = matchedServiceText || serviceParam.toUpperCase();
         messageInput.value = currentLanguage === 'si'
@@ -1034,196 +1099,14 @@ function initializeContactForm() {
       }
 
       isBriefCopied = true;
-      copyBriefBtn.textContent = EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.copiedBrief;
+      copyBriefBtn.textContent = EXACT_SITE_TRANSLATIONS[currentLanguage]?.runtime?.copiedBrief || 'Copied';
       window.clearTimeout(copyResetTimeout);
       copyResetTimeout = window.setTimeout(() => {
         isBriefCopied = false;
-        copyBriefBtn.textContent = EXACT_SITE_TRANSLATIONS[currentLanguage].runtime.copyBrief;
+        copyBriefBtn.textContent = EXACT_SITE_TRANSLATIONS[currentLanguage]?.runtime?.copyBrief || 'Copy brief';
       }, 2000);
     });
   }
-}
-
-/**
- * Shared Chrome Mount Controller
- * Renders the floating-capsule header (with mega menu, roll CTA, full-screen
- * mobile overlay) and the dark footer (Citadel background scaleX(-1),
- * "Let's build" marquee, link columns) into #siteHeaderMount / #siteFooterMount.
- */
-/* ------------------------------------------------------------------
- * SITES — each Citadel company has its own site. A page says which
- * site it belongs to with <meta name="site" content="group|it">.
- * Group site: citadeltriad.com (repo root)
- * IT site:    it.citadeltriad.com (repo folder it/)
- * ------------------------------------------------------------------ */
-const CITADEL_GROUP_URL = 'https://citadeltriad.com/';
-
-function getSiteConfig() {
-  const siteId = document.querySelector('meta[name="site"]')?.content || 'group';
-  if (siteId === 'it') {
-    return {
-      id: 'it',
-      brandLabel: 'IT Solutions',
-      brandLabelKey: 'chrome.it.brandLabel',
-      nav: [
-        { key: 'pos', href: 'pos.html', i18n: 'chrome.it.nav.pos', label: 'Citadel POS' },
-        { key: 'digital-marketing', href: 'digital-marketing.html', i18n: 'chrome.it.nav.marketing', label: 'Digital Marketing' },
-        { key: 'automation', href: 'automation.html', i18n: 'chrome.it.nav.automation', label: 'Automation' },
-        { key: 'it-infrastructure', href: 'it-infrastructure.html', i18n: 'chrome.it.nav.infrastructure', label: 'IT Infrastructure' },
-        { key: 'industries', href: 'industries.html', i18n: 'chrome.it.nav.industries', label: 'Industries' }
-      ],
-      crossLink: { href: CITADEL_GROUP_URL, i18n: 'chrome.it.groupLink', label: 'A Citadel Triad company' },
-      summaryKey: 'chrome.it.summary',
-      summary: 'Citadel IT Solutions is the technology company of the Citadel Triad Group, based in Colombo, Sri Lanka.',
-      taglineKey: 'chrome.it.tagline',
-      tagline: 'Technology that runs your business.',
-      copyrightKey: 'chrome.it.copyright',
-      copyright: '© 2026 Citadel IT Solutions, a Citadel Triad company. All rights reserved.',
-      footer: [
-        { i18n: 'chrome.it.footer.servicesTitle', title: 'Services', links: [
-          { href: 'pos.html', i18n: 'chrome.it.nav.pos', label: 'Citadel POS' },
-          { href: 'digital-marketing.html', i18n: 'chrome.it.nav.marketing', label: 'Digital Marketing' },
-          { href: 'automation.html', i18n: 'chrome.it.nav.automation', label: 'Automation' },
-          { href: 'it-infrastructure.html', i18n: 'chrome.it.nav.infrastructure', label: 'IT Infrastructure' }
-        ] },
-        { i18n: 'chrome.it.footer.companyTitle', title: 'Company', links: [
-          { href: 'industries.html', i18n: 'chrome.it.nav.industries', label: 'Industries' },
-          { href: 'how-we-work.html', i18n: 'chrome.it.footer.howWeWork', label: 'How we work' },
-          { href: 'contact.html', i18n: 'nav.contactUs', label: 'Contact us' }
-        ] },
-        { i18n: 'chrome.it.footer.groupTitle', title: 'Citadel Triad Group', links: [
-          { href: CITADEL_GROUP_URL, i18n: 'chrome.it.footer.groupHome', label: 'Group home' },
-          { href: CITADEL_GROUP_URL + 'sectors.html', i18n: 'chrome.it.footer.groupCompanies', label: 'Group sectors' },
-          { href: CITADEL_GROUP_URL + 'news.html', i18n: 'chrome.it.footer.groupNews', label: 'Group news' },
-          { href: CITADEL_GROUP_URL + 'about.html', i18n: 'chrome.it.footer.groupAbout', label: 'About the group' }
-        ] }
-      ]
-    };
-  }
-  if (siteId === 'tech') {
-    return {
-      id: 'tech',
-      brandLabel: 'Technologies',
-      brandLabelKey: 'chrome.tc.brandLabel',
-      nav: [
-        { key: 'tc-solutions', href: 'solutions.html', i18n: 'chrome.tc.nav.solutions', label: 'Solutions', children: [
-          { href: 'solutions.html#areas', i18n: 'chrome.dd.tc.areas', label: 'Solution areas', di: 'chrome.dd.tc.areasD', desc: 'Cold chain, energy, equipment and security' },
-          { href: 'solutions.html#platform', i18n: 'chrome.dd.tc.platform', label: 'Platform', di: 'chrome.dd.tc.platformD', desc: 'Dashboard, alerts and reports' },
-          { href: 'index.html#industries', i18n: 'chrome.dd.tc.who', label: 'Who it is for', di: 'chrome.dd.tc.whoD', desc: 'Retail, food, health and operations' }
-        ] },
-        { key: 'tc-pilot', href: 'pilot-program.html', i18n: 'chrome.tc.nav.pilot', label: 'Pilot Program', children: [
-          { href: 'pilot-program.html#how', i18n: 'chrome.dd.tc.how', label: 'How it works', di: 'chrome.dd.tc.howD', desc: 'Four steps from problem to results' },
-          { href: 'pilot-program.html#benefits', i18n: 'chrome.dd.tc.benefits', label: 'What partners get', di: 'chrome.dd.tc.benefitsD', desc: 'Early access and a say in the product' },
-          { href: 'contact.html?topic=pilot', i18n: 'chrome.dd.tc.apply', label: 'Apply', di: 'chrome.dd.tc.applyD', desc: 'Become a pilot partner' }
-        ] },
-        { key: 'tc-group', href: 'https://citadeltriad.com/', i18n: 'chrome.tc.nav.group', label: 'Citadel Triad Group', children: [
-          { href: 'https://citadeltriad.com/', ext: true, i18n: 'chrome.it.footer.groupHome', label: 'Group home', di: 'chrome.dd.tc.groupD', desc: 'The parent company' },
-          { href: 'https://citadeltriad.com/sectors.html', ext: true, i18n: 'chrome.it.footer.groupCompanies', label: 'Group sectors', di: 'chrome.dd.tc.sectorsD', desc: 'All Citadel companies' },
-          { href: 'https://citadeltriad.com/news.html', ext: true, i18n: 'chrome.it.footer.groupNews', label: 'Group news', di: 'chrome.dd.tc.newsD', desc: 'Announcements from the group' }
-        ] }
-      ],
-      crossLink: { href: CITADEL_GROUP_URL, i18n: 'chrome.it.groupLink', label: 'A Citadel Triad company' },
-      summaryKey: 'chrome.tc.summary',
-      summary: 'Citadel Triad Technologies is the IoT and innovation company of the Citadel Triad Group, based in Colombo, Sri Lanka.',
-      taglineKey: 'chrome.tc.tagline',
-      tagline: 'See it sooner. Act in time.',
-      copyrightKey: 'chrome.tc.copyright',
-      copyright: '© 2026 Citadel Triad Technologies, a Citadel Triad company. All rights reserved.',
-      footer: [
-        { i18n: 'chrome.tc.footer.solutionsTitle', title: 'Solutions', links: [
-          { href: 'solutions.html', i18n: 'chrome.tc.nav.solutions', label: 'Solutions' },
-          { href: 'pilot-program.html', i18n: 'chrome.tc.nav.pilot', label: 'Pilot Program' }
-        ] },
-        { i18n: 'chrome.tc.footer.companyTitle', title: 'Company', links: [
-          { href: 'contact.html', i18n: 'nav.contactUs', label: 'Contact us' }
-        ] },
-        { i18n: 'chrome.it.footer.groupTitle', title: 'Citadel Triad Group', links: [
-          { href: CITADEL_GROUP_URL, i18n: 'chrome.it.footer.groupHome', label: 'Group home' },
-          { href: CITADEL_GROUP_URL + 'sectors.html', i18n: 'chrome.it.footer.groupCompanies', label: 'Group sectors' },
-          { href: CITADEL_GROUP_URL + 'news.html', i18n: 'chrome.it.footer.groupNews', label: 'Group news' }
-        ] }
-      ]
-    };
-  }
-  return {
-    id: 'group',
-    brandLabel: '',
-    nav: [
-      { key: 'about', href: 'about.html', i18n: 'chrome.group.nav.about', label: 'About Us', children: [
-        { href: 'about.html#overview', i18n: 'chrome.dd.about.overview', label: 'Who we are', di: 'chrome.dd.about.overviewD', desc: 'The group and how it works' },
-        { href: 'about.html#vision', i18n: 'chrome.dd.about.vision', label: 'Vision and values', di: 'chrome.dd.about.visionD', desc: 'What we work towards and stand for' },
-        { href: 'about.html#structure', i18n: 'chrome.dd.about.structure', label: 'Group structure', di: 'chrome.dd.about.structureD', desc: 'The parent company and its companies' },
-        { href: 'about.html#journey', i18n: 'chrome.dd.about.journey', label: 'Our journey', di: 'chrome.dd.about.journeyD', desc: 'How the group is growing' }
-      ] },
-      { key: 'sectors', href: 'sectors.html', i18n: 'chrome.group.nav.sectors', label: 'Sectors', wide: true, children: [
-        { href: 'https://it.citadeltriad.com/', ext: true, i18n: 'chrome.dd.sec.it', label: 'Citadel IT Solutions', di: 'chrome.dd.sec.itD', desc: 'Information technology' },
-        { href: 'https://technologies.citadeltriad.com/', ext: true, i18n: 'chrome.dd.sec.tech', label: 'Citadel Triad Technologies', di: 'chrome.dd.sec.techD', desc: 'IoT and innovation' },
-        { href: null, i18n: 'chrome.dd.sec.re', label: 'Citadel Real Estate', di: 'chrome.dd.sec.reD', desc: 'Real estate, planned' },
-        { href: 'sectors.html', i18n: 'chrome.dd.sec.all', label: 'All sectors', di: 'chrome.dd.sec.allD', desc: 'Overview of the group\'s sectors' }
-      ] },
-      { key: 'investors', href: 'investors.html', i18n: 'chrome.group.nav.investors', label: 'Investors', children: [
-        { href: 'investors.html#overview', i18n: 'chrome.dd.inv.overview', label: 'Overview', di: 'chrome.dd.inv.overviewD', desc: 'The group at a glance' },
-        { href: 'investors.html#approach', i18n: 'chrome.dd.inv.approach', label: 'Our approach', di: 'chrome.dd.inv.approachD', desc: 'How the group grows' },
-        { href: 'investors.html#opportunities', i18n: 'chrome.dd.inv.opp', label: 'Opportunities', di: 'chrome.dd.inv.oppD', desc: 'Ways to work with the group' },
-        { href: 'contact.html?topic=investor', i18n: 'chrome.dd.inv.contact', label: 'Investor contact', di: 'chrome.dd.inv.contactD', desc: 'Discuss an investment or partnership' }
-      ] },
-      { key: 'news', href: 'news.html', i18n: 'chrome.group.nav.news', label: 'News' },
-      { key: 'blog', href: 'blog.html', i18n: 'chrome.group.nav.blog', label: 'Blog' }
-    ],
-    crossLink: null,
-    summaryKey: 'chrome.group.summary',
-    summary: 'Citadel Triad is a Sri Lankan group of companies, headquartered in Colombo.',
-    taglineKey: 'chrome.group.tagline',
-    tagline: 'Specialist companies. One trusted group.',
-    copyrightKey: 'chrome.group.copyright',
-    copyright: '© 2026 Citadel Triad. All rights reserved. Colombo, Sri Lanka.',
-    footer: [
-      { i18n: 'chrome.group.footer.companiesTitle', title: 'Our sectors', links: [
-        { href: 'https://it.citadeltriad.com/', i18n: 'chrome.group.footer.it', label: 'Citadel IT Solutions' },
-        { href: 'https://technologies.citadeltriad.com/', i18n: 'chrome.group.footer.tech', label: 'Citadel Triad Technologies' },
-        { href: null, i18n: 'chrome.group.footer.realEstate', label: 'Citadel Real Estate (planned)' }
-      ] },
-      { i18n: 'chrome.group.footer.groupTitle', title: 'The group', links: [
-        { href: 'about.html', i18n: 'chrome.group.nav.about', label: 'About Us' },
-        { href: 'sectors.html', i18n: 'chrome.group.nav.sectors', label: 'Sectors' },
-        { href: 'investors.html', i18n: 'chrome.group.nav.investors', label: 'Investors' },
-        { href: 'news.html', i18n: 'chrome.group.nav.news', label: 'News' },
-        { href: 'blog.html', i18n: 'chrome.group.nav.blog', label: 'Blog' },
-        { href: 'contact.html', i18n: 'nav.contactUs', label: 'Contact us' }
-      ] }
-    ]
-  };
-}
-
-const NAV_CHEVRON = '<svg class="nav-dd-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-const NAV_EXT = '<svg class="nav-dd-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-
-function navChildHtml(c, cls) {
-  const body = `<span class="nav-dd-title" data-i18n="${c.i18n}">${c.label}</span>${c.di ? `<span class="nav-dd-desc font-sinhala-body" data-i18n="${c.di}">${c.desc}</span>` : ''}`;
-  if (!c.href) return `<span class="${cls} is-muted">${body}</span>`;
-  return `<a class="${cls}" href="${c.href}"${c.ext ? ' target="_blank" rel="noopener"' : ''}>${body}${c.ext ? NAV_EXT : ''}</a>`;
-}
-
-function desktopNavItemHtml(item) {
-  if (!item.children) {
-    return `<a href="${item.href}" data-nav="${item.key}" class="nav-pill-item font-sinhala-heading"><span data-i18n="${item.i18n}">${item.label}</span></a>`;
-  }
-  return `<div class="nav-dd${item.wide ? ' nav-dd-wide' : ''}" data-nav-dd>
-    <button type="button" class="nav-pill-item nav-dd-trigger font-sinhala-heading" data-nav="${item.key}" aria-expanded="false" aria-controls="navdd-${item.key}"><span data-i18n="${item.i18n}">${item.label}</span>${NAV_CHEVRON}</button>
-    <div class="nav-dd-panel" id="navdd-${item.key}">
-      <div class="nav-dd-list font-sinhala-heading">${item.children.map(c => navChildHtml(c, 'nav-dd-link')).join('')}</div>
-    </div>
-  </div>`;
-}
-
-function mobileNavItemHtml(item) {
-  if (!item.children) {
-    return `<a href="${item.href}" data-nav="${item.key}" data-i18n="${item.i18n}" class="mobile-nav-link font-sinhala-heading">${item.label}</a>`;
-  }
-  return `<details class="mobile-nav-group">
-    <summary class="mobile-nav-link mobile-nav-summary font-sinhala-heading" data-nav="${item.key}"><span data-i18n="${item.i18n}">${item.label}</span>${NAV_CHEVRON}</summary>
-    <div class="mobile-nav-sublinks">${item.children.map(c => navChildHtml(c, 'mobile-nav-sublink')).join('')}</div>
-  </details>`;
 }
 
 function initializeNavMenus() {
@@ -1255,193 +1138,11 @@ function initializeNavMenus() {
   document.addEventListener('click', (e) => { if (!e.target.closest('[data-nav-dd]')) closeAll(); });
 }
 
-function renderChrome(pageId) {
-  let headerMount = document.getElementById('siteHeaderMount');
-  let footerMount = document.getElementById('siteFooterMount');
-
-  // Progressive enhancement: if a page still contains a static header or footer,
-  // replace it with a mount point so every page gets the same chrome.
-  if (!headerMount) {
-    const existingHeader = document.getElementById('siteHeader');
-    if (existingHeader) {
-      headerMount = document.createElement('div');
-      headerMount.id = 'siteHeaderMount';
-      existingHeader.parentNode.insertBefore(headerMount, existingHeader);
-      existingHeader.remove();
-      document.getElementById('mobileNavPanel')?.remove();
-    }
-  }
-
-  if (!footerMount) {
-    const existingFooter = document.getElementById('siteFooter') || document.querySelector('footer');
-    if (existingFooter) {
-      footerMount = document.createElement('div');
-      footerMount.id = 'siteFooterMount';
-      existingFooter.parentNode.insertBefore(footerMount, existingFooter);
-      existingFooter.remove();
-    }
-  }
-
-  const site = getSiteConfig();
-  // Lets css/site.css give the header extra room on phones for sites that show
-  // a company label beside the logo (Citadel Triad | IT Solutions).
-  document.documentElement.classList.toggle('has-brand-label', Boolean(site.brandLabel));
-  const logo = site.logo || { blue: 'assets/images/logo-citadel-blue.png', white: 'assets/images/logo-citadel-white.png', alt: 'Citadel Triad', w: 4093, h: 770 };
-  const brandLogoHtml = () => `
-  <img class="brand-logo brand-logo-hrz brand-logo-blue${site.logo ? ' brand-logo-company' : ''}" src="${logo.blue}" alt="${logo.alt}" width="${logo.w}" height="${logo.h}" decoding="async">
-  <img class="brand-logo brand-logo-hrz brand-logo-white${site.logo ? ' brand-logo-company' : ''}" src="${logo.white}" alt="${logo.alt}" width="${logo.w}" height="${logo.h}" decoding="async">${site.brandLabel ? `<span class="brand-company-label" data-i18n="${site.brandLabelKey}">${site.brandLabel}</span>` : ''}`;
-
-  const arrowSvg = `
-    <svg class="roll-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
-
-  if (headerMount) {
-    const skipTarget = document.getElementById('main') ? '#main' : (document.getElementById('hero') ? '#hero' : '#appFrame');
-    headerMount.innerHTML = `
-      <a href="${skipTarget}" class="skip-to-content" data-i18n="runtime.skipToContent">Skip to main content</a>
-      <header class="site-header" id="siteHeader">
-        <div class="nav-capsule">
-          <a href="index.html" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">
-            ${brandLogoHtml()}
-          </a>
-
-          <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel">
-            <div class="primary-nav-links">
-              ${site.nav.map(desktopNavItemHtml).join('')}
-            </div>
-          </nav>
-
-          <div class="utility-dock">
-            <a href="contact.html" data-nav="contact" class="roll-btn roll-btn-outline roll-btn-sm nav-roll-cta">
-              <span class="roll-btn-inner">
-                <span class="roll-btn-label font-sinhala-heading" data-i18n="nav.contactUs">Contact us</span>
-                <span class="roll-btn-label roll-btn-duplicate font-sinhala-heading" aria-hidden="true" data-i18n="nav.contactUs">Contact us</span>
-              </span>
-            </a>
-
-            <div class="header-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
-              <button type="button" class="language-switch-option" data-language-choice="en" lang="en" aria-label="English">EN</button>
-              <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල">සිං</button>
-            </div>
-
-            <button type="button" class="theme-toggle-header" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="true" title="Switch to dark mode">
-              <span class="sr-only">Switch to dark mode</span>
-              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-              </svg>
-              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
-                <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-              </svg>
-            </button>
-
-            <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-controls="mobileNavPanel" aria-expanded="false">
-              <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Mobile Navigation" data-i18n-aria-label="runtime.navLabel" data-lenis-prevent hidden>
-        <div class="mobile-nav-header">
-          <a href="index.html" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">
-            ${brandLogoHtml()}
-          </a>
-          <div class="mobile-nav-header-controls">
-            <button type="button" class="theme-toggle-header" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="true" title="Switch to dark mode">
-              <span class="sr-only">Switch to dark mode</span>
-              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M20.2 15.2A8.7 8.7 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-              </svg>
-              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
-                <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-              </svg>
-            </button>
-            <button type="button" id="mobileNavCloseBtn" class="mobile-nav-close-btn" aria-label="Close navigation menu" data-i18n-aria-label="runtime.mobileMenuClose">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="mobile-nav-links-wrap">
-          ${site.nav.map(mobileNavItemHtml).join('')}
-          ${site.crossLink ? `<a href="${site.crossLink.href}" class="mobile-nav-sublink font-sinhala-heading" data-i18n="${site.crossLink.i18n}">${site.crossLink.label}</a>` : ''}
-        </div>
-
-        <div class="mobile-nav-footer-dock">
-          <div class="header-lang-switch mobile-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
-            <button type="button" class="language-switch-option" data-language-choice="en" lang="en" aria-label="English">EN</button>
-            <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල">සිං</button>
-          </div>
-          <a href="contact.html" data-nav="contact" class="roll-btn roll-btn-primary" style="width:100%">
-            <span class="roll-btn-inner">
-              <span class="roll-btn-label font-sinhala-heading" data-i18n="nav.contactUs">Contact us</span>
-              <span class="roll-btn-label roll-btn-duplicate font-sinhala-heading" aria-hidden="true" data-i18n="nav.contactUs">Contact us</span>
-            </span>
-            ${arrowSvg}
-          </a>
-        </div>
-      </nav>
-    `;
-  }
-
-  if (footerMount) {
-    footerMount.innerHTML = `
-      <footer class="site-footer" id="siteFooter">
-        <div class="footer-bg-stack" aria-hidden="true">
-          <picture class="footer-bg-picture">
-            <img src="assets/images/fortress-blue-hour.webp"
-              srcset="assets/images/fortress-blue-hour-960.webp 960w, assets/images/fortress-blue-hour.webp 1536w"
-              sizes="100vw" alt="" width="1536" height="864"
-              loading="lazy" decoding="async" class="footer-bg-image" />
-          </picture>
-          <div class="footer-bg-overlay"></div>
-        </div>
-
-        <div class="footer-top">
-          <a href="index.html" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">
-            ${brandLogoHtml()}
-          </a>
-        </div>
-
-        <div class="footer-main-container">
-          <div class="footer-cta-row">
-            <span class="footer-tagline font-sinhala-heading" data-i18n="${site.taglineKey}">${site.tagline}</span>
-            <a href="contact.html" class="roll-btn roll-btn-light">
-              <span class="roll-btn-inner">
-                <span class="roll-btn-label font-sinhala-heading" data-i18n="nav.contactUs">Contact us</span>
-                <span class="roll-btn-label roll-btn-duplicate font-sinhala-heading" aria-hidden="true" data-i18n="nav.contactUs">Contact us</span>
-              </span>
-              ${arrowSvg}
-            </a>
-          </div>
-
-          <div class="footer-grid footer-grid-site">
-            <div>
-              <p class="footer-brand-summary font-sinhala-body" data-i18n="${site.summaryKey}">${site.summary}</p>
-            </div>
-            ${site.footer.map(col => `
-            <div>
-              <div class="footer-col-title font-sinhala-heading" data-i18n="${col.i18n}">${col.title}</div>
-              <ul class="footer-links-list font-sinhala-body">
-                ${col.links.map(l => l.href
-                  ? `<li><a href="${l.href}" data-i18n="${l.i18n}">${l.label}</a></li>`
-                  : `<li><span class="footer-link-muted" data-i18n="${l.i18n}">${l.label}</span></li>`).join('')}
-              </ul>
-            </div>`).join('')}
-          </div>
-
-          <div class="footer-bottom-bar">
-            <div class="font-sinhala-body" data-i18n="${site.copyrightKey}">${site.copyright}</div>
-            <div class="footer-badges font-sinhala-body">
-              ${site.crossLink ? `<a href="${site.crossLink.href}" class="footer-cross-link" data-i18n="${site.crossLink.i18n}">${site.crossLink.label}</a>` : ''}
-              <button type="button" id="reduceMotionToggle" class="footer-reduce-motion-btn" aria-pressed="false" data-i18n="runtime.reduceMotion">Reduce motion</button>
-            </div>
-          </div>
-        </div>
-      </footer>
-    `;
-  }
+function renderChrome() {
+  // Header and footer are rendered into each page by scripts/build-pages.py.
+  // Only the company-label layout flag is left for the browser.
+  const siteId = document.querySelector('meta[name="site"]')?.content || 'group';
+  document.documentElement.classList.toggle('has-brand-label', siteId === 'it' || siteId === 'tech');
 }
 
 function initializeMarquees() {
@@ -1486,40 +1187,43 @@ function initializeReduceMotionToggle() {
 window.addEventListener('DOMContentLoaded', () => {
   const resolvedPageId = document.querySelector('meta[name="page-id"]')?.content || getResolvedPageKey() || 'home';
   document.body.dataset.skin = resolvedPageId;
+  const startLanguage = document.documentElement.dataset.lang === 'si' ? 'si' : 'en';
 
-  // Critical path: chrome, theme, language, navigation, hero, marquees
-  renderChrome(resolvedPageId);
-  applyContactConfig();
-  initializeThemeToggle();
-  initializeLanguage();
-  initializeSmartNavigation();
-  highlightCurrentNav();
-  initializeNavMenus();
-  initializeHeroBackground();
-  initializeHeroFeatures();
-  initializeMarquees();
-  initializeReduceMotionToggle();
-  initPerfHUD();
+  // English copy is already in the HTML; Sinhala is fetched on demand.
+  ensureTranslations(startLanguage).then(() => {
+    renderChrome();
+    applyContactConfig();
+    initializeThemeToggle();
+    initializeLanguage();
+    initializeSmartNavigation();
+    highlightCurrentNav();
+    initializeNavMenus();
+    initializeHeroBackground();
+    initializeHeroFeatures();
+    initializeMarquees();
+    initializeReduceMotionToggle();
+    initPerfHUD();
 
-  // Deferred non-critical initialization
-  const runDeferred = () => {
-    initializeSolutionsDropdown();
-    initializeSolutionCards();
-    initializeSmoothScroll();
-    initializeIndustries();
-    initializeMetricsAnimation();
-    initializeContactForm();
+    // Deferred non-critical initialization
+    const runDeferred = () => {
+      initializeSolutionsDropdown();
+      initializeSolutionCards();
+      initializeSmoothScroll();
+      initializeIndustries();
+      initializeMetricsAnimation();
+      initializeContactForm();
 
-    if (typeof Motion !== 'undefined' && typeof Motion.init === 'function') {
-      Motion.init(resolvedPageId);
+      if (typeof Motion !== 'undefined' && typeof Motion.init === 'function') {
+        Motion.init(resolvedPageId);
+      }
+    };
+
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(runDeferred, { timeout: 300 });
+    } else {
+      setTimeout(runDeferred, 300);
     }
-  };
-
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(runDeferred, { timeout: 300 });
-  } else {
-    setTimeout(runDeferred, 300);
-  }
+  });
 });
 
 // bfcache restore handler

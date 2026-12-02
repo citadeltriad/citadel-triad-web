@@ -62,94 +62,28 @@
 
               <div id="posScene" class="pos-scene" aria-hidden="true">
 
-                <!-- Static isometric fallback: JS off, no WebGL, Save-Data or reduced motion -->
+                <!-- Still render of the real 3D scene: first paint, and the fallback for
+                     no WebGL, Save-Data, slow phones or reduced motion. -->
                 <div class="pos-fallback">
-                  <svg viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
-                    <ellipse cx="320" cy="404" rx="246" ry="74" fill="var(--pos-scene-ground)"/>
-
-                    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M320 366H472q20 0 20-20V318" stroke="var(--pos-scene-edge)" stroke-width="14"/>
-                      <path d="M320 366H178q-20 0-20-20V340" stroke="var(--pos-scene-edge)" stroke-width="14"/>
-                      <path d="M320 366H448q20 0 20 20V420" stroke="var(--pos-scene-edge)" stroke-width="14"/>
-                      <path d="M320 366H230q-20 0-20 20V420" stroke="var(--pos-scene-edge)" stroke-width="14"/>
-                      <path d="M320 366H472q20 0 20-20V318" stroke="var(--pos-scene-body)" stroke-width="8"/>
-                      <path d="M320 366H178q-20 0-20-20V340" stroke="var(--pos-scene-body)" stroke-width="8"/>
-                      <path d="M320 366H448q20 0 20 20V420" stroke="var(--pos-scene-body)" stroke-width="8"/>
-                      <path d="M320 366H230q-20 0-20 20V420" stroke="var(--pos-scene-body)" stroke-width="8"/>
-                    </g>
-
-                    <!-- hub platform -->
-                    <ellipse cx="320" cy="374" rx="118" ry="42" fill="var(--pos-scene-body-2)"/>
-                    <ellipse cx="320" cy="365" rx="106" ry="34" fill="var(--pos-scene-body)"/>
-                    <ellipse cx="320" cy="365" rx="76" ry="23" fill="none" stroke="var(--pos-scene-red)" stroke-width="7" opacity=".92"/>
-
-                    <!-- terminal -->
-                    <ellipse cx="320" cy="300" rx="50" ry="11" fill="var(--pos-scene-ground)"/>
-                    <rect x="296" y="330" width="48" height="14" rx="6" fill="var(--pos-scene-body-2)"/>
-                    <rect x="312" y="292" width="16" height="42" rx="7" fill="var(--pos-scene-edge)"/>
-                    <polygon points="252,198 272,186 388,186 368,198" fill="var(--pos-scene-body)"/>
-                    <polygon points="368,198 388,186 388,270 368,282" fill="var(--pos-scene-body-2)"/>
-                    <rect x="252" y="198" width="116" height="84" rx="16" fill="var(--pos-scene-body)" stroke="var(--pos-scene-edge)" stroke-width="2"/>
-                    <rect x="262" y="208" width="96" height="56" rx="9" fill="var(--pos-scene-body-2)"/>
-                    <rect x="270" y="218" width="26" height="16" rx="4" fill="var(--pos-scene-accent)" opacity=".85"/>
-                    <rect x="300" y="218" width="26" height="16" rx="4" fill="var(--pos-scene-accent)" opacity=".55"/>
-                    <rect x="270" y="240" width="56" height="6" rx="3" fill="var(--pos-scene-ink)" opacity=".28"/>
-                    <rect x="270" y="252" width="36" height="5" rx="2.5" fill="var(--pos-scene-ink)" opacity=".18"/>
-                    <rect x="330" y="218" width="20" height="34" rx="6" fill="var(--pos-scene-accent)"/>
-                    <circle cx="340" cy="275" r="3" fill="var(--pos-scene-red)"/>
-
-                    <!-- printer -->
-                    <ellipse cx="472" cy="318" rx="48" ry="12" fill="var(--pos-scene-ground)"/>
-                    <rect x="428" y="268" width="88" height="50" rx="10" fill="var(--pos-scene-body)" stroke="var(--pos-scene-edge)" stroke-width="2"/>
-                    <rect x="436" y="262" width="72" height="10" rx="4" fill="var(--pos-scene-body-2)"/>
-                    <rect x="452" y="265" width="40" height="4" rx="2" fill="var(--pos-scene-ink)" opacity=".45"/>
-                    <g transform="rotate(-3 470 240)">
-                      <rect x="448" y="212" width="44" height="56" rx="3" fill="var(--pos-scene-body)" stroke="var(--pos-scene-edge)" stroke-width="2"/>
-                      <rect x="456" y="222" width="28" height="4" rx="2" fill="var(--pos-scene-ink)" opacity=".2"/>
-                      <rect x="456" y="232" width="20" height="4" rx="2" fill="var(--pos-scene-ink)" opacity=".2"/>
-                      <rect x="456" y="244" width="28" height="5" rx="2.5" fill="var(--pos-scene-accent)" opacity=".8"/>
-                    </g>
-                    <circle cx="500" cy="300" r="4" fill="var(--pos-scene-red)"/>
-
-                    <!-- scanner -->
-                    <ellipse cx="178" cy="342" rx="42" ry="10" fill="var(--pos-scene-ground)"/>
-                    <rect x="150" y="316" width="56" height="20" rx="8" fill="var(--pos-scene-body-2)"/>
-                    <polygon points="160,318 172,252 196,246 196,312" fill="var(--pos-scene-body)" stroke="var(--pos-scene-edge)" stroke-width="2"/>
-                    <polygon points="168,262 190,256 190,268 170,272" fill="var(--pos-scene-red)" opacity=".9"/>
-                    <rect x="176" y="278" width="14" height="4" rx="2" fill="var(--pos-scene-ink)" opacity=".2"/>
-
-                    <!-- card reader -->
-                    <ellipse cx="448" cy="438" rx="44" ry="10" fill="var(--pos-scene-ground)"/>
-                    <rect x="412" y="408" width="74" height="34" rx="10" fill="var(--pos-scene-body)" stroke="var(--pos-scene-edge)" stroke-width="2"/>
-                    <rect x="424" y="415" width="50" height="14" rx="5" fill="var(--pos-scene-accent)" opacity=".85"/>
-                    <g transform="rotate(-14 462 386)">
-                      <rect x="432" y="372" width="60" height="34" rx="6" fill="var(--pos-scene-accent)"/>
-                      <rect x="440" y="380" width="26" height="5" rx="2.5" fill="var(--pos-scene-body)" opacity=".9"/>
-                      <rect x="440" y="392" width="12" height="8" rx="2" fill="var(--pos-scene-yellow)"/>
-                    </g>
-
-                    <!-- coins -->
-                    <ellipse cx="230" cy="440" rx="36" ry="10" fill="var(--pos-scene-ground)"/>
-                    <ellipse cx="230" cy="430" rx="27" ry="9" fill="var(--pos-scene-yellow)"/>
-                    <ellipse cx="230" cy="421" rx="27" ry="9" fill="var(--pos-scene-yellow)" opacity=".92"/>
-                    <ellipse cx="230" cy="412" rx="27" ry="9" fill="var(--pos-scene-yellow)" opacity=".84"/>
-                    <ellipse cx="230" cy="412" rx="16" ry="5" fill="var(--pos-scene-body)" opacity=".35"/>
-
-                    <!-- cloud -->
-                    <g>
-                      <circle cx="146" cy="196" r="17" fill="var(--pos-scene-body)"/>
-                      <circle cx="170" cy="184" r="24" fill="var(--pos-scene-body)"/>
-                      <circle cx="196" cy="197" r="15" fill="var(--pos-scene-body)"/>
-                      <rect x="146" y="190" width="52" height="16" rx="8" fill="var(--pos-scene-body)"/>
-                      <circle cx="170" cy="196" r="4" fill="var(--pos-scene-accent)"/>
-                    </g>
-
-                    <!-- floating accents -->
-                    <rect x="520" y="204" width="14" height="14" rx="3" fill="var(--pos-scene-red)" transform="rotate(28 527 211)" opacity=".9"/>
-                    <circle cx="104" cy="268" r="6" fill="var(--pos-scene-yellow)"/>
-                    <rect x="560" y="352" width="12" height="12" rx="3" fill="var(--pos-scene-accent)" transform="rotate(18 566 358)" opacity=".75"/>
-                  </svg>
+                  <img id="posPoster"
+                       src="assets/images/pos-hero-light.webp"
+                       srcset="assets/images/pos-hero-light-600.webp 600w, assets/images/pos-hero-light.webp 1100w"
+                       sizes="(max-width: 899px) 100vw, 56vw"
+                       data-dark="assets/images/pos-hero-dark.webp"
+                       data-dark-srcset="assets/images/pos-hero-dark-600.webp 600w, assets/images/pos-hero-dark.webp 1100w"
+                       alt="" width="1100" height="982" fetchpriority="high" decoding="async">
                 </div>
+                <script>
+                  /* Pick the still that matches the theme before it paints. */
+                  (function () {
+                    var still = document.getElementById('posPoster');
+                    if (still && document.documentElement.dataset.theme === 'dark') {
+                      still.src = still.getAttribute('data-dark');
+                      var darkSet = still.getAttribute('data-dark-srcset');
+                      if (darkSet) still.setAttribute('srcset', darkSet);
+                    }
+                  })();
+                </script>
 
                 <!-- i18n'd hover labels, positioned over 3D objects by js/pos.js -->
                 <span class="pos-tooltip" data-tip="terminal"><i></i><span data-i18n="pos2.scene.terminal">Terminal</span></span>

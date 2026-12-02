@@ -14,3 +14,5 @@ tech/
 .vscode
 .gitattributes
 .wrangler
+.poster-tmp
+.cloud-attachments

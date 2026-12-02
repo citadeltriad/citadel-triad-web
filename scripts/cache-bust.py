@@ -1,25 +1,50 @@
 #!/usr/bin/env python3
-"""Add ?v=<content hash> to local css/ and js/ links in every built page, so browsers load new files after each deploy.
+"""Add ?v=<content hash> to local CSS, JS, vendor scripts and images in every built page,
+so browsers can cache them for a year (see _headers) and still get new files after each deploy.
 Also writes the SHA-256 of each site's inline theme script into its _headers, so the CSP hash never goes stale."""
 import base64, hashlib, pathlib, re
 
 root = pathlib.Path(__file__).resolve().parent.parent
-pat = re.compile(r'((?:href|src)=")((?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(")')
+LOCAL = r'(?:css|js|assets/(?:vendor|images|fonts))/[\w./-]+\.(?:css|js|webp|png|woff2)'
+pat = re.compile(r'((?:href|src|data-src)=")(' + LOCAL + r')(?:\?v=[0-9a-f]+)?(")')
+srcset_pat = re.compile(r'((?:srcset|imagesrcset)=")([^"]+)(")')
 boot = re.compile(r'<script>\n(.*?)</script>', re.S)
 csp_hash = re.compile(r"sha256-(?:BOOT_HASH|[A-Za-z0-9+/]{20,}={0,2})")
+
+
+def digest(path):
+    return hashlib.md5(path.read_bytes()).hexdigest()[:8]
+
+
+def versioned(site, url):
+    if url.startswith(('http:', 'https:', 'data:', '#')) or '?v=' in url:
+        return url
+    f = site / url.lstrip('/')
+    if not f.exists():
+        return url
+    return f'{url}?v={digest(f)}'
+
 
 for site in (root, root / 'it', root / 'tech'):
     for page in site.glob('*.html'):
         html = page.read_text(encoding='utf-8')
 
         def sub(m):
-            f = site / m.group(2)
-            if not f.exists():
-                return m.group(0)
-            h = hashlib.md5(f.read_bytes()).hexdigest()[:8]
-            return f'{m.group(1)}{m.group(2)}?v={h}{m.group(3)}'
+            return f'{m.group(1)}{versioned(site, m.group(2))}{m.group(3)}'
 
         new = pat.sub(sub, html)
+
+        def sub_srcset(m):
+            parts = []
+            for candidate in m.group(2).split(','):
+                bits = candidate.strip().split()
+                if not bits:
+                    continue
+                bits[0] = versioned(site, bits[0])
+                parts.append(' '.join(bits))
+            return f'{m.group(1)}{", ".join(parts)}{m.group(3)}'
+
+        new = srcset_pat.sub(sub_srcset, new)
         if new != html:
             page.write_text(new, encoding='utf-8')
 
@@ -30,8 +55,8 @@ for site in (root, root / 'it', root / 'tech'):
     found = boot.search(index.read_text(encoding='utf-8'))
     if not found:
         continue
-    digest = base64.b64encode(hashlib.sha256(found.group(1).encode('utf-8')).digest()).decode()
+    digest_hash = base64.b64encode(hashlib.sha256(found.group(1).encode('utf-8')).digest()).decode()
     raw = headers.read_bytes().decode('utf-8')
-    updated = csp_hash.sub('sha256-' + digest, raw)
+    updated = csp_hash.sub('sha256-' + digest_hash, raw)
     if updated != raw:
         headers.write_bytes(updated.encode('utf-8'))
