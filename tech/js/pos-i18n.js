@@ -13,12 +13,12 @@
 
   root.en.pageTitles = root.en.pageTitles || {};
   if (!root.en.pageTitles.pos) {
-    root.en.pageTitles.pos = 'Citadel POS — AI Cloud POS & Smart Terminal';
+    root.en.pageTitles.pos = 'Citadel POS | Point of Sale by Citadel IT Solutions';
   }
 
   root.si.pageTitles = root.si.pageTitles || {};
   if (!root.si.pageTitles.pos) {
-    root.si.pageTitles.pos = 'Citadel POS — AI Cloud POS සහ ස්මාර්ට් පද්ධති';
+    root.si.pageTitles.pos = 'Citadel POS | Citadel IT Solutions විසින් විකුණුම් පද්ධතිය';
   }
 
   root.en.posx = {

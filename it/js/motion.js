@@ -53,18 +53,14 @@
 
     el.dataset.splitText = text;
 
-    var label = document.createElement('span');
-    label.className = 'sr-only';
-    label.textContent = text;
-
+    /* The words themselves stay readable text (no hidden copy), so search engines
+       and screen readers see each heading once. */
     var frag = document.createDocumentFragment();
-    frag.appendChild(label);
 
     var words = text.split(' ');
     words.forEach(function (word, index) {
       var wrap = document.createElement('span');
       wrap.className = 'split-word-wrapper';
-      wrap.setAttribute('aria-hidden', 'true');
       var inner = document.createElement('span');
       inner.className = 'split-word';
       inner.textContent = word;

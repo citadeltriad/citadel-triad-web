@@ -479,10 +479,16 @@ def footer_html(site):
         </div>
       </footer>'''
 
+def clean_path(rel):
+    """'index.html' -> '', 'pos.html' -> 'pos': the URL the server really serves."""
+    rel = rel[:-5] if rel.endswith('.html') else rel
+    return '' if rel == 'index' else rel
+
 def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='', ld=None, noindex=False, extra_css='', raw_body=False, pre_js='', head_extra=''):
     base = {'group': GROUP, 'it': IT, 'tech': TECH}[site]
     rel = path.split('/', 1)[1] if path.startswith(('it/', 'tech/')) else path
-    url = base + '/' + ('' if rel == 'index.html' else rel)
+    # The server answers /pos for pos.html (and redirects pos.html to /pos), so canonical URLs carry no .html.
+    url = base + '/' + clean_path(rel)
     site_name = {'group': 'Citadel Triad', 'it': 'Citadel IT Solutions', 'tech': 'Citadel Triad Technologies'}[site]
     _set('en', f'pageTitles.{page_id}', title[0]); _set('si', f'pageTitles.{page_id}', title[1])
     seo = (f'  <meta name="description" content="{html.escape(desc)}" />\n'
@@ -1600,15 +1606,68 @@ def chrome_strings():
 
 SITEMAP = []
 
+def last_changed(path):
+    """The day a built page last changed in git, YYYY-MM-DD; today when it is new."""
+    import subprocess, datetime
+    try:
+        out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', path], capture_output=True, text=True, check=True).stdout.strip()
+    except Exception:
+        out = ''
+    return out or datetime.date.today().isoformat()
+
 def write_sitemaps():
-    def sm(base, pages):
-        urls = ''.join(f'  <url><loc>{base}/{p}</loc></url>\n' for p in pages)
+    def sm(base, folder, pages):
+        urls = ''
+        for p in pages:
+            f = folder + (p or 'index.html')
+            urls += f'  <url><loc>{base}/{clean_path(p)}</loc><lastmod>{last_changed(f)}</lastmod></url>\n'
         return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
-    open('sitemap.xml', 'w').write(sm(GROUP, ['', 'sectors.html', 'about.html', 'investors.html', 'news.html', 'blog.html', 'contact.html'] + [x['slug'] for x in NEWS + BLOG]))
-    open('it/sitemap.xml', 'w').write(sm(IT, ['', 'pos.html', 'digital-marketing.html', 'automation.html', 'it-infrastructure.html', 'industries.html', 'how-we-work.html', 'contact.html']))
-    open('tech/sitemap.xml', 'w').write(sm(TECH, ['', 'solutions.html', 'pilot-program.html', 'contact.html']))
+    open('sitemap.xml', 'w').write(sm(GROUP, '', ['', 'sectors.html', 'about.html', 'investors.html', 'news.html', 'blog.html', 'contact.html'] + [x['slug'] for x in NEWS + BLOG]))
+    open('it/sitemap.xml', 'w').write(sm(IT, 'it/', ['', 'pos.html', 'digital-marketing.html', 'automation.html', 'it-infrastructure.html', 'industries.html', 'how-we-work.html', 'contact.html']))
+    open('tech/sitemap.xml', 'w').write(sm(TECH, 'tech/', ['', 'solutions.html', 'pilot-program.html', 'contact.html']))
     open('tech/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {TECH}/sitemap.xml\n')
     open('it/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {IT}/sitemap.xml\n')
+    write_llms()
+
+def write_llms():
+    """llms.txt (llmstxt.org): a short plain-text guide to each site for AI tools. Google ignores it; others may read it."""
+    contact = 'Phone and WhatsApp: +94 76 244 1238. Email: hello@citadeltriad.com. Based in Colombo, Sri Lanka.'
+    def doc(name, summary, about, sections):
+        out = f'# {name}\n\n> {summary}\n\n{about}\n\n{contact}\n'
+        for title, links in sections:
+            out += f'\n## {title}\n\n' + ''.join(f'- [{t}]({u}): {d}\n' for t, u, d in links)
+        return out
+    open('it/llms.txt', 'w').write(doc(
+        'Citadel IT Solutions',
+        'Citadel IT Solutions is a Sri Lankan technology company in the Citadel Triad group. It makes Citadel POS, a point-of-sale system for Sri Lankan shops, supermarkets, restaurants and pharmacies, and offers digital marketing, business automation and IT infrastructure management.',
+        'Citadel POS is set up, installed, customised for each industry and supported by Citadel staff. The website is in English and Sinhala.',
+        [('Main pages', [
+            ('Citadel POS', IT + '/pos', 'the point-of-sale system: features, industries, hardware and plans'),
+            ('Industries', IT + '/industries', 'the industries Citadel POS is set up for'),
+            ('Digital marketing', IT + '/digital-marketing', 'websites, social media, search and advertising for businesses'),
+            ('Business automation', IT + '/automation', 'automating company workflows'),
+            ('IT infrastructure management', IT + '/it-infrastructure', 'networks, cloud, security and IT support'),
+            ('How we work', IT + '/how-we-work', 'how projects run from first call to support'),
+            ('Contact', IT + '/contact', 'WhatsApp, phone and email')]),
+         ('Group', [('Citadel Triad', GROUP + '/', 'the parent group of companies')])]))
+    open('llms.txt', 'w').write(doc(
+        'Citadel Triad',
+        'Citadel Triad is a Sri Lankan group of companies headquartered in Colombo. Each company has its own website.',
+        'Companies: Citadel IT Solutions (technology and Citadel POS, ' + IT + '/) and Citadel Triad Technologies (IoT and innovation, ' + TECH + '/).',
+        [('Main pages', [
+            ('Sectors', GROUP + '/sectors', 'the group companies and what each does'),
+            ('About', GROUP + '/about', 'who the group is'),
+            ('News', GROUP + '/news', 'group news'),
+            ('Blog', GROUP + '/blog', 'guides for business owners'),
+            ('Contact', GROUP + '/contact', 'how to reach the group')])]))
+    open('tech/llms.txt', 'w').write(doc(
+        'Citadel Triad Technologies',
+        'Citadel Triad Technologies is the IoT and innovation company of the Citadel Triad group in Sri Lanka.',
+        'It is part of Citadel Triad (' + GROUP + '/).',
+        [('Main pages', [
+            ('Solutions', TECH + '/solutions', 'what the company builds'),
+            ('Pilot program', TECH + '/pilot-program', 'how businesses can run a pilot'),
+            ('Contact', TECH + '/contact', 'how to reach the team')])]))
 
 # ================================================================== TECHNOLOGIES SITE (technologies.citadeltriad.com, folder tech/)
 TECH_ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Citadel Triad Technologies", "url": TECH + "/",
