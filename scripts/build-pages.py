@@ -1028,6 +1028,10 @@ DM_WHY = [  # illustration, (en, si) title, (en, si) text
    ('One simple report: what we did, what it cost and what it brought in.', 'එක් සරල වාර්තාවක්: අප කළ දේ, එහි වියදම සහ එයින් ලැබුණු දේ.')),
 ]
 
+# Photo per industry (assets/images/dm/dm-ind-<name>-{560,960}.webp), same order
+# as DM_INDUSTRIES. Scenes only, no people (scripts/prepare-dm-images.py).
+DM_IND_PHOTOS = ['retail', 'supermarket', 'restaurant', 'pharmacy']
+
 DM_INDUSTRIES = [  # icon, (en, si) name, (en, si) focus, (en, si) description
   ('shop', ('Retail shops', 'සිල්ලර වෙළඳසැල්'), ('Google Maps, Facebook and Instagram offers', 'Google Maps, Facebook සහ Instagram දීමනා'),
    ('Google Maps, Facebook and Instagram, kept up to date with your offers. We write the posts, take the photos and answer the enquiries.',
@@ -1210,6 +1214,9 @@ def build_dm():
       + '</h2></div>'
       '<div class="dm-bento">'
       '<article class="dm-feature-card">'
+      '<div class="dm-feature-media" aria-hidden="true">'
+      '<img src="assets/images/dm/dm-lighthouse-1184.webp" srcset="assets/images/dm/dm-lighthouse-640.webp 640w, assets/images/dm/dm-lighthouse-1184.webp 1184w" sizes="(max-width: 899px) 100vw, 760px" alt="" width="1184" height="880" loading="lazy" decoding="async">'
+      '</div>'
       '<div class="dm-photo-top"><span class="dm-glass">'
       '<span class="dm-dot-green" aria-hidden="true"></span>'
       '<span ' + T('it.dm.about.status', 'Taking new projects across Sri Lanka', 'ශ්‍රී ලංකාව පුරා නව ව්‍යාපෘති භාර ගනිමු') + '>Taking new projects across Sri Lanka</span>'
@@ -1231,7 +1238,7 @@ def build_dm():
       + '<span class="dm-stat-num" aria-hidden="true">06</span>'
       '</div></div>'
       '<div class="dm-quote-card">'
-      '<div class="dm-quote-tile" aria-hidden="true"><span class="dm-quote-glyph">&ldquo;</span></div>'
+      '<div class="dm-quote-tile" aria-hidden="true"><img src="assets/images/dm/dm-desk-240.webp" alt="" width="240" height="300" loading="lazy" decoding="async"><span class="dm-quote-glyph">&ldquo;</span></div>'
       '<div class="dm-quote-body">'
       + tx('blockquote', 'it.dm.about.quote', 'Good marketing feels effortless, because the hard work happens behind the scenes.',
            'හොඳ අලෙවිකරණයක් පහසු බවක් දැනෙන්නේ, වෙහෙස මහන්සිය තිරය පිටුපස සිදු වන නිසාය.',
@@ -1382,6 +1389,7 @@ def build_dm():
         + '</button></li>' for i, (icon, name, focus, desc) in enumerate(DM_INDUSTRIES))
     ind_slides = ''.join(
         f'<div class="dm-ind-slide{" is-active" if i == 0 else ""}" aria-hidden="{"false" if i == 0 else "true"}">'
+        f'<span class="dm-ind-photo"><img src="assets/images/dm/dm-ind-{DM_IND_PHOTOS[i]}-960.webp" srcset="assets/images/dm/dm-ind-{DM_IND_PHOTOS[i]}-560.webp 560w, assets/images/dm/dm-ind-{DM_IND_PHOTOS[i]}-960.webp 960w" sizes="(max-width: 899px) 92vw, 520px" alt="" width="960" height="600" loading="lazy" decoding="async"></span>'
         f'<span class="dm-ind-icon" aria-hidden="true">{ICONS[icon]}</span>'
         + tx('p', f'it.dm.ind.{i}.d', *desc, cls='font-sinhala-body')
         + '</div>' for i, (icon, name, focus, desc) in enumerate(DM_INDUSTRIES))

@@ -289,7 +289,7 @@ html[data-theme="dark"] .dm-hero-lead {
   align-items: stretch;
 }
 
-/* Tall feature card: no photo, so the hero stays the page's only image */
+/* Tall feature card: lighthouse photo (lazy) over a CSS backdrop that shows while it loads */
 .dm-feature-card {
   position: relative;
   isolation: isolate;
@@ -309,6 +309,26 @@ html[data-theme="dark"] .dm-hero-lead {
     linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
     linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
     var(--dm-dark-bg);
+}
+.dm-feature-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.dm-feature-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 50%;
+}
+/* keep the text side dark enough to read in both themes */
+.dm-feature-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(5, 7, 10, 0.9) 0%, rgba(5, 7, 10, 0.55) 38%, rgba(5, 7, 10, 0.1) 70%),
+    linear-gradient(90deg, rgba(5, 7, 10, 0.45) 0%, rgba(5, 7, 10, 0) 60%);
 }
 .dm-photo-top { display: flex; justify-content: center; }
 .dm-glass {
@@ -399,22 +419,39 @@ html[data-theme="dark"] .dm-hero-lead {
   box-shadow: var(--dm-raise-sm);
 }
 .dm-quote-tile {
+  position: relative;
   width: 120px;
   height: 150px;
   border-radius: 18px;
   overflow: hidden;
-  display: grid;
-  place-items: center;
   background: linear-gradient(150deg, var(--accent-blue) 0%, #1E40AF 100%);
   box-shadow: var(--dm-glow);
 }
+.dm-quote-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* the quote mark sits on the photo as a small badge */
 .dm-quote-glyph {
-  display: block;
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  padding-top: 0.55rem;
   font-family: var(--font-heading);
   font-weight: 600;
-  font-size: 4.5rem;
+  font-size: 2rem;
   line-height: 1;
   color: #fff;
+  background: var(--accent-blue);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
 }
 .dm-quote-text {
   margin: 0.6rem 0 0;
@@ -848,6 +885,8 @@ html[data-theme="dark"] .dm-hero-lead {
   transform: rotate(var(--r, 0deg));
 }
 .dm-tools-tile svg { width: 24px; height: 24px; }
+/* a thin ring so the near-black YouTube tile stays visible on the dark panel */
+html[data-theme="dark"] .dm-tools-tile { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 14px 30px rgba(0, 0, 0, 0.35); }
 
 /* ==========================================================================
    7-9. DARK BAND
@@ -1060,7 +1099,7 @@ html[data-theme="dark"] .dm-dark { border: 1px solid var(--border-subtle); }
 .dm-ind-frame {
   display: grid;
   align-content: start;
-  padding: clamp(1.1rem, 2vw, 1.6rem);
+  padding: 10px;
   border-radius: 18px;
   background: var(--dm-dark-card);
 }
@@ -1068,25 +1107,45 @@ html[data-theme="dark"] .dm-dark { border: 1px solid var(--border-subtle); }
   grid-area: 1 / 1;
   display: grid;
   justify-items: start;
-  gap: 1rem;
+  gap: 0.9rem;
+  padding-bottom: 0.6rem;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.4s var(--ease-out), visibility 0.4s;
 }
 .dm-ind-slide.is-active { opacity: 1; visibility: visible; }
+.dm-ind-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1A1D24;
+}
+.dm-ind-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* the icon overlaps the photo's bottom edge */
 .dm-ind-icon {
-  width: 72px;
-  height: 72px;
-  border-radius: 20px;
+  position: relative;
+  margin: calc(-0.9rem - 32px) 0 0 1rem;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  border: 4px solid var(--dm-dark-card);
   display: grid;
   place-items: center;
   color: #fff;
   background: linear-gradient(150deg, var(--accent-blue) 0%, #1D4ED8 100%);
   box-shadow: 0 12px 26px rgba(37, 99, 235, 0.3);
 }
-.dm-ind-icon svg { width: 32px; height: 32px; }
+.dm-ind-icon svg { width: 28px; height: 28px; }
 .dm-ind-slide p {
   margin: 0;
+  padding: 0 0.9rem;
   font-size: 0.92rem;
   line-height: 1.6;
   color: var(--ink-muted);
@@ -1163,7 +1222,12 @@ html[data-theme="dark"] .dm-dark { border: 1px solid var(--border-subtle); }
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
-.dm-billing-option.is-active .dm-billing-hint {
+html[data-theme="dark"] .dm-billing-hint {
+  background: rgba(125, 168, 255, 0.16);
+  color: #9DBDFF;
+}
+.dm-billing-option.is-active .dm-billing-hint,
+html[data-theme="dark"] .dm-billing-option.is-active .dm-billing-hint {
   background: rgba(255, 255, 255, 0.22);
   color: #fff;
 }
@@ -1477,8 +1541,9 @@ html[data-lang="si"] .dm-ind-title { font-size: 1rem; }
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0, #000 20px, #000 calc(100% - 20px), rgba(0, 0, 0, 0) 100%);
-    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0, #000 20px, #000 calc(100% - 20px), rgba(0, 0, 0, 0) 100%);
+    /* fade only the right edge, so the "Channels we manage" label is not cut */
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), rgba(0, 0, 0, 0) 100%);
   }
   .dm-strip::-webkit-scrollbar { display: none; }
   .dm-strip-label,
@@ -1554,8 +1619,9 @@ html[data-lang="si"] .dm-ind-title { font-size: 1rem; }
     line-height: 1.5;
   }
 
-  /* the industries list stays, the image panel goes */
-  .dm-ind-panel { display: none; }
+  /* the industries panel shows above the list; tapping a row changes its photo */
+  .dm-ind-panel { min-height: 0; }
+  .dm-ind-slide p { font-size: 0.88rem; }
 }
 
 @media (max-width: 479px) {
