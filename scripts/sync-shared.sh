@@ -14,12 +14,14 @@ for site in it tech; do
   cp _headers "$site/_headers"
   echo "Synced shared files into $site/"
 done
-# dm.css and dm.js are used by the Digital Marketing page on the IT site only.
+# dm.css/dm.js (Digital Marketing) and infra.css/infra.js (IT Infrastructure) are used on the IT site only.
 mkdir -p it/css it/js
 cp css/dm.css it/css/dm.css
 cp js/dm.js it/js/dm.js
-rm -f tech/css/dm.css tech/js/dm.js
-echo "Synced dm.css and dm.js into it/"
+cp css/infra.css it/css/infra.css
+cp js/infra.js it/js/infra.js
+rm -f tech/css/dm.css tech/js/dm.js tech/css/infra.css tech/js/infra.js
+echo "Synced dm and infra page files into it/"
 # auto.css and auto.js are used by the Business Automation page on the IT site only.
 cp css/auto.css it/css/auto.css
 cp js/auto.js it/js/auto.js
