@@ -1823,6 +1823,440 @@ def build_infra():
          extra_css='\n  <link rel="stylesheet" href="css/infra.css" />',
          extra_js='\n  <script src="js/infra.js" defer></script>')
 
+# ================================================================== AUTOMATION PAGE
+# One page in seven parts, laid out after the owner's reference: a soft hero with floating
+# task cards, three "fast and simple" cards, a six-card showcase of what we automate (each
+# with a small working mock-up), one dark band with the project steps and industry examples,
+# then FAQ and the shared contact strip. Styles in css/auto.css, behaviour in js/auto.js.
+# Every visible string is registered here in English and Sinhala.
+AU_ICONS = {
+ 'bolt': ic('<path d="M13 2.8 5 13.4h6.2L10.4 21.2 19 10.4h-6.2Z"/>'),
+ 'mail': ic('<rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="m4 7.2 8 5.8 8-5.8"/>'),
+ 'check': ic('<path d="m5 12.6 4.4 4.4L19 7.4"/>'),
+ 'send': ic('<path d="M20.5 3.5 10.4 13.6"/><path d="M20.5 3.5 14.2 20.5l-3.8-6.9-6.9-3.8Z"/>'),
+ 'flow': ic('<rect x="3" y="3.5" width="7" height="7" rx="2"/><rect x="14" y="13.5" width="7" height="7" rx="2"/><path d="M6.5 10.5v3a2.5 2.5 0 0 0 2.5 2.5H14"/>'),
+ 'form': ic('<rect x="5" y="3" width="14" height="18" rx="2.6"/><path d="M9 8h6M9 12h6M9 16h3.5"/>'),
+ 'report': ic('<path d="M4 20V11M10 20V5M16 20v-6M21.5 20h-19"/>'),
+ 'bell': ic('<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4Z"/><path d="M10 20.8a2.1 2.1 0 0 0 4 0"/>'),
+ 'link': ic('<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+ 'tool': ic('<rect x="3" y="4" width="18" height="16" rx="2.6"/><path d="M3 9h18M8.5 9v11"/>'),
+ 'doc': ic('<path d="M7 3h7l5 5v13H7Z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>'),
+ 'lock': ic('<rect x="5" y="11" width="14" height="10" rx="2.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+ 'sync': ic('<path d="M20 11a8 8 0 0 0-14.3-4.6L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.6L20 16"/><path d="M20 20v-4h-4"/>'),
+ 'clip': ic('<path d="m20 11.5-7.8 7.8a5 5 0 0 1-7-7l8.3-8.4a3.3 3.3 0 0 1 4.7 4.7l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/>'),
+ 'arrow': ic('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+ 'down': ic('<path d="M12 5v13.5M6 13l6 6 6-6"/>'),
+ 'chat': ic('<path d="M20 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-4.1A8 8 0 1 1 20 12Z"/>'),
+ 'phone': ic('<rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M11 18h2"/>'),
+}
+
+def au_pill(key, en, si, dark=False):
+    return (f'<span class="au-pill{" is-dark" if dark else ""}"><span class="au-pill-dot" aria-hidden="true"></span>'
+            f'<span {T(key, en, si)}>{e(en)}</span></span>')
+
+def au_t(key, en, si, cls=''):
+    return tx('span', key, en, si, cls=cls)
+
+def au_heading(tag, key, before, hi, after='', cls='', hid=''):
+    # A heading with one highlighted phrase. Each part is its own translated element,
+    # so a language switch can never remove the highlight.
+    idattr = f' id="{hid}"' if hid else ''
+    out = f'<{tag} class="au-head-title font-sinhala-heading {cls}"{idattr}>'
+    if before:
+        out += au_t(key + '.a', *before, cls='au-line') + ' '
+    out += '<span class="au-line">' + au_t(key + '.hi', *hi, cls='au-hi')
+    if after:
+        out += ' ' + au_t(key + '.b', *after)
+    out += f'</span></{tag}>'
+    return out
+
+AU_SHOW = [  # key, icon, (en, si) title, (en, si) text, wide
+  ('approve', 'flow', ('Approvals that move on their own', 'තනිවම ඉදිරියට යන අනුමැතීන්'),
+   ('Requests, approvals and hand-offs go to the right person at the right time, with a record of every step.',
+    'ඉල්ලීම්, අනුමැතීන් සහ භාරදීම් නියම වේලාවට නියම පුද්ගලයා වෙත යයි. සෑම පියවරකම වාර්තාවක් ද ඉතිරි වේ.'), True),
+  ('entry', 'form', ('Data entry without retyping', 'නැවත ටයිප් නොකර දත්ත ඇතුළත් කිරීම'),
+   ('Details from invoices, forms and emails go into your spreadsheets and systems by themselves.',
+    'ඉන්වොයිස්, ආකෘති සහ ඊමේල්වල තොරතුරු තනිවම ඔබේ පැතුරුම්පත් සහ පද්ධති වෙත යයි.'), False),
+  ('reports', 'report', ('Reports that build themselves', 'තනිවම සැකසෙන වාර්තා'),
+   ('Sales, stock and cash reports are put together and sent to you on time, every day.',
+    'විකුණුම්, තොග සහ මුදල් වාර්තා සෑම දිනකම සකස් වී නියමිත වේලාවට ඔබට ලැබේ.'), False),
+  ('connect', 'link', ('Systems that talk to each other', 'එකිනෙක සම්බන්ධ වන පද්ධති'),
+   ('We link your POS, accounts, website and other tools, so a sale or an order is entered once and shared everywhere.',
+    'ඔබේ POS, ගිණුම්, වෙබ් අඩවිය සහ වෙනත් මෙවලම් අපි සම්බන්ධ කරන නිසා විකුණුමක් හෝ ඇණවුමක් එක් වරක් ඇතුළත් කළ විට සෑම තැනටම යයි.'), True),
+  ('notify', 'bell', ('Messages that send themselves', 'තනිවම යැවෙන පණිවිඩ'),
+   ('Order updates, payment receipts and reminders reach staff and customers by WhatsApp, SMS or email.',
+    'ඇණවුම් යාවත්කාලීන, ගෙවීම් රිසිට්පත් සහ සිහිකැඳවීම් WhatsApp, SMS හෝ ඊමේල් මගින් කාර්ය මණ්ඩලයට සහ ගනුදෙනුකරුවන්ට ලැබේ.'), True),
+  ('tools', 'tool', ('Simple tools made for you', 'ඔබ වෙනුවෙන්ම සැදූ සරල මෙවලම්'),
+   ('When off-the-shelf software does not fit a job, we build a small, simple tool that does.',
+    'සාමාන්‍ය මෘදුකාංගයක් කාර්යයකට නොගැළපෙන විට, එයට ගැළපෙන කුඩා සරල මෙවලමක් අපි සාදමු.'), False),
+]
+
+AU_STEPS = [
+  (('Map', 'සිතියම්ගත කිරීම'), ('We sit with your team and map how the work is done today.', 'අද වැඩ කරන ආකාරය සිතියම්ගත කිරීමට අපි ඔබේ කණ්ඩායම සමඟ වාඩි වෙමු.')),
+  (('Choose', 'තෝරා ගැනීම'), ('We pick the tasks where automation saves the most time.', 'ස්වයංක්‍රීයකරණයෙන් වැඩිම කාලයක් ඉතිරි වන කාර්යයන් අපි තෝරා ගනිමු.')),
+  (('Build and test', 'ගොඩනැගීම සහ පරීක්ෂාව'), ('We build the automation and test it with real examples before switching it on.', 'ස්වයංක්‍රීයකරණය ගොඩනගා, ක්‍රියාත්මක කිරීමට පෙර සැබෑ උදාහරණ සමඟ පරීක්ෂා කරමු.')),
+  (('Hand over and support', 'භාරදීම සහ සහාය'), ('We train your team and keep it running as your business changes.', 'ඔබේ කණ්ඩායම පුහුණු කර, ඔබේ ව්‍යාපාරය වෙනස් වන විට එය ක්‍රියාත්මකව තබා ගනිමු.')),
+]
+
+AU_INDUSTRIES = [  # photo, (en, si) name, [(en, si) example x3]
+  ('retail', ('Retail shops', 'සිල්ලර වෙළඳසැල්'),
+   [('Low-stock alerts on the owner\'s phone', 'හිමිකරුගේ දුරකථනයට අඩු තොග දැනුම්දීම්'),
+    ('Supplier orders drafted from what sold', 'විකිණුණු දේ අනුව සැපයුම්කරු ඇණවුම් කෙටුම්පත් කිරීම'),
+    ('Receipts and offers sent on WhatsApp', 'රිසිට්පත් සහ දීමනා WhatsApp මගින් යැවීම')]),
+  ('supermarket', ('Supermarkets', 'සුපිරි වෙළඳසැල්'),
+   [('Price changes sent to every till at once', 'මිල වෙනස්කම් සියලු කවුන්ටර වෙත එකවර යැවීම'),
+    ('A daily sales and stock report before opening', 'විවෘත කිරීමට පෙර දෛනික විකුණුම් සහ තොග වාර්තාවක්'),
+    ('Supplier invoices entered into the accounts', 'සැපයුම්කරු ඉන්වොයිස් ගිණුම්වලට ඇතුළත් කිරීම')]),
+  ('restaurant', ('Restaurants and cafes', 'අවන්හල් සහ කැෆේ'),
+   [('Phone and online orders sent to the kitchen', 'දුරකථන සහ මාර්ගගත ඇණවුම් මුළුතැන්ගෙට යැවීම'),
+    ('Ingredient stock reduced from each recipe', 'එක් එක් වට්ටෝරුව අනුව අමුද්‍රව්‍ය තොග අඩු කිරීම'),
+    ('An end-of-day cash-up report for the owner', 'හිමිකරුට දිනය අවසානයේ මුදල් වාර්තාවක්')]),
+  ('pharmacy', ('Pharmacies', 'ෆාමසි'),
+   [('Expiry alerts before stock goes out of date', 'තොග කල් ඉකුත් වීමට පෙර දැනුම්දීම්'),
+    ('Reorders for fast-moving medicines', 'ඉක්මනින් විකිණෙන ඖෂධ නැවත ඇණවුම් කිරීම'),
+    ('Refill reminders for regular customers', 'නිත්‍ය ගනුදෙනුකරුවන්ට නැවත ලබා ගැනීමේ සිහිකැඳවීම්')]),
+]
+
+AU_FAQ = [
+  (('Do we need to buy new software?', 'අපට නව මෘදුකාංග මිලදී ගැනීමට අවශ්‍යද?'),
+   ('Usually not. We start with the tools you already use, such as your POS, spreadsheets, email and WhatsApp, and connect them. If something is missing, we build a simple tool for it.',
+    'සාමාන්‍යයෙන් නැත. ඔබ දැනටමත් භාවිතා කරන POS, පැතුරුම්පත්, ඊමේල් සහ WhatsApp වැනි මෙවලම්වලින් ආරම්භ කර අපි ඒවා සම්බන්ධ කරමු. යමක් අඩු නම්, ඒ සඳහා සරල මෙවලමක් සාදමු.')),
+  (('How long does a project take?', 'ව්‍යාපෘතියකට කොපමණ කාලයක් ගතවේද?'),
+   ('It depends on the size of the work. A single report or alert is quicker than a full approval workflow. We agree the timeline with you in the written proposal before we start.',
+    'එය වැඩෙහි ප්‍රමාණය මත රඳා පවතී. සම්පූර්ණ අනුමැති ක්‍රියාවලියකට වඩා තනි වාර්තාවක් හෝ දැනුම්දීමක් ඉක්මන්ය. ආරම්භ කිරීමට පෙර ලිඛිත යෝජනාවේදී කාල රාමුව ඔබ සමඟ එකඟ වෙමු.')),
+  (('How much does it cost?', 'එහි වියදම කොපමණද?'),
+   ('Each project is priced once we understand the work. You get a written proposal with the price before anything is built.',
+    'වැඩ තේරුම් ගත් පසු එක් එක් ව්‍යාපෘතියට මිල නියම කෙරේ. කිසිවක් ගොඩනැගීමට පෙර මිල සහිත ලිඛිත යෝජනාවක් ඔබට ලැබේ.')),
+  (('Can you connect it to Citadel POS?', 'එය Citadel POS සමඟ සම්බන්ධ කළ හැකිද?'),
+   ('Yes. Citadel POS is our own product, so we can link its sales, stock and customer records to your reports, accounts and messages.',
+    'ඔව්. Citadel POS අපගේම නිෂ්පාදනයක් නිසා එහි විකුණුම්, තොග සහ ගනුදෙනුකරු වාර්තා ඔබේ වාර්තා, ගිණුම් සහ පණිවිඩ සමඟ සම්බන්ධ කළ හැක.')),
+  (('What happens if something stops working?', 'යමක් ක්‍රියා නොකළොත් කුමක් සිදුවේද?'),
+   ('We support every automation we build. Call or WhatsApp us and we will fix it, and we update it as your business changes.',
+    'අප සාදන සෑම ස්වයංක්‍රීයකරණයකටම අපි සහාය දෙමු. අපට ඇමතුමක් හෝ WhatsApp පණිවිඩයක් එවන්න, අපි එය නිවැරදි කරමු. ඔබේ ව්‍යාපාරය වෙනස් වන විට එයද යාවත්කාලීන කරමු.')),
+  (('Will automation replace my staff?', 'ස්වයංක්‍රීයකරණය මගේ කාර්ය මණ්ඩලය වෙනුවට පත් වේද?'),
+   ('No. It takes over repeated typing and checking, so your team has more time for customers and for the work that needs a person.',
+    'නැත. එය නැවත නැවත කරන ටයිප් කිරීම් සහ පරීක්ෂා කිරීම් භාර ගන්නා නිසා ඔබේ කණ්ඩායමට ගනුදෙනුකරුවන් සඳහා සහ මිනිසෙකු අවශ්‍ය වැඩ සඳහා වැඩි කාලයක් ලැබේ.')),
+]
+
+def au_bars(*widths):
+    return ''.join(f'<i class="au-bar" style="--w:{w}%"></i>' for w in widths)
+
+def au_hero_floats():
+    k = 'it.au.hero.fl'
+    mail_rows = ''.join(f'<span class="au-mailrow"><span class="au-ico-sq">{AU_ICONS["mail"]}</span><span class="au-bars">{au_bars(w1, w2)}</span></span>'
+                        for w1, w2 in [(70, 46), (84, 52), (62, 38)])
+    order_rows = ''.join(
+        f'<li><span class="au-dot-ico is-{c}">{AU_ICONS[ico]}</span>' + au_t(f'{k}.order.{i}', *t) + '</li>'
+        for i, (c, ico, t) in enumerate([('blue', 'doc', ('Invoice created', 'ඉන්වොයිසිය සෑදිණි')),
+                                         ('green', 'chat', ('Receipt sent on WhatsApp', 'රිසිට්පත WhatsApp මගින් යැවිණි')),
+                                         ('amber', 'report', ('Stock updated', 'තොග යාවත්කාලීන විය'))]))
+    alerts = ''.join(
+        f'<span class="au-alert"><span class="au-alert-dot is-{c}"></span>' + au_t(f'{k}.alert.{i}', *t) + '</span>'
+        for i, (c, t) in enumerate([('amber', ('Low stock: rice 5 kg', 'අඩු තොග: සහල් 5 kg')),
+                                    ('green', ('Payment received', 'ගෙවීම ලැබිණි')),
+                                    ('blue', ('Leave request approved', 'නිවාඩු ඉල්ලීම අනුමතයි'))]))
+    report = ('<span class="au-win"><span class="au-win-top"><i></i><i></i><i></i></span>'
+              + au_t(f'{k}.report', 'Daily sales report', 'දෛනික විකුණුම් වාර්තාව', cls='au-win-title')
+              + '<span class="au-win-chart"><i style="--h:42%"></i><i style="--h:64%"></i><i style="--h:50%"></i><i style="--h:86%"></i><i style="--h:70%"></i></span>'
+              + f'<span class="au-bars">{au_bars(88, 64, 76)}</span></span>')
+    return (
+      '<div class="au-hero-floats" aria-hidden="true">'
+      f'<div class="au-fl au-fl-1"><div class="au-bob" style="--d:0s">{mail_rows}</div></div>'
+      '<div class="au-fl au-fl-2"><div class="au-bob" style="--d:1.2s"><div class="au-order">'
+      + au_t(f'{k}.order.t', 'New order #1042', 'නව ඇණවුම #1042', cls='au-order-title')
+      + f'<ul>{order_rows}</ul>'
+      + f'<span class="au-sent-chip">{AU_ICONS["check"]}' + au_t(f'{k}.sent', 'Done', 'අවසන්') + '</span>'
+      '</div></div></div>'
+      f'<div class="au-fl au-fl-3"><div class="au-bob" style="--d:.6s">{report}</div></div>'
+      f'<div class="au-fl au-fl-4"><div class="au-bob" style="--d:1.8s"><span class="au-plane-btn">{AU_ICONS["send"]}</span></div></div>'
+      f'<div class="au-fl au-fl-5"><div class="au-bob" style="--d:2.4s"><div class="au-alerts">{alerts}</div></div></div>'
+      '<svg class="au-trail au-trail-r" viewBox="0 0 220 120" fill="none"><path d="M6 112c30-6 52-30 40-48-10-15-34-2-22 14 16 22 78 10 120-40" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 6"/>'
+      '<path d="M178 30l26-18-8 30-7-9-11-3Z" fill="currentColor"/></svg>'
+      '<svg class="au-trail au-trail-l" viewBox="0 0 160 90" fill="none"><path d="M4 70c26 10 50 6 60-12 9-17-8-28-18-16-12 15 14 34 48 30 20-2 40-14 60-32" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+      '</div>')
+
+def au_silk():
+    # Static drawn "fabric" folds behind the hero: a few large gradient shapes, no blur filters.
+    return ('<svg class="au-silk" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+            '<defs>'
+            '<linearGradient id="auS1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--au-silk-hi)"/><stop offset="1" stop-color="var(--au-silk-hi)" stop-opacity="0"/></linearGradient>'
+            '<linearGradient id="auS2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--au-silk-lo)"/><stop offset="1" stop-color="var(--au-silk-lo)" stop-opacity="0"/></linearGradient>'
+            '<linearGradient id="auS3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="var(--au-silk-hi)" stop-opacity=".9"/><stop offset=".6" stop-color="var(--au-silk-hi)" stop-opacity="0"/></linearGradient>'
+            '</defs>'
+            '<path d="M-40 120C220 40 380 260 640 210S1040 20 1460 120V-40H-40Z" fill="url(#auS1)"/>'
+            '<path d="M-40 360C180 250 420 470 700 400s420-260 760-150V40C1120 0 960 220 700 260S240 140-40 230Z" fill="url(#auS2)"/>'
+            '<path d="M-40 640c260-120 520 60 760-40s420-200 740-120v360H-40Z" fill="url(#auS3)"/>'
+            '<path d="M-40 520c240-90 470 90 760 10s460-210 740-140" stroke="var(--au-silk-line)" stroke-width="2" fill="none"/>'
+            '<path d="M-40 250c250-80 420 120 700 60s470-190 780-110" stroke="var(--au-silk-line)" stroke-width="2" fill="none"/>'
+            '</svg>')
+
+def au_trio_art(kind):
+    k = f'it.au.trio.{kind}'
+    if kind == 'tools':
+        rows = ''.join(f'<li><span>{e(name)}</span><span class="au-switch{" is-on" if on else ""}"><i></i></span></li>'
+                       for name, on in [('Citadel POS', True), ('Google Sheets', True), ('WhatsApp Business', True), ('Email', False)])
+        return ('<div class="au-panel au-panel-tools">'
+                + au_t(f'{k}.head', 'Connected to', 'සම්බන්ධිතයි', cls='au-panel-head')
+                + f'<ul class="au-switches">{rows}</ul></div>')
+    if kind == 'easy':
+        tags = ''.join(f'<span class="au-tag is-{c}">' + au_t(f'{k}.tag.{i}', *t) + '</span>'
+                       for i, (c, t) in enumerate([('green', ('Approved', 'අනුමතයි')), ('amber', ('In review', 'සමාලෝචනයේ')), ('blue', ('Sent', 'යැවිණි'))]))
+        return ('<div class="au-doc-wrap"><div class="au-panel au-panel-doc">'
+                f'<span class="au-panel-head"><span class="au-ico-inline">{AU_ICONS["doc"]}</span>'
+                + au_t(f'{k}.doc', 'Purchase request', 'මිලදී ගැනීමේ ඉල්ලීම') + '</span>'
+                + f'<span class="au-bars">{au_bars(92, 74, 84, 58, 70)}</span></div>'
+                + f'<div class="au-tags">{tags}</div></div>')
+    rows = ''.join(f'<li><span class="au-box is-on">{AU_ICONS["check"]}</span>' + au_t(f'{k}.f{i}', *t) + '</li>'
+                   for i, t in enumerate([('NIC number', 'ජා.හැ. අංකය'), ('Address', 'ලිපිනය'), ('Bank account', 'බැංකු ගිණුම')]))
+    return ('<div class="au-priv">'
+            '<div class="au-panel au-panel-list">' + au_t(f'{k}.list', 'Customer details', 'ගනුදෙනුකරු තොරතුරු', cls='au-panel-head')
+            + f'<ul class="au-checks">{rows}</ul></div>'
+            '<div class="au-panel au-panel-mask">'
+            + f'<span class="au-panel-head"><span class="au-ico-inline">{AU_ICONS["lock"]}</span>' + au_t(f'{k}.mask', 'Hidden', 'සඟවා ඇත') + '</span>'
+            '<span class="au-mask">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;V</span>'
+            '<span class="au-mask">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span>'
+            '<span class="au-mask">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4821</span>'
+            '</div></div>')
+
+def au_mock(kind):
+    k = f'it.au.show.{kind}.m'
+    if kind == 'approve':
+        return ('<div class="au-mock au-m-approve" data-au-seq>'
+                '<div class="au-req">'
+                f'<span class="au-req-ico">{AU_ICONS["doc"]}</span>'
+                '<span class="au-req-text">' + au_t(f'{k}.title', 'Purchase request', 'මිලදී ගැනීමේ ඉල්ලීම', cls='au-strong')
+                + au_t(f'{k}.item', 'Printer paper, 40 boxes', 'මුද්‍රණ කඩදාසි, පෙට්ටි 40', cls='au-sub') + '</span>'
+                '<span class="au-req-amt">Rs 48,500</span></div>'
+                '<div class="au-thread">'
+                '<div class="au-msg"><span class="au-av is-a" aria-hidden="true">SM</span><div>'
+                + au_t(f'{k}.from', 'Store manager', 'ගබඩා කළමනාකරු', cls='au-strong')
+                + au_t(f'{k}.ask', 'Please approve. We need it by Friday.', 'කරුණාකර අනුමත කරන්න. සිකුරාදා වන විට අවශ්‍යයි.', cls='au-sub')
+                + '</div></div>'
+                '<div class="au-msg is-reply"><span class="au-av is-b" aria-hidden="true">AC</span><div>'
+                + au_t(f'{k}.to', 'Accounts', 'ගිණුම් අංශය', cls='au-strong')
+                + au_t(f'{k}.ok', 'Approved. Order sent to the supplier.', 'අනුමතයි. ඇණවුම සැපයුම්කරුට යැවිණි.', cls='au-sub')
+                + '</div>'
+                + f'<span class="au-ok">{AU_ICONS["check"]}' + au_t(f'{k}.badge', 'Approved', 'අනුමතයි') + '</span>'
+                '</div></div></div>')
+    if kind == 'entry':
+        fields = [(('Supplier', 'සැපයුම්කරු'), ('Paper supplier', 'කඩදාසි සැපයුම්කරු')), (('Invoice no.', 'ඉන්වොයිස් අංකය'), ('INV-2291', 'INV-2291')),
+                  (('Amount', 'මුදල'), ('Rs 48,500', 'Rs 48,500')), (('Due', 'ගෙවිය යුතු'), ('In 30 days', 'දින 30කින්'))]
+        rows = ''.join(f'<li style="--i:{i}">' + au_t(f'{k}.l{i}', *lab, cls='au-field-l')
+                       + '<span class="au-field-v">' + au_t(f'{k}.v{i}', *val) + '</span></li>' for i, (lab, val) in enumerate(fields))
+        return ('<div class="au-mock au-m-entry" data-au-seq>'
+                f'<span class="au-attach"><span class="au-ico-inline">{AU_ICONS["clip"]}</span>supplier-invoice.pdf</span>'
+                f'<span class="au-flow-arrow">{AU_ICONS["down"]}</span>'
+                f'<ul class="au-fields">{rows}</ul></div>')
+    if kind == 'reports':
+        steps_ = [('Collecting sales from 3 branches', 'ශාඛා 3කින් විකුණුම් එකතු කරමින්'), ('Counting stock', 'තොග ගණනය කරමින්'),
+                  ('Building the PDF', 'PDF එක සකසමින්'), ('Sending to the owner', 'හිමිකරුට යවමින්')]
+        rows = ''.join(f'<li style="--i:{i}"><span class="au-tick">{AU_ICONS["check"]}</span>' + au_t(f'{k}.s{i}', *s) + '</li>'
+                       for i, s in enumerate(steps_))
+        return ('<div class="au-mock au-m-reports" data-au-seq>'
+                '<div class="au-rep-head">' + au_t(f'{k}.title', 'Daily report', 'දෛනික වාර්තාව', cls='au-strong')
+                + '<span class="au-time">6:00 PM</span></div>'
+                f'<ul class="au-steps-list">{rows}</ul></div>')
+    if kind == 'connect':
+        data = [(('Item', 'භාණ්ඩය'), ('Rice 5 kg', 'සහල් 5 kg')), (('Qty', 'ප්‍රමාණය'), ('2', '2')),
+                (('Total', 'එකතුව'), ('Rs 3,960', 'Rs 3,960')), (('Customer', 'ගනුදෙනුකරු'), ('Account 118', 'ගිණුම 118'))]
+        rows = ''.join('<li>' + au_t(f'{k}.d{i}', *a, cls='au-field-l') + au_t(f'{k}.dv{i}', *b) + '</li>' for i, (a, b) in enumerate(data))
+        dests = (f'<li style="--i:0"><span>Citadel POS</span><span class="au-box is-on">{AU_ICONS["check"]}</span></li>'
+                 + f'<li style="--i:1">' + au_t(f'{k}.dest1', 'Accounts', 'ගිණුම්') + f'<span class="au-box is-on">{AU_ICONS["check"]}</span></li>'
+                 + f'<li style="--i:2">' + au_t(f'{k}.dest2', 'Website', 'වෙබ් අඩවිය') + f'<span class="au-box is-on">{AU_ICONS["check"]}</span></li>')
+        return ('<div class="au-mock au-m-connect" data-au-seq>'
+                '<div class="au-con-src">'
+                f'<span class="au-mini-doc"><span class="au-ico-inline">{AU_ICONS["doc"]}</span>' + au_t(f'{k}.sale', 'Sale #1042', 'විකුණුම #1042') + '</span>'
+                f'<span class="au-sync"><span class="au-sync-ico">{AU_ICONS["sync"]}</span>' + au_t(f'{k}.sync', 'Syncing', 'සමමුහුර්ත වෙමින්') + '</span>'
+                '</div>'
+                '<div class="au-panel au-con-data">' + au_t(f'{k}.key', 'Key details', 'ප්‍රධාන තොරතුරු', cls='au-panel-head')
+                + f'<ul class="au-kv">{rows}</ul></div>'
+                '<div class="au-panel au-con-dest">' + au_t(f'{k}.to', 'Sending to', 'යවන්නේ', cls='au-panel-head')
+                + f'<ul class="au-dests">{dests}</ul></div>'
+                '</div>')
+    if kind == 'notify':
+        chips = ''.join(f'<span class="au-chan">{e(n)}</span>' for n in ['WhatsApp', 'SMS', 'Email'])
+        return ('<div class="au-mock au-m-notify" data-au-seq>'
+                '<div class="au-phone">'
+                f'<span class="au-phone-head"><span class="au-ico-inline">{AU_ICONS["chat"]}</span>' + au_t(f'{k}.head', 'Customer messages', 'ගනුදෙනුකරු පණිවිඩ') + '</span>'
+                '<span class="au-bubble" style="--i:0">' + au_t(f'{k}.b0', 'Your order #1042 is ready for pickup.', 'ඔබේ ඇණවුම #1042 රැගෙන යාමට සූදානම්.') + '</span>'
+                '<span class="au-bubble" style="--i:1">' + au_t(f'{k}.b1', 'Payment of Rs 12,400 received. Thank you!', 'Rs 12,400 ක ගෙවීම ලැබිණි. ස්තූතියි!') + '</span>'
+                '<span class="au-bubble is-staff" style="--i:2">' + au_t(f'{k}.b2', 'Reminder: delivery to Kandy branch at 3 PM.', 'සිහිකැඳවීම: ප.ව. 3ට මහනුවර ශාඛාවට බෙදාහැරීම.') + '</span>'
+                '</div>'
+                f'<div class="au-chans">{chips}</div></div>')
+    cols = [(('To do', 'කළ යුතු'), 2), (('Doing', 'කරමින්'), 1), (('Done', 'අවසන්'), 2)]
+    board = ''.join('<div class="au-col">' + au_t(f'{k}.c{i}', *name, cls='au-col-head')
+                    + ''.join(f'<span class="au-card-mini{" is-done" if i == 2 else ""}">{au_bars(80, 50)}</span>' for _ in range(n))
+                    + '</div>' for i, (name, n) in enumerate(cols))
+    return ('<div class="au-mock au-m-tools">'
+            '<div class="au-panel au-board-wrap">' + au_t(f'{k}.title', 'Delivery jobs', 'බෙදාහැරීමේ කාර්යයන්', cls='au-panel-head')
+            + f'<div class="au-board">{board}</div></div></div>')
+
+def build_auto():
+    # ---- 1. Hero
+    hero_html = (
+      '<section id="top" class="au-hero">'
+      + au_silk() + au_hero_floats()
+      + '<div class="au-hero-inner">'
+      '<span class="au-hero-badge" aria-hidden="true">'
+      '<svg class="au-cloud is-l" viewBox="0 0 64 28" fill="none"><path d="M10 25h44a9 9 0 0 0 0-18 13 13 0 0 0-24-3A10 10 0 0 0 10 25Z" stroke="currentColor" stroke-width="1.6"/></svg>'
+      f'<span class="au-badge-core">{AU_ICONS["bolt"]}</span>'
+      '<svg class="au-cloud is-r" viewBox="0 0 64 28" fill="none"><path d="M10 25h44a9 9 0 0 0 0-18 13 13 0 0 0-24-3A10 10 0 0 0 10 25Z" stroke="currentColor" stroke-width="1.6"/></svg>'
+      '</span>'
+      + au_pill('it.au.hero.pill', 'Business Automation', 'ව්‍යාපාර ස්වයංක්‍රීයකරණය')
+      + '<h1 class="au-hero-title font-sinhala-heading" id="pageHeading">'
+      + au_t('it.au.hero.l1', 'Type it once.', 'එක් වරක් ඇතුළත් කරන්න.', cls='au-line') + ' '
+      + '<span class="au-line">' + au_t('it.au.hero.hi', 'Automate', 'ඉතිරිය', cls='au-hi') + ' '
+      + au_t('it.au.hero.l2', 'the rest.', 'ස්වයංක්‍රීයව කෙරේ.') + '</span>'
+      + '</h1>'
+      + tx('p', 'it.au.hero.lead',
+           'We find the repeated work in your company, such as approvals, data entry, reports and messages, and set it to run on its own. Your team gets back to customers.',
+           'අනුමැතීන්, දත්ත ඇතුළත් කිරීම්, වාර්තා සහ පණිවිඩ වැනි ඔබේ සමාගමේ නැවත නැවත කරන වැඩ සොයාගෙන අපි ඒවා තනිවම ක්‍රියාත්මක වන ලෙස සකසමු. ඔබේ කණ්ඩායමට නැවතත් ගනුදෙනුකරුවන් කෙරෙහි අවධානය යොමු කළ හැක.',
+           cls='au-hero-lead font-sinhala-body')
+      + '<div class="au-actions">'
+      + btn('contact.html', 'it.au.hero.cta1', 'Talk to us', 'අප සමඟ කතා කරන්න')
+      + f'<a href="#what" class="grp-btn au-btn-soft"><span {T("it.au.hero.cta2", "See what we automate", "අප ස්වයංක්‍රීය කරන දේ බලන්න")}>See what we automate</span>{ARROW}</a>'
+      + '</div></div></section>')
+
+    # ---- 2. Fast, simple and connected
+    trio = [('tools', ('Works with the tools you have', 'ඔබ සතු මෙවලම් සමඟ ක්‍රියා කරයි'),
+             ('We connect your POS, spreadsheets, email and WhatsApp instead of replacing them.', 'ඔබේ POS, පැතුරුම්පත්, ඊමේල් සහ WhatsApp ඉවත් නොකර අපි ඒවා සම්බන්ධ කරමු.')),
+            ('easy', ('Nothing new to learn', 'අලුතින් ඉගෙන ගැනීමට දෙයක් නැත'),
+             ('Work arrives where your staff already look: email, WhatsApp or one simple screen.', 'ඔබේ කාර්ය මණ්ඩලය දැනටමත් බලන තැනට වැඩ ලැබේ: ඊමේල්, WhatsApp හෝ එක් සරල තිරයක්.')),
+            ('private', ('Your information stays private', 'ඔබේ තොරතුරු පෞද්ගලිකව පවතී'),
+             ('Each person sees only what their job needs, and you can remove our access at any time.', 'සෑම කෙනෙකුටම පෙනෙන්නේ ඔවුන්ගේ කාර්යයට අවශ්‍ය දේ පමණි. ඔබට ඕනෑම වේලාවක අපගේ ප්‍රවේශය ඉවත් කළ හැක.'))]
+    trio_cards = ''.join(
+        f'<article class="au-tcard" data-reveal="up" data-reveal-delay="{90 * i}">'
+        f'<div class="au-tcard-art" aria-hidden="true">{au_trio_art(kind)}</div>'
+        + tx('h3', f'it.au.trio.{kind}.t', *t, cls='font-sinhala-heading')
+        + tx('p', f'it.au.trio.{kind}.d', *d, cls='font-sinhala-body')
+        + '</article>' for i, (kind, t, d) in enumerate(trio))
+    fast_html = (
+      '<section id="what" class="au-fast" aria-labelledby="auFastHeading">'
+      '<div class="au-fast-head" data-reveal="up">'
+      '<div>' + au_pill('it.au.fast.pill', 'Why it works', 'එය සාර්ථක වන්නේ ඇයි')
+      + au_heading('h2', 'it.au.fast.title', ('Fast, simple and', 'වේගවත්, සරල සහ'), ('connected', 'සම්බන්ධිතයි'), hid='auFastHeading')
+      + '</div>'
+      '<svg class="au-fast-art" viewBox="0 0 320 200" fill="none" aria-hidden="true">'
+      '<ellipse cx="170" cy="118" rx="132" ry="72" fill="var(--au-blob)"/>'
+      '<path d="M76 112h52M196 112h40" stroke="var(--accent-blue)" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>'
+      '<rect x="30" y="86" width="52" height="52" rx="14" fill="var(--card-bg)" stroke="var(--border-strong)"/>'
+      '<path d="M42 102h28v20H42zM42 103l14 10 14-10" stroke="var(--text-primary)" stroke-width="2" stroke-linejoin="round"/>'
+      '<rect x="132" y="76" width="68" height="72" rx="20" fill="var(--accent-blue)"/>'
+      '<path d="M169 92l-15 20h12l-2 18 16-21h-12Z" fill="#fff"/>'
+      '<rect x="240" y="86" width="52" height="52" rx="14" fill="var(--card-bg)" stroke="var(--border-strong)"/>'
+      '<path d="M254 112l8 8 16-16" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+      '<rect x="206" y="22" width="92" height="40" rx="14" fill="var(--card-bg)" stroke="var(--border-strong)"/>'
+      '<path d="M222 62l-6 12 16-12" fill="var(--card-bg)" stroke="var(--border-strong)"/>'
+      '<rect x="220" y="35" width="52" height="5" rx="2.5" fill="var(--text-primary)" opacity=".75"/><rect x="220" y="46" width="34" height="5" rx="2.5" fill="var(--text-muted)" opacity=".5"/>'
+      '<circle cx="62" cy="40" r="5" fill="var(--accent-blue)" opacity=".35"/><circle cx="120" cy="176" r="4" fill="var(--accent-blue)" opacity=".3"/>'
+      '</svg></div>'
+      f'<div class="au-trio">{trio_cards}</div></section>')
+
+    # ---- 3. What we automate: grey band, six cards with mock-ups
+    cards = ''
+    for i, (key, icon, t, d, wide) in enumerate(AU_SHOW):
+        cards += (f'<article class="au-card{" is-wide" if wide else ""}" data-reveal="up" data-reveal-delay="{60 * (i % 2)}">'
+                  f'<div class="au-card-top"><span class="au-card-ico" aria-hidden="true">{AU_ICONS[icon]}</span>'
+                  + tx('h3', f'it.au.show.{key}.t', *t, cls='font-sinhala-heading') + '</div>'
+                  f'<div class="au-mock-wrap" aria-hidden="true">{au_mock(key)}</div>'
+                  + tx('p', f'it.au.show.{key}.d', *d, cls='font-sinhala-body')
+                  + '</article>')
+    show_html = (
+      '<section id="automate" class="au-show" aria-labelledby="auShowHeading">'
+      '<div class="au-show-floats" aria-hidden="true">'
+      f'<div class="au-fl au-fl-s1"><div class="au-bob" style="--d:.4s"><span class="au-mailrow is-card"><span class="au-ico-sq">{AU_ICONS["mail"]}</span><span class="au-bars">{au_bars(80, 50)}</span></span></div></div>'
+      f'<div class="au-fl au-fl-s2"><div class="au-bob" style="--d:1.4s"><span class="au-check-tile">{AU_ICONS["check"]}</span></div></div>'
+      '<svg class="au-trail au-trail-s" viewBox="0 0 160 90" fill="none"><path d="M4 8c30 6 40 30 26 44-12 12-30-2-16-14 20-16 60 4 74 40" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+      '</div>'
+      '<div class="au-show-head" data-reveal="up">'
+      + au_pill('it.au.show.pill', 'What we automate', 'අප ස්වයංක්‍රීය කරන දේ')
+      + au_heading('h2', 'it.au.show.title', ('Your office that', 'තනිවම ක්‍රියා කරන'), ('runs itself', 'ඔබේ කාර්යාලය'), hid='auShowHeading')
+      + tx('p', 'it.au.show.lead',
+           'Many companies still copy the same details between forms, spreadsheets and chats every day. We take those jobs off your team\'s desk.',
+           'බොහෝ සමාගම් තවමත් සෑම දිනකම එකම තොරතුරු ආකෘති, පැතුරුම්පත් සහ චැට් අතර පිටපත් කරයි. අපි එම වැඩ ඔබේ කණ්ඩායමේ මේසයෙන් ඉවත් කරමු.',
+           cls='au-lead font-sinhala-body')
+      + '</div>'
+      f'<div class="au-grid" data-au-live>{cards}</div></section>')
+
+    # ---- 4. Dark band: steps + industry examples
+    step_cards = ''.join(
+        f'<li class="au-step" data-reveal="up" data-reveal-delay="{80 * i}">'
+        f'<span class="au-step-num" aria-hidden="true">{i + 1:02d}</span>'
+        + tx('h3', f'it.au.steps.{i}.t', *t, cls='font-sinhala-heading')
+        + tx('p', f'it.au.steps.{i}.d', *d, cls='font-sinhala-body')
+        + '</li>' for i, (t, d) in enumerate(AU_STEPS))
+    steps_html = ('<section class="au-steps" aria-labelledby="auStepsHeading">'
+                  '<div class="au-dark-head">'
+                  + au_pill('it.au.steps.pill', 'How it works', 'එය ක්‍රියා කරන ආකාරය', dark=True)
+                  + tx('h2', 'it.au.steps.title', 'How an automation project runs', 'ස්වයංක්‍රීයකරණ ව්‍යාපෘතියක් ක්‍රියාත්මක වන ආකාරය',
+                       cls='grp-title font-sinhala-heading', extra='id="auStepsHeading"')
+                  + '</div>'
+                  f'<ol class="au-steps-grid" role="list">{step_cards}</ol></section>')
+
+    tabs = ''.join(
+        f'<button type="button" class="au-tab{" is-active" if i == 0 else ""}" role="tab" id="auTab{i}" aria-controls="auPanel{i}" '
+        f'aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">'
+        + au_t(f'it.au.ind.{i}.t', *name, cls='font-sinhala-heading')
+        + f'<span class="au-tab-arrow" aria-hidden="true">{AU_ICONS["arrow"]}</span></button>'
+        for i, (photo, name, ex) in enumerate(AU_INDUSTRIES))
+    panels = ''.join(
+        f'<div class="au-ind-panel{" is-active" if i == 0 else ""}" role="tabpanel" id="auPanel{i}" aria-labelledby="auTab{i}">'
+        f'<span class="au-ind-photo"><img src="assets/images/dm/dm-ind-{photo}-960.webp" srcset="assets/images/dm/dm-ind-{photo}-560.webp 560w, assets/images/dm/dm-ind-{photo}-960.webp 960w" sizes="(max-width: 899px) 92vw, 560px" alt="" width="960" height="600" loading="lazy" decoding="async"></span>'
+        '<ul class="au-ind-list" role="list">'
+        + ''.join(f'<li><span class="au-tick is-on" aria-hidden="true">{AU_ICONS["check"]}</span>' + au_t(f'it.au.ind.{i}.e{j}', *x, cls='font-sinhala-body') + '</li>'
+                  for j, x in enumerate(ex))
+        + '</ul></div>' for i, (photo, name, ex) in enumerate(AU_INDUSTRIES))
+    ind_html = ('<section class="au-ind" aria-labelledby="auIndHeading">'
+                '<div class="au-dark-head">'
+                + au_pill('it.au.ind.pill', 'Examples', 'උදාහරණ', dark=True)
+                + tx('h2', 'it.au.ind.title', 'What it looks like in your business', 'ඔබේ ව්‍යාපාරයේදී එය පෙනෙන ආකාරය',
+                     cls='grp-title font-sinhala-heading', extra='id="auIndHeading"')
+                + '</div>'
+                '<div class="au-ind-grid" data-au-tabs>'
+                '<div><div class="au-tabs" role="tablist" aria-orientation="vertical" ' + aria('it.au.ind.tabs', 'Industries', 'කර්මාන්ත') + '>' + tabs + '</div>'
+                + '<p class="au-ind-note font-sinhala-body"><span ' + T('it.au.ind.note', 'These are examples. We look at your own work first.', 'මේවා උදාහරණ පමණි. අපි මුලින්ම ඔබේම වැඩ දෙස බලමු.')
+                + '>These are examples. We look at your own work first.</span> <a href="pos.html" '
+                + T('it.au.ind.noteLink', 'Using Citadel POS?', 'Citadel POS භාවිතා කරනවාද?') + '>Using Citadel POS?</a></p></div>'
+                f'<div class="au-ind-stage">{panels}</div>'
+                '</div></section>')
+    dark_html = '<div class="au-dark" data-reveal="up">' + steps_html + ind_html + '</div>'
+
+    # ---- 5. FAQ
+    faq_html = (
+      '<section id="faq" class="au-faq" data-reveal="up" aria-labelledby="auFaqHeading">'
+      '<svg class="au-faq-art" viewBox="0 0 150 110" fill="none" aria-hidden="true">'
+      '<rect x="8" y="30" width="96" height="64" rx="16" fill="var(--card-bg)" stroke="var(--text-primary)" stroke-width="2"/>'
+      '<path d="M30 94l-8 14 22-14" fill="var(--card-bg)" stroke="var(--text-primary)" stroke-width="2" stroke-linejoin="round"/>'
+      '<rect x="22" y="44" width="16" height="16" rx="4" fill="var(--accent-blue)"/><path d="M26 52l3 3 6-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+      '<rect x="46" y="48" width="44" height="6" rx="3" fill="var(--text-primary)" opacity=".7"/>'
+      '<rect x="22" y="68" width="16" height="16" rx="4" fill="var(--accent-blue)" opacity=".85"/><path d="M26 72l8 8M34 72l-8 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
+      '<rect x="46" y="72" width="34" height="6" rx="3" fill="var(--text-primary)" opacity=".45"/>'
+      '<circle cx="118" cy="26" r="20" fill="var(--card-bg)" stroke="var(--text-primary)" stroke-width="2"/>'
+      '<path d="M112 21a6 6 0 1 1 8 5.6c-1.5.6-2 1.6-2 3.2" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"/><circle cx="118" cy="35" r="1.6" fill="var(--text-primary)"/>'
+      '<path d="M104 40l-4 8 10-5" fill="var(--card-bg)" stroke="var(--text-primary)" stroke-width="2" stroke-linejoin="round"/>'
+      '</svg>'
+      + au_heading('h2', 'it.au.faq.title', ('Frequently asked', 'නිතර අසන'), ('questions', 'ප්‍රශ්න'), cls='is-center', hid='auFaqHeading')
+      + '<div class="au-faq-list">'
+      + ''.join('<details class="au-faq-item"><summary class="au-faq-q font-sinhala-heading">'
+                + f'<span {T(f"it.au.faq.{i}.q", *q)}>{e(q[0])}</span>'
+                + '<span class="au-faq-icon" aria-hidden="true"></span></summary>'
+                + f'<p class="au-faq-a font-sinhala-body" {T(f"it.au.faq.{i}.a", *a)}>{e(a[0])}</p></details>'
+                for i, (q, a) in enumerate(AU_FAQ))
+      + '</div></section>')
+
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q[0], "acceptedAnswer": {"@type": "Answer", "text": a[0]}} for q, a in AU_FAQ]}
+
+    main = hero_html + fast_html + show_html + dark_html + faq_html + IT_CTA()
+    page('it/automation.html', 'it', 'automation',
+         ('Business Automation | Citadel IT Solutions', 'ව්‍යාපාර ස්වයංක්‍රීයකරණය | Citadel IT Solutions'),
+         'Business automation from Citadel IT Solutions: automating workflows, approvals, data entry, reports and notifications for companies in Sri Lanka.',
+         main, main_cls='au-page', ld=IT_ORG,
+         extra_css='\n  <link rel="stylesheet" href="css/auto.css" />',
+         extra_js='\n  <script src="js/auto.js" defer></script>',
+         head_extra='\n  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-600.woff2" crossorigin />'
+                    + '\n  <script type="application/ld+json">' + json.dumps(faq_ld, ensure_ascii=False) + '</script>')
+
 
 def build_it():
     cap = '<div class="cap-grid">' + ''.join(
@@ -1862,22 +2296,7 @@ def build_it():
 
     build_dm()
 
-    service_page('it/automation.html', 'automation', 'auto', ('Business Automation | Citadel IT Solutions', 'ව්‍යාපාර ස්වයංක්‍රීයකරණය | Citadel IT Solutions'),
-        'Business automation from Citadel IT Solutions: automating workflows, approvals, data entry, reports and notifications for companies in Sri Lanka.',
-        ('BUSINESS AUTOMATION', 'ව්‍යාපාර ස්වයංක්‍රීයකරණය'), ('Less manual work. Fewer mistakes.', 'අඩු අතින් කරන වැඩ. අඩු වැරදි.'),
-        ('We find the repeated tasks in your company and automate them, so your team can focus on customers.', 'ඔබේ සමාගමේ නැවත නැවත කරන කාර්යයන් සොයාගෙන ඒවා ස්වයංක්‍රීය කරන නිසා ඔබේ කණ්ඩායමට ගනුදෙනුකරුවන් කෙරෙහි අවධානය යොමු කළ හැක.'),
-        ('What we automate', 'අප ස්වයංක්‍රීය කරන දේ'),
-        [(('Workflows and approvals', 'කාර්ය ප්‍රවාහ සහ අනුමැතීන්'), ('Requests, approvals and hand-offs that move on their own, with a record of every step.', 'සෑම පියවරකම වාර්තාවක් සමඟ, තනිවම ඉදිරියට යන ඉල්ලීම්, අනුමැතීන් සහ භාරදීම්.')),
-         (('Data entry', 'දත්ත ඇතුළත් කිරීම'), ('Moving information between forms, spreadsheets and systems without retyping it.', 'නැවත ටයිප් නොකර ආකෘති, පැතුරුම්පත් සහ පද්ධති අතර තොරතුරු ගෙන යාම.')),
-         (('Reports and dashboards', 'වාර්තා සහ උපකරණ පුවරු'), ('Reports that build themselves and arrive on time.', 'තනිවම සැකසී නියමිත වේලාවට ලැබෙන වාර්තා.')),
-         (('Notifications', 'දැනුම්දීම්'), ('Automatic email, SMS or WhatsApp messages to staff and customers.', 'කාර්ය මණ්ඩලයට සහ ගනුදෙනුකරුවන්ට ස්වයංක්‍රීය ඊමේල්, SMS හෝ WhatsApp පණිවිඩ.')),
-         (('Connecting your systems', 'ඔබේ පද්ධති සම්බන්ධ කිරීම'), ('Linking your POS, accounts, website and other tools so they share data.', 'දත්ත බෙදා ගැනීමට ඔබේ POS, ගිණුම්, වෙබ් අඩවිය සහ වෙනත් මෙවලම් සම්බන්ධ කිරීම.')),
-         (('Internal tools', 'අභ්‍යන්තර මෙවලම්'), ('Simple custom tools for jobs that off-the-shelf software does not cover.', 'සාමාන්‍ය මෘදුකාංගවලින් ආවරණය නොවන කාර්යයන් සඳහා සරල විශේෂිත මෙවලම්.'))],
-        ('How an automation project runs', 'ස්වයංක්‍රීයකරණ ව්‍යාපෘතියක් ක්‍රියාත්මක වන ආකාරය'),
-        [(('Map', 'සිතියම්ගත කිරීම'), ('We sit with your team and map how the work is done today.', 'අද වැඩ කරන ආකාරය සිතියම්ගත කිරීමට අපි ඔබේ කණ්ඩායම සමඟ වාඩි වෙමු.')),
-         (('Choose', 'තෝරා ගැනීම'), ('We pick the tasks where automation saves the most time.', 'ස්වයංක්‍රීයකරණයෙන් වැඩිම කාලයක් ඉතිරි වන කාර්යයන් අපි තෝරා ගනිමු.')),
-         (('Build and test', 'ගොඩනැගීම සහ පරීක්ෂාව'), ('We build the automation and test it with real examples before switching it on.', 'ස්වයංක්‍රීයකරණය ගොඩනගා, ක්‍රියාත්මක කිරීමට පෙර සැබෑ උදාහරණ සමඟ පරීක්ෂා කරමු.')),
-         (('Hand over and support', 'භාරදීම සහ සහාය'), ('We train your team and keep it running as your business changes.', 'ඔබේ කණ්ඩායම පුහුණු කර, ඔබේ ව්‍යාපාරය වෙනස් වන විට එය ක්‍රියාත්මකව තබා ගනිමු.'))])
+    build_auto()
 
     build_infra()
 

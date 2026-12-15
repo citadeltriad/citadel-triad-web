@@ -22,3 +22,8 @@ cp css/infra.css it/css/infra.css
 cp js/infra.js it/js/infra.js
 rm -f tech/css/dm.css tech/js/dm.js tech/css/infra.css tech/js/infra.js
 echo "Synced dm and infra page files into it/"
+# auto.css and auto.js are used by the Business Automation page on the IT site only.
+cp css/auto.css it/css/auto.css
+cp js/auto.js it/js/auto.js
+rm -f tech/css/auto.css tech/js/auto.js
+echo "Synced auto.css and auto.js into it/"

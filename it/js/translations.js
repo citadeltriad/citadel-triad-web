@@ -1191,46 +1191,149 @@ window.EXACT_SITE_TRANSLATIONS = {
           }
         }
       },
-      "auto": {
+      "au": {
         "hero": {
-          "cta": "Talk to us",
-          "kicker": "BUSINESS AUTOMATION",
-          "title": "Less manual work. Fewer mistakes.",
-          "lead": "We find the repeated tasks in your company and automate them, so your team can focus on customers."
+          "fl": {
+            "order": {
+              "0": "Invoice created",
+              "1": "Receipt sent on WhatsApp",
+              "2": "Stock updated",
+              "t": "New order #1042"
+            },
+            "alert": {
+              "0": "Low stock: rice 5 kg",
+              "1": "Payment received",
+              "2": "Leave request approved"
+            },
+            "report": "Daily sales report",
+            "sent": "Done"
+          },
+          "pill": "Business Automation",
+          "l1": "Type it once.",
+          "hi": "Automate",
+          "l2": "the rest.",
+          "lead": "We find the repeated work in your company, such as approvals, data entry, reports and messages, and set it to run on its own. Your team gets back to customers.",
+          "cta1": "Talk to us",
+          "cta2": "See what we automate"
         },
-        "what": {
-          "kicker": "WHAT WE DO",
-          "title": "What we automate"
-        },
-        "items": {
-          "0": {
-            "t": "Workflows and approvals",
-            "d": "Requests, approvals and hand-offs that move on their own, with a record of every step."
+        "trio": {
+          "tools": {
+            "head": "Connected to",
+            "t": "Works with the tools you have",
+            "d": "We connect your POS, spreadsheets, email and WhatsApp instead of replacing them."
           },
-          "1": {
-            "t": "Data entry",
-            "d": "Moving information between forms, spreadsheets and systems without retyping it."
+          "easy": {
+            "tag": {
+              "0": "Approved",
+              "1": "In review",
+              "2": "Sent"
+            },
+            "doc": "Purchase request",
+            "t": "Nothing new to learn",
+            "d": "Work arrives where your staff already look: email, WhatsApp or one simple screen."
           },
-          "2": {
-            "t": "Reports and dashboards",
-            "d": "Reports that build themselves and arrive on time."
-          },
-          "3": {
-            "t": "Notifications",
-            "d": "Automatic email, SMS or WhatsApp messages to staff and customers."
-          },
-          "4": {
-            "t": "Connecting your systems",
-            "d": "Linking your POS, accounts, website and other tools so they share data."
-          },
-          "5": {
-            "t": "Internal tools",
-            "d": "Simple custom tools for jobs that off-the-shelf software does not cover."
+          "private": {
+            "f0": "NIC number",
+            "f1": "Address",
+            "f2": "Bank account",
+            "list": "Customer details",
+            "mask": "Hidden",
+            "t": "Your information stays private",
+            "d": "Each person sees only what their job needs, and you can remove our access at any time."
           }
         },
-        "how": {
-          "kicker": "HOW IT WORKS",
-          "title": "How an automation project runs"
+        "fast": {
+          "pill": "Why it works",
+          "title": {
+            "a": "Fast, simple and",
+            "hi": "connected"
+          }
+        },
+        "show": {
+          "approve": {
+            "t": "Approvals that move on their own",
+            "m": {
+              "title": "Purchase request",
+              "item": "Printer paper, 40 boxes",
+              "from": "Store manager",
+              "ask": "Please approve. We need it by Friday.",
+              "to": "Accounts",
+              "ok": "Approved. Order sent to the supplier.",
+              "badge": "Approved"
+            },
+            "d": "Requests, approvals and hand-offs go to the right person at the right time, with a record of every step."
+          },
+          "entry": {
+            "t": "Data entry without retyping",
+            "m": {
+              "l0": "Supplier",
+              "v0": "Paper supplier",
+              "l1": "Invoice no.",
+              "v1": "INV-2291",
+              "l2": "Amount",
+              "v2": "Rs 48,500",
+              "l3": "Due",
+              "v3": "In 30 days"
+            },
+            "d": "Details from invoices, forms and emails go into your spreadsheets and systems by themselves."
+          },
+          "reports": {
+            "t": "Reports that build themselves",
+            "m": {
+              "s0": "Collecting sales from 3 branches",
+              "s1": "Counting stock",
+              "s2": "Building the PDF",
+              "s3": "Sending to the owner",
+              "title": "Daily report"
+            },
+            "d": "Sales, stock and cash reports are put together and sent to you on time, every day."
+          },
+          "connect": {
+            "t": "Systems that talk to each other",
+            "m": {
+              "d0": "Item",
+              "dv0": "Rice 5 kg",
+              "d1": "Qty",
+              "dv1": "2",
+              "d2": "Total",
+              "dv2": "Rs 3,960",
+              "d3": "Customer",
+              "dv3": "Account 118",
+              "dest1": "Accounts",
+              "dest2": "Website",
+              "sale": "Sale #1042",
+              "sync": "Syncing",
+              "key": "Key details",
+              "to": "Sending to"
+            },
+            "d": "We link your POS, accounts, website and other tools, so a sale or an order is entered once and shared everywhere."
+          },
+          "notify": {
+            "t": "Messages that send themselves",
+            "m": {
+              "head": "Customer messages",
+              "b0": "Your order #1042 is ready for pickup.",
+              "b1": "Payment of Rs 12,400 received. Thank you!",
+              "b2": "Reminder: delivery to Kandy branch at 3 PM."
+            },
+            "d": "Order updates, payment receipts and reminders reach staff and customers by WhatsApp, SMS or email."
+          },
+          "tools": {
+            "t": "Simple tools made for you",
+            "m": {
+              "c0": "To do",
+              "c1": "Doing",
+              "c2": "Done",
+              "title": "Delivery jobs"
+            },
+            "d": "When off-the-shelf software does not fit a job, we build a small, simple tool that does."
+          },
+          "pill": "What we automate",
+          "title": {
+            "a": "Your office that",
+            "hi": "runs itself"
+          },
+          "lead": "Many companies still copy the same details between forms, spreadsheets and chats every day. We take those jobs off your team's desk."
         },
         "steps": {
           "0": {
@@ -1248,6 +1351,69 @@ window.EXACT_SITE_TRANSLATIONS = {
           "3": {
             "t": "Hand over and support",
             "d": "We train your team and keep it running as your business changes."
+          },
+          "pill": "How it works",
+          "title": "How an automation project runs"
+        },
+        "ind": {
+          "0": {
+            "t": "Retail shops",
+            "e0": "Low-stock alerts on the owner's phone",
+            "e1": "Supplier orders drafted from what sold",
+            "e2": "Receipts and offers sent on WhatsApp"
+          },
+          "1": {
+            "t": "Supermarkets",
+            "e0": "Price changes sent to every till at once",
+            "e1": "A daily sales and stock report before opening",
+            "e2": "Supplier invoices entered into the accounts"
+          },
+          "2": {
+            "t": "Restaurants and cafes",
+            "e0": "Phone and online orders sent to the kitchen",
+            "e1": "Ingredient stock reduced from each recipe",
+            "e2": "An end-of-day cash-up report for the owner"
+          },
+          "3": {
+            "t": "Pharmacies",
+            "e0": "Expiry alerts before stock goes out of date",
+            "e1": "Reorders for fast-moving medicines",
+            "e2": "Refill reminders for regular customers"
+          },
+          "pill": "Examples",
+          "title": "What it looks like in your business",
+          "tabs": "Industries",
+          "note": "These are examples. We look at your own work first.",
+          "noteLink": "Using Citadel POS?"
+        },
+        "faq": {
+          "title": {
+            "a": "Frequently asked",
+            "hi": "questions"
+          },
+          "0": {
+            "q": "Do we need to buy new software?",
+            "a": "Usually not. We start with the tools you already use, such as your POS, spreadsheets, email and WhatsApp, and connect them. If something is missing, we build a simple tool for it."
+          },
+          "1": {
+            "q": "How long does a project take?",
+            "a": "It depends on the size of the work. A single report or alert is quicker than a full approval workflow. We agree the timeline with you in the written proposal before we start."
+          },
+          "2": {
+            "q": "How much does it cost?",
+            "a": "Each project is priced once we understand the work. You get a written proposal with the price before anything is built."
+          },
+          "3": {
+            "q": "Can you connect it to Citadel POS?",
+            "a": "Yes. Citadel POS is our own product, so we can link its sales, stock and customer records to your reports, accounts and messages."
+          },
+          "4": {
+            "q": "What happens if something stops working?",
+            "a": "We support every automation we build. Call or WhatsApp us and we will fix it, and we update it as your business changes."
+          },
+          "5": {
+            "q": "Will automation replace my staff?",
+            "a": "No. It takes over repeated typing and checking, so your team has more time for customers and for the work that needs a person."
           }
         }
       },
@@ -2906,46 +3072,149 @@ window.EXACT_SITE_TRANSLATIONS = {
           }
         }
       },
-      "auto": {
+      "au": {
         "hero": {
-          "cta": "අප සමඟ කතා කරන්න",
-          "kicker": "ව්‍යාපාර ස්වයංක්‍රීයකරණය",
-          "title": "අඩු අතින් කරන වැඩ. අඩු වැරදි.",
-          "lead": "ඔබේ සමාගමේ නැවත නැවත කරන කාර්යයන් සොයාගෙන ඒවා ස්වයංක්‍රීය කරන නිසා ඔබේ කණ්ඩායමට ගනුදෙනුකරුවන් කෙරෙහි අවධානය යොමු කළ හැක."
+          "fl": {
+            "order": {
+              "0": "ඉන්වොයිසිය සෑදිණි",
+              "1": "රිසිට්පත WhatsApp මගින් යැවිණි",
+              "2": "තොග යාවත්කාලීන විය",
+              "t": "නව ඇණවුම #1042"
+            },
+            "alert": {
+              "0": "අඩු තොග: සහල් 5 kg",
+              "1": "ගෙවීම ලැබිණි",
+              "2": "නිවාඩු ඉල්ලීම අනුමතයි"
+            },
+            "report": "දෛනික විකුණුම් වාර්තාව",
+            "sent": "අවසන්"
+          },
+          "pill": "ව්‍යාපාර ස්වයංක්‍රීයකරණය",
+          "l1": "එක් වරක් ඇතුළත් කරන්න.",
+          "hi": "ඉතිරිය",
+          "l2": "ස්වයංක්‍රීයව කෙරේ.",
+          "lead": "අනුමැතීන්, දත්ත ඇතුළත් කිරීම්, වාර්තා සහ පණිවිඩ වැනි ඔබේ සමාගමේ නැවත නැවත කරන වැඩ සොයාගෙන අපි ඒවා තනිවම ක්‍රියාත්මක වන ලෙස සකසමු. ඔබේ කණ්ඩායමට නැවතත් ගනුදෙනුකරුවන් කෙරෙහි අවධානය යොමු කළ හැක.",
+          "cta1": "අප සමඟ කතා කරන්න",
+          "cta2": "අප ස්වයංක්‍රීය කරන දේ බලන්න"
         },
-        "what": {
-          "kicker": "අප කරන දේ",
-          "title": "අප ස්වයංක්‍රීය කරන දේ"
-        },
-        "items": {
-          "0": {
-            "t": "කාර්ය ප්‍රවාහ සහ අනුමැතීන්",
-            "d": "සෑම පියවරකම වාර්තාවක් සමඟ, තනිවම ඉදිරියට යන ඉල්ලීම්, අනුමැතීන් සහ භාරදීම්."
+        "trio": {
+          "tools": {
+            "head": "සම්බන්ධිතයි",
+            "t": "ඔබ සතු මෙවලම් සමඟ ක්‍රියා කරයි",
+            "d": "ඔබේ POS, පැතුරුම්පත්, ඊමේල් සහ WhatsApp ඉවත් නොකර අපි ඒවා සම්බන්ධ කරමු."
           },
-          "1": {
-            "t": "දත්ත ඇතුළත් කිරීම",
-            "d": "නැවත ටයිප් නොකර ආකෘති, පැතුරුම්පත් සහ පද්ධති අතර තොරතුරු ගෙන යාම."
+          "easy": {
+            "tag": {
+              "0": "අනුමතයි",
+              "1": "සමාලෝචනයේ",
+              "2": "යැවිණි"
+            },
+            "doc": "මිලදී ගැනීමේ ඉල්ලීම",
+            "t": "අලුතින් ඉගෙන ගැනීමට දෙයක් නැත",
+            "d": "ඔබේ කාර්ය මණ්ඩලය දැනටමත් බලන තැනට වැඩ ලැබේ: ඊමේල්, WhatsApp හෝ එක් සරල තිරයක්."
           },
-          "2": {
-            "t": "වාර්තා සහ උපකරණ පුවරු",
-            "d": "තනිවම සැකසී නියමිත වේලාවට ලැබෙන වාර්තා."
-          },
-          "3": {
-            "t": "දැනුම්දීම්",
-            "d": "කාර්ය මණ්ඩලයට සහ ගනුදෙනුකරුවන්ට ස්වයංක්‍රීය ඊමේල්, SMS හෝ WhatsApp පණිවිඩ."
-          },
-          "4": {
-            "t": "ඔබේ පද්ධති සම්බන්ධ කිරීම",
-            "d": "දත්ත බෙදා ගැනීමට ඔබේ POS, ගිණුම්, වෙබ් අඩවිය සහ වෙනත් මෙවලම් සම්බන්ධ කිරීම."
-          },
-          "5": {
-            "t": "අභ්‍යන්තර මෙවලම්",
-            "d": "සාමාන්‍ය මෘදුකාංගවලින් ආවරණය නොවන කාර්යයන් සඳහා සරල විශේෂිත මෙවලම්."
+          "private": {
+            "f0": "ජා.හැ. අංකය",
+            "f1": "ලිපිනය",
+            "f2": "බැංකු ගිණුම",
+            "list": "ගනුදෙනුකරු තොරතුරු",
+            "mask": "සඟවා ඇත",
+            "t": "ඔබේ තොරතුරු පෞද්ගලිකව පවතී",
+            "d": "සෑම කෙනෙකුටම පෙනෙන්නේ ඔවුන්ගේ කාර්යයට අවශ්‍ය දේ පමණි. ඔබට ඕනෑම වේලාවක අපගේ ප්‍රවේශය ඉවත් කළ හැක."
           }
         },
-        "how": {
-          "kicker": "එය ක්‍රියා කරන ආකාරය",
-          "title": "ස්වයංක්‍රීයකරණ ව්‍යාපෘතියක් ක්‍රියාත්මක වන ආකාරය"
+        "fast": {
+          "pill": "එය සාර්ථක වන්නේ ඇයි",
+          "title": {
+            "a": "වේගවත්, සරල සහ",
+            "hi": "සම්බන්ධිතයි"
+          }
+        },
+        "show": {
+          "approve": {
+            "t": "තනිවම ඉදිරියට යන අනුමැතීන්",
+            "m": {
+              "title": "මිලදී ගැනීමේ ඉල්ලීම",
+              "item": "මුද්‍රණ කඩදාසි, පෙට්ටි 40",
+              "from": "ගබඩා කළමනාකරු",
+              "ask": "කරුණාකර අනුමත කරන්න. සිකුරාදා වන විට අවශ්‍යයි.",
+              "to": "ගිණුම් අංශය",
+              "ok": "අනුමතයි. ඇණවුම සැපයුම්කරුට යැවිණි.",
+              "badge": "අනුමතයි"
+            },
+            "d": "ඉල්ලීම්, අනුමැතීන් සහ භාරදීම් නියම වේලාවට නියම පුද්ගලයා වෙත යයි. සෑම පියවරකම වාර්තාවක් ද ඉතිරි වේ."
+          },
+          "entry": {
+            "t": "නැවත ටයිප් නොකර දත්ත ඇතුළත් කිරීම",
+            "m": {
+              "l0": "සැපයුම්කරු",
+              "v0": "කඩදාසි සැපයුම්කරු",
+              "l1": "ඉන්වොයිස් අංකය",
+              "v1": "INV-2291",
+              "l2": "මුදල",
+              "v2": "Rs 48,500",
+              "l3": "ගෙවිය යුතු",
+              "v3": "දින 30කින්"
+            },
+            "d": "ඉන්වොයිස්, ආකෘති සහ ඊමේල්වල තොරතුරු තනිවම ඔබේ පැතුරුම්පත් සහ පද්ධති වෙත යයි."
+          },
+          "reports": {
+            "t": "තනිවම සැකසෙන වාර්තා",
+            "m": {
+              "s0": "ශාඛා 3කින් විකුණුම් එකතු කරමින්",
+              "s1": "තොග ගණනය කරමින්",
+              "s2": "PDF එක සකසමින්",
+              "s3": "හිමිකරුට යවමින්",
+              "title": "දෛනික වාර්තාව"
+            },
+            "d": "විකුණුම්, තොග සහ මුදල් වාර්තා සෑම දිනකම සකස් වී නියමිත වේලාවට ඔබට ලැබේ."
+          },
+          "connect": {
+            "t": "එකිනෙක සම්බන්ධ වන පද්ධති",
+            "m": {
+              "d0": "භාණ්ඩය",
+              "dv0": "සහල් 5 kg",
+              "d1": "ප්‍රමාණය",
+              "dv1": "2",
+              "d2": "එකතුව",
+              "dv2": "Rs 3,960",
+              "d3": "ගනුදෙනුකරු",
+              "dv3": "ගිණුම 118",
+              "dest1": "ගිණුම්",
+              "dest2": "වෙබ් අඩවිය",
+              "sale": "විකුණුම #1042",
+              "sync": "සමමුහුර්ත වෙමින්",
+              "key": "ප්‍රධාන තොරතුරු",
+              "to": "යවන්නේ"
+            },
+            "d": "ඔබේ POS, ගිණුම්, වෙබ් අඩවිය සහ වෙනත් මෙවලම් අපි සම්බන්ධ කරන නිසා විකුණුමක් හෝ ඇණවුමක් එක් වරක් ඇතුළත් කළ විට සෑම තැනටම යයි."
+          },
+          "notify": {
+            "t": "තනිවම යැවෙන පණිවිඩ",
+            "m": {
+              "head": "ගනුදෙනුකරු පණිවිඩ",
+              "b0": "ඔබේ ඇණවුම #1042 රැගෙන යාමට සූදානම්.",
+              "b1": "Rs 12,400 ක ගෙවීම ලැබිණි. ස්තූතියි!",
+              "b2": "සිහිකැඳවීම: ප.ව. 3ට මහනුවර ශාඛාවට බෙදාහැරීම."
+            },
+            "d": "ඇණවුම් යාවත්කාලීන, ගෙවීම් රිසිට්පත් සහ සිහිකැඳවීම් WhatsApp, SMS හෝ ඊමේල් මගින් කාර්ය මණ්ඩලයට සහ ගනුදෙනුකරුවන්ට ලැබේ."
+          },
+          "tools": {
+            "t": "ඔබ වෙනුවෙන්ම සැදූ සරල මෙවලම්",
+            "m": {
+              "c0": "කළ යුතු",
+              "c1": "කරමින්",
+              "c2": "අවසන්",
+              "title": "බෙදාහැරීමේ කාර්යයන්"
+            },
+            "d": "සාමාන්‍ය මෘදුකාංගයක් කාර්යයකට නොගැළපෙන විට, එයට ගැළපෙන කුඩා සරල මෙවලමක් අපි සාදමු."
+          },
+          "pill": "අප ස්වයංක්‍රීය කරන දේ",
+          "title": {
+            "a": "තනිවම ක්‍රියා කරන",
+            "hi": "ඔබේ කාර්යාලය"
+          },
+          "lead": "බොහෝ සමාගම් තවමත් සෑම දිනකම එකම තොරතුරු ආකෘති, පැතුරුම්පත් සහ චැට් අතර පිටපත් කරයි. අපි එම වැඩ ඔබේ කණ්ඩායමේ මේසයෙන් ඉවත් කරමු."
         },
         "steps": {
           "0": {
@@ -2963,6 +3232,69 @@ window.EXACT_SITE_TRANSLATIONS = {
           "3": {
             "t": "භාරදීම සහ සහාය",
             "d": "ඔබේ කණ්ඩායම පුහුණු කර, ඔබේ ව්‍යාපාරය වෙනස් වන විට එය ක්‍රියාත්මකව තබා ගනිමු."
+          },
+          "pill": "එය ක්‍රියා කරන ආකාරය",
+          "title": "ස්වයංක්‍රීයකරණ ව්‍යාපෘතියක් ක්‍රියාත්මක වන ආකාරය"
+        },
+        "ind": {
+          "0": {
+            "t": "සිල්ලර වෙළඳසැල්",
+            "e0": "හිමිකරුගේ දුරකථනයට අඩු තොග දැනුම්දීම්",
+            "e1": "විකිණුණු දේ අනුව සැපයුම්කරු ඇණවුම් කෙටුම්පත් කිරීම",
+            "e2": "රිසිට්පත් සහ දීමනා WhatsApp මගින් යැවීම"
+          },
+          "1": {
+            "t": "සුපිරි වෙළඳසැල්",
+            "e0": "මිල වෙනස්කම් සියලු කවුන්ටර වෙත එකවර යැවීම",
+            "e1": "විවෘත කිරීමට පෙර දෛනික විකුණුම් සහ තොග වාර්තාවක්",
+            "e2": "සැපයුම්කරු ඉන්වොයිස් ගිණුම්වලට ඇතුළත් කිරීම"
+          },
+          "2": {
+            "t": "අවන්හල් සහ කැෆේ",
+            "e0": "දුරකථන සහ මාර්ගගත ඇණවුම් මුළුතැන්ගෙට යැවීම",
+            "e1": "එක් එක් වට්ටෝරුව අනුව අමුද්‍රව්‍ය තොග අඩු කිරීම",
+            "e2": "හිමිකරුට දිනය අවසානයේ මුදල් වාර්තාවක්"
+          },
+          "3": {
+            "t": "ෆාමසි",
+            "e0": "තොග කල් ඉකුත් වීමට පෙර දැනුම්දීම්",
+            "e1": "ඉක්මනින් විකිණෙන ඖෂධ නැවත ඇණවුම් කිරීම",
+            "e2": "නිත්‍ය ගනුදෙනුකරුවන්ට නැවත ලබා ගැනීමේ සිහිකැඳවීම්"
+          },
+          "pill": "උදාහරණ",
+          "title": "ඔබේ ව්‍යාපාරයේදී එය පෙනෙන ආකාරය",
+          "tabs": "කර්මාන්ත",
+          "note": "මේවා උදාහරණ පමණි. අපි මුලින්ම ඔබේම වැඩ දෙස බලමු.",
+          "noteLink": "Citadel POS භාවිතා කරනවාද?"
+        },
+        "faq": {
+          "title": {
+            "a": "නිතර අසන",
+            "hi": "ප්‍රශ්න"
+          },
+          "0": {
+            "q": "අපට නව මෘදුකාංග මිලදී ගැනීමට අවශ්‍යද?",
+            "a": "සාමාන්‍යයෙන් නැත. ඔබ දැනටමත් භාවිතා කරන POS, පැතුරුම්පත්, ඊමේල් සහ WhatsApp වැනි මෙවලම්වලින් ආරම්භ කර අපි ඒවා සම්බන්ධ කරමු. යමක් අඩු නම්, ඒ සඳහා සරල මෙවලමක් සාදමු."
+          },
+          "1": {
+            "q": "ව්‍යාපෘතියකට කොපමණ කාලයක් ගතවේද?",
+            "a": "එය වැඩෙහි ප්‍රමාණය මත රඳා පවතී. සම්පූර්ණ අනුමැති ක්‍රියාවලියකට වඩා තනි වාර්තාවක් හෝ දැනුම්දීමක් ඉක්මන්ය. ආරම්භ කිරීමට පෙර ලිඛිත යෝජනාවේදී කාල රාමුව ඔබ සමඟ එකඟ වෙමු."
+          },
+          "2": {
+            "q": "එහි වියදම කොපමණද?",
+            "a": "වැඩ තේරුම් ගත් පසු එක් එක් ව්‍යාපෘතියට මිල නියම කෙරේ. කිසිවක් ගොඩනැගීමට පෙර මිල සහිත ලිඛිත යෝජනාවක් ඔබට ලැබේ."
+          },
+          "3": {
+            "q": "එය Citadel POS සමඟ සම්බන්ධ කළ හැකිද?",
+            "a": "ඔව්. Citadel POS අපගේම නිෂ්පාදනයක් නිසා එහි විකුණුම්, තොග සහ ගනුදෙනුකරු වාර්තා ඔබේ වාර්තා, ගිණුම් සහ පණිවිඩ සමඟ සම්බන්ධ කළ හැක."
+          },
+          "4": {
+            "q": "යමක් ක්‍රියා නොකළොත් කුමක් සිදුවේද?",
+            "a": "අප සාදන සෑම ස්වයංක්‍රීයකරණයකටම අපි සහාය දෙමු. අපට ඇමතුමක් හෝ WhatsApp පණිවිඩයක් එවන්න, අපි එය නිවැරදි කරමු. ඔබේ ව්‍යාපාරය වෙනස් වන විට එයද යාවත්කාලීන කරමු."
+          },
+          "5": {
+            "q": "ස්වයංක්‍රීයකරණය මගේ කාර්ය මණ්ඩලය වෙනුවට පත් වේද?",
+            "a": "නැත. එය නැවත නැවත කරන ටයිප් කිරීම් සහ පරීක්ෂා කිරීම් භාර ගන්නා නිසා ඔබේ කණ්ඩායමට ගනුදෙනුකරුවන් සඳහා සහ මිනිසෙකු අවශ්‍ය වැඩ සඳහා වැඩි කාලයක් ලැබේ."
           }
         }
       },
