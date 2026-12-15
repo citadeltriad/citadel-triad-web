@@ -1,6 +1,6 @@
 # Citadel IT Solutions
 
-> Citadel IT Solutions is a Sri Lankan technology company in the Citadel Triad group. It makes Citadel POS, a point-of-sale system for Sri Lankan shops, supermarkets, restaurants and pharmacies, and offers digital marketing, business automation and IT infrastructure management.
+> Citadel IT Solutions is a Sri Lankan technology company in the Citadel Triad group. It makes Citadel POS, a point-of-sale system for Sri Lankan supermarkets, grocery shops, clothing and shoe shops, cafes, restaurants, pharmacies and hardware shops, and offers digital marketing, business automation and IT infrastructure management.
 
 Citadel POS is set up, installed, customised for each industry and supported by Citadel staff. The website is in English and Sinhala.
 
@@ -10,6 +10,14 @@ Phone and WhatsApp: +94 76 244 1238. Email: hello@citadeltriad.com. Based in Col
 
 - [Citadel POS](https://it.citadeltriad.com/pos): the point-of-sale system: features, industries, hardware and plans
 - [Industries](https://it.citadeltriad.com/industries): the industries Citadel POS is set up for
+- [Citadel POS for supermarkets](https://it.citadeltriad.com/pos-supermarket): sell by weight, scale labels, packs, offers and several tills on one item list
+- [Citadel POS for grocery shops](https://it.citadeltriad.com/pos-grocery-shop): customer credit with limits, sell by weight, SMS receipts and a phone as stock scanner
+- [Citadel POS for clothing stores](https://it.citadeltriad.com/pos-clothing-store): size and colour grid, barcode labels, laybys, gift vouchers and exchanges
+- [Citadel POS for shoe shops](https://it.citadeltriad.com/pos-shoe-shop): size grid in shoe-size order, labels, laybys, offers and exchanges
+- [Citadel POS for cafes](https://it.citadeltriad.com/pos-cafe): tables, kitchen tickets, recipes that take ingredients off stock, offers and loyalty
+- [Citadel POS for restaurants](https://it.citadeltriad.com/pos-restaurant): tables, kitchen printer tickets (KOT), service charge and recipes
+- [Citadel POS for pharmacies](https://it.citadeltriad.com/pos-pharmacy): batches and expiry, soonest to expire sold first, prescription register, strips and boxes
+- [Citadel POS for hardware shops](https://it.citadeltriad.com/pos-hardware-shop): units and packs, dealer prices, credit accounts, cheques and quotations
 - [Digital marketing](https://it.citadeltriad.com/digital-marketing): websites, social media, search and advertising for businesses
 - [Business automation](https://it.citadeltriad.com/automation): automating company workflows
 - [IT infrastructure management](https://it.citadeltriad.com/it-infrastructure): networks, cloud, security and IT support
