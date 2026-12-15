@@ -1251,18 +1251,20 @@ window.EXACT_SITE_TRANSLATIONS = {
           }
         }
       },
-      "infra": {
+      "if": {
         "hero": {
-          "cta": "Talk to us",
-          "kicker": "IT INFRASTRUCTURE MANAGEMENT",
-          "title": "Your company's IT, looked after.",
-          "lead": "We manage the computers, networks, cloud accounts and security your business runs on, so problems are fixed and prevented."
+          "pill": "All your IT. One team looking after it.",
+          "l1": "Your Company's IT,",
+          "l2": "Looked After",
+          "lead": "We manage the computers, networks, cloud accounts and security your business runs on, so problems are fixed and prevented.",
+          "cta1": "Talk to us",
+          "cta2": "See how it works"
         },
-        "what": {
-          "kicker": "WHAT WE DO",
-          "title": "What we manage"
+        "strip": {
+          "l1": "We look after",
+          "l2": "the tools you already use"
         },
-        "items": {
+        "svc": {
           "0": {
             "t": "IT support",
             "d": "One number to call when something stops working, with remote and on-site help."
@@ -1288,9 +1290,14 @@ window.EXACT_SITE_TRANSLATIONS = {
             "d": "Buying advice, setup and care for computers, printers and other equipment."
           }
         },
-        "how": {
-          "kicker": "HOW IT WORKS",
-          "title": "How we take over your IT"
+        "manage": {
+          "pill": "What we manage",
+          "title": "Every layer of your IT, in one place"
+        },
+        "photo": {
+          "chip": "Networks, cabling and Wi-Fi",
+          "t": "Tidy networks that keep working.",
+          "d": "Labelled, documented and set up so the next problem is quick to find."
         },
         "steps": {
           "0": {
@@ -1308,6 +1315,94 @@ window.EXACT_SITE_TRANSLATIONS = {
           "3": {
             "t": "Plan ahead",
             "d": "We advise you on what to upgrade and when, before it fails."
+          }
+        },
+        "how": {
+          "pill": "How it works",
+          "title": "How we take over your IT",
+          "lead": "Four steps, starting with a clear picture of what you have today."
+        },
+        "month": {
+          "0": "Updates installed on computers and servers",
+          "1": "Backups checked, with a test restore",
+          "2": "User accounts and access reviewed",
+          "3": "Network, Wi-Fi and firewall looked over",
+          "4": "A short report and advice for next month",
+          "pill": "Every month",
+          "title": "Problems prevented, not just fixed",
+          "lead": "Most IT trouble is avoidable. With Managed IT, these checks happen every month without you having to ask."
+        },
+        "report": {
+          "0": "Updates",
+          "1": "Backups",
+          "2": "Security",
+          "3": "Network",
+          "4": "Devices",
+          "title": "Monthly IT report",
+          "sub": "Sample layout",
+          "next": "Advice for next month"
+        },
+        "ways": {
+          "pill": "Ways to work with us",
+          "title": "Start small or hand it all over",
+          "check": {
+            "i0": "List of your devices, accounts and network",
+            "i1": "The risks we find, most urgent first",
+            "i2": "A written plan you can keep",
+            "name": "IT health check",
+            "sub": "A one-off look at where your IT stands today"
+          },
+          "cta": "Ask about this",
+          "managed": {
+            "badge": "Recommended",
+            "i0": "Support by phone, WhatsApp and on site",
+            "i1": "Updates, backups and security every month",
+            "i2": "Cloud, email and user accounts managed",
+            "i3": "A monthly report and advice",
+            "name": "Managed IT",
+            "sub": "We look after your IT every month"
+          },
+          "projects": {
+            "i0": "Setting up a new office or branch",
+            "i1": "Network and Wi-Fi upgrades",
+            "i2": "Moving email to Microsoft 365 or Google Workspace",
+            "name": "Projects",
+            "sub": "One-time work with a clear scope and price"
+          },
+          "note": "Every company is different, so we give you a fixed price after a short call and the IT health check."
+        },
+        "pos": {
+          "pill": "Citadel POS",
+          "title": "Running Citadel POS? We look after the IT around it too.",
+          "lead": "The network, receipt printers, scanners and computers at your tills, looked after by the same team that set up your POS.",
+          "cta": "See Citadel POS"
+        },
+        "faq": {
+          "pill": "Questions",
+          "title": "Frequently asked questions",
+          "0": {
+            "q": "Where do you work?",
+            "a": "We are based in Colombo and help companies anywhere in Sri Lanka remotely. For on-site work, tell us where you are and we will confirm how we can visit."
+          },
+          "1": {
+            "q": "Do we need to buy new equipment?",
+            "a": "Usually not. We start with what you already have and only suggest an upgrade when it is needed, with the reason and the cost."
+          },
+          "2": {
+            "q": "We already have an IT person. Can you still help?",
+            "a": "Yes. We can work alongside them, take on the jobs they do not have time for, and cover them when they are away."
+          },
+          "3": {
+            "q": "What happens when something breaks?",
+            "a": "You call or message one number. We fix it remotely when we can, and arrange a visit when we cannot."
+          },
+          "4": {
+            "q": "How is the price worked out?",
+            "a": "It depends on how many people, devices and locations you have. After the IT health check we give you a fixed monthly price."
+          },
+          "5": {
+            "q": "Who can see our data?",
+            "a": "We use only the access the work needs, through accounts you own, and we remove it whenever you ask."
           }
         }
       },
@@ -2871,18 +2966,20 @@ window.EXACT_SITE_TRANSLATIONS = {
           }
         }
       },
-      "infra": {
+      "if": {
         "hero": {
-          "cta": "අප සමඟ කතා කරන්න",
-          "kicker": "IT යටිතල පහසුකම් කළමනාකරණය",
-          "title": "ඔබේ සමාගමේ IT, රැකබලා ගනු ලැබේ.",
-          "lead": "ඔබේ ව්‍යාපාරය රඳා පවතින පරිගණක, ජාල, වලාකුළු ගිණුම් සහ ආරක්ෂාව අපි කළමනාකරණය කරන නිසා ගැටලු විසඳී, වළක්වනු ලැබේ."
+          "pill": "ඔබේ සියලු IT. රැකබලා ගන්නා එක් කණ්ඩායමක්.",
+          "l1": "ඔබේ සමාගමේ IT,",
+          "l2": "රැකබලා ගනු ලැබේ",
+          "lead": "ඔබේ ව්‍යාපාරය රඳා පවතින පරිගණක, ජාල, වලාකුළු ගිණුම් සහ ආරක්ෂාව අපි කළමනාකරණය කරන නිසා ගැටලු විසඳී, වළක්වනු ලැබේ.",
+          "cta1": "අප සමඟ කතා කරන්න",
+          "cta2": "එය ක්‍රියා කරන ආකාරය බලන්න"
         },
-        "what": {
-          "kicker": "අප කරන දේ",
-          "title": "අප කළමනාකරණය කරන දේ"
+        "strip": {
+          "l1": "අපි රැකබලා ගන්නේ",
+          "l2": "ඔබ දැනටමත් භාවිත කරන මෙවලම්"
         },
-        "items": {
+        "svc": {
           "0": {
             "t": "IT සහාය",
             "d": "යමක් ක්‍රියා නොකරන විට ඇමතීමට එක් අංකයක්, දුරස්ථ සහ ස්ථානීය සහාය සමඟ."
@@ -2908,9 +3005,14 @@ window.EXACT_SITE_TRANSLATIONS = {
             "d": "පරිගණක, මුද්‍රණ යන්ත්‍ර සහ වෙනත් උපකරණ සඳහා මිලදී ගැනීමේ උපදෙස්, සැකසීම සහ නඩත්තුව."
           }
         },
-        "how": {
-          "kicker": "එය ක්‍රියා කරන ආකාරය",
-          "title": "අප ඔබේ IT භාර ගන්නා ආකාරය"
+        "manage": {
+          "pill": "අප කළමනාකරණය කරන දේ",
+          "title": "ඔබේ IT හි සෑම ස්තරයක්ම, එකම තැනක"
+        },
+        "photo": {
+          "chip": "ජාල, රැහැන් සහ Wi-Fi",
+          "t": "නොනවත්වා ක්‍රියා කරන පිළිවෙළ ජාල.",
+          "d": "ඊළඟ ගැටලුව ඉක්මනින් සොයා ගත හැකි සේ ලේබල් කර, ලේඛනගත කර, සකසා ඇත."
         },
         "steps": {
           "0": {
@@ -2928,6 +3030,94 @@ window.EXACT_SITE_TRANSLATIONS = {
           "3": {
             "t": "ඉදිරි සැලසුම",
             "d": "අසාර්ථක වීමට පෙර කුමක් සහ කවදා යාවත්කාලීන කළ යුතුද යන්න අපි උපදෙස් දෙමු."
+          }
+        },
+        "how": {
+          "pill": "එය ක්‍රියා කරන ආකාරය",
+          "title": "අප ඔබේ IT භාර ගන්නා ආකාරය",
+          "lead": "ඔබ අද සතු දේ පිළිබඳ පැහැදිලි චිත්‍රයකින් ආරම්භ වන පියවර හතරක්."
+        },
+        "month": {
+          "0": "පරිගණක සහ සේවාදායකවල යාවත්කාලීන ස්ථාපනය",
+          "1": "පරීක්ෂණ ප්‍රතිසාධනයක් සමඟ උපස්ථ පරීක්ෂා කිරීම",
+          "2": "පරිශීලක ගිණුම් සහ ප්‍රවේශය සමාලෝචනය",
+          "3": "ජාලය, Wi-Fi සහ ෆයර්වෝල් පරීක්ෂාව",
+          "4": "කෙටි වාර්තාවක් සහ ඊළඟ මාසය සඳහා උපදෙස්",
+          "pill": "සෑම මසකම",
+          "title": "ගැටලු විසඳීම පමණක් නොව, වළක්වා ගැනීම",
+          "lead": "බොහෝ IT ගැටලු වළක්වා ගත හැක. කළමනාකරණය කළ IT සමඟ, ඔබ ඉල්ලා සිටීමකින් තොරව සෑම මසකම මෙම පරීක්ෂාවන් සිදු වේ."
+        },
+        "report": {
+          "0": "යාවත්කාලීන",
+          "1": "උපස්ථ",
+          "2": "ආරක්ෂාව",
+          "3": "ජාලය",
+          "4": "උපාංග",
+          "title": "මාසික IT වාර්තාව",
+          "sub": "නියැදි සැකැස්ම",
+          "next": "ඊළඟ මාසය සඳහා උපදෙස්"
+        },
+        "ways": {
+          "pill": "අප සමඟ වැඩ කිරීමේ ක්‍රම",
+          "title": "කුඩාවට අරඹන්න, නැතහොත් සියල්ල භාර දෙන්න",
+          "check": {
+            "i0": "ඔබේ උපාංග, ගිණුම් සහ ජාලයේ ලැයිස්තුව",
+            "i1": "අප සොයාගන්නා අවදානම්, වඩාත් හදිසි ඒවා මුලින්",
+            "i2": "ඔබට තබා ගත හැකි ලිඛිත සැලැස්මක්",
+            "name": "IT සෞඛ්‍ය පරීක්ෂාව",
+            "sub": "ඔබේ IT අද පවතින තත්ත්වය පිළිබඳ එක් වරක පරීක්ෂාවක්"
+          },
+          "cta": "මේ ගැන විමසන්න",
+          "managed": {
+            "badge": "නිර්දේශිත",
+            "i0": "දුරකථනය, WhatsApp සහ ස්ථානීය සහාය",
+            "i1": "සෑම මසකම යාවත්කාලීන, උපස්ථ සහ ආරක්ෂාව",
+            "i2": "වලාකුළ, ඊමේල් සහ පරිශීලක ගිණුම් කළමනාකරණය",
+            "i3": "මාසික වාර්තාවක් සහ උපදෙස්",
+            "name": "කළමනාකරණය කළ IT",
+            "sub": "සෑම මසකම ඔබේ IT අපි රැකබලා ගනිමු"
+          },
+          "projects": {
+            "i0": "නව කාර්යාලයක් හෝ ශාඛාවක් සැකසීම",
+            "i1": "ජාල සහ Wi-Fi වැඩිදියුණු කිරීම",
+            "i2": "ඊමේල් Microsoft 365 හෝ Google Workspace වෙත ගෙන යාම",
+            "name": "ව්‍යාපෘති",
+            "sub": "පැහැදිලි විෂය පථයක් සහ මිලක් සහිත එක් වරක කාර්ය"
+          },
+          "note": "සෑම සමාගමක්ම වෙනස් බැවින්, කෙටි ඇමතුමකින් සහ IT සෞඛ්‍ය පරීක්ෂාවෙන් පසු අපි ඔබට ස්ථාවර මිලක් ලබා දෙමු."
+        },
+        "pos": {
+          "pill": "Citadel POS",
+          "title": "Citadel POS භාවිත කරනවාද? ඒ වටා ඇති IT ද අපි රැකබලා ගනිමු.",
+          "lead": "ඔබේ ගෙවීම් කවුළුවල ජාලය, රිසිට්පත් මුද්‍රණ යන්ත්‍ර, ස්කෑනර් සහ පරිගණක, ඔබේ POS සැකසූ කණ්ඩායම විසින්ම රැකබලා ගනු ලැබේ.",
+          "cta": "Citadel POS බලන්න"
+        },
+        "faq": {
+          "pill": "ප්‍රශ්න",
+          "title": "නිතර අසන ප්‍රශ්න",
+          "0": {
+            "q": "ඔබ සේවය කරන්නේ කොහේද?",
+            "a": "අප කොළඹ පිහිටා ඇති අතර ශ්‍රී ලංකාවේ ඕනෑම තැනක සමාගම්වලට දුරස්ථව උදව් කරමු. ස්ථානීය වැඩ සඳහා ඔබ සිටින තැන අපට කියන්න; අපට පැමිණිය හැකි ආකාරය අපි තහවුරු කරමු."
+          },
+          "1": {
+            "q": "අපට නව උපකරණ මිලදී ගැනීමට සිදු වේද?",
+            "a": "සාමාන්‍යයෙන් නැත. ඔබ සතුව ඇති දෙයින් අපි ආරම්භ කරන අතර, අවශ්‍ය වූ විට පමණක් හේතුව සහ වියදම සමඟ යාවත්කාලීන කිරීමක් යෝජනා කරමු."
+          },
+          "2": {
+            "q": "අපට දැනටමත් IT නිලධාරියෙක් සිටී. ඔබට තවමත් උදව් කළ හැකිද?",
+            "a": "ඔව්. අපට ඔවුන් සමඟ එක්ව වැඩ කර, ඔවුන්ට කාලය නැති කාර්යයන් භාර ගෙන, ඔවුන් නොමැති විට ආවරණය කළ හැක."
+          },
+          "3": {
+            "q": "යමක් කැඩුණු විට කුමක් සිදු වේද?",
+            "a": "ඔබ එක් අංකයකට අමතන්න හෝ පණිවිඩයක් එවන්න. හැකි විට අපි එය දුරස්ථව නිවැරදි කරන අතර, නොහැකි විට පැමිණීමක් සලසා දෙමු."
+          },
+          "4": {
+            "q": "මිල තීරණය කරන්නේ කෙසේද?",
+            "a": "එය ඔබ සතු පුද්ගලයින්, උපාංග සහ ස්ථාන ගණන මත රඳා පවතී. IT සෞඛ්‍ය පරීක්ෂාවෙන් පසු අපි ඔබට ස්ථාවර මාසික මිලක් ලබා දෙමු."
+          },
+          "5": {
+            "q": "අපගේ දත්ත දැකිය හැක්කේ කාටද?",
+            "a": "අපි කාර්යයට අවශ්‍ය ප්‍රවේශය පමණක්, ඔබට අයත් ගිණුම් හරහා භාවිත කරන අතර, ඔබ ඉල්ලන ඕනෑම විටෙක එය ඉවත් කරමු."
           }
         }
       },

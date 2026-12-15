@@ -271,3 +271,11 @@ html[data-theme="dark"] a.nav-dd-link:hover, html[data-theme="dark"] a.nav-dd-li
 
 /* Anchor targets sit below the floating header */
 section[id] { scroll-margin-top: 110px; }
+
+/* Narrow desktops (1024-1279px): the full menu did not fit in the header capsule,
+   which pushed the language switch and theme toggle off screen. Tighten the menu
+   and let the header "Contact us" give way (every page still links to contact). */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .site-header .primary-nav-links .nav-pill-item { padding-left: 9px; padding-right: 9px; font-size: 13px; }
+  .site-header .nav-roll-cta { display: none; }
+}

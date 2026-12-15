@@ -1433,6 +1433,397 @@ def build_dm():
          extra_css='\n  <link rel="stylesheet" href="css/dm.css" />',
          extra_js='\n  <script src="js/dm.js" defer></script>')
 
+# ================================================================== IT INFRASTRUCTURE PAGE
+# One page, eight sections, laid out after the owner's reference (framed light hero
+# with an isometric network of glass tiles, a platforms strip, then the service detail).
+# The hero illustration is one inline SVG drawn here, so it stays sharp at any size
+# and costs no image download. Styles: css/infra.css. Script: js/infra.js.
+
+INFRA_ICONS = {
+ 'support': ic('<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.6"/><rect x="17" y="13" width="4" height="6" rx="1.6"/><path d="M19 19c0 1.3-1.5 2-3.5 2H13"/>'),
+ 'wifi': ic('<path d="M2.8 9.2a13.4 13.4 0 0 1 18.4 0"/><path d="M5.9 12.6a8.8 8.8 0 0 1 12.2 0"/><path d="M9 16a4.2 4.2 0 0 1 6 0"/><circle cx="12" cy="19.3" r="1"/>'),
+ 'cloud': ic('<path d="M7.2 18.5h10.2a4.1 4.1 0 0 0 .6-8.2 6 6 0 0 0-11.5 1.6A3.3 3.3 0 0 0 7.2 18.5Z"/>'),
+ 'backup': ic('<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/>'),
+ 'shield': ic('<path d="M12 3 5 5.8v5.4c0 4.5 3 8.1 7 9.8 4-1.7 7-5.3 7-9.8V5.8Z"/><path d="m9 12 2.2 2.2L15.4 10"/>'),
+ 'devices': ic('<rect x="2.8" y="4.5" width="13.5" height="10" rx="1.6"/><path d="M1.8 18h15.5"/><rect x="17.6" y="8" width="4.2" height="10.5" rx="1.2"/>'),
+ 'check': ic('<path d="m5 12.6 4.4 4.4L19 7.4"/>'),
+ 'down': ic('<path d="M12 5v13.5M6 13l6 6 6-6"/>'),
+ 'search': ic('<circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/>'),
+ 'wrench': ic('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.5 2.5-2.3-.6-.6-2.3Z"/>'),
+ 'cycle': ic('<path d="M20 11.5A8 8 0 0 0 5.6 6.8L4 8.4"/><path d="M4 4v4.4h4.4"/><path d="M4 12.5a8 8 0 0 0 14.4 4.7l1.6-1.6"/><path d="M20 20v-4.4h-4.4"/>'),
+ 'compass': ic('<circle cx="12" cy="12" r="8.4"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5Z"/>'),
+ 'store': ic('<path d="M4 9.5 5.4 4h13.2L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.2 11.8V20h13.6v-8.2"/><path d="M10 20v-4.6h4V20"/>'),
+}
+
+# ---- hero illustration --------------------------------------------------------------
+# Plane coordinates (u, v) are projected isometrically onto the screen:
+#   x = X0 + (u - v) * 0.866,  y = Y0 + (u + v) * 0.5 - height
+_ISO_X0, _ISO_Y0 = 600, 330
+_ISO = f'matrix(0.866 0.5 -0.866 0.5 {_ISO_X0} {_ISO_Y0})'
+
+def _iso_pt(u, v, h=0):
+    return (_ISO_X0 + (u - v) * 0.866, _ISO_Y0 + (u + v) * 0.5 - h)
+
+def _iso_uv(x, y):
+    """Screen point (at height 0) back to plane coordinates."""
+    dx, dy = (x - _ISO_X0) / 0.866, (y - _ISO_Y0) / 0.5
+    return ((dx + dy) / 2, (dy - dx) / 2)
+
+def _slab(u, v, size, h, thick, r, cls=''):
+    """A rounded square slab lying on the plane, its top face at height h."""
+    x, y = u - size / 2, v - size / 2
+    out = []
+    steps = max(2, int(thick / 1.5))
+    for k in range(steps, 0, -1):  # the side: copies stacked from the bottom up
+        dz = h - thick * k / steps
+        c = 'if-edge' if k == steps else 'if-side'
+        out.append(f'<rect class="{c}" transform="translate(0 {-dz:.1f}) {_ISO}" x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" rx="{r}"/>')
+    out.append(f'<rect class="if-top{(" " + cls) if cls else ""}" transform="translate(0 {-h:.1f}) {_ISO}" x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" rx="{r}"/>')
+    return ''.join(out)
+
+def _glow(u, v, size):
+    x, y = _iso_pt(u, v)
+    return f'<ellipse class="if-glow" cx="{x:.1f}" cy="{y + 6:.1f}" rx="{size * 0.95:.1f}" ry="{size * 0.55:.1f}"/>'
+
+def _dots_grid(x, y, cols=3, rows=3, gap=14):
+    return ''.join(f'<circle class="if-deco" cx="{x + c * gap}" cy="{y + r * gap}" r="2.4"/>' for r in range(rows) for c in range(cols))
+
+# Satellite tiles: screen position of the tile centre, icon, float delay
+_INFRA_SATS = [
+    (238, 168, 'cloud', 0.0),
+    (968, 150, 'shield', 1.4),
+    (160, 412, 'backup', 2.6),
+    (1046, 402, 'wifi', 0.8),
+]
+
+def _sized(svg):
+    return svg.replace('<svg ', '<svg width="24" height="24" ', 1)
+
+def infra_scene():
+    lines, nodes, sats = [], [], []
+    cu, cv = 0, 0
+    for i, (sx, sy, icon, delay) in enumerate(_INFRA_SATS):
+        su, sv = _iso_uv(sx, sy)
+        # route: along u from the centre, then along v to the tile
+        lines.append(f'M{cu:.1f} {cv:.1f}L{su:.1f} {cv:.1f}L{su:.1f} {sv:.1f}')
+        nodes.append((su, cv))
+        mid_u = (cu + su) / 2
+        nodes.append((mid_u, cv))
+    # extra circuit lines running off towards the edges (faded by the mask)
+    extra = [(-60, -60, -60, -520), (60, 60, 520, 60), (-60, 60, -560, 60), (60, -60, 60, -500),
+             (-130, -170, -470, -170), (150, 130, 150, 420), (-160, 140, -160, 430), (140, -160, 470, -160)]
+    for u1, v1, u2, v2 in extra:
+        lines.append(f'M{u1} {v1}L{u2} {v2}')
+        nodes.append((u2 * 0.62 + u1 * 0.38, v2 * 0.62 + v1 * 0.38))
+    line_paths = ''.join(f'<path d="{d}"/>' for d in lines)
+    node_dots = ''.join(f'<circle cx="{u:.1f}" cy="{v:.1f}" r="4.5"/>' for u, v in nodes)
+
+    for i, (sx, sy, icon, delay) in enumerate(_INFRA_SATS):
+        su, sv = _iso_uv(sx, sy)
+        ix, iy = _iso_pt(su, sv, 40)
+        # each outer tile is its own small SVG, so its float runs on the compositor
+        bx, by, bw, bh = sx - 130, sy - 118, 260, 214
+        sats.append(
+            f'<svg class="if-sat" style="--d:{delay}s;left:{bx / 12:.3f}%;top:{by / 5.6:.3f}%;width:{bw / 12:.3f}%" '
+            f'viewBox="{bx:.0f} {by:.0f} {bw} {bh}" aria-hidden="true" focusable="false">'
+            + _glow(su, sv, 96)
+            + _slab(su, sv, 132, 14, 14, 26)
+            + _slab(su, sv, 106, 30, 12, 22)
+            + _slab(su, sv, 62, 40, 7, 14, 'is-key')
+            + f'<g class="if-sat-icon" transform="translate({ix - 21:.1f} {iy - 34:.1f}) scale(1.75)">{_sized(INFRA_ICONS[icon])}</g>'
+            + '</svg>')
+
+    # centre stack with a dot matrix on its top face
+    dots = []
+    seed = 7
+    for r in range(9):
+        for c in range(9):
+            seed = (seed * 1103515245 + 12345) & 0x7fffffff
+            o = 0.25 + (seed % 100) / 100 * 0.75
+            if (r + c) % 3 == 0 or seed % 5 == 0:
+                o = min(1, o + 0.2)
+            dots.append(f'<circle cx="{-64 + c * 16}" cy="{-64 + r * 16}" r="3.4" opacity="{o:.2f}"/>')
+    centre = ('<g class="if-core">'
+              + _glow(0, 0, 230)
+              + _slab(0, 0, 270, 16, 16, 44)
+              + _slab(0, 0, 232, 36, 16, 38)
+              + _slab(0, 0, 190, 56, 14, 32)
+              + _slab(0, 0, 156, 70, 10, 26, 'is-key')
+              + f'<g class="if-matrix" transform="translate(0 -70) {_ISO}">{"".join(dots)}</g>'
+              + '</g>')
+
+    return ('<svg class="if-scene" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
+            '<defs>'
+            '<radialGradient id="ifGlowGrad"><stop offset="0" class="if-glow-a"/><stop offset="1" class="if-glow-b"/></radialGradient>'
+            '<linearGradient id="ifFadeX" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff"/>'
+            '<stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            '<radialGradient id="ifHole"><stop offset="0" stop-color="#000"/><stop offset=".72" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'
+            '<mask id="ifFade" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="560"><rect width="1200" height="560" fill="url(#ifFadeX)"/>'
+            '<ellipse cx="600" cy="40" rx="430" ry="250" fill="url(#ifHole)"/></mask>'
+            '</defs>'
+            f'<g mask="url(#ifFade)"><g class="if-lines" transform="{_ISO}">{line_paths}</g>'
+            f'<g class="if-nodes" transform="{_ISO}">{node_dots}</g></g>'
+            + _dots_grid(176, 250) + _dots_grid(1000, 262) + _dots_grid(300, 492)
+            + centre + '</svg>' + ''.join(sats))
+
+# ---- content -----------------------------------------------------------------------
+INFRA_PLATFORMS = ['Microsoft 365', 'Google Workspace', 'Windows', 'macOS', 'Cloudflare']
+
+INFRA_SERVICES = [  # icon, (en, si) title, (en, si) text
+  ('support', ('IT support', 'IT සහාය'),
+   ('One number to call when something stops working, with remote and on-site help.', 'යමක් ක්‍රියා නොකරන විට ඇමතීමට එක් අංකයක්, දුරස්ථ සහ ස්ථානීය සහාය සමඟ.')),
+  ('wifi', ('Networks and Wi-Fi', 'ජාල සහ Wi-Fi'),
+   ('Office networks, Wi-Fi, firewalls and internet connections.', 'කාර්යාල ජාල, Wi-Fi, ෆයර්වෝල් සහ අන්තර්ජාල සම්බන්ධතා.')),
+  ('cloud', ('Cloud and email', 'වලාකුළ සහ ඊමේල්'),
+   ('Microsoft 365, Google Workspace, company email and file sharing.', 'Microsoft 365, Google Workspace, සමාගම් ඊමේල් සහ ගොනු බෙදාගැනීම.')),
+  ('backup', ('Backups', 'උපස්ථ'),
+   ('Regular backups of important data, checked so they can be restored.', 'වැදගත් දත්තවල නිතිපතා උපස්ථ, නැවත ලබා ගත හැකි දැයි පරීක්ෂා කර.')),
+  ('shield', ('Security', 'ආරක්ෂාව'),
+   ('Antivirus, updates, user accounts and access, so your data stays protected.', 'ඔබේ දත්ත ආරක්ෂිතව පවතින සේ ප්‍රතිවයිරස, යාවත්කාලීන, පරිශීලක ගිණුම් සහ ප්‍රවේශය.')),
+  ('devices', ('Devices', 'උපාංග'),
+   ('Buying advice, setup and care for computers, printers and other equipment.', 'පරිගණක, මුද්‍රණ යන්ත්‍ර සහ වෙනත් උපකරණ සඳහා මිලදී ගැනීමේ උපදෙස්, සැකසීම සහ නඩත්තුව.')),
+]
+
+INFRA_STEPS = [  # icon, (en, si) title, (en, si) text
+  ('search', ('Check', 'පරීක්ෂාව'), ('We list your devices, accounts and network and find the risks.', 'ඔබේ උපාංග, ගිණුම් සහ ජාලය ලැයිස්තුගත කර අවදානම් සොයා ගනිමු.')),
+  ('wrench', ('Fix', 'නිවැරදි කිරීම'), ('We fix urgent problems first, then tidy up the rest.', 'හදිසි ගැටලු මුලින්ම විසඳා, ඉතිරිය පිළිවෙළට සකසමු.')),
+  ('cycle', ('Manage', 'කළමනාකරණය'), ('We look after updates, backups and support every month.', 'සෑම මසකම යාවත්කාලීන, උපස්ථ සහ සහාය අපි බලාගනිමු.')),
+  ('compass', ('Plan ahead', 'ඉදිරි සැලසුම'), ('We advise you on what to upgrade and when, before it fails.', 'අසාර්ථක වීමට පෙර කුමක් සහ කවදා යාවත්කාලීන කළ යුතුද යන්න අපි උපදෙස් දෙමු.')),
+]
+
+INFRA_MONTHLY = [  # (en, si) — what a managed client gets every month
+  ('Updates installed on computers and servers', 'පරිගණක සහ සේවාදායකවල යාවත්කාලීන ස්ථාපනය'),
+  ('Backups checked, with a test restore', 'පරීක්ෂණ ප්‍රතිසාධනයක් සමඟ උපස්ථ පරීක්ෂා කිරීම'),
+  ('User accounts and access reviewed', 'පරිශීලක ගිණුම් සහ ප්‍රවේශය සමාලෝචනය'),
+  ('Network, Wi-Fi and firewall looked over', 'ජාලය, Wi-Fi සහ ෆයර්වෝල් පරීක්ෂාව'),
+  ('A short report and advice for next month', 'කෙටි වාර්තාවක් සහ ඊළඟ මාසය සඳහා උපදෙස්'),
+]
+
+INFRA_WAYS = [  # key, (en, si) name, (en, si) for, (en, si) items, featured
+  dict(key='check', name=('IT health check', 'IT සෞඛ්‍ය පරීක්ෂාව'),
+       sub=('A one-off look at where your IT stands today', 'ඔබේ IT අද පවතින තත්ත්වය පිළිබඳ එක් වරක පරීක්ෂාවක්'),
+       items=[('List of your devices, accounts and network', 'ඔබේ උපාංග, ගිණුම් සහ ජාලයේ ලැයිස්තුව'),
+              ('The risks we find, most urgent first', 'අප සොයාගන්නා අවදානම්, වඩාත් හදිසි ඒවා මුලින්'),
+              ('A written plan you can keep', 'ඔබට තබා ගත හැකි ලිඛිත සැලැස්මක්')]),
+  dict(key='managed', name=('Managed IT', 'කළමනාකරණය කළ IT'), badge=('Recommended', 'නිර්දේශිත'),
+       sub=('We look after your IT every month', 'සෑම මසකම ඔබේ IT අපි රැකබලා ගනිමු'),
+       items=[('Support by phone, WhatsApp and on site', 'දුරකථනය, WhatsApp සහ ස්ථානීය සහාය'),
+              ('Updates, backups and security every month', 'සෑම මසකම යාවත්කාලීන, උපස්ථ සහ ආරක්ෂාව'),
+              ('Cloud, email and user accounts managed', 'වලාකුළ, ඊමේල් සහ පරිශීලක ගිණුම් කළමනාකරණය'),
+              ('A monthly report and advice', 'මාසික වාර්තාවක් සහ උපදෙස්')]),
+  dict(key='projects', name=('Projects', 'ව්‍යාපෘති'),
+       sub=('One-time work with a clear scope and price', 'පැහැදිලි විෂය පථයක් සහ මිලක් සහිත එක් වරක කාර්ය'),
+       items=[('Setting up a new office or branch', 'නව කාර්යාලයක් හෝ ශාඛාවක් සැකසීම'),
+              ('Network and Wi-Fi upgrades', 'ජාල සහ Wi-Fi වැඩිදියුණු කිරීම'),
+              ('Moving email to Microsoft 365 or Google Workspace', 'ඊමේල් Microsoft 365 හෝ Google Workspace වෙත ගෙන යාම')]),
+]
+
+INFRA_FAQ = [  # (en, si) question, (en, si) answer
+  (('Where do you work?', 'ඔබ සේවය කරන්නේ කොහේද?'),
+   ('We are based in Colombo and help companies anywhere in Sri Lanka remotely. For on-site work, tell us where you are and we will confirm how we can visit.',
+    'අප කොළඹ පිහිටා ඇති අතර ශ්‍රී ලංකාවේ ඕනෑම තැනක සමාගම්වලට දුරස්ථව උදව් කරමු. ස්ථානීය වැඩ සඳහා ඔබ සිටින තැන අපට කියන්න; අපට පැමිණිය හැකි ආකාරය අපි තහවුරු කරමු.')),
+  (('Do we need to buy new equipment?', 'අපට නව උපකරණ මිලදී ගැනීමට සිදු වේද?'),
+   ('Usually not. We start with what you already have and only suggest an upgrade when it is needed, with the reason and the cost.',
+    'සාමාන්‍යයෙන් නැත. ඔබ සතුව ඇති දෙයින් අපි ආරම්භ කරන අතර, අවශ්‍ය වූ විට පමණක් හේතුව සහ වියදම සමඟ යාවත්කාලීන කිරීමක් යෝජනා කරමු.')),
+  (('We already have an IT person. Can you still help?', 'අපට දැනටමත් IT නිලධාරියෙක් සිටී. ඔබට තවමත් උදව් කළ හැකිද?'),
+   ('Yes. We can work alongside them, take on the jobs they do not have time for, and cover them when they are away.',
+    'ඔව්. අපට ඔවුන් සමඟ එක්ව වැඩ කර, ඔවුන්ට කාලය නැති කාර්යයන් භාර ගෙන, ඔවුන් නොමැති විට ආවරණය කළ හැක.')),
+  (('What happens when something breaks?', 'යමක් කැඩුණු විට කුමක් සිදු වේද?'),
+   ('You call or message one number. We fix it remotely when we can, and arrange a visit when we cannot.',
+    'ඔබ එක් අංකයකට අමතන්න හෝ පණිවිඩයක් එවන්න. හැකි විට අපි එය දුරස්ථව නිවැරදි කරන අතර, නොහැකි විට පැමිණීමක් සලසා දෙමු.')),
+  (('How is the price worked out?', 'මිල තීරණය කරන්නේ කෙසේද?'),
+   ('It depends on how many people, devices and locations you have. After the IT health check we give you a fixed monthly price.',
+    'එය ඔබ සතු පුද්ගලයින්, උපාංග සහ ස්ථාන ගණන මත රඳා පවතී. IT සෞඛ්‍ය පරීක්ෂාවෙන් පසු අපි ඔබට ස්ථාවර මාසික මිලක් ලබා දෙමු.')),
+  (('Who can see our data?', 'අපගේ දත්ත දැකිය හැක්කේ කාටද?'),
+   ('We use only the access the work needs, through accounts you own, and we remove it whenever you ask.',
+    'අපි කාර්යයට අවශ්‍ය ප්‍රවේශය පමණක්, ඔබට අයත් ගිණුම් හරහා භාවිත කරන අතර, ඔබ ඉල්ලන ඕනෑම විටෙක එය ඉවත් කරමු.')),
+]
+
+def build_infra():
+    K = 'it.if'
+
+    # ---- 1. Hero
+    hero_html = (
+      '<section id="top" class="if-hero" data-if-hero>'
+      '<span class="if-rail is-left" aria-hidden="true"></span><span class="if-rail is-right" aria-hidden="true"></span>'
+      '<div class="if-hero-inner">'
+      + pill(f'{K}.hero.pill', 'All your IT. One team looking after it.', 'ඔබේ සියලු IT. රැකබලා ගන්නා එක් කණ්ඩායමක්.')
+      + '<h1 class="if-hero-title font-sinhala-heading" id="pageHeading">'
+      + tx('span', f'{K}.hero.l1', "Your Company's IT,", 'ඔබේ සමාගමේ IT,', cls='if-hero-line')
+      + tx('span', f'{K}.hero.l2', 'Looked After', 'රැකබලා ගනු ලැබේ', cls='if-hero-line is-accent')
+      + '</h1>'
+      + tx('p', f'{K}.hero.lead', 'We manage the computers, networks, cloud accounts and security your business runs on, so problems are fixed and prevented.',
+           'ඔබේ ව්‍යාපාරය රඳා පවතින පරිගණක, ජාල, වලාකුළු ගිණුම් සහ ආරක්ෂාව අපි කළමනාකරණය කරන නිසා ගැටලු විසඳී, වළක්වනු ලැබේ.',
+           cls='if-hero-lead font-sinhala-body')
+      + '<div class="if-actions">'
+      + btn('contact.html', f'{K}.hero.cta1', 'Talk to us', 'අප සමඟ කතා කරන්න')
+      + f'<a href="#how" class="grp-btn if-btn-soft"><span {T(f"{K}.hero.cta2", "See how it works", "එය ක්‍රියා කරන ආකාරය බලන්න")}>See how it works</span>'
+        f'<span class="if-btn-dot" aria-hidden="true">{INFRA_ICONS["down"]}</span></a>'
+      + '</div></div>'
+      + f'<div class="if-hero-art">{infra_scene()}</div>'
+      + '</section>')
+
+    # ---- 2. Platforms strip
+    strip_html = ('<div class="if-strip" data-reveal="up">'
+                  '<p class="if-strip-label font-sinhala-body">'
+                  + tx('span', f'{K}.strip.l1', 'We look after', 'අපි රැකබලා ගන්නේ')
+                  + tx('strong', f'{K}.strip.l2', 'the tools you already use', 'ඔබ දැනටමත් භාවිත කරන මෙවලම්')
+                  + '</p><ul class="if-strip-marks" role="list">'
+                  + ''.join(f'<li>{p}</li>' for p in INFRA_PLATFORMS) + '</ul></div>')
+
+    # ---- 3. What we manage
+    cards = ''.join(
+        f'<article class="if-card" data-reveal="up" data-reveal-delay="{60 * i}">'
+        f'<span class="if-icon" aria-hidden="true">{INFRA_ICONS[icon]}</span>'
+        + tx('h3', f'{K}.svc.{i}.t', *t, cls='font-sinhala-heading')
+        + tx('p', f'{K}.svc.{i}.d', *d, cls='font-sinhala-body')
+        + '</article>' for i, (icon, t, d) in enumerate(INFRA_SERVICES))
+    manage_html = (
+      '<section id="manage" class="if-manage" aria-labelledby="ifManageHeading">'
+      '<div class="if-head" data-reveal="up">'
+      + pill(f'{K}.manage.pill', 'What we manage', 'අප කළමනාකරණය කරන දේ')
+      + tx('h2', f'{K}.manage.title', 'Every layer of your IT, in one place', 'ඔබේ IT හි සෑම ස්තරයක්ම, එකම තැනක',
+           cls='grp-title font-sinhala-heading', extra='id="ifManageHeading"')
+      + '</div>'
+      '<div class="if-bento">'
+      '<article class="if-photo" data-reveal="up">'
+      '<img src="assets/images/infra/infra-rack-1184.webp" srcset="assets/images/infra/infra-rack-640.webp 640w, assets/images/infra/infra-rack-1184.webp 1184w" '
+      'sizes="(max-width: 767px) 92vw, (max-width: 1099px) 92vw, 460px" alt="" width="1184" height="880" loading="lazy" decoding="async">'
+      '<div class="if-photo-top"><span class="if-glass">'
+      f'<span class="if-glass-icon" aria-hidden="true">{INFRA_ICONS["wifi"]}</span>'
+      + tx('span', f'{K}.photo.chip', 'Networks, cabling and Wi-Fi', 'ජාල, රැහැන් සහ Wi-Fi')
+      + '</span></div>'
+      '<div class="if-photo-bottom">'
+      + tx('h3', f'{K}.photo.t', 'Tidy networks that keep working.', 'නොනවත්වා ක්‍රියා කරන පිළිවෙළ ජාල.', cls='font-sinhala-heading')
+      + tx('p', f'{K}.photo.d', 'Labelled, documented and set up so the next problem is quick to find.',
+           'ඊළඟ ගැටලුව ඉක්මනින් සොයා ගත හැකි සේ ලේබල් කර, ලේඛනගත කර, සකසා ඇත.', cls='font-sinhala-body')
+      + '</div></article>'
+      + cards + '</div></section>')
+
+    # ---- 4. How we take over your IT
+    steps = ''.join(
+        f'<li class="if-step" data-reveal="up" data-reveal-delay="{80 * i}">'
+        f'<span class="if-step-tile" aria-hidden="true"><span class="if-step-num">{i + 1:02d}</span>{INFRA_ICONS[icon]}</span>'
+        + tx('h3', f'{K}.steps.{i}.t', *t, cls='font-sinhala-heading')
+        + tx('p', f'{K}.steps.{i}.d', *d, cls='font-sinhala-body')
+        + '</li>' for i, (icon, t, d) in enumerate(INFRA_STEPS))
+    how_html = (
+      '<section id="how" class="if-how" aria-labelledby="ifHowHeading">'
+      '<div class="if-head" data-reveal="up">'
+      + pill(f'{K}.how.pill', 'How it works', 'එය ක්‍රියා කරන ආකාරය')
+      + tx('h2', f'{K}.how.title', 'How we take over your IT', 'අප ඔබේ IT භාර ගන්නා ආකාරය',
+           cls='grp-title font-sinhala-heading', extra='id="ifHowHeading"')
+      + tx('p', f'{K}.how.lead', 'Four steps, starting with a clear picture of what you have today.',
+           'ඔබ අද සතු දේ පිළිබඳ පැහැදිලි චිත්‍රයකින් ආරම්භ වන පියවර හතරක්.', cls='if-lead font-sinhala-body')
+      + '</div><ol class="if-steps" role="list">' + steps + '</ol></section>')
+
+    # ---- 5. Every month (dark band)
+    monthly = ''.join(f'<li><span class="if-tick" aria-hidden="true">{INFRA_ICONS["check"]}</span><span {T(f"{K}.month.{i}", *m)}>{e(m[0])}</span></li>'
+                      for i, m in enumerate(INFRA_MONTHLY))
+    report_rows = ''.join(
+        f'<li><span class="if-report-icon" aria-hidden="true">{INFRA_ICONS[icon]}</span>'
+        + tx('span', f'{K}.report.{i}', *label, cls='if-report-label')
+        + f'<span class="if-report-state" aria-hidden="true">{INFRA_ICONS["check"]}</span></li>'
+        for i, (icon, label) in enumerate([('cycle', ('Updates', 'යාවත්කාලීන')), ('backup', ('Backups', 'උපස්ථ')),
+                                          ('shield', ('Security', 'ආරක්ෂාව')), ('wifi', ('Network', 'ජාලය')),
+                                          ('devices', ('Devices', 'උපාංග'))]))
+    month_html = (
+      '<section class="if-month" data-reveal="up" aria-labelledby="ifMonthHeading">'
+      '<div class="if-month-copy">'
+      + pill(f'{K}.month.pill', 'Every month', 'සෑම මසකම', dark=True)
+      + tx('h2', f'{K}.month.title', 'Problems prevented, not just fixed', 'ගැටලු විසඳීම පමණක් නොව, වළක්වා ගැනීම',
+           cls='grp-title font-sinhala-heading', extra='id="ifMonthHeading"')
+      + tx('p', f'{K}.month.lead', 'Most IT trouble is avoidable. With Managed IT, these checks happen every month without you having to ask.',
+           'බොහෝ IT ගැටලු වළක්වා ගත හැක. කළමනාකරණය කළ IT සමඟ, ඔබ ඉල්ලා සිටීමකින් තොරව සෑම මසකම මෙම පරීක්ෂාවන් සිදු වේ.',
+           cls='if-month-lead font-sinhala-body')
+      + f'<ul class="if-month-list" role="list">{monthly}</ul>'
+      + '</div>'
+      '<div class="if-report" aria-hidden="true">'
+      '<div class="if-report-card">'
+      '<div class="if-report-head">'
+      + tx('span', f'{K}.report.title', 'Monthly IT report', 'මාසික IT වාර්තාව', cls='if-report-title')
+      + tx('span', f'{K}.report.sub', 'Sample layout', 'නියැදි සැකැස්ම', cls='if-report-sub')
+      + '</div>'
+      f'<ul class="if-report-list">{report_rows}</ul>'
+      '<div class="if-report-note">'
+      + tx('span', f'{K}.report.next', 'Advice for next month', 'ඊළඟ මාසය සඳහා උපදෙස්', cls='if-report-next')
+      + '<span class="if-report-bar"></span><span class="if-report-bar is-short"></span>'
+      '</div></div></div>'
+      '</section>')
+
+    # ---- 6. Ways to work with us
+    def way(w):
+        k = f'{K}.ways.{w["key"]}'
+        featured = bool(w.get('badge'))
+        badge = (f'<span class="if-way-badge font-sinhala-heading" {T(k + ".badge", *w["badge"])}>{e(w["badge"][0])}</span>' if featured else '')
+        items = ''.join(f'<li><span class="if-tick" aria-hidden="true">{INFRA_ICONS["check"]}</span><span {T(f"{k}.i{i}", *it)}>{e(it[0])}</span></li>'
+                        for i, it in enumerate(w['items']))
+        return (f'<article class="if-way{" is-featured" if featured else ""}" data-reveal="up">'
+                + badge
+                + tx('h3', k + '.name', *w['name'], cls='font-sinhala-heading')
+                + tx('p', k + '.sub', *w['sub'], cls='if-way-sub font-sinhala-body')
+                + f'<ul class="if-way-list" role="list">{items}</ul>'
+                + '<div class="if-way-cta">'
+                + btn('contact.html', f'{K}.ways.cta', 'Ask about this', 'මේ ගැන විමසන්න', kind='primary' if featured else 'outline')
+                + '</div></article>')
+    ways_html = (
+      '<section id="ways" class="if-ways" aria-labelledby="ifWaysHeading">'
+      '<div class="if-head" data-reveal="up">'
+      + pill(f'{K}.ways.pill', 'Ways to work with us', 'අප සමඟ වැඩ කිරීමේ ක්‍රම')
+      + tx('h2', f'{K}.ways.title', 'Start small or hand it all over', 'කුඩාවට අරඹන්න, නැතහොත් සියල්ල භාර දෙන්න',
+           cls='grp-title font-sinhala-heading', extra='id="ifWaysHeading"')
+      + '</div>'
+      '<div class="if-ways-grid">' + ''.join(way(w) for w in INFRA_WAYS) + '</div>'
+      + tx('p', f'{K}.ways.note', 'Every company is different, so we give you a fixed price after a short call and the IT health check.',
+           'සෑම සමාගමක්ම වෙනස් බැවින්, කෙටි ඇමතුමකින් සහ IT සෞඛ්‍ය පරීක්ෂාවෙන් පසු අපි ඔබට ස්ථාවර මිලක් ලබා දෙමු.',
+           cls='if-note font-sinhala-body')
+      + '</section>')
+
+    # ---- 7. Citadel POS band
+    pos_html = (
+      '<section class="if-pos" data-reveal="up">'
+      '<div class="if-pos-media" aria-hidden="true">'
+      '<img src="assets/images/dm/dm-ind-retail-960.webp" srcset="assets/images/dm/dm-ind-retail-560.webp 560w, assets/images/dm/dm-ind-retail-960.webp 960w" '
+      'sizes="(max-width: 899px) 92vw, 560px" alt="" width="960" height="600" loading="lazy" decoding="async">'
+      '</div><div class="if-pos-copy">'
+      + pill(f'{K}.pos.pill', 'Citadel POS', 'Citadel POS', icon=INFRA_ICONS['store'])
+      + tx('h2', f'{K}.pos.title', 'Running Citadel POS? We look after the IT around it too.', 'Citadel POS භාවිත කරනවාද? ඒ වටා ඇති IT ද අපි රැකබලා ගනිමු.',
+           cls='grp-title font-sinhala-heading')
+      + tx('p', f'{K}.pos.lead', 'The network, receipt printers, scanners and computers at your tills, looked after by the same team that set up your POS.',
+           'ඔබේ ගෙවීම් කවුළුවල ජාලය, රිසිට්පත් මුද්‍රණ යන්ත්‍ර, ස්කෑනර් සහ පරිගණක, ඔබේ POS සැකසූ කණ්ඩායම විසින්ම රැකබලා ගනු ලැබේ.',
+           cls='if-lead font-sinhala-body')
+      + '<div class="if-actions is-left">' + btn('pos.html', f'{K}.pos.cta', 'See Citadel POS', 'Citadel POS බලන්න', kind='outline') + '</div>'
+      + '</div></section>')
+
+    # ---- 8. FAQ (reuses the Digital Marketing FAQ look, scoped here)
+    faq_html = (
+      '<section id="faq" class="if-faq" data-reveal="up" aria-labelledby="ifFaqHeading">'
+      '<div class="if-head">'
+      + pill(f'{K}.faq.pill', 'Questions', 'ප්‍රශ්න')
+      + tx('h2', f'{K}.faq.title', 'Frequently asked questions', 'නිතර අසන ප්‍රශ්න', cls='grp-title font-sinhala-heading', extra='id="ifFaqHeading"')
+      + '</div><div class="if-faq-list">'
+      + ''.join('<details class="if-faq-item"><summary class="if-faq-q font-sinhala-heading">'
+                + f'<span {T(f"{K}.faq.{i}.q", *q)}>{e(q[0])}</span>'
+                + '<span class="if-faq-icon" aria-hidden="true"></span></summary>'
+                + f'<p class="if-faq-a font-sinhala-body" {T(f"{K}.faq.{i}.a", *a)}>{e(a[0])}</p></details>'
+                for i, (q, a) in enumerate(INFRA_FAQ))
+      + '</div></section>')
+
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q[0], "acceptedAnswer": {"@type": "Answer", "text": a[0]}} for q, a in INFRA_FAQ]}
+    service_ld = {"@context": "https://schema.org", "@type": "Service", "name": "IT Infrastructure Management",
+                  "serviceType": "Managed IT services", "provider": IT_ORG, "areaServed": {"@type": "Country", "name": "Sri Lanka"},
+                  "url": IT + "/it-infrastructure"}
+
+    main = (hero_html + strip_html + manage_html + how_html + month_html + ways_html + pos_html + faq_html + IT_CTA())
+    page('it/it-infrastructure.html', 'it', 'it-infrastructure',
+         ('IT Infrastructure Management | Citadel IT Solutions', 'IT යටිතල පහසුකම් කළමනාකරණය | Citadel IT Solutions'),
+         'IT infrastructure management from Citadel IT Solutions: support, networks, cloud and email, backups, security and devices for companies in Sri Lanka.',
+         main, main_cls='if-page', ld=[IT_ORG, service_ld, faq_ld],
+         extra_css='\n  <link rel="stylesheet" href="css/infra.css" />',
+         extra_js='\n  <script src="js/infra.js" defer></script>')
+
+
 def build_it():
     cap = '<div class="cap-grid">' + ''.join(
         f'<a href="{href}" class="cap-card{" is-lead" if k == "pos" else ""}">' + tx('span', f'it.svc.{k}.by', *by, cls='cap-by')
@@ -1488,22 +1879,7 @@ def build_it():
          (('Build and test', 'ගොඩනැගීම සහ පරීක්ෂාව'), ('We build the automation and test it with real examples before switching it on.', 'ස්වයංක්‍රීයකරණය ගොඩනගා, ක්‍රියාත්මක කිරීමට පෙර සැබෑ උදාහරණ සමඟ පරීක්ෂා කරමු.')),
          (('Hand over and support', 'භාරදීම සහ සහාය'), ('We train your team and keep it running as your business changes.', 'ඔබේ කණ්ඩායම පුහුණු කර, ඔබේ ව්‍යාපාරය වෙනස් වන විට එය ක්‍රියාත්මකව තබා ගනිමු.'))])
 
-    service_page('it/it-infrastructure.html', 'it-infrastructure', 'infra', ('IT Infrastructure Management | Citadel IT Solutions', 'IT යටිතල පහසුකම් කළමනාකරණය | Citadel IT Solutions'),
-        'IT infrastructure management from Citadel IT Solutions: support, networks, cloud and email, backups, security and devices for companies in Sri Lanka.',
-        ('IT INFRASTRUCTURE MANAGEMENT', 'IT යටිතල පහසුකම් කළමනාකරණය'), ('Your company\'s IT, looked after.', 'ඔබේ සමාගමේ IT, රැකබලා ගනු ලැබේ.'),
-        ('We manage the computers, networks, cloud accounts and security your business runs on, so problems are fixed and prevented.', 'ඔබේ ව්‍යාපාරය රඳා පවතින පරිගණක, ජාල, වලාකුළු ගිණුම් සහ ආරක්ෂාව අපි කළමනාකරණය කරන නිසා ගැටලු විසඳී, වළක්වනු ලැබේ.'),
-        ('What we manage', 'අප කළමනාකරණය කරන දේ'),
-        [(('IT support', 'IT සහාය'), ('One number to call when something stops working, with remote and on-site help.', 'යමක් ක්‍රියා නොකරන විට ඇමතීමට එක් අංකයක්, දුරස්ථ සහ ස්ථානීය සහාය සමඟ.')),
-         (('Networks and Wi-Fi', 'ජාල සහ Wi-Fi'), ('Office networks, Wi-Fi, firewalls and internet connections.', 'කාර්යාල ජාල, Wi-Fi, ෆයර්වෝල් සහ අන්තර්ජාල සම්බන්ධතා.')),
-         (('Cloud and email', 'වලාකුළ සහ ඊමේල්'), ('Microsoft 365, Google Workspace, company email and file sharing.', 'Microsoft 365, Google Workspace, සමාගම් ඊමේල් සහ ගොනු බෙදාගැනීම.')),
-         (('Backups', 'උපස්ථ'), ('Regular backups of important data, checked so they can be restored.', 'වැදගත් දත්තවල නිතිපතා උපස්ථ, නැවත ලබා ගත හැකි දැයි පරීක්ෂා කර.')),
-         (('Security', 'ආරක්ෂාව'), ('Antivirus, updates, user accounts and access, so your data stays protected.', 'ඔබේ දත්ත ආරක්ෂිතව පවතින සේ ප්‍රතිවයිරස, යාවත්කාලීන, පරිශීලක ගිණුම් සහ ප්‍රවේශය.')),
-         (('Devices', 'උපාංග'), ('Buying advice, setup and care for computers, printers and other equipment.', 'පරිගණක, මුද්‍රණ යන්ත්‍ර සහ වෙනත් උපකරණ සඳහා මිලදී ගැනීමේ උපදෙස්, සැකසීම සහ නඩත්තුව.'))],
-        ('How we take over your IT', 'අප ඔබේ IT භාර ගන්නා ආකාරය'),
-        [(('Check', 'පරීක්ෂාව'), ('We list your devices, accounts and network and find the risks.', 'ඔබේ උපාංග, ගිණුම් සහ ජාලය ලැයිස්තුගත කර අවදානම් සොයා ගනිමු.')),
-         (('Fix', 'නිවැරදි කිරීම'), ('We fix urgent problems first, then tidy up the rest.', 'හදිසි ගැටලු මුලින්ම විසඳා, ඉතිරිය පිළිවෙළට සකසමු.')),
-         (('Manage', 'කළමනාකරණය'), ('We look after updates, backups and support every month.', 'සෑම මසකම යාවත්කාලීන, උපස්ථ සහ සහාය අපි බලාගනිමු.')),
-         (('Plan ahead', 'ඉදිරි සැලසුම'), ('We advise you on what to upgrade and when, before it fails.', 'අසාර්ථක වීමට පෙර කුමක් සහ කවදා යාවත්කාලීන කළ යුතුද යන්න අපි උපදෙස් දෙමු.'))])
+    build_infra()
 
     # ---- Industries
     main = (hero('it.indp.hero', ('INDUSTRIES', 'කර්මාන්ත'), ('Built for the businesses we serve.', 'අප සේවය කරන ව්‍යාපාර සඳහා ගොඩනගා ඇත.'),
