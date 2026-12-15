@@ -1,0 +1,23 @@
+/* Citadel POS industry pages and the POS page FAQ (it.citadeltriad.com).
+   Built by scripts/industry_pages.py. Same look as the IT Infrastructure FAQ. */
+.ind-faq .grp-head { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.ind-faq-list { display: grid; gap: 0.6rem; max-width: 860px; margin: clamp(1.75rem, 3vw, 2.5rem) auto 0; }
+.ind-faq-item { border: 1px solid var(--border-subtle); border-radius: 18px; background: var(--card-bg); overflow: hidden; }
+.ind-faq-q {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.05rem 1.25rem; font-size: 1rem; font-weight: 600; line-height: 1.4;
+  color: var(--text-primary); cursor: pointer; list-style: none;
+}
+.ind-faq-q::-webkit-details-marker { display: none; }
+.ind-faq-q:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: -2px; border-radius: 18px; }
+.ind-faq-icon { position: relative; width: 22px; height: 22px; flex: none; border: 1px solid var(--border-strong); border-radius: 50%; color: var(--accent-blue); }
+.ind-faq-icon::before, .ind-faq-icon::after {
+  content: ""; position: absolute; left: 50%; top: 50%; background: currentColor; border-radius: 2px; transform: translate(-50%, -50%);
+}
+.ind-faq-icon::before { width: 10px; height: 2px; }
+.ind-faq-icon::after { width: 2px; height: 10px; transition: transform 0.2s ease; }
+.ind-faq-item[open] .ind-faq-icon::after { transform: translate(-50%, -50%) scaleY(0); }
+.ind-faq-a { margin: 0; padding: 0 1.25rem 1.15rem; font-size: 0.95rem; line-height: 1.65; color: var(--text-secondary); }
+/* On the POS page the FAQ sits inside the page's own layout. */
+.pos-faq-wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem) clamp(3rem, 6vw, 5rem); }
+@media (prefers-reduced-motion: reduce) { .ind-faq-icon::after { transition: none; } }

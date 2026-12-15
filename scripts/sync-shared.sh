@@ -27,3 +27,7 @@ cp css/auto.css it/css/auto.css
 cp js/auto.js it/js/auto.js
 rm -f tech/css/auto.css tech/js/auto.js
 echo "Synced auto.css and auto.js into it/"
+# industry.css is used by the Citadel POS industry pages and the POS page FAQ on the IT site only.
+cp css/industry.css it/css/industry.css
+rm -f tech/css/industry.css
+echo "Synced industry.css into it/"

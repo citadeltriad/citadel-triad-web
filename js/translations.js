@@ -21,6 +21,14 @@ window.EXACT_SITE_TRANSLATIONS = {
       "automation": "Business Automation | Citadel IT Solutions",
       "it-infrastructure": "IT Infrastructure Management | Citadel IT Solutions",
       "industries": "Industries | Citadel IT Solutions",
+      "pos-supermarket": "POS System for Supermarkets in Sri Lanka | Citadel POS",
+      "pos-grocery-shop": "POS System for Grocery Shops in Sri Lanka | Citadel POS",
+      "pos-clothing-store": "POS System for Clothing Stores in Sri Lanka | Citadel POS",
+      "pos-shoe-shop": "POS System for Shoe Shops in Sri Lanka | Citadel POS",
+      "pos-cafe": "POS System for Cafes in Sri Lanka | Citadel POS",
+      "pos-restaurant": "Restaurant POS System in Sri Lanka | Citadel POS",
+      "pos-pharmacy": "Pharmacy POS System in Sri Lanka | Citadel POS",
+      "pos-hardware-shop": "POS System for Hardware Shops in Sri Lanka | Citadel POS",
       "how-we-work": "How We Work | Citadel IT Solutions",
       "it-contact": "Contact Citadel IT Solutions",
       "it-404": "Page not found",
@@ -299,6 +307,48 @@ window.EXACT_SITE_TRANSLATIONS = {
         "kicker": "Get started",
         "title": "Get your POS quote",
         "lead": "Tell us about your shop. We reply with a plan and a price."
+      }
+    },
+    "posx": {
+      "faq": {
+        "kicker": "QUESTIONS",
+        "title": "Frequently asked questions",
+        "0": {
+          "q": "How much does Citadel POS cost in Sri Lanka?",
+          "a": "The Starter plan is LKR 2,500 a month for one shop with one till, Business is LKR 5,500 for up to 3 tills and Enterprise is LKR 12,000 for up to 5 outlets. These prices are indicative. Paying yearly gives two months free. Hardware and setup are quoted separately."
+        },
+        "1": {
+          "q": "Does Citadel POS work without internet?",
+          "a": "Yes. The till keeps billing, printing and taking stock off when the internet is down. With the cloud dashboard, it sends the sales to the cloud once the connection is back."
+        },
+        "2": {
+          "q": "What hardware do I need?",
+          "a": "A Windows PC, a receipt printer (80 mm or 58 mm, any brand Windows can see) and a barcode scanner. A cash drawer, weighing scale, kitchen printer or label printer can be added for the trades that need them."
+        },
+        "3": {
+          "q": "Is the POS in Sinhala and Tamil?",
+          "a": "Yes. The till screens work in English, Sinhala and Tamil, and item names can be typed in any of them."
+        },
+        "4": {
+          "q": "Can I take card and LankaQR payments?",
+          "a": "Yes. A bill can be paid in cash, by card, by LankaQR or bank transfer, or split between them."
+        },
+        "5": {
+          "q": "Can it print tax invoices?",
+          "a": "Yes. The till can give a tax invoice for a bill as an A4 PDF, and lists every tax invoice given for any dates."
+        },
+        "6": {
+          "q": "What happens if the shop PC breaks?",
+          "a": "With the cloud dashboard, install Citadel POS on the new PC and choose Restore this till. Bills, items with their stock, customers, staff and settings come back from the cloud."
+        },
+        "7": {
+          "q": "Can I see my sales on my phone?",
+          "a": "Yes. The owner dashboard at my.citadeltriad.com shows sales, stock and customer balances. You connect your phone by scanning a QR code on the till."
+        },
+        "8": {
+          "q": "Which businesses is Citadel POS for?",
+          "a": "Supermarkets, grocery shops, clothing and shoe shops, cafes, restaurants, pharmacies and hardware shops, among others. Our team switches on the modules your trade needs."
+        }
       }
     },
     "chrome": {
@@ -1576,12 +1626,12 @@ window.EXACT_SITE_TRANSLATIONS = {
         "hero": {
           "kicker": "INDUSTRIES",
           "title": "Built for the businesses we serve.",
-          "lead": "Citadel POS is set up for four industries today. Our marketing, automation and IT services work for companies of any kind."
+          "lead": "Citadel POS has modules for each trade: weighing for supermarkets, size grids for clothing and shoes, tables and kitchen tickets for cafes and restaurants, batches and prescriptions for pharmacies. Our marketing, automation and IT services work for companies of any kind."
         },
         "pos": {
           "kicker": "CITADEL POS",
           "title": "Industries Citadel POS is set up for",
-          "lead": "Each industry gets the core system plus the modules it needs."
+          "lead": "Each industry gets the core system plus the modules it needs. Pick yours to see how it works."
         },
         "other": {
           "kicker": "OTHER SERVICES",
@@ -1589,49 +1639,1059 @@ window.EXACT_SITE_TRANSLATIONS = {
           "lead": "Digital marketing, business automation and IT infrastructure management are not tied to one industry. Tell us about your business and we will tell you how we can help."
         }
       },
-      "ind": {
-        "retail": {
+      "ind2hub": {
+        "pos-supermarket": {
           "status": "Citadel POS",
-          "name": "Retail shops",
-          "desc": "Clothing, hardware, electronics, books and other shops.",
-          "tags": {
-            "0": "Stock",
-            "1": "Barcodes and labels",
-            "2": "Customers",
-            "3": "Loyalty points"
-          }
+          "name": "Supermarkets",
+          "desc": "Sell by weight, scale labels, packs, offers and several tills on one item list.",
+          "link": "See how it works"
         },
-        "super": {
+        "pos-grocery-shop": {
           "status": "Citadel POS",
-          "name": "Supermarkets and grocery",
-          "desc": "Supermarkets, grocery and mini-marts with many items and fast checkouts.",
-          "tags": {
-            "0": "Stock",
-            "1": "Barcodes and labels",
-            "2": "Weighing scale",
-            "3": "Suppliers and purchasing"
-          }
+          "name": "Grocery shops",
+          "desc": "Customer credit with limits, sell by weight, SMS receipts and a phone as stock scanner.",
+          "link": "See how it works"
         },
-        "food": {
+        "pos-clothing-store": {
           "status": "Citadel POS",
-          "name": "Restaurants and cafes",
-          "desc": "Restaurants, cafes, bakeries and takeaways.",
-          "tags": {
-            "0": "Tables",
-            "1": "Kitchen orders (KOT)",
-            "2": "Recipes",
-            "3": "Stock"
-          }
+          "name": "Clothing stores",
+          "desc": "Size and colour grid, barcode labels, laybys, gift vouchers and exchanges.",
+          "link": "See how it works"
         },
-        "pharma": {
+        "pos-shoe-shop": {
+          "status": "Citadel POS",
+          "name": "Shoe shops",
+          "desc": "Size grid in shoe-size order, labels, laybys, offers and exchanges.",
+          "link": "See how it works"
+        },
+        "pos-cafe": {
+          "status": "Citadel POS",
+          "name": "Cafes",
+          "desc": "Tables, kitchen tickets, recipes that take ingredients off stock, offers and loyalty.",
+          "link": "See how it works"
+        },
+        "pos-restaurant": {
+          "status": "Citadel POS",
+          "name": "Restaurants",
+          "desc": "Tables, kitchen printer tickets (KOT), service charge and recipes.",
+          "link": "See how it works"
+        },
+        "pos-pharmacy": {
           "status": "Citadel POS",
           "name": "Pharmacies",
-          "desc": "Pharmacies and medical shops that track batches and expiry dates.",
-          "tags": {
-            "0": "Batch and expiry",
-            "1": "Prescriptions",
-            "2": "Stock",
-            "3": "Customers"
+          "desc": "Batches and expiry, soonest to expire sold first, prescription register, strips and boxes.",
+          "link": "See how it works"
+        },
+        "pos-hardware-shop": {
+          "status": "Citadel POS",
+          "name": "Hardware shops",
+          "desc": "Units and packs, dealer prices, credit accounts, cheques and quotations.",
+          "link": "See how it works"
+        }
+      },
+      "ind2": {
+        "supermarket": {
+          "wa": "Ask for a demo on WhatsApp",
+          "plans": "See plans and prices",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "Grocery shops",
+              "desc": "Customer credit with limits, sell by weight, SMS receipts and a phone as stock scanner.",
+              "link": "See how it works"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "Pharmacies",
+              "desc": "Batches and expiry, soonest to expire sold first, prescription register, strips and boxes.",
+              "link": "See how it works"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "Hardware shops",
+              "desc": "Units and packs, dealer prices, credit accounts, cheques and quotations.",
+              "link": "See how it works"
+            },
+            "all": "All industries",
+            "kicker": "NEARBY TRADES",
+            "title": "Citadel POS for other businesses"
+          },
+          "hero": {
+            "kicker": "CITADEL POS FOR SUPERMARKETS",
+            "title": "POS system for supermarkets",
+            "lead": "Citadel POS runs the checkouts of a Sri Lankan supermarket or mini-mart. It sells loose goods by weight, reads scale labels, sells single items and packs, runs offers and loyalty, and keeps several tills on one item list, even when the internet is down."
+          },
+          "feat": {
+            "kicker": "WHAT IT DOES",
+            "title": "What Citadel POS does for supermarkets"
+          },
+          "f": {
+            "0": {
+              "t": "Sell by weight",
+              "d": "Vegetables, rice and dhal are priced per kg. Type the weight or tap 250 g, 500 g or 1 kg, and the line reads 0.750 kg × Rs. 400.00/kg."
+            },
+            "1": {
+              "t": "Scale barcode labels",
+              "d": "Labels printed by the weighing scale add the item and its weight with one scan."
+            },
+            "2": {
+              "t": "Singles and packs",
+              "d": "Sell one soap or a pack of four, each with its own price and barcode. Stock is kept in singles."
+            },
+            "3": {
+              "t": "Offers and loyalty",
+              "d": "Set offers that the till applies by itself, and give regular customers loyalty points."
+            },
+            "4": {
+              "t": "Reorders and supplier orders",
+              "d": "A reorder list shows what is running low, and purchase orders go to your suppliers."
+            }
+          },
+          "day": {
+            "kicker": "A DAY WITH CITADEL POS",
+            "title": "A day in the shop"
+          },
+          "d": {
+            "0": {
+              "t": "Opening",
+              "d": "Each cashier signs in with a PIN and opens the day with the float in the drawer."
+            },
+            "1": {
+              "t": "The evening rush",
+              "d": "Scanning, weighing and offers on every till at once, with held bills for customers who forgot something."
+            },
+            "2": {
+              "t": "Stock",
+              "d": "Staff count shelves with their phones, and deliveries are received by the pack."
+            },
+            "3": {
+              "t": "Closing",
+              "d": "The Z report shows cash, card and refunds for each till, and the owner sees the day on the phone."
+            }
+          },
+          "hw": {
+            "kicker": "HARDWARE",
+            "title": "What you need at the counter",
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+          },
+          "h": {
+            "0": {
+              "t": "Barcode scanner",
+              "d": "Plugs in and works like a keyboard, with no setup."
+            },
+            "1": {
+              "t": "Label-printing weighing scale",
+              "d": "For the vegetable and meat counters."
+            },
+            "2": {
+              "t": "Customer display",
+              "d": "A second screen that shows the customer each item and the total."
+            }
+          },
+          "price": {
+            "kicker": "PRICE",
+            "title": "How much it costs",
+            "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
+            "cta": "See all plans"
+          },
+          "faq": {
+            "kicker": "QUESTIONS",
+            "title": "Frequently asked questions",
+            "0": {
+              "q": "Can several tills share one item list?",
+              "a": "Yes. Tills in one branch share the item list and one stock count, so a price changed once is right on every till."
+            },
+            "1": {
+              "q": "Does it work with my weighing scale?",
+              "a": "It reads the barcode labels a label-printing scale prints. Ask us about your scale model and we will check it before you buy anything."
+            },
+            "2": {
+              "q": "Can I run offers like buy two, get one?",
+              "a": "Yes. Offers are set once in the Offers screen and the till applies them on every bill."
+            },
+            "3": {
+              "q": "How do we count stock in a big shop?",
+              "a": "Start a count on the till and staff join with their phones by scanning a QR code. Two people counting one item on different shelves add up."
+            },
+            "4": {
+              "q": "Can it handle more than one branch?",
+              "a": "Yes. Goods can be sent between branches, and the owner dashboard shows sales and stock branch by branch."
+            }
+          }
+        },
+        "groceryshop": {
+          "wa": "Ask for a demo on WhatsApp",
+          "plans": "See plans and prices",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "Supermarkets",
+              "desc": "Sell by weight, scale labels, packs, offers and several tills on one item list.",
+              "link": "See how it works"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "Hardware shops",
+              "desc": "Units and packs, dealer prices, credit accounts, cheques and quotations.",
+              "link": "See how it works"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "Pharmacies",
+              "desc": "Batches and expiry, soonest to expire sold first, prescription register, strips and boxes.",
+              "link": "See how it works"
+            },
+            "all": "All industries",
+            "kicker": "NEARBY TRADES",
+            "title": "Citadel POS for other businesses"
+          },
+          "hero": {
+            "kicker": "CITADEL POS FOR GROCERY SHOPS",
+            "title": "POS system for grocery shops",
+            "lead": "Citadel POS replaces the credit book and the calculator in a neighbourhood grocery shop. It keeps each customer's account with a limit, sells loose goods by weight, takes cash, card and LankaQR, and shows what is running low. One till is enough to start."
+          },
+          "feat": {
+            "kicker": "WHAT IT DOES",
+            "title": "What Citadel POS does for grocery shops"
+          },
+          "f": {
+            "0": {
+              "t": "Credit accounts",
+              "d": "Put part of a bill on a customer's account, with a limit for each customer. Going over it needs the owner's PIN."
+            },
+            "1": {
+              "t": "Who owes what",
+              "d": "One list shows every balance and each customer's statement. Payments print a slip."
+            },
+            "2": {
+              "t": "Sell by weight",
+              "d": "Sugar, rice and onions sold by the kg, with quick buttons for common weights."
+            },
+            "3": {
+              "t": "SMS receipts",
+              "d": "Send the bill to the customer by SMS when the paper roll runs out or they ask for it."
+            }
+          },
+          "day": {
+            "kicker": "A DAY WITH CITADEL POS",
+            "title": "A day in the shop"
+          },
+          "d": {
+            "0": {
+              "t": "Morning",
+              "d": "Bread and milk deliveries go in with Receive stock, with the price paid."
+            },
+            "1": {
+              "t": "Through the day",
+              "d": "Regular customers buy on account. The till stops at their limit unless you approve."
+            },
+            "2": {
+              "t": "Payday",
+              "d": "Customers settle their accounts and get a printed slip with the new balance."
+            },
+            "3": {
+              "t": "Closing",
+              "d": "The day close counts cash, card and money put on account, so the drawer adds up."
+            }
+          },
+          "hw": {
+            "kicker": "HARDWARE",
+            "title": "What you need at the counter",
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+          },
+          "h": {
+            "0": {
+              "t": "One PC and a receipt printer",
+              "d": "An 80 mm or 58 mm printer of any brand that Windows can see."
+            },
+            "1": {
+              "t": "Barcode scanner",
+              "d": "For packed goods. Loose goods are tapped or searched by name."
+            },
+            "2": {
+              "t": "Your phone",
+              "d": "To count stock and to see the day's sales from home."
+            }
+          },
+          "price": {
+            "kicker": "PRICE",
+            "title": "How much it costs",
+            "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
+            "cta": "See all plans"
+          },
+          "faq": {
+            "kicker": "QUESTIONS",
+            "title": "Frequently asked questions",
+            "0": {
+              "q": "Can I give credit to regular customers?",
+              "a": "Yes. Each customer has an account and a credit limit. A cashier can add customers but cannot raise a limit."
+            },
+            "1": {
+              "q": "Do I need internet?",
+              "a": "No. Billing works offline. Internet is only needed for SMS receipts and to see sales on your phone."
+            },
+            "2": {
+              "q": "Can customers pay with LankaQR?",
+              "a": "Yes. LankaQR and bank transfers are a payment type on the till, next to cash and card."
+            },
+            "3": {
+              "q": "Is it hard for my staff to learn?",
+              "a": "The screens are in Sinhala, Tamil or English, and we train your staff before you start."
+            },
+            "4": {
+              "q": "How much does it cost for a small shop?",
+              "a": "The Starter plan for one shop with one till is LKR 2,500 a month (indicative). Hardware is quoted separately."
+            }
+          }
+        },
+        "clothingstore": {
+          "wa": "Ask for a demo on WhatsApp",
+          "plans": "See plans and prices",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "Shoe shops",
+              "desc": "Size grid in shoe-size order, labels, laybys, offers and exchanges.",
+              "link": "See how it works"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "Supermarkets",
+              "desc": "Sell by weight, scale labels, packs, offers and several tills on one item list.",
+              "link": "See how it works"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "Grocery shops",
+              "desc": "Customer credit with limits, sell by weight, SMS receipts and a phone as stock scanner.",
+              "link": "See how it works"
+            },
+            "all": "All industries",
+            "kicker": "NEARBY TRADES",
+            "title": "Citadel POS for other businesses"
+          },
+          "hero": {
+            "kicker": "CITADEL POS FOR CLOTHING STORES",
+            "title": "POS system for clothing stores",
+            "lead": "Citadel POS keeps every size in every colour of a Sri Lankan clothing store or boutique as its own stock line. It prints barcode labels, takes laybys and gift vouchers, turns exchanges into store credit and moves stock between branches."
+          },
+          "feat": {
+            "kicker": "WHAT IT DOES",
+            "title": "What Citadel POS does for clothing stores"
+          },
+          "f": {
+            "0": {
+              "t": "Size and colour grid",
+              "d": "Type the sizes and colours once and every combination becomes its own item, like Linen shirt - M Navy, with its own stock."
+            },
+            "1": {
+              "t": "Price by size",
+              "d": "Larger sizes can sell for more. Change a size's price for all colours at once."
+            },
+            "2": {
+              "t": "Barcode labels",
+              "d": "Print labels for new stock so every piece scans at the counter."
+            },
+            "3": {
+              "t": "Laybys and gift vouchers",
+              "d": "Hold an outfit against a deposit until it is paid off, and sell vouchers for gifts."
+            },
+            "4": {
+              "t": "Exchanges to store credit",
+              "d": "A return can go back as store credit the customer spends later."
+            }
+          },
+          "day": {
+            "kicker": "A DAY WITH CITADEL POS",
+            "title": "A day in the shop"
+          },
+          "d": {
+            "0": {
+              "t": "New stock arrives",
+              "d": "Enter the grid of sizes and colours with how many came, then print the labels."
+            },
+            "1": {
+              "t": "A busy Saturday",
+              "d": "Tap a shirt and the till shows the grid with how many are left in each size."
+            },
+            "2": {
+              "t": "Season sale",
+              "d": "Run offers on a range without changing each price by hand."
+            },
+            "3": {
+              "t": "End of month",
+              "d": "See which sizes and colours sold, and send slow stock to the branch that sells it."
+            }
+          },
+          "hw": {
+            "kicker": "HARDWARE",
+            "title": "What you need at the counter",
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+          },
+          "h": {
+            "0": {
+              "t": "Barcode label printer",
+              "d": "For swing tags and price labels."
+            },
+            "1": {
+              "t": "Barcode scanner",
+              "d": "Reads the labels at the counter."
+            },
+            "2": {
+              "t": "Receipt printer and cash drawer",
+              "d": "The drawer opens by itself for cash payments."
+            }
+          },
+          "price": {
+            "kicker": "PRICE",
+            "title": "How much it costs",
+            "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
+            "cta": "See all plans"
+          },
+          "faq": {
+            "kicker": "QUESTIONS",
+            "title": "Frequently asked questions",
+            "0": {
+              "q": "How does the size and colour grid work?",
+              "a": "You type sizes (S, M, L or 28, 30, 32) and colours. Each pair becomes a variant with its own stock and barcode, shown as a grid with totals."
+            },
+            "1": {
+              "q": "Can customers exchange clothes?",
+              "a": "Yes. Find the bill, take the item back and give cash, card or store credit for a later visit."
+            },
+            "2": {
+              "q": "Can I take a deposit and hold an item?",
+              "a": "Yes, with a layby. The customer pays in parts and takes the item when it is paid off."
+            },
+            "3": {
+              "q": "Can I move stock between my shops?",
+              "a": "Yes. Send goods to another branch from the till, and that branch receives them into its stock."
+            },
+            "4": {
+              "q": "Can I sell gift vouchers?",
+              "a": "Yes. Vouchers are sold at the till and spent later as payment on a bill."
+            }
+          }
+        },
+        "shoeshop": {
+          "wa": "Ask for a demo on WhatsApp",
+          "plans": "See plans and prices",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "Clothing stores",
+              "desc": "Size and colour grid, barcode labels, laybys, gift vouchers and exchanges.",
+              "link": "See how it works"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "Grocery shops",
+              "desc": "Customer credit with limits, sell by weight, SMS receipts and a phone as stock scanner.",
+              "link": "See how it works"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "Supermarkets",
+              "desc": "Sell by weight, scale labels, packs, offers and several tills on one item list.",
+              "link": "See how it works"
+            },
+            "all": "All industries",
+            "kicker": "NEARBY TRADES",
+            "title": "Citadel POS for other businesses"
+          },
+          "hero": {
+            "kicker": "CITADEL POS FOR SHOE SHOPS",
+            "title": "POS system for shoe shops",
+            "lead": "Citadel POS tracks every shoe by size and colour in size order, so a Sri Lankan footwear shop knows at a glance whether a size 8 in black is in the back. It prints box labels, holds pairs on layby, runs offers and handles size exchanges."
+          },
+          "feat": {
+            "kicker": "WHAT IT DOES",
+            "title": "What Citadel POS does for shoe shops"
+          },
+          "f": {
+            "0": {
+              "t": "Sizes in order",
+              "d": "Number sizes go smallest first (5, 6, 7, 8), across the grid, with colours down the side."
+            },
+            "1": {
+              "t": "Stock per pair",
+              "d": "Each size in each colour has its own count, with out of stock and running low in colour."
+            },
+            "2": {
+              "t": "Box labels",
+              "d": "Print a barcode for each box so the right size scans at the counter."
+            },
+            "3": {
+              "t": "Size exchanges",
+              "d": "Swap a pair for another size, or give store credit if the size is not in."
+            }
+          },
+          "day": {
+            "kicker": "A DAY WITH CITADEL POS",
+            "title": "A day in the shop"
+          },
+          "d": {
+            "0": {
+              "t": "Delivery",
+              "d": "Enter how many of each size came in each colour, then print the box labels."
+            },
+            "1": {
+              "t": "A customer asks for size 9",
+              "d": "Tap the style and the grid shows which colours have a 9 left."
+            },
+            "2": {
+              "t": "School season",
+              "d": "Hold pairs on layby for parents who pay in parts."
+            },
+            "3": {
+              "t": "Closing",
+              "d": "See the day's pairs sold by style and size on the Z report and the owner dashboard."
+            }
+          },
+          "hw": {
+            "kicker": "HARDWARE",
+            "title": "What you need at the counter",
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+          },
+          "h": {
+            "0": {
+              "t": "Label printer",
+              "d": "For box and price labels."
+            },
+            "1": {
+              "t": "Barcode scanner",
+              "d": "Scanning a box adds that size and colour straight away."
+            },
+            "2": {
+              "t": "Receipt printer",
+              "d": "80 mm or 58 mm, any brand Windows can see."
+            }
+          },
+          "price": {
+            "kicker": "PRICE",
+            "title": "How much it costs",
+            "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
+            "cta": "See all plans"
+          },
+          "faq": {
+            "kicker": "QUESTIONS",
+            "title": "Frequently asked questions",
+            "0": {
+              "q": "Can I see stock by size and colour?",
+              "a": "Yes. Each style shows a grid with sizes across and colours down, the count in each, and totals."
+            },
+            "1": {
+              "q": "Can a customer swap for another size?",
+              "a": "Yes. Return the pair from its bill and sell the new size, or give store credit if it is not in stock."
+            },
+            "2": {
+              "q": "Can bigger sizes have a higher price?",
+              "a": "Yes. Each size can have its own price, and the till shows it under the size."
+            },
+            "3": {
+              "q": "Does it work for a shop with two branches?",
+              "a": "Yes. Send pairs between branches, and see each branch's stock on the owner dashboard."
+            }
+          }
+        },
+        "cafe": {
+          "wa": "Ask for a demo on WhatsApp",
+          "plans": "See plans and prices",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "Restaurants",
+              "desc": "Tables, kitchen printer tickets (KOT), service charge and recipes.",
+              "link": "See how it works"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "Supermarkets",
+              "desc": "Sell by weight, scale labels, packs, offers and several tills on one item list.",
+              "link": "See how it works"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "Grocery shops",
+              "desc": "Customer credit with limits, sell by weight, SMS receipts and a phone as stock scanner.",
+              "link": "See how it works"
+            },
+            "all": "All industries",
+            "kicker": "NEARBY TRADES",
+            "title": "Citadel POS for other businesses"
+          },
+          "hero": {
+            "kicker": "CITADEL POS FOR CAFES",
+            "title": "POS system for cafes",
+            "lead": "Citadel POS takes a Sri Lankan cafe's orders at the counter or the table, sends them to the kitchen or barista with notes like no sugar, and takes the milk, coffee and flour each item uses off stock. It splits bills, runs offers and gives regulars loyalty points."
+          },
+          "feat": {
+            "kicker": "WHAT IT DOES",
+            "title": "What Citadel POS does for cafes"
+          },
+          "f": {
+            "0": {
+              "t": "Counter and table orders",
+              "d": "Sell to go at the counter, or seat guests at a table and add to their bill."
+            },
+            "1": {
+              "t": "Kitchen tickets with notes",
+              "d": "Each order prints only what is new, with notes like no sugar or extra hot under the item."
+            },
+            "2": {
+              "t": "Recipes",
+              "d": "A cappuccino takes its coffee and milk off stock, and its cost shows your profit."
+            },
+            "3": {
+              "t": "Offers and loyalty",
+              "d": "Happy-hour offers and points for regulars, applied by the till."
+            }
+          },
+          "day": {
+            "kicker": "A DAY WITH CITADEL POS",
+            "title": "A day in the business"
+          },
+          "d": {
+            "0": {
+              "t": "Opening",
+              "d": "Milk and bread go in with Receive stock as they arrive."
+            },
+            "1": {
+              "t": "Morning rush",
+              "d": "Counter orders print straight to the barista while table guests keep their bill open."
+            },
+            "2": {
+              "t": "Friends paying apart",
+              "d": "Split the bill: each guest pays for what they had and the rest stays at the table."
+            },
+            "3": {
+              "t": "Closing",
+              "d": "The day cannot close while a table is open, and you see what each item cost to make."
+            }
+          },
+          "hw": {
+            "kicker": "HARDWARE",
+            "title": "What you need at the counter",
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+          },
+          "h": {
+            "0": {
+              "t": "Kitchen or bar printer",
+              "d": "A network printer by the coffee machine, or the receipt printer if you are small."
+            },
+            "1": {
+              "t": "Touch screen PC",
+              "d": "Items and categories are tapped, so a touch screen is fastest."
+            },
+            "2": {
+              "t": "Receipt printer and drawer",
+              "d": "Prints the guest bill and receipts."
+            }
+          },
+          "price": {
+            "kicker": "PRICE",
+            "title": "How much it costs",
+            "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
+            "cta": "See all plans"
+          },
+          "faq": {
+            "kicker": "QUESTIONS",
+            "title": "Frequently asked questions",
+            "0": {
+              "q": "Does it print orders for the barista?",
+              "a": "Yes. Send to kitchen prints a ticket on a kitchen or bar printer with only the new items and their notes."
+            },
+            "1": {
+              "q": "Can it track milk and coffee stock?",
+              "a": "Yes. Give each drink a recipe, for example 0.2 l milk, and each sale takes it off stock."
+            },
+            "2": {
+              "q": "Can guests split the bill?",
+              "a": "Yes. Choose what one guest pays for, take their payment, and the rest stays open at the table."
+            },
+            "3": {
+              "q": "Can I give loyalty points?",
+              "a": "Yes. Regular customers collect points on their bills and spend them later."
+            }
+          }
+        },
+        "restaurant": {
+          "wa": "Ask for a demo on WhatsApp",
+          "plans": "See plans and prices",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "Cafes",
+              "desc": "Tables, kitchen tickets, recipes that take ingredients off stock, offers and loyalty.",
+              "link": "See how it works"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "Supermarkets",
+              "desc": "Sell by weight, scale labels, packs, offers and several tills on one item list.",
+              "link": "See how it works"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "Grocery shops",
+              "desc": "Customer credit with limits, sell by weight, SMS receipts and a phone as stock scanner.",
+              "link": "See how it works"
+            },
+            "all": "All industries",
+            "kicker": "NEARBY TRADES",
+            "title": "Citadel POS for other businesses"
+          },
+          "hero": {
+            "kicker": "CITADEL POS FOR RESTAURANTS",
+            "title": "Restaurant POS system",
+            "lead": "Citadel POS runs a Sri Lankan restaurant from the table to the kitchen. Waiters open a bill at each table, kitchen order tickets (KOT) print on the kitchen printer, the service charge is added at payment, and recipes take ingredients off stock so you know what each dish costs."
+          },
+          "feat": {
+            "kicker": "WHAT IT DOES",
+            "title": "What Citadel POS does for restaurants"
+          },
+          "f": {
+            "0": {
+              "t": "Table plan",
+              "d": "Every table shows free or busy, how much is on it and how long the guests have been there."
+            },
+            "1": {
+              "t": "KOT to the kitchen printer",
+              "d": "Only new items print, and anything taken off prints as CANCEL. If the printer fails, the items go on the next ticket."
+            },
+            "2": {
+              "t": "Service charge",
+              "d": "Added to table bills at payment, worked out after discounts, with or without tax on it."
+            },
+            "3": {
+              "t": "Recipe costing",
+              "d": "A dish's ingredients add up to what it costs to make, and selling it takes them off stock."
+            },
+            "4": {
+              "t": "Move and split tables",
+              "d": "Move a bill to another table, or let each guest pay their part."
+            }
+          },
+          "day": {
+            "kicker": "A DAY WITH CITADEL POS",
+            "title": "A day in the business"
+          },
+          "d": {
+            "0": {
+              "t": "Before service",
+              "d": "Vegetables, meat and rice go into stock as deliveries come in."
+            },
+            "1": {
+              "t": "Lunch service",
+              "d": "Waiters seat guests, send orders to the kitchen and add more as the table orders."
+            },
+            "2": {
+              "t": "The bill",
+              "d": "Print the guest bill to check, then take payment with the service charge added."
+            },
+            "3": {
+              "t": "Closing",
+              "d": "The day closes only when every table is paid, and the report shows sales and service charge."
+            }
+          },
+          "hw": {
+            "kicker": "HARDWARE",
+            "title": "What you need at the counter",
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+          },
+          "h": {
+            "0": {
+              "t": "Kitchen printer",
+              "d": "A network printer in the kitchen, set by its IP address."
+            },
+            "1": {
+              "t": "Touch screen PC",
+              "d": "For waiters tapping tables and dishes."
+            },
+            "2": {
+              "t": "Receipt printer and drawer",
+              "d": "For guest bills, receipts and cash."
+            }
+          },
+          "price": {
+            "kicker": "PRICE",
+            "title": "How much it costs",
+            "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
+            "cta": "See all plans"
+          },
+          "faq": {
+            "kicker": "QUESTIONS",
+            "title": "Frequently asked questions",
+            "0": {
+              "q": "Does it print KOT to the kitchen?",
+              "a": "Yes. Kitchen order tickets print on a kitchen printer on the network or one connected to the PC."
+            },
+            "1": {
+              "q": "Can it add a service charge?",
+              "a": "Yes. Set the service charge percentage once, and choose whether tax applies to it."
+            },
+            "2": {
+              "q": "What if the kitchen printer stops?",
+              "a": "The bill is still saved, and the same items go on the next ticket once it prints."
+            },
+            "3": {
+              "q": "Can I see what each dish costs?",
+              "a": "Yes. With recipes, the ingredients' cost prices add up to the dish's cost, and reports use it for profit."
+            },
+            "4": {
+              "q": "Does it work for takeaway too?",
+              "a": "Yes. Takeaway orders are sold at the counter like any sale, with or without a kitchen ticket."
+            }
+          }
+        },
+        "pharmacy": {
+          "wa": "Ask for a demo on WhatsApp",
+          "plans": "See plans and prices",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "Supermarkets",
+              "desc": "Sell by weight, scale labels, packs, offers and several tills on one item list.",
+              "link": "See how it works"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "Grocery shops",
+              "desc": "Customer credit with limits, sell by weight, SMS receipts and a phone as stock scanner.",
+              "link": "See how it works"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "Hardware shops",
+              "desc": "Units and packs, dealer prices, credit accounts, cheques and quotations.",
+              "link": "See how it works"
+            },
+            "all": "All industries",
+            "kicker": "NEARBY TRADES",
+            "title": "Citadel POS for other businesses"
+          },
+          "hero": {
+            "kicker": "CITADEL POS FOR PHARMACIES",
+            "title": "Pharmacy POS system",
+            "lead": "Citadel POS keeps a Sri Lankan pharmacy's medicines by batch and expiry date, sells the soonest to expire first and stops expired batches at the till. It records prescriptions and controlled drugs with the doctor's SLMC number, and sells by the tablet, strip or box."
+          },
+          "feat": {
+            "kicker": "WHAT IT DOES",
+            "title": "What Citadel POS does for pharmacies"
+          },
+          "f": {
+            "0": {
+              "t": "Batch and expiry",
+              "d": "Each delivery is received with its batch number and expiry date, and the receipt prints them under the item."
+            },
+            "1": {
+              "t": "Expired stock stopped",
+              "d": "A red tag shows an expired batch and the bill cannot be paid. A yellow tag warns 30 days ahead."
+            },
+            "2": {
+              "t": "Prescription register",
+              "d": "Prescription medicines ask for the patient, doctor and date. Controlled drugs also need the SLMC number. Print the register as a PDF."
+            },
+            "3": {
+              "t": "Tablets, strips and boxes",
+              "d": "Stock is kept in tablets. A strip of 10 or a box of 100 has its own price and barcode."
+            },
+            "4": {
+              "t": "Batch recall",
+              "d": "Find every bill that sold a batch, with the customer's phone, for a recall notice."
+            }
+          },
+          "day": {
+            "kicker": "A DAY WITH CITADEL POS",
+            "title": "A day in the business"
+          },
+          "d": {
+            "0": {
+              "t": "Delivery",
+              "d": "Receive 3 boxes of 100 and they go in as 300 tablets, each with the batch and expiry."
+            },
+            "1": {
+              "t": "A prescription",
+              "d": "The till asks for the prescription details before payment and prints them on the receipt."
+            },
+            "2": {
+              "t": "Expiry check",
+              "d": "The Expiry dates page lists every batch on the shelf by date, so short-dated stock is moved first."
+            },
+            "3": {
+              "t": "Inspection",
+              "d": "Save the prescription and controlled drug register for any days as an A4 PDF."
+            }
+          },
+          "hw": {
+            "kicker": "HARDWARE",
+            "title": "What you need at the counter",
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+          },
+          "h": {
+            "0": {
+              "t": "Barcode scanner",
+              "d": "Reads the pack barcode, so a strip or a box goes on the bill straight away."
+            },
+            "1": {
+              "t": "Receipt printer",
+              "d": "Prints the batch, expiry and prescription under each item."
+            },
+            "2": {
+              "t": "A4 printer",
+              "d": "For the prescription register and tax invoices."
+            }
+          },
+          "price": {
+            "kicker": "PRICE",
+            "title": "How much it costs",
+            "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
+            "cta": "See all plans"
+          },
+          "faq": {
+            "kicker": "QUESTIONS",
+            "title": "Frequently asked questions",
+            "0": {
+              "q": "Does it sell the oldest stock first?",
+              "a": "Yes. The till takes stock from the batch that expires soonest first."
+            },
+            "1": {
+              "q": "Can it stop expired medicine being sold?",
+              "a": "Yes. By default a bill with an expired batch cannot be paid until the batch is written off. A manager can change this to a warning."
+            },
+            "2": {
+              "q": "Does it keep a prescription register?",
+              "a": "Yes. Every bill that filled a prescription is listed with the patient, doctor and medicines, searchable by SLMC number, with a controlled drugs filter."
+            },
+            "3": {
+              "q": "Can I sell single tablets and full boxes?",
+              "a": "Yes. Tapping the item asks one tablet, strip of 10 or box of 100, with how many of each are left."
+            },
+            "4": {
+              "q": "Can I find who bought a recalled batch?",
+              "a": "Yes. Batch recall finds every bill that sold it, with the date, customer, phone and quantity."
+            }
+          }
+        },
+        "hardwareshop": {
+          "wa": "Ask for a demo on WhatsApp",
+          "plans": "See plans and prices",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "Grocery shops",
+              "desc": "Customer credit with limits, sell by weight, SMS receipts and a phone as stock scanner.",
+              "link": "See how it works"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "Supermarkets",
+              "desc": "Sell by weight, scale labels, packs, offers and several tills on one item list.",
+              "link": "See how it works"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "Clothing stores",
+              "desc": "Size and colour grid, barcode labels, laybys, gift vouchers and exchanges.",
+              "link": "See how it works"
+            },
+            "all": "All industries",
+            "kicker": "NEARBY TRADES",
+            "title": "Citadel POS for other businesses"
+          },
+          "hero": {
+            "kicker": "CITADEL POS FOR HARDWARE SHOPS",
+            "title": "POS system for hardware shops",
+            "lead": "Citadel POS sells a Sri Lankan hardware, paint or electrical shop's stock by the metre, kg, piece or box. It gives contractors and dealers their own price level, keeps credit accounts and post-dated cheques, and turns quotations into bills."
+          },
+          "feat": {
+            "kicker": "WHAT IT DOES",
+            "title": "What Citadel POS does for hardware shops"
+          },
+          "f": {
+            "0": {
+              "t": "Metres, kg and boxes",
+              "d": "Wire sells by the metre and nails by the kg or the box. Each pack has its own price and barcode."
+            },
+            "1": {
+              "t": "Retail, wholesale and dealer prices",
+              "d": "Set a customer to dealer prices and every line changes as soon as they are on the bill."
+            },
+            "2": {
+              "t": "Credit and cheques",
+              "d": "Contractors buy on account within a limit, and cheques are kept with their dates until they clear."
+            },
+            "3": {
+              "t": "Quotations and orders",
+              "d": "Give a quotation for a job, and turn it into an order or a bill when the customer agrees."
+            }
+          },
+          "day": {
+            "kicker": "A DAY WITH CITADEL POS",
+            "title": "A day in the shop"
+          },
+          "d": {
+            "0": {
+              "t": "Morning",
+              "d": "A contractor calls for a quotation. Print it and keep it on the till."
+            },
+            "1": {
+              "t": "Midday",
+              "d": "The quotation becomes a bill at dealer prices, half on account and half by cheque."
+            },
+            "2": {
+              "t": "Delivery from the supplier",
+              "d": "Receive cable by the roll and it goes into stock in metres."
+            },
+            "3": {
+              "t": "Closing",
+              "d": "See cheques due to clear, money on account and the day's sales."
+            }
+          },
+          "hw": {
+            "kicker": "HARDWARE",
+            "title": "What you need at the counter",
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+          },
+          "h": {
+            "0": {
+              "t": "Barcode scanner",
+              "d": "For boxed goods and pack barcodes."
+            },
+            "1": {
+              "t": "Label printer",
+              "d": "Shelf and bin labels for loose items."
+            },
+            "2": {
+              "t": "A4 printer",
+              "d": "For quotations and tax invoices."
+            }
+          },
+          "price": {
+            "kicker": "PRICE",
+            "title": "How much it costs",
+            "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
+            "cta": "See all plans"
+          },
+          "faq": {
+            "kicker": "QUESTIONS",
+            "title": "Frequently asked questions",
+            "0": {
+              "q": "Can I sell by the metre or kg?",
+              "a": "Yes. Each item has a unit (metre, kg, piece) and can also come in packs like a roll or a box."
+            },
+            "1": {
+              "q": "Can contractors get a different price?",
+              "a": "Yes. Set a customer to wholesale or dealer prices. Items with no price at that level sell at retail."
+            },
+            "2": {
+              "q": "Can it keep track of cheques?",
+              "a": "Yes. Cheques taken as payment are kept with their dates so you see which are due."
+            },
+            "3": {
+              "q": "Can I give a quotation first?",
+              "a": "Yes. A quotation keeps its prices for the customer and becomes a bill when they buy."
+            }
           }
         }
       },
@@ -1902,6 +2962,14 @@ window.EXACT_SITE_TRANSLATIONS = {
       "automation": "ව්‍යාපාර ස්වයංක්‍රීයකරණය | Citadel IT Solutions",
       "it-infrastructure": "IT යටිතල පහසුකම් කළමනාකරණය | Citadel IT Solutions",
       "industries": "කර්මාන්ත | Citadel IT Solutions",
+      "pos-supermarket": "ශ්‍රී ලංකාවේ සුපිරි වෙළඳසැල් සඳහා POS පද්ධතිය | Citadel POS",
+      "pos-grocery-shop": "ශ්‍රී ලංකාවේ සිල්ලර කඩ සඳහා POS පද්ධතිය | Citadel POS",
+      "pos-clothing-store": "ශ්‍රී ලංකාවේ ඇඳුම් වෙළඳසැල් සඳහා POS පද්ධතිය | Citadel POS",
+      "pos-shoe-shop": "ශ්‍රී ලංකාවේ පාවහන් වෙළඳසැල් සඳහා POS පද්ධතිය | Citadel POS",
+      "pos-cafe": "ශ්‍රී ලංකාවේ කැෆේ සඳහා POS පද්ධතිය | Citadel POS",
+      "pos-restaurant": "ශ්‍රී ලංකාවේ අවන්හල් POS පද්ධතිය | Citadel POS",
+      "pos-pharmacy": "ශ්‍රී ලංකාවේ ෆාමසි POS පද්ධතිය | Citadel POS",
+      "pos-hardware-shop": "ශ්‍රී ලංකාවේ හාඩ්වෙයාර් වෙළඳසැල් සඳහා POS පද්ධතිය | Citadel POS",
       "how-we-work": "අප වැඩ කරන ආකාරය | Citadel IT Solutions",
       "it-contact": "Citadel IT Solutions අමතන්න",
       "it-404": "පිටුව හමු නොවීය",
@@ -2180,6 +3248,48 @@ window.EXACT_SITE_TRANSLATIONS = {
         "kicker": "අදම අරඹන්න",
         "title": "ඔබේ POS ඇස්තමේන්තුව ලබාගන්න",
         "lead": "ඔබේ ව්‍යාපාරය ගැන අපට කියන්න. අපි සැලැස්මක් සහ මිල ගණන් එවන්නෙමු."
+      }
+    },
+    "posx": {
+      "faq": {
+        "kicker": "ප්‍රශ්න",
+        "title": "නිතර අසන ප්‍රශ්න",
+        "0": {
+          "q": "ශ්‍රී ලංකාවේ Citadel POS සඳහා කොපමණ වැය වේද?",
+          "a": "Starter සැලැස්ම එක් ටිල් එකක් සහිත එක් වෙළඳසැලකට මසකට LKR 2,500 කි. Business ටිල් 3ක් දක්වා LKR 5,500 කි. Enterprise ශාඛා 5ක් දක්වා LKR 12,000 කි. මේවා දළ මිල ගණන් වේ. වාර්ෂිකව ගෙවූ විට මාස දෙකක් නොමිලේ. දෘඩාංග සහ සැකසීම වෙනම මිල කරනු ලැබේ."
+        },
+        "1": {
+          "q": "අන්තර්ජාලය නැතිව Citadel POS ක්‍රියා කරයිද?",
+          "a": "ඔව්. අන්තර්ජාලය නැති විටත් ටිල් එක බිල් කිරීම, මුද්‍රණය සහ තොග අඩු කිරීම දිගටම කරයි. වලාකුළු උපකරණ පුවරුව සමඟ, සම්බන්ධතාවය නැවත ලැබුණු පසු විකුණුම් වලාකුළට යවයි."
+        },
+        "2": {
+          "q": "මට අවශ්‍ය දෘඩාංග මොනවාද?",
+          "a": "Windows පරිගණකයක්, රිසිට්පත් මුද්‍රණ යන්ත්‍රයක් (80 mm හෝ 58 mm, Windows හඳුනාගන්නා ඕනෑම වර්ගයක්) සහ බාර්කෝඩ් ස්කෑනරයක්. අවශ්‍ය ව්‍යාපාර සඳහා මුදල් ලාච්චුවක්, කිරුම් තරාදියක්, මුළුතැන්ගෙයි මුද්‍රණ යන්ත්‍රයක් හෝ ලේබල් මුද්‍රණ යන්ත්‍රයක් එක් කළ හැක."
+        },
+        "3": {
+          "q": "POS එක සිංහල සහ දෙමළ භාෂාවෙන් තිබේද?",
+          "a": "ඔව්. ටිල් තිර ඉංග්‍රීසි, සිංහල සහ දෙමළ භාෂාවලින් ක්‍රියා කරන අතර භාණ්ඩ නම් ඕනෑම භාෂාවකින් ටයිප් කළ හැක."
+        },
+        "4": {
+          "q": "කාඩ්පත් සහ LankaQR ගෙවීම් ලබා ගත හැකිද?",
+          "a": "ඔව්. බිල්පතක් මුදල්, කාඩ්පත, LankaQR හෝ බැංකු මාරුව මගින් හෝ ඒවා අතර බෙදා ගෙවිය හැක."
+        },
+        "5": {
+          "q": "බදු ඉන්වොයිස් මුද්‍රණය කළ හැකිද?",
+          "a": "ඔව්. ටිල් එකට බිල්පතක් සඳහා A4 PDF ලෙස බදු ඉන්වොයිසියක් ලබා දිය හැකි අතර, ඕනෑම දින පරාසයක දුන් සියලු බදු ඉන්වොයිස් ලැයිස්තුගත කරයි."
+        },
+        "6": {
+          "q": "වෙළඳසැලේ පරිගණකය කැඩුණොත් කුමක් වේද?",
+          "a": "වලාකුළු උපකරණ පුවරුව සමඟ, නව පරිගණකයේ Citadel POS ස්ථාපනය කර Restore this till තෝරන්න. බිල්පත්, තොග සහිත භාණ්ඩ, ගනුදෙනුකරුවන්, කාර්ය මණ්ඩලය සහ සැකසුම් වලාකුළෙන් නැවත ලැබේ."
+        },
+        "7": {
+          "q": "මගේ විකුණුම් දුරකථනයෙන් බැලිය හැකිද?",
+          "a": "ඔව්. my.citadeltriad.com හි හිමිකරු උපකරණ පුවරුව විකුණුම්, තොග සහ ගනුදෙනුකරු ශේෂ පෙන්වයි. ටිල් එකේ QR කේතයක් ස්කෑන් කර ඔබේ දුරකථනය සම්බන්ධ කරයි."
+        },
+        "8": {
+          "q": "Citadel POS කුමන ව්‍යාපාර සඳහාද?",
+          "a": "සුපිරි වෙළඳසැල්, සිල්ලර කඩ, ඇඳුම් සහ පාවහන් වෙළඳසැල්, කැෆේ, අවන්හල්, ෆාමසි සහ හාඩ්වෙයාර් වෙළඳසැල් ඇතුළු ව්‍යාපාර සඳහා. ඔබේ ව්‍යාපාරයට අවශ්‍ය මොඩියුල අපගේ කණ්ඩායම සක්‍රිය කරයි."
+        }
       }
     },
     "chrome": {
@@ -3457,12 +4567,12 @@ window.EXACT_SITE_TRANSLATIONS = {
         "hero": {
           "kicker": "කර්මාන්ත",
           "title": "අප සේවය කරන ව්‍යාපාර සඳහා ගොඩනගා ඇත.",
-          "lead": "Citadel POS අද කර්මාන්ත හතරක් සඳහා සකසා ඇත. අපගේ අලෙවිකරණ, ස්වයංක්‍රීයකරණ සහ IT සේවා ඕනෑම වර්ගයක සමාගම් සඳහා ක්‍රියා කරයි."
+          "lead": "Citadel POS සෑම ව්‍යාපාරයකටම මොඩියුල ඇත: සුපිරි වෙළඳසැල් සඳහා කිරීම, ඇඳුම් සහ පාවහන් සඳහා ප්‍රමාණ ජාලක, කැෆේ සහ අවන්හල් සඳහා මේස සහ මුළුතැන්ගෙයි ටිකට්, ෆාමසි සඳහා කාණ්ඩ සහ බෙහෙත් වට්ටෝරු. අපගේ අලෙවිකරණ, ස්වයංක්‍රීයකරණ සහ IT සේවා ඕනෑම වර්ගයක සමාගම් සඳහා ක්‍රියා කරයි."
         },
         "pos": {
           "kicker": "CITADEL POS",
           "title": "Citadel POS සකසා ඇති කර්මාන්ත",
-          "lead": "සෑම කර්මාන්තයකටම මූලික පද්ධතිය සහ එයට අවශ්‍ය මොඩියුල ලැබේ."
+          "lead": "සෑම කර්මාන්තයකටම මූලික පද්ධතිය සහ එයට අවශ්‍ය මොඩියුල ලැබේ. එය ක්‍රියා කරන ආකාරය බැලීමට ඔබේ ව්‍යාපාරය තෝරන්න."
         },
         "other": {
           "kicker": "වෙනත් සේවා",
@@ -3470,49 +4580,1059 @@ window.EXACT_SITE_TRANSLATIONS = {
           "lead": "ඩිජිටල් අලෙවිකරණය, ව්‍යාපාර ස්වයංක්‍රීයකරණය සහ IT යටිතල පහසුකම් කළමනාකරණය එක් කර්මාන්තයකට සීමා නොවේ. ඔබේ ව්‍යාපාරය ගැන අපට කියන්න. අපට උදව් කළ හැකි ආකාරය අපි කියන්නෙමු."
         }
       },
-      "ind": {
-        "retail": {
+      "ind2hub": {
+        "pos-supermarket": {
           "status": "Citadel POS",
-          "name": "සිල්ලර වෙළඳසැල්",
-          "desc": "ඇඳුම්, දෘඩාංග, ඉලෙක්ට්‍රොනික, පොත් සහ වෙනත් වෙළඳසැල්.",
-          "tags": {
-            "0": "තොග",
-            "1": "බාර්කෝඩ් සහ ලේබල්",
-            "2": "ගනුදෙනුකරුවන්",
-            "3": "ලෝයල්ටි ලකුණු"
-          }
+          "name": "සුපිරි වෙළඳසැල්",
+          "desc": "බරින් විකිණීම, තරාදි ලේබල්, ඇසුරුම්, දීමනා සහ එකම භාණ්ඩ ලැයිස්තුවක ටිල් කිහිපයක්.",
+          "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
         },
-        "super": {
+        "pos-grocery-shop": {
           "status": "Citadel POS",
-          "name": "සුපිරි වෙළඳසැල් සහ සිල්ලර බඩු",
-          "desc": "බොහෝ භාණ්ඩ සහ වේගවත් බිල්පත් සහිත සුපිරි වෙළඳසැල් සහ කුඩා වෙළඳසැල්.",
-          "tags": {
-            "0": "තොග",
-            "1": "බාර්කෝඩ් සහ ලේබල්",
-            "2": "කිරුම් තරාදිය",
-            "3": "සැපයුම්කරුවන් සහ මිලදී ගැනීම්"
-          }
+          "name": "සිල්ලර කඩ",
+          "desc": "සීමා සහිත ගනුදෙනුකරු ණය, බරින් විකිණීම, SMS රිසිට්පත් සහ තොග ස්කෑනරයක් ලෙස දුරකථනය.",
+          "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
         },
-        "food": {
+        "pos-clothing-store": {
           "status": "Citadel POS",
-          "name": "අවන්හල් සහ කැෆේ",
-          "desc": "අවන්හල්, කැෆේ, බේකරි සහ රැගෙන යාමේ ආපනශාලා.",
-          "tags": {
-            "0": "මේස",
-            "1": "මුළුතැන්ගෙයි ඇණවුම් (KOT)",
-            "2": "වට්ටෝරු",
-            "3": "තොග"
-          }
+          "name": "ඇඳුම් වෙළඳසැල්",
+          "desc": "ප්‍රමාණ සහ වර්ණ ජාලකය, බාර්කෝඩ් ලේබල්, ලේබයි, තෑගි වවුචර් සහ හුවමාරු.",
+          "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
         },
-        "pharma": {
+        "pos-shoe-shop": {
+          "status": "Citadel POS",
+          "name": "පාවහන් වෙළඳසැල්",
+          "desc": "පාවහන් ප්‍රමාණ පිළිවෙළින් ප්‍රමාණ ජාලකය, ලේබල්, ලේබයි, දීමනා සහ හුවමාරු.",
+          "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+        },
+        "pos-cafe": {
+          "status": "Citadel POS",
+          "name": "කැෆේ",
+          "desc": "මේස, මුළුතැන්ගෙයි ටිකට්, අමුද්‍රව්‍ය තොගයෙන් අඩු කරන වට්ටෝරු, දීමනා සහ ලෝයල්ටි.",
+          "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+        },
+        "pos-restaurant": {
+          "status": "Citadel POS",
+          "name": "අවන්හල්",
+          "desc": "මේස, මුළුතැන්ගෙයි මුද්‍රණ ටිකට් (KOT), සේවා ගාස්තුව සහ වට්ටෝරු.",
+          "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+        },
+        "pos-pharmacy": {
           "status": "Citadel POS",
           "name": "ෆාමසි",
-          "desc": "කාණ්ඩ සහ කල් ඉකුත් වන දින නිරීක්ෂණය කරන ෆාමසි සහ වෛද්‍ය වෙළඳසැල්.",
-          "tags": {
-            "0": "කාණ්ඩ සහ කල් ඉකුත්වීම",
-            "1": "බෙහෙත් වට්ටෝරු",
-            "2": "තොග",
-            "3": "ගනුදෙනුකරුවන්"
+          "desc": "කාණ්ඩ සහ කල් ඉකුත්වීම, ඉක්මනින් කල් ඉකුත් වන දේ පළමුව විකිණීම, බෙහෙත් වට්ටෝරු ලේඛනය, තීරු සහ පෙට්ටි.",
+          "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+        },
+        "pos-hardware-shop": {
+          "status": "Citadel POS",
+          "name": "හාඩ්වෙයාර් වෙළඳසැල්",
+          "desc": "ඒකක සහ ඇසුරුම්, අලෙවි නියෝජිත මිල, ණය ගිණුම්, චෙක්පත් සහ මිල ගණන්.",
+          "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+        }
+      },
+      "ind2": {
+        "supermarket": {
+          "wa": "WhatsApp හරහා ප්‍රදර්ශනයක් ඉල්ලන්න",
+          "plans": "සැලසුම් සහ මිල බලන්න",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "සිල්ලර කඩ",
+              "desc": "සීමා සහිත ගනුදෙනුකරු ණය, බරින් විකිණීම, SMS රිසිට්පත් සහ තොග ස්කෑනරයක් ලෙස දුරකථනය.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "ෆාමසි",
+              "desc": "කාණ්ඩ සහ කල් ඉකුත්වීම, ඉක්මනින් කල් ඉකුත් වන දේ පළමුව විකිණීම, බෙහෙත් වට්ටෝරු ලේඛනය, තීරු සහ පෙට්ටි.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "හාඩ්වෙයාර් වෙළඳසැල්",
+              "desc": "ඒකක සහ ඇසුරුම්, අලෙවි නියෝජිත මිල, ණය ගිණුම්, චෙක්පත් සහ මිල ගණන්.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "all": "සියලු කර්මාන්ත",
+            "kicker": "ආසන්න ව්‍යාපාර",
+            "title": "වෙනත් ව්‍යාපාර සඳහා Citadel POS"
+          },
+          "hero": {
+            "kicker": "Citadel POS - සුපිරි වෙළඳසැල්",
+            "title": "සුපිරි වෙළඳසැල් සඳහා POS පද්ධතිය",
+            "lead": "Citadel POS ශ්‍රී ලාංකේය සුපිරි වෙළඳසැලක හෝ කුඩා වෙළඳසැලක ගෙවීම් කවුළු ක්‍රියාත්මක කරයි. එය ලිහිල් භාණ්ඩ බරින් විකුණයි, තරාදි ලේබල් කියවයි, තනි භාණ්ඩ සහ ඇසුරුම් විකුණයි, දීමනා සහ ලෝයල්ටි ක්‍රියාත්මක කරයි, අන්තර්ජාලය නැති විටත් ටිල් කිහිපයක් එකම භාණ්ඩ ලැයිස්තුවක තබයි."
+          },
+          "feat": {
+            "kicker": "එය කරන දේ",
+            "title": "සුපිරි වෙළඳසැල් සඳහා Citadel POS කරන දේ"
+          },
+          "f": {
+            "0": {
+              "t": "බරින් විකිණීම",
+              "d": "එළවළු, සහල් සහ පරිප්පු කිලෝවකට මිල කෙරේ. බර ටයිප් කරන්න හෝ 250 g, 500 g, 1 kg ඔබන්න. පේළිය 0.750 kg × Rs. 400.00/kg ලෙස පෙන්වයි."
+            },
+            "1": {
+              "t": "තරාදි බාර්කෝඩ් ලේබල්",
+              "d": "කිරුම් තරාදිය මුද්‍රණය කරන ලේබල් එක් ස්කෑන් කිරීමකින් භාණ්ඩය සහ එහි බර එක් කරයි."
+            },
+            "2": {
+              "t": "තනි භාණ්ඩ සහ ඇසුරුම්",
+              "d": "එක් සබන් කැටයක් හෝ හතරේ ඇසුරුමක් විකුණන්න, එක් එක්කට තමන්ගේම මිලක් සහ බාර්කෝඩ් ඇත. තොග තනි ඒකක ලෙස තබයි."
+            },
+            "3": {
+              "t": "දීමනා සහ ලෝයල්ටි",
+              "d": "ටිල් එක ස්වයංක්‍රීයව යොදන දීමනා සකසා, නිත්‍ය ගනුදෙනුකරුවන්ට ලෝයල්ටි ලකුණු දෙන්න."
+            },
+            "4": {
+              "t": "නැවත ඇණවුම් සහ සැපයුම්කරු ඇණවුම්",
+              "d": "අඩු වන දේ නැවත ඇණවුම් ලැයිස්තුවක් පෙන්වන අතර මිලදී ගැනීමේ ඇණවුම් ඔබේ සැපයුම්කරුවන්ට යයි."
+            }
+          },
+          "day": {
+            "kicker": "Citadel POS සමඟ දිනයක්",
+            "title": "වෙළඳසැලේ දිනයක්"
+          },
+          "d": {
+            "0": {
+              "t": "විවෘත කිරීම",
+              "d": "සෑම මුදල් අයකැමියෙක්ම PIN එකකින් ඇතුළු වී ලාච්චුවේ මුදල් සමඟ දිනය විවෘත කරයි."
+            },
+            "1": {
+              "t": "සවස කාර්යබහුල වේලාව",
+              "d": "සෑම ටිල් එකකම එකවර ස්කෑන් කිරීම, කිරීම සහ දීමනා. යමක් අමතක වූ ගනුදෙනුකරුවන් සඳහා බිල්පත් රඳවා තැබිය හැක."
+            },
+            "2": {
+              "t": "තොග",
+              "d": "කාර්ය මණ්ඩලය තම දුරකථනවලින් රාක්ක ගණන් කරන අතර බෙදාහැරීම් ඇසුරුම් ලෙස භාර ගනී."
+            },
+            "3": {
+              "t": "වසා දැමීම",
+              "d": "Z වාර්තාව එක් එක් ටිල් එකේ මුදල්, කාඩ්පත් සහ ආපසු ගෙවීම් පෙන්වන අතර හිමිකරු දුරකථනයෙන් දිනය බලයි."
+            }
+          },
+          "hw": {
+            "kicker": "දෘඩාංග",
+            "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+          },
+          "h": {
+            "0": {
+              "t": "බාර්කෝඩ් ස්කෑනරය",
+              "d": "සවි කළ විට යතුරුපුවරුවක් මෙන් ක්‍රියා කරයි, සැකසීමක් අවශ්‍ය නැත."
+            },
+            "1": {
+              "t": "ලේබල් මුද්‍රණය කරන කිරුම් තරාදිය",
+              "d": "එළවළු සහ මස් කවුළු සඳහා."
+            },
+            "2": {
+              "t": "ගනුදෙනුකරු සංදර්ශකය",
+              "d": "ගනුදෙනුකරුට එක් එක් භාණ්ඩය සහ එකතුව පෙන්වන දෙවන තිරයක්."
+            }
+          },
+          "price": {
+            "kicker": "මිල",
+            "title": "එය කොපමණ වැය වේද",
+            "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
+            "cta": "සියලු සැලසුම් බලන්න"
+          },
+          "faq": {
+            "kicker": "ප්‍රශ්න",
+            "title": "නිතර අසන ප්‍රශ්න",
+            "0": {
+              "q": "ටිල් කිහිපයකට එකම භාණ්ඩ ලැයිස්තුවක් බෙදා ගත හැකිද?",
+              "a": "ඔව්. එක් ශාඛාවක ටිල් එකම භාණ්ඩ ලැයිස්තුව සහ එක් තොග ගණනක් බෙදා ගනී, එබැවින් එක් වරක් වෙනස් කළ මිල සෑම ටිල් එකකම නිවැරදිය."
+            },
+            "1": {
+              "q": "එය මගේ කිරුම් තරාදිය සමඟ ක්‍රියා කරයිද?",
+              "a": "ලේබල් මුද්‍රණය කරන තරාදියක් මුද්‍රණය කරන බාර්කෝඩ් ලේබල් එය කියවයි. ඔබේ තරාදි මාදිලිය ගැන අපෙන් අසන්න, ඔබ කිසිවක් මිලදී ගැනීමට පෙර අපි එය පරීක්ෂා කරමු."
+            },
+            "2": {
+              "q": "දෙකක් ගත් විට එකක් වැනි දීමනා ක්‍රියාත්මක කළ හැකිද?",
+              "a": "ඔව්. දීමනා Offers තිරයේ එක් වරක් සකසන අතර ටිල් එක ඒවා සෑම බිල්පතකම යොදයි."
+            },
+            "3": {
+              "q": "විශාල වෙළඳසැලක තොග ගණන් කරන්නේ කෙසේද?",
+              "a": "ටිල් එකේ ගණන් කිරීමක් ආරම්භ කරන්න, කාර්ය මණ්ඩලය QR කේතයක් ස්කෑන් කර තම දුරකථන සමඟ එකතු වේ. විවිධ රාක්කවල එකම භාණ්ඩය ගණන් කරන දෙදෙනෙකුගේ ගණන් එකතු වේ."
+            },
+            "4": {
+              "q": "ශාඛා එකකට වඩා හැසිරවිය හැකිද?",
+              "a": "ඔව්. ශාඛා අතර භාණ්ඩ යැවිය හැකි අතර හිමිකරු උපකරණ පුවරුව ශාඛාවෙන් ශාඛාවට විකුණුම් සහ තොග පෙන්වයි."
+            }
+          }
+        },
+        "groceryshop": {
+          "wa": "WhatsApp හරහා ප්‍රදර්ශනයක් ඉල්ලන්න",
+          "plans": "සැලසුම් සහ මිල බලන්න",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "සුපිරි වෙළඳසැල්",
+              "desc": "බරින් විකිණීම, තරාදි ලේබල්, ඇසුරුම්, දීමනා සහ එකම භාණ්ඩ ලැයිස්තුවක ටිල් කිහිපයක්.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "හාඩ්වෙයාර් වෙළඳසැල්",
+              "desc": "ඒකක සහ ඇසුරුම්, අලෙවි නියෝජිත මිල, ණය ගිණුම්, චෙක්පත් සහ මිල ගණන්.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "ෆාමසි",
+              "desc": "කාණ්ඩ සහ කල් ඉකුත්වීම, ඉක්මනින් කල් ඉකුත් වන දේ පළමුව විකිණීම, බෙහෙත් වට්ටෝරු ලේඛනය, තීරු සහ පෙට්ටි.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "all": "සියලු කර්මාන්ත",
+            "kicker": "ආසන්න ව්‍යාපාර",
+            "title": "වෙනත් ව්‍යාපාර සඳහා Citadel POS"
+          },
+          "hero": {
+            "kicker": "Citadel POS - සිල්ලර කඩ",
+            "title": "සිල්ලර කඩ සඳහා POS පද්ධතිය",
+            "lead": "Citadel POS ගමේ සිල්ලර කඩයක ණය පොත සහ ගණක යන්ත්‍රය වෙනුවට පැමිණේ. එය සෑම ගනුදෙනුකරුවෙකුගේම ගිණුම සීමාවක් සමඟ තබයි, ලිහිල් භාණ්ඩ බරින් විකුණයි, මුදල්, කාඩ්පත් සහ LankaQR භාර ගනී, අඩු වන දේ පෙන්වයි. ආරම්භ කිරීමට එක් ටිල් එකක් ප්‍රමාණවත්ය."
+          },
+          "feat": {
+            "kicker": "එය කරන දේ",
+            "title": "සිල්ලර කඩ සඳහා Citadel POS කරන දේ"
+          },
+          "f": {
+            "0": {
+              "t": "ණය ගිණුම්",
+              "d": "බිල්පතක කොටසක් ගනුදෙනුකරුගේ ගිණුමට දමන්න, එක් එක් ගනුදෙනුකරුට සීමාවක් සමඟ. එය ඉක්මවීමට හිමිකරුගේ PIN අවශ්‍යය."
+            },
+            "1": {
+              "t": "කවුද කීයක් ණයද",
+              "d": "එක් ලැයිස්තුවක් සියලු ශේෂ සහ එක් එක් ගනුදෙනුකරුගේ ප්‍රකාශය පෙන්වයි. ගෙවීම් සඳහා ස්ලිප් එකක් මුද්‍රණය වේ."
+            },
+            "2": {
+              "t": "බරින් විකිණීම",
+              "d": "සීනි, සහල් සහ ලූනු කිලෝ අනුව විකුණයි, සුලභ බර සඳහා ඉක්මන් බොත්තම් සමඟ."
+            },
+            "3": {
+              "t": "SMS රිසිට්පත්",
+              "d": "කඩදාසි රෝලය අවසන් වූ විට හෝ ගනුදෙනුකරු ඉල්ලූ විට බිල්පත SMS මගින් යවන්න."
+            }
+          },
+          "day": {
+            "kicker": "Citadel POS සමඟ දිනයක්",
+            "title": "වෙළඳසැලේ දිනයක්"
+          },
+          "d": {
+            "0": {
+              "t": "උදෑසන",
+              "d": "පාන් සහ කිරි බෙදාහැරීම් ගෙවූ මිල සමඟ Receive stock හරහා ඇතුළත් වේ."
+            },
+            "1": {
+              "t": "දවස පුරා",
+              "d": "නිත්‍ය ගනුදෙනුකරුවන් ගිණුමට මිලදී ගනී. ඔබ අනුමත නොකළහොත් ටිල් එක ඔවුන්ගේ සීමාවේ නවතී."
+            },
+            "2": {
+              "t": "වැටුප් දිනය",
+              "d": "ගනුදෙනුකරුවන් ගිණුම් පියවා නව ශේෂය සහිත මුද්‍රිත ස්ලිප් එකක් ලබා ගනී."
+            },
+            "3": {
+              "t": "වසා දැමීම",
+              "d": "දිනය වසා දැමීම මුදල්, කාඩ්පත් සහ ගිණුමට දැමූ මුදල් ගණන් කරයි, එබැවින් ලාච්චුව ගැළපේ."
+            }
+          },
+          "hw": {
+            "kicker": "දෘඩාංග",
+            "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+          },
+          "h": {
+            "0": {
+              "t": "එක් පරිගණකයක් සහ රිසිට්පත් මුද්‍රණ යන්ත්‍රයක්",
+              "d": "Windows හඳුනාගන්නා ඕනෑම වර්ගයක 80 mm හෝ 58 mm මුද්‍රණ යන්ත්‍රයක්."
+            },
+            "1": {
+              "t": "බාර්කෝඩ් ස්කෑනරය",
+              "d": "ඇසුරුම් කළ භාණ්ඩ සඳහා. ලිහිල් භාණ්ඩ නමින් සොයා හෝ ඔබා ගනී."
+            },
+            "2": {
+              "t": "ඔබේ දුරකථනය",
+              "d": "තොග ගණන් කිරීමට සහ නිවසේ සිට දිනයේ විකුණුම් බැලීමට."
+            }
+          },
+          "price": {
+            "kicker": "මිල",
+            "title": "එය කොපමණ වැය වේද",
+            "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
+            "cta": "සියලු සැලසුම් බලන්න"
+          },
+          "faq": {
+            "kicker": "ප්‍රශ්න",
+            "title": "නිතර අසන ප්‍රශ්න",
+            "0": {
+              "q": "නිත්‍ය ගනුදෙනුකරුවන්ට ණය දිය හැකිද?",
+              "a": "ඔව්. සෑම ගනුදෙනුකරුවෙකුටම ගිණුමක් සහ ණය සීමාවක් ඇත. මුදල් අයකැමියෙකුට ගනුදෙනුකරුවන් එක් කළ හැකි නමුත් සීමාවක් වැඩි කළ නොහැක."
+            },
+            "1": {
+              "q": "මට අන්තර්ජාලය අවශ්‍යද?",
+              "a": "නැත. බිල් කිරීම නොබැඳිව ක්‍රියා කරයි. SMS රිසිට්පත් සහ දුරකථනයෙන් විකුණුම් බැලීමට පමණක් අන්තර්ජාලය අවශ්‍යය."
+            },
+            "2": {
+              "q": "ගනුදෙනුකරුවන්ට LankaQR මගින් ගෙවිය හැකිද?",
+              "a": "ඔව්. LankaQR සහ බැංකු මාරු මුදල් සහ කාඩ්පත් අසල ටිල් එකේ ගෙවීම් වර්ගයකි."
+            },
+            "3": {
+              "q": "මගේ කාර්ය මණ්ඩලයට ඉගෙන ගැනීම අපහසුද?",
+              "a": "තිර සිංහල, දෙමළ හෝ ඉංග්‍රීසියෙන් ඇති අතර ඔබ ආරම්භ කිරීමට පෙර අපි ඔබේ කාර්ය මණ්ඩලය පුහුණු කරමු."
+            },
+            "4": {
+              "q": "කුඩා කඩයකට කොපමණ වැය වේද?",
+              "a": "එක් ටිල් එකක් සහිත එක් කඩයක් සඳහා Starter සැලැස්ම මසකට LKR 2,500 කි (දළ මිලකි). දෘඩාංග වෙනම මිල කෙරේ."
+            }
+          }
+        },
+        "clothingstore": {
+          "wa": "WhatsApp හරහා ප්‍රදර්ශනයක් ඉල්ලන්න",
+          "plans": "සැලසුම් සහ මිල බලන්න",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "පාවහන් වෙළඳසැල්",
+              "desc": "පාවහන් ප්‍රමාණ පිළිවෙළින් ප්‍රමාණ ජාලකය, ලේබල්, ලේබයි, දීමනා සහ හුවමාරු.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "සුපිරි වෙළඳසැල්",
+              "desc": "බරින් විකිණීම, තරාදි ලේබල්, ඇසුරුම්, දීමනා සහ එකම භාණ්ඩ ලැයිස්තුවක ටිල් කිහිපයක්.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "සිල්ලර කඩ",
+              "desc": "සීමා සහිත ගනුදෙනුකරු ණය, බරින් විකිණීම, SMS රිසිට්පත් සහ තොග ස්කෑනරයක් ලෙස දුරකථනය.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "all": "සියලු කර්මාන්ත",
+            "kicker": "ආසන්න ව්‍යාපාර",
+            "title": "වෙනත් ව්‍යාපාර සඳහා Citadel POS"
+          },
+          "hero": {
+            "kicker": "Citadel POS - ඇඳුම් වෙළඳසැල්",
+            "title": "ඇඳුම් වෙළඳසැල් සඳහා POS පද්ධතිය",
+            "lead": "Citadel POS ශ්‍රී ලාංකේය ඇඳුම් වෙළඳසැලක හෝ බුටීක් එකක සෑම වර්ණයකම සෑම ප්‍රමාණයක්ම වෙනම තොග පේළියක් ලෙස තබයි. එය බාර්කෝඩ් ලේබල් මුද්‍රණය කරයි, ලේබයි සහ තෑගි වවුචර් භාර ගනී, හුවමාරු වෙළඳසැල් ණයට හරවයි, ශාඛා අතර තොග ගෙන යයි."
+          },
+          "feat": {
+            "kicker": "එය කරන දේ",
+            "title": "ඇඳුම් වෙළඳසැල් සඳහා Citadel POS කරන දේ"
+          },
+          "f": {
+            "0": {
+              "t": "ප්‍රමාණ සහ වර්ණ ජාලකය",
+              "d": "ප්‍රමාණ සහ වර්ණ එක් වරක් ටයිප් කරන්න, සෑම සංයෝජනයක්ම Linen shirt - M Navy වැනි, තමන්ගේම තොග සහිත වෙනම භාණ්ඩයක් වේ."
+            },
+            "1": {
+              "t": "ප්‍රමාණය අනුව මිල",
+              "d": "විශාල ප්‍රමාණ වැඩි මිලකට විකිණිය හැක. ප්‍රමාණයක මිල සියලු වර්ණ සඳහා එකවර වෙනස් කරන්න."
+            },
+            "2": {
+              "t": "බාර්කෝඩ් ලේබල්",
+              "d": "සෑම කෑල්ලක්ම කවුළුවේදී ස්කෑන් වන සේ නව තොග සඳහා ලේබල් මුද්‍රණය කරන්න."
+            },
+            "3": {
+              "t": "ලේබයි සහ තෑගි වවුචර්",
+              "d": "ගෙවා අවසන් වන තෙක් තැන්පතුවක් මත ඇඳුමක් රඳවා තබන්න, තෑගි සඳහා වවුචර් විකුණන්න."
+            },
+            "4": {
+              "t": "වෙළඳසැල් ණයට හුවමාරු",
+              "d": "ආපසු දීමක් ගනුදෙනුකරු පසුව වියදම් කරන වෙළඳසැල් ණය ලෙස ආපසු යා හැක."
+            }
+          },
+          "day": {
+            "kicker": "Citadel POS සමඟ දිනයක්",
+            "title": "වෙළඳසැලේ දිනයක්"
+          },
+          "d": {
+            "0": {
+              "t": "නව තොග පැමිණේ",
+              "d": "පැමිණි ප්‍රමාණය සමඟ ප්‍රමාණ සහ වර්ණ ජාලකය ඇතුළත් කර ලේබල් මුද්‍රණය කරන්න."
+            },
+            "1": {
+              "t": "කාර්යබහුල සෙනසුරාදාවක්",
+              "d": "කමිසයක් ඔබන්න, ටිල් එක එක් එක් ප්‍රමාණයේ ඉතිරි ප්‍රමාණය සමඟ ජාලකය පෙන්වයි."
+            },
+            "2": {
+              "t": "සෘතු විකිණීම",
+              "d": "එක් එක් මිල අතින් වෙනස් නොකර පරාසයක් මත දීමනා ක්‍රියාත්මක කරන්න."
+            },
+            "3": {
+              "t": "මාසය අවසානය",
+              "d": "විකිණුණු ප්‍රමාණ සහ වර්ණ බලා, සෙමින් යන තොග එය විකුණන ශාඛාවට යවන්න."
+            }
+          },
+          "hw": {
+            "kicker": "දෘඩාංග",
+            "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+          },
+          "h": {
+            "0": {
+              "t": "බාර්කෝඩ් ලේබල් මුද්‍රණ යන්ත්‍රය",
+              "d": "මිල ලේබල් සහ ටැග් සඳහා."
+            },
+            "1": {
+              "t": "බාර්කෝඩ් ස්කෑනරය",
+              "d": "කවුළුවේදී ලේබල් කියවයි."
+            },
+            "2": {
+              "t": "රිසිට්පත් මුද්‍රණ යන්ත්‍රය සහ මුදල් ලාච්චුව",
+              "d": "මුදල් ගෙවීම් සඳහා ලාච්චුව ස්වයංක්‍රීයව විවෘත වේ."
+            }
+          },
+          "price": {
+            "kicker": "මිල",
+            "title": "එය කොපමණ වැය වේද",
+            "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
+            "cta": "සියලු සැලසුම් බලන්න"
+          },
+          "faq": {
+            "kicker": "ප්‍රශ්න",
+            "title": "නිතර අසන ප්‍රශ්න",
+            "0": {
+              "q": "ප්‍රමාණ සහ වර්ණ ජාලකය ක්‍රියා කරන්නේ කෙසේද?",
+              "a": "ඔබ ප්‍රමාණ (S, M, L හෝ 28, 30, 32) සහ වර්ණ ටයිප් කරයි. එක් එක් යුගලය තමන්ගේම තොග සහ බාර්කෝඩ් සහිත ප්‍රභේදයක් වන අතර, එකතු සහිත ජාලකයක් ලෙස පෙන්වයි."
+            },
+            "1": {
+              "q": "ගනුදෙනුකරුවන්ට ඇඳුම් හුවමාරු කළ හැකිද?",
+              "a": "ඔව්. බිල්පත සොයා, භාණ්ඩය ආපසු ගෙන, මුදල්, කාඩ්පත හෝ පසු පැමිණීමක් සඳහා වෙළඳසැල් ණය දෙන්න."
+            },
+            "2": {
+              "q": "තැන්පතුවක් ගෙන භාණ්ඩයක් රඳවා තැබිය හැකිද?",
+              "a": "ඔව්, ලේබයි එකක් සමඟ. ගනුදෙනුකරු කොටස් වශයෙන් ගෙවා, ගෙවා අවසන් වූ විට භාණ්ඩය රැගෙන යයි."
+            },
+            "3": {
+              "q": "මගේ වෙළඳසැල් අතර තොග ගෙන යා හැකිද?",
+              "a": "ඔව්. ටිල් එකෙන් වෙනත් ශාඛාවකට භාණ්ඩ යවන්න, එම ශාඛාව ඒවා තම තොගයට භාර ගනී."
+            },
+            "4": {
+              "q": "තෑගි වවුචර් විකිණිය හැකිද?",
+              "a": "ඔව්. වවුචර් ටිල් එකේ විකුණා පසුව බිල්පතක ගෙවීමක් ලෙස වියදම් කරයි."
+            }
+          }
+        },
+        "shoeshop": {
+          "wa": "WhatsApp හරහා ප්‍රදර්ශනයක් ඉල්ලන්න",
+          "plans": "සැලසුම් සහ මිල බලන්න",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "ඇඳුම් වෙළඳසැල්",
+              "desc": "ප්‍රමාණ සහ වර්ණ ජාලකය, බාර්කෝඩ් ලේබල්, ලේබයි, තෑගි වවුචර් සහ හුවමාරු.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "සිල්ලර කඩ",
+              "desc": "සීමා සහිත ගනුදෙනුකරු ණය, බරින් විකිණීම, SMS රිසිට්පත් සහ තොග ස්කෑනරයක් ලෙස දුරකථනය.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "සුපිරි වෙළඳසැල්",
+              "desc": "බරින් විකිණීම, තරාදි ලේබල්, ඇසුරුම්, දීමනා සහ එකම භාණ්ඩ ලැයිස්තුවක ටිල් කිහිපයක්.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "all": "සියලු කර්මාන්ත",
+            "kicker": "ආසන්න ව්‍යාපාර",
+            "title": "වෙනත් ව්‍යාපාර සඳහා Citadel POS"
+          },
+          "hero": {
+            "kicker": "Citadel POS - පාවහන් වෙළඳසැල්",
+            "title": "පාවහන් වෙළඳසැල් සඳහා POS පද්ධතිය",
+            "lead": "Citadel POS සෑම පාවහනක්ම ප්‍රමාණ පිළිවෙළින් ප්‍රමාණය සහ වර්ණය අනුව නිරීක්ෂණය කරයි, එබැවින් කළු පැහැති 8 ප්‍රමාණය ඇතුළේ තිබේදැයි ශ්‍රී ලාංකේය පාවහන් වෙළඳසැලකට එක බැල්මකින් දැනගත හැක. එය පෙට්ටි ලේබල් මුද්‍රණය කරයි, ලේබයි මත යුගල රඳවා තබයි, දීමනා ක්‍රියාත්මක කරයි, ප්‍රමාණ හුවමාරු හසුරුවයි."
+          },
+          "feat": {
+            "kicker": "එය කරන දේ",
+            "title": "පාවහන් වෙළඳසැල් සඳහා Citadel POS කරන දේ"
+          },
+          "f": {
+            "0": {
+              "t": "පිළිවෙළට ප්‍රමාණ",
+              "d": "අංක ප්‍රමාණ කුඩාම එකේ සිට (5, 6, 7, 8) ජාලකය හරහා, වර්ණ පැත්තෙන් පහළට."
+            },
+            "1": {
+              "t": "යුගලයකට තොග",
+              "d": "එක් එක් වර්ණයේ එක් එක් ප්‍රමාණයට තමන්ගේම ගණනක් ඇත, තොග අවසන් සහ අඩු වීම වර්ණයෙන් පෙන්වයි."
+            },
+            "2": {
+              "t": "පෙට්ටි ලේබල්",
+              "d": "නිවැරදි ප්‍රමාණය කවුළුවේදී ස්කෑන් වන සේ එක් එක් පෙට්ටියට බාර්කෝඩ් මුද්‍රණය කරන්න."
+            },
+            "3": {
+              "t": "ප්‍රමාණ හුවමාරු",
+              "d": "යුගලයක් වෙනත් ප්‍රමාණයකට මාරු කරන්න, නැතහොත් ප්‍රමාණය නැත්නම් වෙළඳසැල් ණය දෙන්න."
+            }
+          },
+          "day": {
+            "kicker": "Citadel POS සමඟ දිනයක්",
+            "title": "වෙළඳසැලේ දිනයක්"
+          },
+          "d": {
+            "0": {
+              "t": "බෙදාහැරීම",
+              "d": "එක් එක් වර්ණයෙන් එක් එක් ප්‍රමාණය කීයක් පැමිණියාද ඇතුළත් කර පෙට්ටි ලේබල් මුද්‍රණය කරන්න."
+            },
+            "1": {
+              "t": "ගනුදෙනුකරුවෙක් 9 ප්‍රමාණය ඉල්ලයි",
+              "d": "මෝස්තරය ඔබන්න, 9 ප්‍රමාණය ඉතිරි වර්ණ ජාලකය පෙන්වයි."
+            },
+            "2": {
+              "t": "පාසල් සමය",
+              "d": "කොටස් වශයෙන් ගෙවන දෙමාපියන් සඳහා ලේබයි මත යුගල රඳවා තබන්න."
+            },
+            "3": {
+              "t": "වසා දැමීම",
+              "d": "Z වාර්තාවේ සහ හිමිකරු උපකරණ පුවරුවේ මෝස්තරය සහ ප්‍රමාණය අනුව දිනයේ විකිණුණු යුගල බලන්න."
+            }
+          },
+          "hw": {
+            "kicker": "දෘඩාංග",
+            "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+          },
+          "h": {
+            "0": {
+              "t": "ලේබල් මුද්‍රණ යන්ත්‍රය",
+              "d": "පෙට්ටි සහ මිල ලේබල් සඳහා."
+            },
+            "1": {
+              "t": "බාර්කෝඩ් ස්කෑනරය",
+              "d": "පෙට්ටියක් ස්කෑන් කිරීමෙන් එම ප්‍රමාණය සහ වර්ණය වහාම එක් කරයි."
+            },
+            "2": {
+              "t": "රිසිට්පත් මුද්‍රණ යන්ත්‍රය",
+              "d": "80 mm හෝ 58 mm, Windows හඳුනාගන්නා ඕනෑම වර්ගයක්."
+            }
+          },
+          "price": {
+            "kicker": "මිල",
+            "title": "එය කොපමණ වැය වේද",
+            "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
+            "cta": "සියලු සැලසුම් බලන්න"
+          },
+          "faq": {
+            "kicker": "ප්‍රශ්න",
+            "title": "නිතර අසන ප්‍රශ්න",
+            "0": {
+              "q": "ප්‍රමාණය සහ වර්ණය අනුව තොග බැලිය හැකිද?",
+              "a": "ඔව්. සෑම මෝස්තරයක්ම හරහා ප්‍රමාණ සහ පහළට වර්ණ, එක් එක් ගණන සහ එකතු සමඟ ජාලකයක් පෙන්වයි."
+            },
+            "1": {
+              "q": "ගනුදෙනුකරුවෙකුට වෙනත් ප්‍රමාණයකට මාරු විය හැකිද?",
+              "a": "ඔව්. බිල්පතෙන් යුගලය ආපසු ගෙන නව ප්‍රමාණය විකුණන්න, නැතහොත් තොගයේ නැත්නම් වෙළඳසැල් ණය දෙන්න."
+            },
+            "2": {
+              "q": "විශාල ප්‍රමාණවලට වැඩි මිලක් තිබිය හැකිද?",
+              "a": "ඔව්. එක් එක් ප්‍රමාණයට තමන්ගේම මිලක් තිබිය හැකි අතර ටිල් එක එය ප්‍රමාණය යටින් පෙන්වයි."
+            },
+            "3": {
+              "q": "ශාඛා දෙකක් ඇති වෙළඳසැලකට එය ක්‍රියා කරයිද?",
+              "a": "ඔව්. ශාඛා අතර යුගල යවා, හිමිකරු උපකරණ පුවරුවේ එක් එක් ශාඛාවේ තොග බලන්න."
+            }
+          }
+        },
+        "cafe": {
+          "wa": "WhatsApp හරහා ප්‍රදර්ශනයක් ඉල්ලන්න",
+          "plans": "සැලසුම් සහ මිල බලන්න",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "අවන්හල්",
+              "desc": "මේස, මුළුතැන්ගෙයි මුද්‍රණ ටිකට් (KOT), සේවා ගාස්තුව සහ වට්ටෝරු.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "සුපිරි වෙළඳසැල්",
+              "desc": "බරින් විකිණීම, තරාදි ලේබල්, ඇසුරුම්, දීමනා සහ එකම භාණ්ඩ ලැයිස්තුවක ටිල් කිහිපයක්.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "සිල්ලර කඩ",
+              "desc": "සීමා සහිත ගනුදෙනුකරු ණය, බරින් විකිණීම, SMS රිසිට්පත් සහ තොග ස්කෑනරයක් ලෙස දුරකථනය.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "all": "සියලු කර්මාන්ත",
+            "kicker": "ආසන්න ව්‍යාපාර",
+            "title": "වෙනත් ව්‍යාපාර සඳහා Citadel POS"
+          },
+          "hero": {
+            "kicker": "Citadel POS - කැෆේ",
+            "title": "කැෆේ සඳහා POS පද්ධතිය",
+            "lead": "Citadel POS ශ්‍රී ලාංකේය කැෆේ එකක ඇණවුම් කවුළුවේදී හෝ මේසයේදී ගෙන, සීනි නැතුව වැනි සටහන් සමඟ මුළුතැන්ගෙයට හෝ බැරිස්ටාට යවයි, එක් එක් භාණ්ඩය භාවිත කරන කිරි, කෝපි සහ පිටි තොගයෙන් අඩු කරයි. එය බිල්පත් බෙදයි, දීමනා ක්‍රියාත්මක කරයි, නිත්‍ය ගනුදෙනුකරුවන්ට ලෝයල්ටි ලකුණු දෙයි."
+          },
+          "feat": {
+            "kicker": "එය කරන දේ",
+            "title": "කැෆේ සඳහා Citadel POS කරන දේ"
+          },
+          "f": {
+            "0": {
+              "t": "කවුළු සහ මේස ඇණවුම්",
+              "d": "කවුළුවේදී රැගෙන යාමට විකුණන්න, නැතහොත් අමුත්තන් මේසයක හිඳුවා ඔවුන්ගේ බිල්පතට එක් කරන්න."
+            },
+            "1": {
+              "t": "සටහන් සහිත මුළුතැන්ගෙයි ටිකට්",
+              "d": "සෑම ඇණවුමක්ම අලුත් දේ පමණක් මුද්‍රණය කරයි, භාණ්ඩය යටින් සීනි නැතුව හෝ වැඩිපුර උණුසුම් වැනි සටහන් සමඟ."
+            },
+            "2": {
+              "t": "වට්ටෝරු",
+              "d": "කැපුචිනෝ එකක් තම කෝපි සහ කිරි තොගයෙන් අඩු කරන අතර එහි පිරිවැය ඔබේ ලාභය පෙන්වයි."
+            },
+            "3": {
+              "t": "දීමනා සහ ලෝයල්ටි",
+              "d": "ටිල් එක මගින් යොදන සතුටු පැය දීමනා සහ නිත්‍ය ගනුදෙනුකරුවන් සඳහා ලකුණු."
+            }
+          },
+          "day": {
+            "kicker": "Citadel POS සමඟ දිනයක්",
+            "title": "ව්‍යාපාරයේ දිනයක්"
+          },
+          "d": {
+            "0": {
+              "t": "විවෘත කිරීම",
+              "d": "කිරි සහ පාන් පැමිණෙන විට Receive stock සමඟ ඇතුළත් වේ."
+            },
+            "1": {
+              "t": "උදෑසන කාර්යබහුලත්වය",
+              "d": "මේස අමුත්තන් තම බිල්පත විවෘතව තබන අතරතුර කවුළු ඇණවුම් කෙලින්ම බැරිස්ටාට මුද්‍රණය වේ."
+            },
+            "2": {
+              "t": "මිතුරන් වෙන වෙනම ගෙවීම",
+              "d": "බිල්පත බෙදන්න: සෑම අමුත්තෙක්ම තමන් ගත් දේ සඳහා ගෙවන අතර ඉතිරිය මේසයේ රැඳේ."
+            },
+            "3": {
+              "t": "වසා දැමීම",
+              "d": "මේසයක් විවෘතව ඇති විට දිනය වසා දැමිය නොහැකි අතර එක් එක් භාණ්ඩය සෑදීමට වැය වූ දේ ඔබට පෙනේ."
+            }
+          },
+          "hw": {
+            "kicker": "දෘඩාංග",
+            "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+          },
+          "h": {
+            "0": {
+              "t": "මුළුතැන්ගෙයි හෝ බාර් මුද්‍රණ යන්ත්‍රය",
+              "d": "කෝපි යන්ත්‍රය අසල ජාල මුද්‍රණ යන්ත්‍රයක්, නැතහොත් කුඩා නම් රිසිට්පත් මුද්‍රණ යන්ත්‍රය."
+            },
+            "1": {
+              "t": "ස්පර්ශ තිර පරිගණකය",
+              "d": "භාණ්ඩ සහ කාණ්ඩ ඔබා ගන්නා නිසා ස්පර්ශ තිරයක් වේගවත්ම වේ."
+            },
+            "2": {
+              "t": "රිසිට්පත් මුද්‍රණ යන්ත්‍රය සහ ලාච්චුව",
+              "d": "අමුත්තන්ගේ බිල්පත සහ රිසිට්පත් මුද්‍රණය කරයි."
+            }
+          },
+          "price": {
+            "kicker": "මිල",
+            "title": "එය කොපමණ වැය වේද",
+            "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
+            "cta": "සියලු සැලසුම් බලන්න"
+          },
+          "faq": {
+            "kicker": "ප්‍රශ්න",
+            "title": "නිතර අසන ප්‍රශ්න",
+            "0": {
+              "q": "එය බැරිස්ටා සඳහා ඇණවුම් මුද්‍රණය කරයිද?",
+              "a": "ඔව්. Send to kitchen අලුත් භාණ්ඩ සහ ඒවායේ සටහන් පමණක් සහිත ටිකට් එකක් මුළුතැන්ගෙයි හෝ බාර් මුද්‍රණ යන්ත්‍රයක මුද්‍රණය කරයි."
+            },
+            "1": {
+              "q": "කිරි සහ කෝපි තොග නිරීක්ෂණය කළ හැකිද?",
+              "a": "ඔව්. සෑම බීමකටම වට්ටෝරුවක් දෙන්න, උදාහරණයක් ලෙස කිරි 0.2 l, සෑම විකිණීමක්ම එය තොගයෙන් අඩු කරයි."
+            },
+            "2": {
+              "q": "අමුත්තන්ට බිල්පත බෙදිය හැකිද?",
+              "a": "ඔව්. එක් අමුත්තෙක් ගෙවන දේ තෝරා, ඔවුන්ගේ ගෙවීම ගන්න, ඉතිරිය මේසයේ විවෘතව රැඳේ."
+            },
+            "3": {
+              "q": "ලෝයල්ටි ලකුණු දිය හැකිද?",
+              "a": "ඔව්. නිත්‍ය ගනුදෙනුකරුවන් තම බිල්පත් මත ලකුණු එකතු කර පසුව ඒවා වියදම් කරයි."
+            }
+          }
+        },
+        "restaurant": {
+          "wa": "WhatsApp හරහා ප්‍රදර්ශනයක් ඉල්ලන්න",
+          "plans": "සැලසුම් සහ මිල බලන්න",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "කැෆේ",
+              "desc": "මේස, මුළුතැන්ගෙයි ටිකට්, අමුද්‍රව්‍ය තොගයෙන් අඩු කරන වට්ටෝරු, දීමනා සහ ලෝයල්ටි.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "සුපිරි වෙළඳසැල්",
+              "desc": "බරින් විකිණීම, තරාදි ලේබල්, ඇසුරුම්, දීමනා සහ එකම භාණ්ඩ ලැයිස්තුවක ටිල් කිහිපයක්.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "සිල්ලර කඩ",
+              "desc": "සීමා සහිත ගනුදෙනුකරු ණය, බරින් විකිණීම, SMS රිසිට්පත් සහ තොග ස්කෑනරයක් ලෙස දුරකථනය.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "all": "සියලු කර්මාන්ත",
+            "kicker": "ආසන්න ව්‍යාපාර",
+            "title": "වෙනත් ව්‍යාපාර සඳහා Citadel POS"
+          },
+          "hero": {
+            "kicker": "Citadel POS - අවන්හල්",
+            "title": "අවන්හල් POS පද්ධතිය",
+            "lead": "Citadel POS ශ්‍රී ලාංකේය අවන්හලක් මේසයේ සිට මුළුතැන්ගෙය දක්වා ක්‍රියාත්මක කරයි. වේටර්වරු එක් එක් මේසයේ බිල්පතක් විවෘත කරයි, මුළුතැන්ගෙයි ඇණවුම් ටිකට් (KOT) මුළුතැන්ගෙයි මුද්‍රණ යන්ත්‍රයේ මුද්‍රණය වේ, ගෙවීමේදී සේවා ගාස්තුව එක් වේ, වට්ටෝරු අමුද්‍රව්‍ය තොගයෙන් අඩු කරන නිසා එක් එක් කෑම වර්ගයේ පිරිවැය ඔබ දනී."
+          },
+          "feat": {
+            "kicker": "එය කරන දේ",
+            "title": "අවන්හල් සඳහා Citadel POS කරන දේ"
+          },
+          "f": {
+            "0": {
+              "t": "මේස සැලැස්ම",
+              "d": "සෑම මේසයක්ම නිදහස් හෝ කාර්යබහුල බව, එහි ඇති මුදල සහ අමුත්තන් කොපමණ කාලයක් සිටියාද පෙන්වයි."
+            },
+            "1": {
+              "t": "මුළුතැන්ගෙයි මුද්‍රණ යන්ත්‍රයට KOT",
+              "d": "අලුත් භාණ්ඩ පමණක් මුද්‍රණය වන අතර ඉවත් කළ ඕනෑම දෙයක් CANCEL ලෙස මුද්‍රණය වේ. මුද්‍රණ යන්ත්‍රය අසාර්ථක වුවහොත් භාණ්ඩ ඊළඟ ටිකට් එකට යයි."
+            },
+            "2": {
+              "t": "සේවා ගාස්තුව",
+              "d": "ගෙවීමේදී මේස බිල්පත්වලට එක් කරයි, වට්ටම්වලින් පසු ගණනය කරයි, එයට බදු සමඟ හෝ නැතිව."
+            },
+            "3": {
+              "t": "වට්ටෝරු පිරිවැය",
+              "d": "කෑම වර්ගයක අමුද්‍රව්‍ය එය සෑදීමට වැය වන මුදලට එකතු වන අතර එය විකිණීමෙන් ඒවා තොගයෙන් අඩු වේ."
+            },
+            "4": {
+              "t": "මේස මාරු කිරීම සහ බෙදීම",
+              "d": "බිල්පතක් වෙනත් මේසයකට ගෙන යන්න, නැතහොත් සෑම අමුත්තෙකුටම තම කොටස ගෙවීමට ඉඩ දෙන්න."
+            }
+          },
+          "day": {
+            "kicker": "Citadel POS සමඟ දිනයක්",
+            "title": "ව්‍යාපාරයේ දිනයක්"
+          },
+          "d": {
+            "0": {
+              "t": "සේවයට පෙර",
+              "d": "බෙදාහැරීම් පැමිණෙන විට එළවළු, මස් සහ සහල් තොගයට ඇතුළත් වේ."
+            },
+            "1": {
+              "t": "දිවා ආහාර සේවය",
+              "d": "වේටර්වරු අමුත්තන් හිඳුවා, මුළුතැන්ගෙයට ඇණවුම් යවා, මේසය ඇණවුම් කරන විට තවත් එක් කරයි."
+            },
+            "2": {
+              "t": "බිල්පත",
+              "d": "පරීක්ෂා කිරීමට අමුත්තන්ගේ බිල්පත මුද්‍රණය කර, සේවා ගාස්තුව එක් කර ගෙවීම ගන්න."
+            },
+            "3": {
+              "t": "වසා දැමීම",
+              "d": "සෑම මේසයක්ම ගෙවූ විට පමණක් දිනය වැසෙන අතර වාර්තාව විකුණුම් සහ සේවා ගාස්තුව පෙන්වයි."
+            }
+          },
+          "hw": {
+            "kicker": "දෘඩාංග",
+            "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+          },
+          "h": {
+            "0": {
+              "t": "මුළුතැන්ගෙයි මුද්‍රණ යන්ත්‍රය",
+              "d": "මුළුතැන්ගෙයි ජාල මුද්‍රණ යන්ත්‍රයක්, එහි IP ලිපිනයෙන් සකසයි."
+            },
+            "1": {
+              "t": "ස්පර්ශ තිර පරිගණකය",
+              "d": "මේස සහ කෑම වර්ග ඔබන වේටර්වරුන් සඳහා."
+            },
+            "2": {
+              "t": "රිසිට්පත් මුද්‍රණ යන්ත්‍රය සහ ලාච්චුව",
+              "d": "අමුත්තන්ගේ බිල්පත්, රිසිට්පත් සහ මුදල් සඳහා."
+            }
+          },
+          "price": {
+            "kicker": "මිල",
+            "title": "එය කොපමණ වැය වේද",
+            "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
+            "cta": "සියලු සැලසුම් බලන්න"
+          },
+          "faq": {
+            "kicker": "ප්‍රශ්න",
+            "title": "නිතර අසන ප්‍රශ්න",
+            "0": {
+              "q": "එය මුළුතැන්ගෙයට KOT මුද්‍රණය කරයිද?",
+              "a": "ඔව්. මුළුතැන්ගෙයි ඇණවුම් ටිකට් ජාලයේ හෝ පරිගණකයට සම්බන්ධ මුළුතැන්ගෙයි මුද්‍රණ යන්ත්‍රයක මුද්‍රණය වේ."
+            },
+            "1": {
+              "q": "එයට සේවා ගාස්තුවක් එක් කළ හැකිද?",
+              "a": "ඔව්. සේවා ගාස්තු ප්‍රතිශතය එක් වරක් සකසා, එයට බදු අදාළ වේද යන්න තෝරන්න."
+            },
+            "2": {
+              "q": "මුළුතැන්ගෙයි මුද්‍රණ යන්ත්‍රය නැවතුණොත් කුමක් වේද?",
+              "a": "බිල්පත තවමත් සුරැකෙන අතර එය මුද්‍රණය වූ පසු එම භාණ්ඩ ඊළඟ ටිකට් එකට යයි."
+            },
+            "3": {
+              "q": "එක් එක් කෑම වර්ගයේ පිරිවැය බැලිය හැකිද?",
+              "a": "ඔව්. වට්ටෝරු සමඟ, අමුද්‍රව්‍යවල පිරිවැය මිල කෑම වර්ගයේ පිරිවැයට එකතු වන අතර වාර්තා ලාභය සඳහා එය භාවිත කරයි."
+            },
+            "4": {
+              "q": "එය රැගෙන යාම සඳහාද ක්‍රියා කරයිද?",
+              "a": "ඔව්. රැගෙන යාමේ ඇණවුම් මුළුතැන්ගෙයි ටිකට් එකක් සමඟ හෝ නැතිව ඕනෑම විකිණීමක් මෙන් කවුළුවේදී විකුණයි."
+            }
+          }
+        },
+        "pharmacy": {
+          "wa": "WhatsApp හරහා ප්‍රදර්ශනයක් ඉල්ලන්න",
+          "plans": "සැලසුම් සහ මිල බලන්න",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "සුපිරි වෙළඳසැල්",
+              "desc": "බරින් විකිණීම, තරාදි ලේබල්, ඇසුරුම්, දීමනා සහ එකම භාණ්ඩ ලැයිස්තුවක ටිල් කිහිපයක්.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "සිල්ලර කඩ",
+              "desc": "සීමා සහිත ගනුදෙනුකරු ණය, බරින් විකිණීම, SMS රිසිට්පත් සහ තොග ස්කෑනරයක් ලෙස දුරකථනය.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "හාඩ්වෙයාර් වෙළඳසැල්",
+              "desc": "ඒකක සහ ඇසුරුම්, අලෙවි නියෝජිත මිල, ණය ගිණුම්, චෙක්පත් සහ මිල ගණන්.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "all": "සියලු කර්මාන්ත",
+            "kicker": "ආසන්න ව්‍යාපාර",
+            "title": "වෙනත් ව්‍යාපාර සඳහා Citadel POS"
+          },
+          "hero": {
+            "kicker": "Citadel POS - ෆාමසි",
+            "title": "ෆාමසි POS පද්ධතිය",
+            "lead": "Citadel POS ශ්‍රී ලාංකේය ෆාමසියක ඖෂධ කාණ්ඩය සහ කල් ඉකුත් වන දිනය අනුව තබයි, ඉක්මනින් කල් ඉකුත් වන දේ පළමුව විකුණයි, කල් ඉකුත් වූ කාණ්ඩ ටිල් එකේදී නවත්වයි. එය වෛද්‍යවරයාගේ SLMC අංකය සමඟ බෙහෙත් වට්ටෝරු සහ පාලිත ඖෂධ වාර්තා කරයි, පෙත්ත, තීරුව හෝ පෙට්ටිය අනුව විකුණයි."
+          },
+          "feat": {
+            "kicker": "එය කරන දේ",
+            "title": "ෆාමසි සඳහා Citadel POS කරන දේ"
+          },
+          "f": {
+            "0": {
+              "t": "කාණ්ඩය සහ කල් ඉකුත්වීම",
+              "d": "සෑම බෙදාහැරීමක්ම එහි කාණ්ඩ අංකය සහ කල් ඉකුත් වන දිනය සමඟ භාර ගන්නා අතර රිසිට්පත ඒවා භාණ්ඩය යටින් මුද්‍රණය කරයි."
+            },
+            "1": {
+              "t": "කල් ඉකුත් තොග නවත්වයි",
+              "d": "රතු ටැගයක් කල් ඉකුත් වූ කාණ්ඩයක් පෙන්වන අතර බිල්පත ගෙවිය නොහැක. කහ ටැගයක් දින 30කට පෙර අනතුරු අඟවයි."
+            },
+            "2": {
+              "t": "බෙහෙත් වට්ටෝරු ලේඛනය",
+              "d": "බෙහෙත් වට්ටෝරු ඖෂධ රෝගියා, වෛද්‍යවරයා සහ දිනය ඉල්ලයි. පාලිත ඖෂධ සඳහා SLMC අංකයද අවශ්‍යය. ලේඛනය PDF ලෙස මුද්‍රණය කරන්න."
+            },
+            "3": {
+              "t": "පෙති, තීරු සහ පෙට්ටි",
+              "d": "තොග පෙති ලෙස තබයි. 10 තීරුවකට හෝ 100 පෙට්ටියකට තමන්ගේම මිලක් සහ බාර්කෝඩ් ඇත."
+            },
+            "4": {
+              "t": "කාණ්ඩ ආපසු කැඳවීම",
+              "d": "ආපසු කැඳවීමේ දැන්වීමක් සඳහා, ගනුදෙනුකරුගේ දුරකථන අංකය සමඟ කාණ්ඩයක් විකුණූ සෑම බිල්පතක්ම සොයන්න."
+            }
+          },
+          "day": {
+            "kicker": "Citadel POS සමඟ දිනයක්",
+            "title": "ව්‍යාපාරයේ දිනයක්"
+          },
+          "d": {
+            "0": {
+              "t": "බෙදාහැරීම",
+              "d": "පෙට්ටි 100 බැගින් 3ක් භාර ගන්න, ඒවා කාණ්ඩය සහ කල් ඉකුත්වීම සමඟ පෙති 300ක් ලෙස ඇතුළත් වේ."
+            },
+            "1": {
+              "t": "බෙහෙත් වට්ටෝරුවක්",
+              "d": "ගෙවීමට පෙර ටිල් එක බෙහෙත් වට්ටෝරු විස්තර ඉල්ලා ඒවා රිසිට්පතේ මුද්‍රණය කරයි."
+            },
+            "2": {
+              "t": "කල් ඉකුත්වීම පරීක්ෂාව",
+              "d": "Expiry dates පිටුව රාක්කයේ ඇති සෑම කාණ්ඩයක්ම දිනය අනුව ලැයිස්තුගත කරයි, එබැවින් කෙටි කාලීන තොග පළමුව ගෙන යයි."
+            },
+            "3": {
+              "t": "පරීක්ෂාව",
+              "d": "ඕනෑම දිනයක බෙහෙත් වට්ටෝරු සහ පාලිත ඖෂධ ලේඛනය A4 PDF ලෙස සුරකින්න."
+            }
+          },
+          "hw": {
+            "kicker": "දෘඩාංග",
+            "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+          },
+          "h": {
+            "0": {
+              "t": "බාර්කෝඩ් ස්කෑනරය",
+              "d": "ඇසුරුම් බාර්කෝඩ් කියවයි, එබැවින් තීරුවක් හෝ පෙට්ටියක් වහාම බිල්පතට යයි."
+            },
+            "1": {
+              "t": "රිසිට්පත් මුද්‍රණ යන්ත්‍රය",
+              "d": "එක් එක් භාණ්ඩය යටින් කාණ්ඩය, කල් ඉකුත්වීම සහ බෙහෙත් වට්ටෝරුව මුද්‍රණය කරයි."
+            },
+            "2": {
+              "t": "A4 මුද්‍රණ යන්ත්‍රය",
+              "d": "බෙහෙත් වට්ටෝරු ලේඛනය සහ බදු ඉන්වොයිස් සඳහා."
+            }
+          },
+          "price": {
+            "kicker": "මිල",
+            "title": "එය කොපමණ වැය වේද",
+            "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
+            "cta": "සියලු සැලසුම් බලන්න"
+          },
+          "faq": {
+            "kicker": "ප්‍රශ්න",
+            "title": "නිතර අසන ප්‍රශ්න",
+            "0": {
+              "q": "එය පැරණිම තොග පළමුව විකුණයිද?",
+              "a": "ඔව්. ටිල් එක ඉක්මනින්ම කල් ඉකුත් වන කාණ්ඩයෙන් පළමුව තොග ගනී."
+            },
+            "1": {
+              "q": "කල් ඉකුත් වූ ඖෂධ විකිණීම නැවැත්විය හැකිද?",
+              "a": "ඔව්. පෙරනිමියෙන් කල් ඉකුත් වූ කාණ්ඩයක් සහිත බිල්පතක් එම කාණ්ඩය කපා හරින තුරු ගෙවිය නොහැක. කළමනාකරුවෙකුට මෙය අනතුරු ඇඟවීමක් ලෙස වෙනස් කළ හැක."
+            },
+            "2": {
+              "q": "එය බෙහෙත් වට්ටෝරු ලේඛනයක් තබයිද?",
+              "a": "ඔව්. බෙහෙත් වට්ටෝරුවක් පිරවූ සෑම බිල්පතක්ම රෝගියා, වෛද්‍යවරයා සහ ඖෂධ සමඟ ලැයිස්තුගත වන අතර, SLMC අංකයෙන් සෙවිය හැකි අතර පාලිත ඖෂධ පෙරහනක් ඇත."
+            },
+            "3": {
+              "q": "තනි පෙති සහ සම්පූර්ණ පෙට්ටි විකිණිය හැකිද?",
+              "a": "ඔව්. භාණ්ඩය ඔබන විට එක් පෙත්තක්, 10 තීරුවක් හෝ 100 පෙට්ටියක් ලෙස අසයි, එක් එක් ඉතිරි ප්‍රමාණය සමඟ."
+            },
+            "4": {
+              "q": "ආපසු කැඳවූ කාණ්ඩයක් මිලදී ගත්තේ කවුදැයි සොයා ගත හැකිද?",
+              "a": "ඔව්. Batch recall එය විකුණූ සෑම බිල්පතක්ම, දිනය, ගනුදෙනුකරු, දුරකථන අංකය සහ ප්‍රමාණය සමඟ සොයයි."
+            }
+          }
+        },
+        "hardwareshop": {
+          "wa": "WhatsApp හරහා ප්‍රදර්ශනයක් ඉල්ලන්න",
+          "plans": "සැලසුම් සහ මිල බලන්න",
+          "rel": {
+            "0": {
+              "status": "Citadel POS",
+              "name": "සිල්ලර කඩ",
+              "desc": "සීමා සහිත ගනුදෙනුකරු ණය, බරින් විකිණීම, SMS රිසිට්පත් සහ තොග ස්කෑනරයක් ලෙස දුරකථනය.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "1": {
+              "status": "Citadel POS",
+              "name": "සුපිරි වෙළඳසැල්",
+              "desc": "බරින් විකිණීම, තරාදි ලේබල්, ඇසුරුම්, දීමනා සහ එකම භාණ්ඩ ලැයිස්තුවක ටිල් කිහිපයක්.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "2": {
+              "status": "Citadel POS",
+              "name": "ඇඳුම් වෙළඳසැල්",
+              "desc": "ප්‍රමාණ සහ වර්ණ ජාලකය, බාර්කෝඩ් ලේබල්, ලේබයි, තෑගි වවුචර් සහ හුවමාරු.",
+              "link": "එය ක්‍රියා කරන ආකාරය බලන්න"
+            },
+            "all": "සියලු කර්මාන්ත",
+            "kicker": "ආසන්න ව්‍යාපාර",
+            "title": "වෙනත් ව්‍යාපාර සඳහා Citadel POS"
+          },
+          "hero": {
+            "kicker": "Citadel POS - හාඩ්වෙයාර් වෙළඳසැල්",
+            "title": "හාඩ්වෙයාර් වෙළඳසැල් සඳහා POS පද්ධතිය",
+            "lead": "Citadel POS ශ්‍රී ලාංකේය හාඩ්වෙයාර්, තීන්ත හෝ විදුලි උපකරණ වෙළඳසැලක තොග මීටරය, කිලෝව, කෑල්ල හෝ පෙට්ටිය අනුව විකුණයි. එය කොන්ත්‍රාත්කරුවන්ට සහ අලෙවි නියෝජිතයින්ට තමන්ගේම මිල මට්ටමක් දෙයි, ණය ගිණුම් සහ පසු දින දැමූ චෙක්පත් තබයි, මිල ගණන් බිල්පත් බවට පත් කරයි."
+          },
+          "feat": {
+            "kicker": "එය කරන දේ",
+            "title": "හාඩ්වෙයාර් වෙළඳසැල් සඳහා Citadel POS කරන දේ"
+          },
+          "f": {
+            "0": {
+              "t": "මීටර, කිලෝ සහ පෙට්ටි",
+              "d": "වයර් මීටරයෙන් ද ඇණ කිලෝවෙන් හෝ පෙට්ටියෙන් ද විකුණයි. සෑම ඇසුරුමකටම තමන්ගේම මිලක් සහ බාර්කෝඩ් ඇත."
+            },
+            "1": {
+              "t": "සිල්ලර, තොග සහ අලෙවි නියෝජිත මිල",
+              "d": "ගනුදෙනුකරුවෙකු අලෙවි නියෝජිත මිලට සකසන්න, ඔවුන් බිල්පතට එක් වූ විගස සෑම පේළියක්ම වෙනස් වේ."
+            },
+            "2": {
+              "t": "ණය සහ චෙක්පත්",
+              "d": "කොන්ත්‍රාත්කරුවන් සීමාවක් තුළ ගිණුමට මිලදී ගන්නා අතර චෙක්පත් නිෂ්කාශනය වන තුරු ඒවායේ දින සමඟ තබයි."
+            },
+            "3": {
+              "t": "මිල ගණන් සහ ඇණවුම්",
+              "d": "රැකියාවක් සඳහා මිල ගණනක් දී, ගනුදෙනුකරු එකඟ වූ විට එය ඇණවුමක් හෝ බිල්පතක් බවට පත් කරන්න."
+            }
+          },
+          "day": {
+            "kicker": "Citadel POS සමඟ දිනයක්",
+            "title": "වෙළඳසැලේ දිනයක්"
+          },
+          "d": {
+            "0": {
+              "t": "උදෑසන",
+              "d": "කොන්ත්‍රාත්කරුවෙක් මිල ගණනක් සඳහා අමතයි. එය මුද්‍රණය කර ටිල් එකේ තබා ගන්න."
+            },
+            "1": {
+              "t": "දහවල",
+              "d": "මිල ගණන අලෙවි නියෝජිත මිලට බිල්පතක් වේ, අඩක් ගිණුමට සහ අඩක් චෙක්පතෙන්."
+            },
+            "2": {
+              "t": "සැපයුම්කරුගෙන් බෙදාහැරීම",
+              "d": "කේබල් රෝලය අනුව භාර ගන්න, එය මීටර ලෙස තොගයට යයි."
+            },
+            "3": {
+              "t": "වසා දැමීම",
+              "d": "නිෂ්කාශනය වීමට නියමිත චෙක්පත්, ගිණුමේ මුදල් සහ දිනයේ විකුණුම් බලන්න."
+            }
+          },
+          "hw": {
+            "kicker": "දෘඩාංග",
+            "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+          },
+          "h": {
+            "0": {
+              "t": "බාර්කෝඩ් ස්කෑනරය",
+              "d": "පෙට්ටි කළ භාණ්ඩ සහ ඇසුරුම් බාර්කෝඩ් සඳහා."
+            },
+            "1": {
+              "t": "ලේබල් මුද්‍රණ යන්ත්‍රය",
+              "d": "ලිහිල් භාණ්ඩ සඳහා රාක්ක සහ බඳුන් ලේබල්."
+            },
+            "2": {
+              "t": "A4 මුද්‍රණ යන්ත්‍රය",
+              "d": "මිල ගණන් සහ බදු ඉන්වොයිස් සඳහා."
+            }
+          },
+          "price": {
+            "kicker": "මිල",
+            "title": "එය කොපමණ වැය වේද",
+            "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
+            "cta": "සියලු සැලසුම් බලන්න"
+          },
+          "faq": {
+            "kicker": "ප්‍රශ්න",
+            "title": "නිතර අසන ප්‍රශ්න",
+            "0": {
+              "q": "මීටරයෙන් හෝ කිලෝවෙන් විකිණිය හැකිද?",
+              "a": "ඔව්. සෑම භාණ්ඩයකටම ඒකකයක් (මීටරය, කිලෝව, කෑල්ල) ඇති අතර රෝලයක් හෝ පෙට්ටියක් වැනි ඇසුරුම්වලද පැමිණිය හැක."
+            },
+            "1": {
+              "q": "කොන්ත්‍රාත්කරුවන්ට වෙනස් මිලක් ලබා ගත හැකිද?",
+              "a": "ඔව්. ගනුදෙනුකරුවෙකු තොග හෝ අලෙවි නියෝජිත මිලට සකසන්න. එම මට්ටමේ මිලක් නැති භාණ්ඩ සිල්ලර මිලට විකුණයි."
+            },
+            "2": {
+              "q": "එයට චෙක්පත් නිරීක්ෂණය කළ හැකිද?",
+              "a": "ඔව්. ගෙවීමක් ලෙස ගත් චෙක්පත් ඒවායේ දින සමඟ තබන නිසා නියමිත ඒවා ඔබට පෙනේ."
+            },
+            "3": {
+              "q": "පළමුව මිල ගණනක් දිය හැකිද?",
+              "a": "ඔව්. මිල ගණනක් ගනුදෙනුකරු සඳහා එහි මිල තබා ගන්නා අතර ඔවුන් මිලදී ගන්නා විට බිල්පතක් වේ."
+            }
           }
         }
       },

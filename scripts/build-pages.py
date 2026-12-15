@@ -984,6 +984,9 @@ def industry_cards(ns):
     return '<div class="grp-companies grp-companies-4">' + ''.join(
         card(f'{ns}.{k}', None, icon, ('Citadel POS', 'Citadel POS'), 'is-live', name, desc, mods) for k, icon, name, desc, mods in INDUSTRIES) + '</div>'
 
+# Citadel POS industry pages and the POS page FAQ live in their own file.
+exec(compile(open('scripts/industry_pages.py', encoding='utf-8').read(), 'scripts/industry_pages.py', 'exec'))
+
 def service_page(path, pid, key, title, desc_meta, kicker, h1, lead, what_title, items, approach_title, approach, extra=''):
     main = (hero(f'it.{key}.hero', kicker, h1, lead, btn('contact.html', f'it.{key}.hero.cta', 'Talk to us', 'අප සමඟ කතා කරන්න'))
             + section(head_block(f'it.{key}.what', ('WHAT WE DO', 'අප කරන දේ'), what_title, None) + features(f'it.{key}.items', items))
@@ -2289,8 +2292,9 @@ def build_it():
     # Body lives in scripts/pages/it-pos.body.html; its text lives under "posx" in js/pos-i18n.js.
     page('it/pos.html', 'it', 'pos', ('Citadel POS | Point of Sale by Citadel IT Solutions', 'Citadel POS | Citadel IT Solutions විසින් විකුණුම් පද්ධතිය'),
          'Citadel POS is a point-of-sale system for retail shops, supermarkets, restaurants and pharmacies in Sri Lanka, set up, installed and supported by Citadel IT Solutions.',
-         open('scripts/pages/it-pos.body.html').read(), ld=IT_ORG, raw_body=True,
-         extra_css='\n  <link rel="stylesheet" href="css/pos.css" />', extra_js='\n  <script src="js/pos.js" defer></script>',
+         open('scripts/pages/it-pos.body.html').read().replace('    </main>', '      <div class="pos-faq-wrap">' + pos_faq_html() + '</div>\n    </main>', 1),
+         ld=[IT_ORG, pos_app_ld(), faq_ld(POS_FAQ), crumbs_ld([('Home', IT + '/'), ('Citadel POS', IT + '/pos')])], raw_body=True,
+         extra_css='\n  <link rel="stylesheet" href="css/pos.css" />\n  <link rel="stylesheet" href="css/industry.css" />', extra_js='\n  <script src="js/pos.js" defer></script>',
          pre_js='\n  <script src="js/pos-i18n.js" defer></script>',
          head_extra='\n  <link rel="preload" as="script" href="assets/vendor/three.min.js" />')
 
@@ -2302,16 +2306,18 @@ def build_it():
 
     # ---- Industries
     main = (hero('it.indp.hero', ('INDUSTRIES', 'කර්මාන්ත'), ('Built for the businesses we serve.', 'අප සේවය කරන ව්‍යාපාර සඳහා ගොඩනගා ඇත.'),
-                 ('Citadel POS is set up for four industries today. Our marketing, automation and IT services work for companies of any kind.',
-                  'Citadel POS අද කර්මාන්ත හතරක් සඳහා සකසා ඇත. අපගේ අලෙවිකරණ, ස්වයංක්‍රීයකරණ සහ IT සේවා ඕනෑම වර්ගයක සමාගම් සඳහා ක්‍රියා කරයි.'))
+                 ('Citadel POS has modules for each trade: weighing for supermarkets, size grids for clothing and shoes, tables and kitchen tickets for cafes and restaurants, batches and prescriptions for pharmacies. Our marketing, automation and IT services work for companies of any kind.',
+                  'Citadel POS සෑම ව්‍යාපාරයකටම මොඩියුල ඇත: සුපිරි වෙළඳසැල් සඳහා කිරීම, ඇඳුම් සහ පාවහන් සඳහා ප්‍රමාණ ජාලක, කැෆේ සහ අවන්හල් සඳහා මේස සහ මුළුතැන්ගෙයි ටිකට්, ෆාමසි සඳහා කාණ්ඩ සහ බෙහෙත් වට්ටෝරු. අපගේ අලෙවිකරණ, ස්වයංක්‍රීයකරණ සහ IT සේවා ඕනෑම වර්ගයක සමාගම් සඳහා ක්‍රියා කරයි.'))
         + section(head_block('it.indp.pos', ('CITADEL POS', 'CITADEL POS'), ('Industries Citadel POS is set up for', 'Citadel POS සකසා ඇති කර්මාන්ත'),
-              ('Each industry gets the core system plus the modules it needs.', 'සෑම කර්මාන්තයකටම මූලික පද්ධතිය සහ එයට අවශ්‍ය මොඩියුල ලැබේ.')) + industry_cards('it.ind'))
+              ('Each industry gets the core system plus the modules it needs. Pick yours to see how it works.', 'සෑම කර්මාන්තයකටම මූලික පද්ධතිය සහ එයට අවශ්‍ය මොඩියුල ලැබේ. එය ක්‍රියා කරන ආකාරය බැලීමට ඔබේ ව්‍යාපාරය තෝරන්න.')) + industry_hub_cards('it.ind2hub'))
         + section(head_block('it.indp.other', ('OTHER SERVICES', 'වෙනත් සේවා'), ('For every kind of company', 'සෑම වර්ගයකම සමාගම් සඳහා'),
               ('Digital marketing, business automation and IT infrastructure management are not tied to one industry. Tell us about your business and we will tell you how we can help.',
                'ඩිජිටල් අලෙවිකරණය, ව්‍යාපාර ස්වයංක්‍රීයකරණය සහ IT යටිතල පහසුකම් කළමනාකරණය එක් කර්මාන්තයකට සීමා නොවේ. ඔබේ ව්‍යාපාරය ගැන අපට කියන්න. අපට උදව් කළ හැකි ආකාරය අපි කියන්නෙමු.')))
         + IT_CTA())
     page('it/industries.html', 'it', 'industries', ('Industries | Citadel IT Solutions', 'කර්මාන්ත | Citadel IT Solutions'),
-         'Industries served by Citadel IT Solutions. Citadel POS is set up for retail shops, supermarkets, restaurants and pharmacies.', main, ld=IT_ORG)
+         'Citadel POS for supermarkets, grocery shops, clothing and shoe shops, cafes, restaurants, pharmacies and hardware shops in Sri Lanka.', main,
+         ld=[IT_ORG, crumbs_ld([('Home', IT + '/'), ('Industries', IT + '/industries')])])
+    build_industry_pages()
 
     # ---- How we work
     main = (hero('it.howp.hero', ('HOW WE WORK', 'අප වැඩ කරන ආකාරය'), ('Clear steps, no surprises.', 'පැහැදිලි පියවර, අනපේක්ෂිත දේ නැත.'),
@@ -2426,7 +2432,7 @@ def write_sitemaps():
             urls += f'  <url><loc>{base}/{clean_path(p)}</loc><lastmod>{last_changed(f)}</lastmod></url>\n'
         return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
     open('sitemap.xml', 'w').write(sm(GROUP, '', ['', 'sectors.html', 'about.html', 'investors.html', 'news.html', 'blog.html', 'contact.html'] + [x['slug'] for x in NEWS + BLOG]))
-    open('it/sitemap.xml', 'w').write(sm(IT, 'it/', ['', 'pos.html', 'digital-marketing.html', 'automation.html', 'it-infrastructure.html', 'industries.html', 'how-we-work.html', 'contact.html']))
+    open('it/sitemap.xml', 'w').write(sm(IT, 'it/', ['', 'pos.html', 'digital-marketing.html', 'automation.html', 'it-infrastructure.html', 'industries.html'] + IND_SLUGS + ['how-we-work.html', 'contact.html']))
     open('tech/sitemap.xml', 'w').write(sm(TECH, 'tech/', ['', 'solutions.html', 'pilot-program.html', 'contact.html']))
     open('tech/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {TECH}/sitemap.xml\n')
     open('it/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {IT}/sitemap.xml\n')
@@ -2442,11 +2448,12 @@ def write_llms():
         return out
     open('it/llms.txt', 'w').write(doc(
         'Citadel IT Solutions',
-        'Citadel IT Solutions is a Sri Lankan technology company in the Citadel Triad group. It makes Citadel POS, a point-of-sale system for Sri Lankan shops, supermarkets, restaurants and pharmacies, and offers digital marketing, business automation and IT infrastructure management.',
+        'Citadel IT Solutions is a Sri Lankan technology company in the Citadel Triad group. It makes Citadel POS, a point-of-sale system for Sri Lankan supermarkets, grocery shops, clothing and shoe shops, cafes, restaurants, pharmacies and hardware shops, and offers digital marketing, business automation and IT infrastructure management.',
         'Citadel POS is set up, installed, customised for each industry and supported by Citadel staff. The website is in English and Sinhala.',
         [('Main pages', [
             ('Citadel POS', IT + '/pos', 'the point-of-sale system: features, industries, hardware and plans'),
             ('Industries', IT + '/industries', 'the industries Citadel POS is set up for'),
+            *[('Citadel POS for ' + d['name'][0].lower(), IT + '/' + d['slug'], d['card'][0][0].lower() + d['card'][0][1:-1]) for d in IND],
             ('Digital marketing', IT + '/digital-marketing', 'websites, social media, search and advertising for businesses'),
             ('Business automation', IT + '/automation', 'automating company workflows'),
             ('IT infrastructure management', IT + '/it-infrastructure', 'networks, cloud, security and IT support'),
