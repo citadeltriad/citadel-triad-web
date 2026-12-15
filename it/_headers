@@ -6,7 +6,7 @@ X-Frame-Options: DENY
 Referrer-Policy: strict-origin-when-cross-origin
 Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 Cross-Origin-Opener-Policy: same-origin
-Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' sha256-QImhvr5v+pb9qKnCBo4T0B2cwahhmj+61BiPWeHD6ts=; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' sha256-rzqQmt5brG279LoiU2l4SUBhHCPqiuC2xhINm3XY0wg=; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
 
 # Cache-Control headers for static hosting (Cloudflare Workers assets / Pages).
 # Every CSS/JS/image URL carries ?v=<hash> (scripts/cache-bust.py), so these files
