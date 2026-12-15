@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" href="assets/images/CTFAVICON.png?v=6383b26b" />
   <link rel="apple-touch-icon" href="assets/images/CTFAVICON.png?v=6383b26b" />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-400.woff2?v=260c81a4" crossorigin />
-  <meta name="i18n-si" data-src="js/translations-si.js?v=bb6a5645" />
+  <meta name="i18n-si" data-src="js/translations-si.js?v=57aafc4f" />
   <script>
     /* -- Citadel Triad: Theme + Language + Perf-Lite + Hero preload bootstrap -- */
     (function () {
@@ -30,10 +30,17 @@
       try { if (localStorage.getItem('citadel-theme') === 'dark') root.dataset.theme = 'dark'; } catch (e) {}
       try {
         var lang = localStorage.getItem('citadel-lang');
+        var pageLang = root.getAttribute('data-page-lang');
+        /* A page with its own Sinhala URL: someone who chose Sinhala goes there; the page's language is fixed. */
+        if (pageLang === 'en' && lang === 'si') {
+          var alt = document.querySelector('link[rel="alternate"][hreflang="si"]');
+          if (alt) { location.replace(new URL(alt.href).pathname + location.search + location.hash); return; }
+        }
+        if (pageLang) lang = pageLang;
         if (lang === 'en' || lang === 'si') { root.dataset.lang = lang; root.lang = lang; }
       } catch (e) {}
       try {
-        if (localStorage.getItem('citadel-lang') === 'si') {
+        if (root.dataset.lang === 'si') {
           var lk = document.createElement('link');
           lk.rel = 'stylesheet'; lk.id = 'sinhala-fonts';
           lk.href = 'https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap';
@@ -169,6 +176,6 @@
   <script src="assets/vendor/lenis.min.js?v=205b0d5f" defer></script>
 
   <script src="js/motion.js?v=c5dabf2b" defer></script>
-  <script src="js/app.js?v=ac948a28" defer></script>
+  <script src="js/app.js?v=64798507" defer></script>
 </body>
 </html>

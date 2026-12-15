@@ -157,10 +157,17 @@ BOOT = '''  <script>
       try { if (localStorage.getItem('citadel-theme') === 'dark') root.dataset.theme = 'dark'; } catch (e) {}
       try {
         var lang = localStorage.getItem('citadel-lang');
+        var pageLang = root.getAttribute('data-page-lang');
+        /* A page with its own Sinhala URL: someone who chose Sinhala goes there; the page's language is fixed. */
+        if (pageLang === 'en' && lang === 'si') {
+          var alt = document.querySelector('link[rel="alternate"][hreflang="si"]');
+          if (alt) { location.replace(new URL(alt.href).pathname + location.search + location.hash); return; }
+        }
+        if (pageLang) lang = pageLang;
         if (lang === 'en' || lang === 'si') { root.dataset.lang = lang; root.lang = lang; }
       } catch (e) {}
       try {
-        if (localStorage.getItem('citadel-lang') === 'si') {
+        if (root.dataset.lang === 'si') {
           var lk = document.createElement('link');
           lk.rel = 'stylesheet'; lk.id = 'sinhala-fonts';
           lk.href = 'https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap';
@@ -482,6 +489,7 @@ def footer_html(site):
 def clean_path(rel):
     """'index.html' -> '', 'pos.html' -> 'pos': the URL the server really serves."""
     rel = rel[:-5] if rel.endswith('.html') else rel
+    if rel.endswith('/index'): return rel[:-5]
     return '' if rel == 'index' else rel
 
 def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='', ld=None, noindex=False, extra_css='', raw_body=False, pre_js='', head_extra=''):
@@ -497,13 +505,19 @@ def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='
            f'  <meta property="og:title" content="{html.escape(title[0])}" />\n  <meta property="og:description" content="{html.escape(desc)}" />\n'
            f'  <meta property="og:url" content="{url}" />\n  <meta property="og:image" content="{base}/assets/images/599396.webp" />\n'
            '  <meta name="twitter:card" content="summary_large_image" />\n')
+    # IT site pages have a static Sinhala copy at /si/ (scripts/build-si.py); link the pair both ways.
+    bilingual = site == 'it' and not noindex and page_id != '404'
+    if bilingual:
+        si_url = base + '/si/' + clean_path(rel)
+        seo += (f'  <link rel="alternate" hreflang="en" href="{url}" />\n  <link rel="alternate" hreflang="si" href="{si_url}" />\n'
+                f'  <link rel="alternate" hreflang="x-default" href="{url}" />\n')
     if ld:
         seo += '  <script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n'
     chrome_header = header_html(site)
     chrome_footer = footer_html(site)
     hero_attrs = _hero_attrs(main)
     doc = f'''<!DOCTYPE html>
-<html lang="en" data-theme="light" data-lang="en"{hero_attrs}>
+<html lang="en" data-theme="light" data-lang="en"{' data-page-lang="en"' if bilingual else ''}{hero_attrs}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -2432,7 +2446,8 @@ def write_sitemaps():
             urls += f'  <url><loc>{base}/{clean_path(p)}</loc><lastmod>{last_changed(f)}</lastmod></url>\n'
         return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
     open('sitemap.xml', 'w').write(sm(GROUP, '', ['', 'sectors.html', 'about.html', 'investors.html', 'news.html', 'blog.html', 'contact.html'] + [x['slug'] for x in NEWS + BLOG]))
-    open('it/sitemap.xml', 'w').write(sm(IT, 'it/', ['', 'pos.html', 'digital-marketing.html', 'automation.html', 'it-infrastructure.html', 'industries.html'] + IND_SLUGS + ['how-we-work.html', 'contact.html']))
+    it_pages = ['', 'pos.html', 'digital-marketing.html', 'automation.html', 'it-infrastructure.html', 'industries.html'] + IND_SLUGS + ['how-we-work.html', 'contact.html']
+    open('it/sitemap.xml', 'w').write(sm(IT, 'it/', it_pages + ['si/' + (p or 'index.html') for p in it_pages]))
     open('tech/sitemap.xml', 'w').write(sm(TECH, 'tech/', ['', 'solutions.html', 'pilot-program.html', 'contact.html']))
     open('tech/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {TECH}/sitemap.xml\n')
     open('it/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {IT}/sitemap.xml\n')

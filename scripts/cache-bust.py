@@ -5,7 +5,7 @@ Also writes the SHA-256 of each site's inline theme script into its _headers, so
 import base64, hashlib, pathlib, re
 
 root = pathlib.Path(__file__).resolve().parent.parent
-LOCAL = r'(?:css|js|assets/(?:vendor|images|fonts))/[\w./-]+\.(?:css|js|webp|png|woff2)'
+LOCAL = r'(?:\.\./)?(?:css|js|assets/(?:vendor|images|fonts))/[\w./-]+\.(?:css|js|webp|png|woff2)'
 pat = re.compile(r'((?:href|src|data-src)=")(' + LOCAL + r')(?:\?v=[0-9a-f]+)?(")')
 srcset_pat = re.compile(r'((?:srcset|imagesrcset)=")([^"]+)(")')
 boot = re.compile(r'<script>\n(.*?)</script>', re.S)
@@ -16,21 +16,23 @@ def digest(path):
     return hashlib.md5(path.read_bytes()).hexdigest()[:8]
 
 
-def versioned(site, url):
+def versioned(base, url):
     if url.startswith(('http:', 'https:', 'data:', '#')) or '?v=' in url:
         return url
-    f = site / url.lstrip('/')
+    f = base / url.lstrip('/')
     if not f.exists():
         return url
     return f'{url}?v={digest(f)}'
 
 
 for site in (root, root / 'it', root / 'tech'):
-    for page in site.glob('*.html'):
+    # it/si/ holds the Sinhala copies; their asset paths start with ../, so resolve from each page's folder.
+    for page in list(site.glob('*.html')) + list((site / 'si').glob('*.html')):
         html = page.read_text(encoding='utf-8')
+        base = page.parent
 
         def sub(m):
-            return f'{m.group(1)}{versioned(site, m.group(2))}{m.group(3)}'
+            return f'{m.group(1)}{versioned(base, m.group(2))}{m.group(3)}'
 
         new = pat.sub(sub, html)
 
@@ -40,7 +42,7 @@ for site in (root, root / 'it', root / 'tech'):
                 bits = candidate.strip().split()
                 if not bits:
                     continue
-                bits[0] = versioned(site, bits[0])
+                bits[0] = versioned(base, bits[0])
                 parts.append(' '.join(bits))
             return f'{m.group(1)}{", ".join(parts)}{m.group(3)}'
 

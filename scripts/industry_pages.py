@@ -77,7 +77,7 @@ POS_FAQ = [
 ]
 
 def pos_faq_html():
-    return faq_block('posx.faq', POS_FAQ, 'posFaqHeading')
+    return faq_block('it.posfaq', POS_FAQ, 'posFaqHeading')
 
 # ------------------------------------------------------------------ industry pages
 # slug, icon, audience, name, card line, title, h1, answer, whatsapp text, features, day, hardware, faq, related

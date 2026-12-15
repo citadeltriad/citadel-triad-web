@@ -502,6 +502,13 @@ function initializeLanguage() {
   languageOptions.forEach(option => {
     option.addEventListener('click', () => {
     const choice = option.dataset.languageChoice;
+    // Pages with their own Sinhala URL (/si/) switch by going to the other URL.
+    const alternate = document.querySelector(`link[rel="alternate"][hreflang="${choice}"]`);
+    if (alternate && root.dataset.pageLang && root.dataset.pageLang !== choice) {
+      try { localStorage.setItem(LANGUAGE_STORAGE_KEY, choice); } catch (error) { /* the URL still carries the language */ }
+      window.location.href = new URL(alternate.href).pathname + window.location.search + window.location.hash;
+      return;
+    }
     ensureTranslations(choice).then(() => applyLanguage(choice, { persist: true, animate: true }));
   });
   });

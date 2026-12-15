@@ -1004,6 +1004,46 @@ window.EXACT_SITE_TRANSLATIONS = {
         "lead": "Send us a message on WhatsApp or email and we will get back to you.",
         "button": "Contact us"
       },
+      "posfaq": {
+        "kicker": "QUESTIONS",
+        "title": "Frequently asked questions",
+        "0": {
+          "q": "How much does Citadel POS cost in Sri Lanka?",
+          "a": "The Starter plan is LKR 2,500 a month for one shop with one till, Business is LKR 5,500 for up to 3 tills and Enterprise is LKR 12,000 for up to 5 outlets. These prices are indicative. Paying yearly gives two months free. Hardware and setup are quoted separately."
+        },
+        "1": {
+          "q": "Does Citadel POS work without internet?",
+          "a": "Yes. The till keeps billing, printing and taking stock off when the internet is down. With the cloud dashboard, it sends the sales to the cloud once the connection is back."
+        },
+        "2": {
+          "q": "What hardware do I need?",
+          "a": "A Windows PC, a receipt printer (80 mm or 58 mm, any brand Windows can see) and a barcode scanner. A cash drawer, weighing scale, kitchen printer or label printer can be added for the trades that need them."
+        },
+        "3": {
+          "q": "Is the POS in Sinhala and Tamil?",
+          "a": "Yes. The till screens work in English, Sinhala and Tamil, and item names can be typed in any of them."
+        },
+        "4": {
+          "q": "Can I take card and LankaQR payments?",
+          "a": "Yes. A bill can be paid in cash, by card, by LankaQR or bank transfer, or split between them."
+        },
+        "5": {
+          "q": "Can it print tax invoices?",
+          "a": "Yes. The till can give a tax invoice for a bill as an A4 PDF, and lists every tax invoice given for any dates."
+        },
+        "6": {
+          "q": "What happens if the shop PC breaks?",
+          "a": "With the cloud dashboard, install Citadel POS on the new PC and choose Restore this till. Bills, items with their stock, customers, staff and settings come back from the cloud."
+        },
+        "7": {
+          "q": "Can I see my sales on my phone?",
+          "a": "Yes. The owner dashboard at my.citadeltriad.com shows sales, stock and customer balances. You connect your phone by scanning a QR code on the till."
+        },
+        "8": {
+          "q": "Which businesses is Citadel POS for?",
+          "a": "Supermarkets, grocery shops, clothing and shoe shops, cafes, restaurants, pharmacies and hardware shops, among others. Our team switches on the modules your trade needs."
+        }
+      },
       "dm": {
         "hero": {
           "pill": "Digital Marketing",
@@ -3944,6 +3984,46 @@ window.EXACT_SITE_TRANSLATIONS = {
         "title": "ඔබේ ව්‍යාපාරය ගැන අපට කියන්න",
         "lead": "WhatsApp හෝ ඊමේල් මගින් අපට පණිවිඩයක් එවන්න. අපි ඔබ හා සම්බන්ධ වන්නෙමු.",
         "button": "අප අමතන්න"
+      },
+      "posfaq": {
+        "kicker": "ප්‍රශ්න",
+        "title": "නිතර අසන ප්‍රශ්න",
+        "0": {
+          "q": "ශ්‍රී ලංකාවේ Citadel POS සඳහා කොපමණ වැය වේද?",
+          "a": "Starter සැලැස්ම එක් ටිල් එකක් සහිත එක් වෙළඳසැලකට මසකට LKR 2,500 කි. Business ටිල් 3ක් දක්වා LKR 5,500 කි. Enterprise ශාඛා 5ක් දක්වා LKR 12,000 කි. මේවා දළ මිල ගණන් වේ. වාර්ෂිකව ගෙවූ විට මාස දෙකක් නොමිලේ. දෘඩාංග සහ සැකසීම වෙනම මිල කරනු ලැබේ."
+        },
+        "1": {
+          "q": "අන්තර්ජාලය නැතිව Citadel POS ක්‍රියා කරයිද?",
+          "a": "ඔව්. අන්තර්ජාලය නැති විටත් ටිල් එක බිල් කිරීම, මුද්‍රණය සහ තොග අඩු කිරීම දිගටම කරයි. වලාකුළු උපකරණ පුවරුව සමඟ, සම්බන්ධතාවය නැවත ලැබුණු පසු විකුණුම් වලාකුළට යවයි."
+        },
+        "2": {
+          "q": "මට අවශ්‍ය දෘඩාංග මොනවාද?",
+          "a": "Windows පරිගණකයක්, රිසිට්පත් මුද්‍රණ යන්ත්‍රයක් (80 mm හෝ 58 mm, Windows හඳුනාගන්නා ඕනෑම වර්ගයක්) සහ බාර්කෝඩ් ස්කෑනරයක්. අවශ්‍ය ව්‍යාපාර සඳහා මුදල් ලාච්චුවක්, කිරුම් තරාදියක්, මුළුතැන්ගෙයි මුද්‍රණ යන්ත්‍රයක් හෝ ලේබල් මුද්‍රණ යන්ත්‍රයක් එක් කළ හැක."
+        },
+        "3": {
+          "q": "POS එක සිංහල සහ දෙමළ භාෂාවෙන් තිබේද?",
+          "a": "ඔව්. ටිල් තිර ඉංග්‍රීසි, සිංහල සහ දෙමළ භාෂාවලින් ක්‍රියා කරන අතර භාණ්ඩ නම් ඕනෑම භාෂාවකින් ටයිප් කළ හැක."
+        },
+        "4": {
+          "q": "කාඩ්පත් සහ LankaQR ගෙවීම් ලබා ගත හැකිද?",
+          "a": "ඔව්. බිල්පතක් මුදල්, කාඩ්පත, LankaQR හෝ බැංකු මාරුව මගින් හෝ ඒවා අතර බෙදා ගෙවිය හැක."
+        },
+        "5": {
+          "q": "බදු ඉන්වොයිස් මුද්‍රණය කළ හැකිද?",
+          "a": "ඔව්. ටිල් එකට බිල්පතක් සඳහා A4 PDF ලෙස බදු ඉන්වොයිසියක් ලබා දිය හැකි අතර, ඕනෑම දින පරාසයක දුන් සියලු බදු ඉන්වොයිස් ලැයිස්තුගත කරයි."
+        },
+        "6": {
+          "q": "වෙළඳසැලේ පරිගණකය කැඩුණොත් කුමක් වේද?",
+          "a": "වලාකුළු උපකරණ පුවරුව සමඟ, නව පරිගණකයේ Citadel POS ස්ථාපනය කර Restore this till තෝරන්න. බිල්පත්, තොග සහිත භාණ්ඩ, ගනුදෙනුකරුවන්, කාර්ය මණ්ඩලය සහ සැකසුම් වලාකුළෙන් නැවත ලැබේ."
+        },
+        "7": {
+          "q": "මගේ විකුණුම් දුරකථනයෙන් බැලිය හැකිද?",
+          "a": "ඔව්. my.citadeltriad.com හි හිමිකරු උපකරණ පුවරුව විකුණුම්, තොග සහ ගනුදෙනුකරු ශේෂ පෙන්වයි. ටිල් එකේ QR කේතයක් ස්කෑන් කර ඔබේ දුරකථනය සම්බන්ධ කරයි."
+        },
+        "8": {
+          "q": "Citadel POS කුමන ව්‍යාපාර සඳහාද?",
+          "a": "සුපිරි වෙළඳසැල්, සිල්ලර කඩ, ඇඳුම් සහ පාවහන් වෙළඳසැල්, කැෆේ, අවන්හල්, ෆාමසි සහ හාඩ්වෙයාර් වෙළඳසැල් ඇතුළු ව්‍යාපාර සඳහා. ඔබේ ව්‍යාපාරයට අවශ්‍ය මොඩියුල අපගේ කණ්ඩායම සක්‍රිය කරයි."
+        }
       },
       "dm": {
         "hero": {

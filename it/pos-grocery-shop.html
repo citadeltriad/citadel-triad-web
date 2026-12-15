@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-lang="en" data-hero-light="assets/images/599396-960.webp 960w, assets/images/599396.webp 1920w" data-hero-dark="assets/images/590915-960.webp 960w, assets/images/590915.webp 1920w">
+<html lang="en" data-theme="light" data-lang="en" data-page-lang="en" data-hero-light="assets/images/599396-960.webp 960w, assets/images/599396.webp 1920w" data-hero-dark="assets/images/590915-960.webp 960w, assets/images/590915.webp 1920w">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,12 +17,15 @@
   <meta property="og:url" content="https://it.citadeltriad.com/pos-grocery-shop" />
   <meta property="og:image" content="https://it.citadeltriad.com/assets/images/599396.webp" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" hreflang="en" href="https://it.citadeltriad.com/pos-grocery-shop" />
+  <link rel="alternate" hreflang="si" href="https://it.citadeltriad.com/si/pos-grocery-shop" />
+  <link rel="alternate" hreflang="x-default" href="https://it.citadeltriad.com/pos-grocery-shop" />
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Citadel IT Solutions", "url": "https://it.citadeltriad.com/", "logo": "https://it.citadeltriad.com/assets/images/logo-citadel-blue.png", "email": "hello@citadeltriad.com", "telephone": "+94762441238", "parentOrganization": {"@type": "Organization", "name": "Citadel Triad", "url": "https://citadeltriad.com/"}, "address": {"@type": "PostalAddress", "addressLocality": "Colombo", "addressCountry": "LK"}}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Citadel POS", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows", "url": "https://it.citadeltriad.com/pos-grocery-shop", "publisher": {"@type": "Organization", "name": "Citadel IT Solutions", "url": "https://it.citadeltriad.com/"}, "inLanguage": ["en", "si", "ta"], "offers": {"@type": "Offer", "price": "2500", "priceCurrency": "LKR", "description": "Starter plan, per month, indicative"}, "audience": {"@type": "BusinessAudience", "audienceType": "Grocery and retail shops"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I give credit to regular customers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each customer has an account and a credit limit. A cashier can add customers but cannot raise a limit."}}, {"@type": "Question", "name": "Do I need internet?", "acceptedAnswer": {"@type": "Answer", "text": "No. Billing works offline. Internet is only needed for SMS receipts and to see sales on your phone."}}, {"@type": "Question", "name": "Can customers pay with LankaQR?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. LankaQR and bank transfers are a payment type on the till, next to cash and card."}}, {"@type": "Question", "name": "Is it hard for my staff to learn?", "acceptedAnswer": {"@type": "Answer", "text": "The screens are in Sinhala, Tamil or English, and we train your staff before you start."}}, {"@type": "Question", "name": "How much does it cost for a small shop?", "acceptedAnswer": {"@type": "Answer", "text": "The Starter plan for one shop with one till is LKR 2,500 a month (indicative). Hardware is quoted separately."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://it.citadeltriad.com/"}, {"@type": "ListItem", "position": 2, "name": "Industries", "item": "https://it.citadeltriad.com/industries"}, {"@type": "ListItem", "position": 3, "name": "Grocery shops", "item": "https://it.citadeltriad.com/pos-grocery-shop"}]}]</script>
 
   <link rel="icon" type="image/png" href="assets/images/CTFAVICON.png?v=6383b26b" />
   <link rel="apple-touch-icon" href="assets/images/CTFAVICON.png?v=6383b26b" />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-400.woff2?v=260c81a4" crossorigin />
-  <meta name="i18n-si" data-src="js/translations-si.js?v=bb6a5645" />
+  <meta name="i18n-si" data-src="js/translations-si.js?v=57aafc4f" />
   <script>
     /* -- Citadel Triad: Theme + Language + Perf-Lite + Hero preload bootstrap -- */
     (function () {
@@ -30,10 +33,17 @@
       try { if (localStorage.getItem('citadel-theme') === 'dark') root.dataset.theme = 'dark'; } catch (e) {}
       try {
         var lang = localStorage.getItem('citadel-lang');
+        var pageLang = root.getAttribute('data-page-lang');
+        /* A page with its own Sinhala URL: someone who chose Sinhala goes there; the page's language is fixed. */
+        if (pageLang === 'en' && lang === 'si') {
+          var alt = document.querySelector('link[rel="alternate"][hreflang="si"]');
+          if (alt) { location.replace(new URL(alt.href).pathname + location.search + location.hash); return; }
+        }
+        if (pageLang) lang = pageLang;
         if (lang === 'en' || lang === 'si') { root.dataset.lang = lang; root.lang = lang; }
       } catch (e) {}
       try {
-        if (localStorage.getItem('citadel-lang') === 'si') {
+        if (root.dataset.lang === 'si') {
           var lk = document.createElement('link');
           lk.rel = 'stylesheet'; lk.id = 'sinhala-fonts';
           lk.href = 'https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;500;700&family=Yaldevi:wght@400;500;600&display=swap';
@@ -170,6 +180,6 @@
   <script src="assets/vendor/lenis.min.js?v=205b0d5f" defer></script>
 
   <script src="js/motion.js?v=c5dabf2b" defer></script>
-  <script src="js/app.js?v=ac948a28" defer></script>
+  <script src="js/app.js?v=64798507" defer></script>
 </body>
 </html>
