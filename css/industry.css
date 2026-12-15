@@ -21,3 +21,82 @@
 /* On the POS page the FAQ sits inside the page's own layout. */
 .pos-faq-wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem) clamp(3rem, 6vw, 5rem); }
 @media (prefers-reduced-motion: reduce) { .ind-faq-icon::after { transition: none; } }
+
+/* ---------- Industry hero: copy on the left, a sample slip from the till on the right ---------- */
+.ind-hero { align-items: center; }
+.ind-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; width: 100%; }
+.ind-hero .grp-hero-inner { max-width: 640px; }
+.ind-hero h1 { font-size: clamp(2.1rem, 1.3rem + 3.4vw, 4rem); }
+.ind-hero-visual { display: flex; justify-content: center; }
+.ind-slip-fig { margin: 0; width: 100%; max-width: 340px; }
+.ind-slip {
+  position: relative; background: #FBFBF8; color: #18181B; border-radius: 6px 6px 0 0;
+  padding: 1.3rem 1.25rem 1.6rem; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.45;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  transform: rotate(1.6deg); transition: transform 0.4s ease;
+}
+.ind-slip::after {
+  /* torn paper edge */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px;
+  background: linear-gradient(-45deg, transparent 6px, #FBFBF8 0) 0 0 / 12px 10px repeat-x,
+              linear-gradient(45deg, transparent 6px, #FBFBF8 0) 0 0 / 12px 10px repeat-x;
+}
+.ind-slip-fig:hover .ind-slip { transform: rotate(0deg) translateY(-4px); }
+.ind-slip-head { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding-bottom: 0.75rem; border-bottom: 1px dashed #A1A1AA; text-align: center; }
+.ind-slip-shop { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.ind-slip-meta { color: #52525B; }
+.ind-slip-lines { list-style: none; margin: 0; padding: 0.75rem 0; display: grid; gap: 0.55rem; border-bottom: 1px dashed #A1A1AA; }
+.ind-slip-row { display: flex; justify-content: space-between; gap: 0.75rem; }
+.ind-slip-amt { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ind-slip-sub { display: block; color: #52525B; font-size: 0.72rem; padding-left: 0.6rem; }
+.ind-slip-total { display: flex; justify-content: space-between; padding: 0.7rem 0 0.35rem; font-weight: 700; font-size: 0.9rem; }
+.ind-slip-pay { display: flex; justify-content: space-between; gap: 0.75rem; color: #3F3F46; }
+.ind-slip-pay span:last-child { text-align: right; }
+.ind-slip-foot { margin: 1rem auto 0; width: 70%; height: 34px; background: repeating-linear-gradient(90deg, #27272A 0 2px, transparent 2px 4px, #27272A 4px 5px, transparent 5px 8px, #27272A 8px 11px, transparent 11px 13px); }
+.ind-slip-cap { margin: 1.4rem 0 0; font-size: 0.75rem; line-height: 1.5; color: rgba(245, 245, 246, 0.6); text-align: center; }
+html[data-lang="si"] .ind-slip { font-family: var(--font-sinhala-body), var(--font-mono); font-size: 0.82rem; }
+
+/* appointment book (salons) */
+.ind-slip-book, .ind-slip-notice { border-radius: 12px; transform: rotate(-1.2deg); }
+.ind-slip-book::after, .ind-slip-notice::after { display: none; }
+.ind-book { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; padding-top: 0.8rem; }
+.ind-book-col { display: grid; gap: 0.45rem; align-content: start; }
+.ind-book-who { font-weight: 700; text-align: center; padding-bottom: 0.2rem; }
+.ind-book-slot { display: grid; gap: 0.1rem; padding: 0.5rem 0.6rem; border-radius: 8px; background: #EEF2FF; border-left: 3px solid #2563EB; }
+.ind-book-slot.is-billed { background: #F4F4F5; border-left-color: #A1A1AA; color: #52525B; }
+.ind-book-slot.is-arrived { background: #ECFDF5; border-left-color: #059669; }
+.ind-book-time { font-weight: 700; }
+.ind-book-st { font-size: 0.7rem; color: #52525B; }
+
+/* till notice (wine stores) */
+.ind-note-box { margin-top: 0.9rem; display: grid; gap: 0.25rem; padding: 0.8rem 0.9rem; border-radius: 8px; background: #FEF3C7; border: 1px solid #F59E0B; color: #78350F; }
+.ind-note-rows { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.ind-note-row { display: flex; justify-content: space-between; gap: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px dashed #D4D4D8; }
+.ind-note-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.ind-note-val { font-weight: 700; text-align: right; }
+.ind-note-val.stop { color: #B91C1C; }
+.ind-note-val.ok { color: #047857; }
+
+/* ---------- Modules strip under the hero ---------- */
+.ind-mods { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; padding: 1.1rem clamp(1.1rem, 3vw, 1.6rem); border: 1px solid var(--border-subtle); border-radius: 20px; background: var(--card-bg); }
+.ind-mods-title { margin: 0; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+html[data-lang="si"] .ind-mods-title { letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
+.ind-mods-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ind-mod { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.8rem 0.4rem 0.6rem; border-radius: 999px; border: 1px solid var(--border-blue); color: var(--text-primary); font-size: 0.88rem; }
+.ind-mod svg { width: 15px; height: 15px; color: var(--accent-blue); flex: none; }
+
+/* ---------- Industries hub groups ---------- */
+.ind-hub-group + .ind-hub-group { margin-top: clamp(2rem, 4vw, 3rem); }
+.ind-hub-title { margin: 0 0 1rem; font-size: 1.05rem; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 0.75rem; }
+.ind-hub-title::after { content: ""; flex: 1; height: 1px; background: var(--border-subtle); }
+.ind-hub-group:first-of-type { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+
+@media (max-width: 1023px) {
+  .ind-hero-grid { grid-template-columns: 1fr; }
+  .ind-hero-visual { justify-content: flex-start; }
+}
+@media (max-width: 560px) {
+  .ind-slip-fig { max-width: 100%; }
+  .ind-slip { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ind-slip { transition: none; } }

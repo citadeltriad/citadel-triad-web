@@ -72,8 +72,8 @@ POS_FAQ = [
    ('Yes. The owner dashboard at my.citadeltriad.com shows sales, stock and customer balances. You connect your phone by scanning a QR code on the till.',
     'ඔව්. my.citadeltriad.com හි හිමිකරු උපකරණ පුවරුව විකුණුම්, තොග සහ ගනුදෙනුකරු ශේෂ පෙන්වයි. ටිල් එකේ QR කේතයක් ස්කෑන් කර ඔබේ දුරකථනය සම්බන්ධ කරයි.')),
   (('Which businesses is Citadel POS for?', 'Citadel POS කුමන ව්‍යාපාර සඳහාද?'),
-   ('Supermarkets, grocery shops, clothing and shoe shops, cafes, restaurants, pharmacies and hardware shops, among others. Our team switches on the modules your trade needs.',
-    'සුපිරි වෙළඳසැල්, සිල්ලර කඩ, ඇඳුම් සහ පාවහන් වෙළඳසැල්, කැෆේ, අවන්හල්, ෆාමසි සහ හාඩ්වෙයාර් වෙළඳසැල් ඇතුළු ව්‍යාපාර සඳහා. ඔබේ ව්‍යාපාරයට අවශ්‍ය මොඩියුල අපගේ කණ්ඩායම සක්‍රිය කරයි.')),
+   ('Supermarkets, grocery shops, vegetable, meat and fish shops, hardware shops, bookshops, wholesalers, clothing and shoe shops, cafes, restaurants, bakeries, wine stores, pharmacies, salons, and phone and electronics shops. Our team switches on the modules your trade needs.',
+    'සුපිරි වෙළඳසැල්, සිල්ලර කඩ, එළවළු, මස් සහ මාළු කඩ, හාඩ්වෙයාර් වෙළඳසැල්, පොත් හල්, තොග වෙළෙන්දන්, ඇඳුම් සහ පාවහන් වෙළඳසැල්, කැෆේ, අවන්හල්, බේකරි, වයින් ස්ටෝර්ස්, ෆාමසි, සැලෝන් සහ දුරකථන සහ ඉලෙක්ට්‍රොනික වෙළඳසැල් සඳහා. ඔබේ ව්‍යාපාරයට අවශ්‍ය මොඩියුල අපගේ කණ්ඩායම සක්‍රිය කරයි.')),
 ]
 
 def pos_faq_html():
@@ -364,13 +364,23 @@ IND = [
   related=['pos-grocery-shop', 'pos-supermarket', 'pos-clothing-store']),
 ]
 
+exec(open('scripts/industry_wave2.py', encoding='utf-8').read())
+IND.extend(IND_WAVE2)
+exec(open('scripts/industry_visuals.py', encoding='utf-8').read())
+
 IND_BY_SLUG = {d['slug']: d for d in IND}
 IND_SLUGS = [d['slug'] + '.html' for d in IND]
 
 def industry_hub_cards(ns):
-    return '<div class="grp-companies grp-companies-4">' + ''.join(
-        card(f'{ns}.{d["slug"]}', d['slug'] + '.html', d['icon'], ('Citadel POS', 'Citadel POS'), 'is-live', d['name'], d['card'],
-             link=('See how it works', 'එය ක්‍රියා කරන ආකාරය බලන්න')) for d in IND) + '</div>'
+    out = ''
+    for g, (gname, slugs) in enumerate(GROUPS):
+        out += ('<div class="ind-hub-group">' + tx('h3', f'{ns}.g{g}', *gname, cls='ind-hub-title font-sinhala-heading')
+                + '<div class="grp-companies grp-companies-4">' + ''.join(
+                    card(f'{ns}.{IND_BY_SLUG[s]["slug"]}', s + '.html', IND_BY_SLUG[s]['icon'], ('Citadel POS', 'Citadel POS'), 'is-live',
+                         IND_BY_SLUG[s]['name'], IND_BY_SLUG[s]['card'], link=('See how it works', 'එය ක්‍රියා කරන ආකාරය බලන්න'))
+                    for s in slugs) + '</div></div>')
+    assert sorted(s for _, sl in GROUPS for s in sl) == sorted(IND_BY_SLUG), 'every industry page belongs to one hub group'
+    return out
 
 def build_industry_page(d):
     k = 'it.ind2.' + d['slug'].replace('pos-', '').replace('-', '')
@@ -381,13 +391,14 @@ def build_industry_page(d):
              IND_BY_SLUG[s]['name'], IND_BY_SLUG[s]['card'], link=('See how it works', 'එය ක්‍රියා කරන ආකාරය බලන්න'))
         for i, s in enumerate(d['related'])) + '</div>'
     main = (
-        hero(k + '.hero', ('CITADEL POS FOR ' + name_en.upper(), 'Citadel POS - ' + d['name'][1]), d['h1'], d['lead'], actions)
+        ind_hero(k + '.hero', ('CITADEL POS FOR ' + name_en.upper(), 'Citadel POS - ' + d['name'][1]), d['h1'], d['lead'], actions, d['slug'])
+        + mods_html(k, d['slug'], d['name'])
         + section(head_block(k + '.feat', ('WHAT IT DOES', 'එය කරන දේ'),
                              ('What Citadel POS does for ' + name_en.lower(), d['name'][1] + ' සඳහා Citadel POS කරන දේ'), None)
                   + features(k + '.f', d['features']))
         + section(head_block(k + '.day', ('A DAY WITH CITADEL POS', 'Citadel POS සමඟ දිනයක්'),
-                             ('A day in the shop', 'වෙළඳසැලේ දිනයක්') if 'shop' in d['slug'] or 'store' in d['slug'] or 'super' in d['slug']
-                             else ('A day in the business', 'ව්‍යාපාරයේ දිනයක්'), None)
+                             d.get('day_title') or (('A day in the shop', 'වෙළඳසැලේ දිනයක්') if 'shop' in d['slug'] or 'store' in d['slug'] or 'super' in d['slug']
+                                                    else ('A day in the business', 'ව්‍යාපාරයේ දිනයක්')), None)
                   + steps(k + '.d', d['day']))
         + section(head_block(k + '.hw', ('HARDWARE', 'දෘඩාංග'), ('What you need at the counter', 'කවුළුවේදී ඔබට අවශ්‍ය දේ'),
                              ('Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.',
