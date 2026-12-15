@@ -2320,8 +2320,8 @@ def build_it():
 
     # ---- Industries
     main = (hero('it.indp.hero', ('INDUSTRIES', 'කර්මාන්ත'), ('Built for the businesses we serve.', 'අප සේවය කරන ව්‍යාපාර සඳහා ගොඩනගා ඇත.'),
-                 ('Citadel POS has modules for each trade: weighing for supermarkets, size grids for clothing and shoes, tables and kitchen tickets for cafes and restaurants, batches and prescriptions for pharmacies. Our marketing, automation and IT services work for companies of any kind.',
-                  'Citadel POS සෑම ව්‍යාපාරයකටම මොඩියුල ඇත: සුපිරි වෙළඳසැල් සඳහා කිරීම, ඇඳුම් සහ පාවහන් සඳහා ප්‍රමාණ ජාලක, කැෆේ සහ අවන්හල් සඳහා මේස සහ මුළුතැන්ගෙයි ටිකට්, ෆාමසි සඳහා කාණ්ඩ සහ බෙහෙත් වට්ටෝරු. අපගේ අලෙවිකරණ, ස්වයංක්‍රීයකරණ සහ IT සේවා ඕනෑම වර්ගයක සමාගම් සඳහා ක්‍රියා කරයි.'))
+                 ('Citadel POS has modules for each trade: weighing for supermarkets and fresh food, size grids for clothing and shoes, tables and kitchen tickets for cafes and restaurants, batches and prescriptions for pharmacies, IMEI and warranty for phone shops, appointments for salons and dry days for wine stores. Our marketing, automation and IT services work for companies of any kind.',
+                  'Citadel POS සෑම ව්‍යාපාරයකටම මොඩියුල ඇත: සුපිරි වෙළඳසැල් සහ නැවුම් ආහාර සඳහා කිරීම, ඇඳුම් සහ පාවහන් සඳහා ප්‍රමාණ ජාලක, කැෆේ සහ අවන්හල් සඳහා මේස සහ මුළුතැන්ගෙයි ටිකට්, ෆාමසි සඳහා කාණ්ඩ සහ බෙහෙත් වට්ටෝරු, දුරකථන වෙළඳසැල් සඳහා IMEI සහ වගකීම, සැලෝන් සඳහා වෙන්කිරීම් සහ වයින් ස්ටෝර්ස් සඳහා වියළි දින. අපගේ අලෙවිකරණ, ස්වයංක්‍රීයකරණ සහ IT සේවා ඕනෑම වර්ගයක සමාගම් සඳහා ක්‍රියා කරයි.'))
         + section(head_block('it.indp.pos', ('CITADEL POS', 'CITADEL POS'), ('Industries Citadel POS is set up for', 'Citadel POS සකසා ඇති කර්මාන්ත'),
               ('Each industry gets the core system plus the modules it needs. Pick yours to see how it works.', 'සෑම කර්මාන්තයකටම මූලික පද්ධතිය සහ එයට අවශ්‍ය මොඩියුල ලැබේ. එය ක්‍රියා කරන ආකාරය බැලීමට ඔබේ ව්‍යාපාරය තෝරන්න.')) + industry_hub_cards('it.ind2hub'))
         + section(head_block('it.indp.other', ('OTHER SERVICES', 'වෙනත් සේවා'), ('For every kind of company', 'සෑම වර්ගයකම සමාගම් සඳහා'),
@@ -2329,8 +2329,9 @@ def build_it():
                'ඩිජිටල් අලෙවිකරණය, ව්‍යාපාර ස්වයංක්‍රීයකරණය සහ IT යටිතල පහසුකම් කළමනාකරණය එක් කර්මාන්තයකට සීමා නොවේ. ඔබේ ව්‍යාපාරය ගැන අපට කියන්න. අපට උදව් කළ හැකි ආකාරය අපි කියන්නෙමු.')))
         + IT_CTA())
     page('it/industries.html', 'it', 'industries', ('Industries | Citadel IT Solutions', 'කර්මාන්ත | Citadel IT Solutions'),
-         'Citadel POS for supermarkets, grocery shops, clothing and shoe shops, cafes, restaurants, pharmacies and hardware shops in Sri Lanka.', main,
-         ld=[IT_ORG, crumbs_ld([('Home', IT + '/'), ('Industries', IT + '/industries')])])
+         'Citadel POS for 16 trades in Sri Lanka: supermarkets, grocery, vegetable and meat shops, hardware, bookshops, wholesale, clothing, shoes, cafes, restaurants, bakeries, wine stores, pharmacies, salons, phone and electronics shops.', main,
+         ld=[IT_ORG, crumbs_ld([('Home', IT + '/'), ('Industries', IT + '/industries')])],
+         extra_css='\n  <link rel="stylesheet" href="css/industry.css" />')
     build_industry_pages()
 
     # ---- How we work

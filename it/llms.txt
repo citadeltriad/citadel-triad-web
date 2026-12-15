@@ -18,6 +18,14 @@ Phone and WhatsApp: +94 76 244 1238. Email: hello@citadeltriad.com. Based in Col
 - [Citadel POS for restaurants](https://it.citadeltriad.com/pos-restaurant): tables, kitchen printer tickets (KOT), service charge and recipes
 - [Citadel POS for pharmacies](https://it.citadeltriad.com/pos-pharmacy): batches and expiry, soonest to expire sold first, prescription register, strips and boxes
 - [Citadel POS for hardware shops](https://it.citadeltriad.com/pos-hardware-shop): units and packs, dealer prices, credit accounts, cheques and quotations
+- [Citadel POS for bakeries](https://it.citadeltriad.com/pos-bakery): cake orders for a date, recipes that count flour and eggs, sell by the piece or kg, evening offers
+- [Citadel POS for mobile phone shops](https://it.citadeltriad.com/pos-mobile-phone-shop): iMEI and warranty on every bill, warranty lookup, repair job cards and an SMS when it is ready
+- [Citadel POS for electronics shops](https://it.citadeltriad.com/pos-electronics-shop): serial numbers and warranty dates, laybys, quotations and customer orders
+- [Citadel POS for salons](https://it.citadeltriad.com/pos-salon): appointment book by stylist, no double bookings, SMS reminders and commission
+- [Citadel POS for wholesalers](https://it.citadeltriad.com/pos-wholesale): retail, wholesale and dealer prices per customer, cases and pieces, credit and cheques
+- [Citadel POS for bookshops](https://it.citadeltriad.com/pos-bookshop): scan book barcodes, pens by the box or the piece, school orders and quotations
+- [Citadel POS for vegetable, meat and fish shops](https://it.citadeltriad.com/pos-fresh-food): price per kg to the gram, scale labels, the weight on the receipt and quick price changes
+- [Citadel POS for wine stores and bars](https://it.citadeltriad.com/pos-liquor-store): dry days kept up to date by Citadel and blocked on the till, with the hotel exception
 - [Digital marketing](https://it.citadeltriad.com/digital-marketing): websites, social media, search and advertising for businesses
 - [Business automation](https://it.citadeltriad.com/automation): automating company workflows
 - [IT infrastructure management](https://it.citadeltriad.com/it-infrastructure): networks, cloud, security and IT support
