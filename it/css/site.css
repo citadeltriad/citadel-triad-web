@@ -271,3 +271,15 @@ html[data-theme="dark"] a.nav-dd-link:hover, html[data-theme="dark"] a.nav-dd-li
 
 /* Anchor targets sit below the floating header */
 section[id] { scroll-margin-top: 110px; }
+
+/* Header at 1024-1199px: the five links, brand label and controls did not fit the capsule,
+   so the language and theme switches were cut off. Tighten the links in that range only. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .primary-nav-links { gap: 0.125rem; }
+  .nav-pill-item { padding: 0.45rem 0.6rem; font-size: 0.875rem; }
+}
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .nav-capsule .brand-logo-company { height: 22px; width: auto; }
+  .nav-pill-item { padding: 0.4rem 0.5rem; font-size: 0.8125rem; }
+  .nav-capsule .nav-roll-cta .roll-btn-label { font-size: 0.8125rem; }
+}
