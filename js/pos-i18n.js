@@ -91,7 +91,6 @@
         title: 'Desktop POS',
         sub: 'Simple. Powerful. Offline Ready.',
         f0: '100% offline operation',
-        f1: 'Built-in AI Chatbot support',
         f2: 'Perfect for retail & groceries',
         f3: 'Lifetime software warranty',
         srSuffix: ' - Desktop POS'
@@ -102,7 +101,6 @@
         sub: 'Smart. Scalable. Supercharged.',
         f0: '100% cloud-powered',
         f1: 'Multi-branch management',
-        f2: 'Super Power AI Agent',
         f3: 'Free lifetime updates',
         srSuffix: ' - Cloud-Based POS'
       },
@@ -111,7 +109,6 @@
         sub: 'The Best of Both Worlds.',
         f0: 'Local + Cloud operation',
         f1: 'Mobile access anywhere',
-        f2: 'AI Chatbot & Smart Agent',
         f3: 'Free service & support',
         srSuffix: ' - Desktop + Cloud POS'
       }
@@ -235,7 +232,6 @@
         title: 'Desktop POS',
         sub: 'සරලයි. බලවත්. Offline සූදානම්.',
         f0: '100% අන්තර්ජාලය නොමැතිව ක්‍රියාකාරී',
-        f1: 'බිල්ට්-ඉන් AI Chatbot සහාය',
         f2: 'සිල්ලර වෙළඳසැල් සහ ග්‍රොසරි සඳහා පරිපූර්ණයි',
         f3: 'ජීවිත කාලය පුරා මෘදුකාංග වගකීම',
         srSuffix: ' - Desktop POS'
@@ -246,7 +242,6 @@
         sub: 'ස්මාර්ට්. පරිමාණ කළ හැකි. අධිබලැති.',
         f0: '100% Cloud බලගැන්වූ පද්ධතිය',
         f1: 'බහු-ශාඛා කළමනාකරණය',
-        f2: 'Super Power AI නියෝජිතයා',
         f3: 'නොමිලේ ජීවිත කාලීන යාවත්කාලීන කිරීම්',
         srSuffix: ' - Cloud-Based POS'
       },
@@ -255,7 +250,6 @@
         sub: 'දෙඅංශයේම හොඳම විශේෂාංග එකට.',
         f0: 'Local + Cloud ක්‍රියාකාරිත්වය',
         f1: 'ඕනෑම තැනක සිට ජංගම ප්‍රවේශය',
-        f2: 'AI Chatbot සහ Smart Agent',
         f3: 'නොමිලේ සේවා සහ තාක්ෂණික සහාය',
         srSuffix: ' - Desktop + Cloud POS'
       }
