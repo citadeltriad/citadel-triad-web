@@ -21,7 +21,8 @@
 
   // Pre-select a topic from ?topic=pos etc.
   try {
-    var q = new URLSearchParams(location.search).get('topic');
+    var params = new URLSearchParams(location.search);
+    var q = params.get('topic') || params.get('service');
     if (q) {
       q = q.toLowerCase();
       for (var i = 0; i < topicEl.options.length; i++) {

@@ -403,7 +403,8 @@ def build_industry_page(d):
         + section(head_block(k + '.hw', ('HARDWARE', 'දෘඩාංග'), ('What you need at the counter', 'කවුළුවේදී ඔබට අවශ්‍ය දේ'),
                              ('Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.',
                               'Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.'))
-                  + features(k + '.h', d['hardware']))
+                  + features(k + '.h', d['hardware'])
+                  + '<div class="grp-hero-actions">' + btn('pos-machine-prices.html', k + '.hw.cta', 'See hardware and prices', 'දෘඩාංග සහ මිල බලන්න', kind='outline') + '</div>')
         + section(head_block(k + '.price', ('PRICE', 'මිල'), ('How much it costs', 'එය කොපමණ වැය වේද'), PLAN_FROM)
                   + '<div class="grp-hero-actions">' + btn('pos.html#pos-pricing', k + '.price.cta', 'See all plans', 'සියලු සැලසුම් බලන්න', kind='outline') + '</div>')
         + faq_block(k + '.faq', d['faq'], 'indFaqHeading')

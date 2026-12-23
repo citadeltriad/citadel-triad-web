@@ -9,6 +9,7 @@ Phone and WhatsApp: +94 76 244 1238. Email: hello@citadeltriad.com. Based in Col
 ## Main pages
 
 - [Citadel POS](https://it.citadeltriad.com/pos): the point-of-sale system: features, industries, hardware and plans
+- [POS hardware and prices](https://it.citadeltriad.com/pos-machine-prices): touch terminals, bill printers, barcode scanners, label printers and cash drawers with prices in rupees
 - [Industries](https://it.citadeltriad.com/industries): the industries Citadel POS is set up for
 - [Citadel POS for supermarkets](https://it.citadeltriad.com/pos-supermarket): sell by weight, scale labels, packs, offers and several tills on one item list
 - [Citadel POS for grocery shops](https://it.citadeltriad.com/pos-grocery-shop): customer credit with limits, sell by weight, SMS receipts and a phone as stock scanner

@@ -31,3 +31,8 @@ echo "Synced auto.css and auto.js into it/"
 cp css/industry.css it/css/industry.css
 rm -f tech/css/industry.css
 echo "Synced industry.css into it/"
+# shop.css and shop.js are used by the POS hardware shop and its strips on the IT site only.
+cp css/shop.css it/css/shop.css
+cp js/shop.js it/js/shop.js
+rm -f tech/css/shop.css tech/js/shop.js
+echo "Synced shop.css and shop.js into it/"
