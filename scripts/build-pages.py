@@ -251,7 +251,10 @@ NAV = {
     dict(key='blog', href='blog.html', i18n='chrome.group.nav.blog', label='Blog'),
  ],
  'it': [
-    dict(key='pos', href='pos.html', i18n='chrome.it.nav.pos', label='Citadel POS'),
+    dict(key='pos', href='pos.html', i18n='chrome.it.nav.pos', label='Citadel POS', children=[
+        c('pos.html', 'chrome.dd.pos.over', 'Citadel POS system', 'chrome.dd.pos.overD', 'What it does and how it works'),
+        c('pos.html#pos-pricing', 'chrome.dd.pos.plans', 'Software plans', 'chrome.dd.pos.plansD', 'Monthly and yearly prices'),
+        c('pos-machine-prices.html', 'chrome.dd.pos.hw', 'POS hardware and prices', 'chrome.dd.pos.hwD', 'Terminals, printers, scanners and drawers')]),
     dict(key='digital-marketing', href='digital-marketing.html', i18n='chrome.it.nav.marketing', label='Digital Marketing'),
     dict(key='automation', href='automation.html', i18n='chrome.it.nav.automation', label='Automation'),
     dict(key='it-infrastructure', href='it-infrastructure.html', i18n='chrome.it.nav.infrastructure', label='IT Infrastructure'),
@@ -298,6 +301,7 @@ FOOTER = {
     cols=[
       dict(i18n='chrome.it.footer.servicesTitle', title='Services', links=[
         c('pos.html', 'chrome.it.nav.pos', 'Citadel POS'),
+        c('pos-machine-prices.html', 'chrome.dd.pos.hw', 'POS hardware and prices'),
         c('digital-marketing.html', 'chrome.it.nav.marketing', 'Digital Marketing'),
         c('automation.html', 'chrome.it.nav.automation', 'Automation'),
         c('it-infrastructure.html', 'chrome.it.nav.infrastructure', 'IT Infrastructure')]),
@@ -1000,6 +1004,7 @@ def industry_cards(ns):
 
 # Citadel POS industry pages and the POS page FAQ live in their own file.
 exec(compile(open('scripts/industry_pages.py', encoding='utf-8').read(), 'scripts/industry_pages.py', 'exec'))
+exec(compile(open('scripts/hardware.py', encoding='utf-8').read(), 'scripts/hardware.py', 'exec'))
 
 def service_page(path, pid, key, title, desc_meta, kicker, h1, lead, what_title, items, approach_title, approach, extra=''):
     main = (hero(f'it.{key}.hero', kicker, h1, lead, btn('contact.html', f'it.{key}.hero.cta', 'Talk to us', 'අප සමඟ කතා කරන්න'))
@@ -2295,20 +2300,21 @@ def build_it():
               btn('pos.html', 'it.home.hero.cta1', 'Explore Citadel POS', 'Citadel POS ගවේෂණය කරන්න') + btn('contact.html', 'it.home.hero.cta2', 'Talk to us', 'අප සමඟ කතා කරන්න', kind='ghost'))
         + section(head_block('it.home.svc', ('WHAT WE DO', 'අප කරන දේ'), ('Four ways we help businesses', 'අප ව්‍යාපාරවලට උදව් කරන ක්‍රම හතරක්'), None) + cap, cls='home-section')
         + pos_split
+        + hw_strip('it.home.hw', cls='home-section')
         + section(head_block('it.home.how', ('HOW WE WORK', 'අප වැඩ කරන ආකාරය'), ('A clear process from first call to long-term support', 'පළමු ඇමතුමේ සිට දිගුකාලීන සහාය දක්වා පැහැදිලි ක්‍රියාවලියක්'), None,
               row_btn=btn('how-we-work.html', 'it.home.how.more', 'How we work', 'අප වැඩ කරන ආකාරය', kind='outline')) + steps('it.how', HOW), cls='home-section')
         + GROUP_NOTE() + IT_CTA())
     page('it/index.html', 'it', 'it-home', ('Citadel IT Solutions | Citadel POS and Business Technology, Sri Lanka', 'Citadel IT Solutions | Citadel POS සහ ව්‍යාපාර තාක්ෂණය, ශ්‍රී ලංකාව'),
          'Citadel IT Solutions, a Citadel Triad company in Colombo: Citadel POS, digital marketing, business automation and IT infrastructure management.',
-         main, main_cls='home-page', ld=IT_ORG)
+         main, main_cls='home-page', ld=IT_ORG, extra_css='\n  <link rel="stylesheet" href="css/shop.css" />')
 
     # ---- POS: the owner's interactive page (3D POS scene, product mock-up, plans), ported from Citadel-Triad-Org/citadel-triad-web.
     # Body lives in scripts/pages/it-pos.body.html; its text lives under "posx" in js/pos-i18n.js.
     page('it/pos.html', 'it', 'pos', ('Citadel POS | Point of Sale by Citadel IT Solutions', 'Citadel POS | Citadel IT Solutions විසින් විකුණුම් පද්ධතිය'),
          'Citadel POS is a point-of-sale system for retail shops, supermarkets, restaurants and pharmacies in Sri Lanka, set up, installed and supported by Citadel IT Solutions.',
-         open('scripts/pages/it-pos.body.html').read().replace('    </main>', '      <div class="pos-faq-wrap">' + pos_faq_html() + '</div>\n    </main>', 1),
+         open('scripts/pages/it-pos.body.html').read().replace('    </main>', '      <div class="pos-faq-wrap">' + hw_strip('it.poshw', cls='grp-section hw-strip-pos') + pos_faq_html() + '</div>\n    </main>', 1),
          ld=[IT_ORG, pos_app_ld(), faq_ld(POS_FAQ), crumbs_ld([('Home', IT + '/'), ('Citadel POS', IT + '/pos')])], raw_body=True,
-         extra_css='\n  <link rel="stylesheet" href="css/pos.css" />\n  <link rel="stylesheet" href="css/industry.css" />', extra_js='\n  <script src="js/pos.js" defer></script>',
+         extra_css='\n  <link rel="stylesheet" href="css/pos.css" />\n  <link rel="stylesheet" href="css/industry.css" />\n  <link rel="stylesheet" href="css/shop.css" />', extra_js='\n  <script src="js/pos.js" defer></script>',
          pre_js='\n  <script src="js/pos-i18n.js" defer></script>',
          head_extra='\n  <link rel="preload" as="script" href="assets/vendor/three.min.js" />')
 
@@ -2333,6 +2339,7 @@ def build_it():
          ld=[IT_ORG, crumbs_ld([('Home', IT + '/'), ('Industries', IT + '/industries')])],
          extra_css='\n  <link rel="stylesheet" href="css/industry.css" />')
     build_industry_pages()
+    build_hardware()
 
     # ---- How we work
     main = (hero('it.howp.hero', ('HOW WE WORK', 'අප වැඩ කරන ආකාරය'), ('Clear steps, no surprises.', 'පැහැදිලි පියවර, අනපේක්ෂිත දේ නැත.'),
@@ -2377,6 +2384,9 @@ def chrome_strings():
      ('chrome.it.footer.groupTitle', 'Citadel Triad Group', 'Citadel Triad සමූහය'), ('chrome.it.footer.howWeWork', 'How we work', 'අප වැඩ කරන ආකාරය'),
      ('chrome.it.footer.groupHome', 'Group home', 'සමූහයේ මුල් පිටුව'), ('chrome.it.footer.groupCompanies', 'Group sectors', 'සමූහ ක්ෂේත්‍ර'), ('chrome.it.footer.groupNews', 'Group news', 'සමූහ පුවත්'),
      ('chrome.it.footer.groupAbout', 'About the group', 'සමූහය ගැන'),
+     ('chrome.dd.pos.over', 'Citadel POS system', 'Citadel POS පද්ධතිය'), ('chrome.dd.pos.overD', 'What it does and how it works', 'එය කරන දේ සහ ක්‍රියා කරන ආකාරය'),
+     ('chrome.dd.pos.plans', 'Software plans', 'මෘදුකාංග සැලසුම්'), ('chrome.dd.pos.plansD', 'Monthly and yearly prices', 'මාසික සහ වාර්ෂික මිල'),
+     ('chrome.dd.pos.hw', 'POS hardware and prices', 'POS දෘඩාංග සහ මිල'), ('chrome.dd.pos.hwD', 'Terminals, printers, scanners and drawers', 'ටර්මිනල්, මුද්‍රණ යන්ත්‍ර, ස්කෑනර් සහ ලාච්චු'),
      ('chrome.dd.about.overview', 'Who we are', 'අපි කවුද'),
      ('chrome.dd.about.overviewD', 'The group and how it works', 'සමූහය සහ එය ක්\u200dරියා කරන ආකාරය'),
      ('chrome.dd.about.vision', 'Vision and values', 'දැක්ම සහ වටිනාකම්'),
@@ -2447,7 +2457,7 @@ def write_sitemaps():
             urls += f'  <url><loc>{base}/{clean_path(p)}</loc><lastmod>{last_changed(f)}</lastmod></url>\n'
         return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
     open('sitemap.xml', 'w').write(sm(GROUP, '', ['', 'sectors.html', 'about.html', 'investors.html', 'news.html', 'blog.html', 'contact.html'] + [x['slug'] for x in NEWS + BLOG]))
-    it_pages = ['', 'pos.html', 'digital-marketing.html', 'automation.html', 'it-infrastructure.html', 'industries.html'] + IND_SLUGS + ['how-we-work.html', 'contact.html']
+    it_pages = ['', 'pos.html', 'pos-machine-prices.html', 'digital-marketing.html', 'automation.html', 'it-infrastructure.html', 'industries.html'] + IND_SLUGS + ['how-we-work.html', 'contact.html']
     open('it/sitemap.xml', 'w').write(sm(IT, 'it/', it_pages + ['si/' + (p or 'index.html') for p in it_pages]))
     open('tech/sitemap.xml', 'w').write(sm(TECH, 'tech/', ['', 'solutions.html', 'pilot-program.html', 'contact.html']))
     open('tech/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {TECH}/sitemap.xml\n')
@@ -2468,6 +2478,7 @@ def write_llms():
         'Citadel POS is set up, installed, customised for each industry and supported by Citadel staff. The website is in English and Sinhala.',
         [('Main pages', [
             ('Citadel POS', IT + '/pos', 'the point-of-sale system: features, industries, hardware and plans'),
+            ('POS hardware and prices', HW_URL, 'touch terminals, bill printers, barcode scanners, label printers and cash drawers with prices in rupees'),
             ('Industries', IT + '/industries', 'the industries Citadel POS is set up for'),
             *[('Citadel POS for ' + d['name'][0].lower(), IT + '/' + d['slug'], d['card'][0][0].lower() + d['card'][0][1:-1]) for d in IND],
             ('Digital marketing', IT + '/digital-marketing', 'websites, social media, search and advertising for businesses'),

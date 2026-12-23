@@ -37,6 +37,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "pos-bookshop": "POS System for Bookshops in Sri Lanka | Citadel POS",
       "pos-fresh-food": "POS System for Vegetable, Meat and Fish Shops in Sri Lanka | Citadel POS",
       "pos-liquor-store": "POS System for Wine Stores and Bars in Sri Lanka | Citadel POS",
+      "pos-hardware": "POS Machine, Bill Printer and Scanner Prices in Sri Lanka | Citadel",
       "how-we-work": "How We Work | Citadel IT Solutions",
       "it-contact": "Contact Citadel IT Solutions",
       "it-404": "Page not found",
@@ -404,6 +405,14 @@ window.EXACT_SITE_TRANSLATIONS = {
         }
       },
       "dd": {
+        "pos": {
+          "over": "Citadel POS system",
+          "overD": "What it does and how it works",
+          "plans": "Software plans",
+          "plansD": "Monthly and yearly prices",
+          "hw": "POS hardware and prices",
+          "hwD": "Terminals, printers, scanners and drawers"
+        },
         "about": {
           "overview": "Who we are",
           "overviewD": "The group and how it works",
@@ -978,6 +987,18 @@ window.EXACT_SITE_TRANSLATIONS = {
           "kicker": "WHAT WE DO",
           "title": "Four ways we help businesses"
         },
+        "hw": {
+          "all": "See all hardware",
+          "kicker": "POS HARDWARE",
+          "title": "Machines for your counter, with prices",
+          "lead": "Touch terminals, bill printers, scanners, scales and cash drawers that work with Citadel POS, set up by our team.",
+          "m": {
+            "beldon-posm900": "Beldon POSM900 touch terminal",
+            "xp-q80b": "Xprinter XP-Q80B",
+            "beldon-bs1900d": "Beldon BS1900D desktop",
+            "budry-wp15t": "Budry BES-WP15T scale"
+          }
+        },
         "how": {
           "more": "How we work",
           "kicker": "HOW WE WORK",
@@ -1011,6 +1032,18 @@ window.EXACT_SITE_TRANSLATIONS = {
         "title": "Tell us about your business",
         "lead": "Send us a message on WhatsApp or email and we will get back to you.",
         "button": "Contact us"
+      },
+      "poshw": {
+        "all": "See all hardware",
+        "kicker": "POS HARDWARE",
+        "title": "Machines for your counter, with prices",
+        "lead": "Touch terminals, bill printers, scanners, scales and cash drawers that work with Citadel POS, set up by our team.",
+        "m": {
+          "beldon-posm900": "Beldon POSM900 touch terminal",
+          "xp-q80b": "Xprinter XP-Q80B",
+          "beldon-bs1900d": "Beldon BS1900D desktop",
+          "budry-wp15t": "Budry BES-WP15T scale"
+        }
       },
       "posfaq": {
         "kicker": "QUESTIONS",
@@ -1895,7 +1928,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -2042,7 +2076,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -2191,7 +2226,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -2333,7 +2369,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -2475,7 +2512,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -2621,7 +2659,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -2769,7 +2808,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -2916,7 +2956,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -3064,7 +3105,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -3210,7 +3252,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -3353,7 +3396,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -3515,7 +3559,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -3663,7 +3708,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -3809,7 +3855,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -3957,7 +4004,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -4099,7 +4147,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "HARDWARE",
             "title": "What you need at the counter",
-            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you."
+            "lead": "Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.",
+            "cta": "See hardware and prices"
           },
           "h": {
             "0": {
@@ -4185,6 +4234,178 @@ window.EXACT_SITE_TRANSLATIONS = {
         "dry": "Dry days",
         "hotel": "Hotel licence days",
         "perms": "Staff permissions"
+      },
+      "hw": {
+        "all": "All",
+        "c": {
+          "terminals": "Touch terminals",
+          "printers": "Bill printers",
+          "scanners": "Barcode scanners",
+          "labels": "Label printers",
+          "drawers": "Cash drawers",
+          "extras": "Scales and paper"
+        },
+        "set": {
+          "starter": {
+            "n": "Starter counter",
+            "d": "For a shop that already has a Windows PC."
+          },
+          "full": {
+            "n": "Complete shop counter",
+            "d": "Everything for a new till in a shop or mini market."
+          },
+          "food": {
+            "n": "Restaurant counter",
+            "d": "A touch till at the counter, and a second printer in the kitchen."
+          }
+        },
+        "p": {
+          "xp-q80b": {
+            "n": "Xprinter XP-Q80B",
+            "w": "The everyday 80 mm bill printer for most shops.",
+            "s0": "80 mm thermal, auto cutter",
+            "s1": "USB and network",
+            "s2": "Opens the cash drawer"
+          },
+          "beldon-bs1908": {
+            "n": "Beldon BS1908 with stand",
+            "w": "Use it in the hand, or leave it on the stand and pass items under it.",
+            "s0": "1D and 2D codes",
+            "s1": "Reads codes on phone screens",
+            "s2": "Stand included"
+          },
+          "drawer-5-8": {
+            "n": "Cash drawer, 5 notes and 8 coins",
+            "w": "Opens by itself when a cash bill is printed.",
+            "s0": "Steel body with a key lock",
+            "s1": "5 note and 8 coin trays",
+            "s2": "Connects to the bill printer"
+          },
+          "beldon-posm900": {
+            "n": "Beldon POSM900 touch terminal",
+            "w": "An all-in-one touch PC for the counter, with room to run Citadel POS all day.",
+            "s0": "15.6-inch touch screen",
+            "s1": "Intel Core i5, 8 GB RAM",
+            "s2": "256 GB SSD"
+          },
+          "beldon-bs1900d": {
+            "n": "Beldon BS1900D desktop",
+            "w": "Reads items from any angle, for busy supermarket tills.",
+            "s0": "1D and 2D codes",
+            "s1": "Hands-free",
+            "s2": "100 scans a second"
+          },
+          "beldon-pp991-net": {
+            "n": "Beldon BNPP991 network",
+            "w": "Sits away from the till, so it also works as a kitchen printer.",
+            "s0": "80 mm thermal",
+            "s1": "Network cable",
+            "s2": "Up to 230 mm a second"
+          },
+          "touch-i5": {
+            "n": "Touch POS terminal, i5",
+            "w": "A lower-cost touch terminal. We confirm the brand in your quotation.",
+            "s0": "15-inch class touch screen",
+            "s1": "Intel Core i5, 8 GB RAM",
+            "s2": "256 GB SSD"
+          },
+          "beldon-pp991-usb": {
+            "n": "Beldon BNPP991 USB",
+            "w": "A fast bill printer for one till.",
+            "s0": "80 mm thermal",
+            "s1": "USB",
+            "s2": "Up to 230 mm a second"
+          },
+          "beldon-bsd201": {
+            "n": "Beldon BSD201 desktop",
+            "w": "A small desktop scanner for shops with a steady queue.",
+            "s0": "Common 1D and 2D codes",
+            "s1": "Stands on the counter",
+            "s2": "60 scans a second"
+          },
+          "beldon-bs2062r": {
+            "n": "Beldon BS2062R wireless",
+            "w": "Carry it to heavy items or around the shelves.",
+            "s0": "1D and 2D codes",
+            "s1": "2.4 GHz and Bluetooth",
+            "s2": "Rechargeable battery"
+          },
+          "xp-365b": {
+            "n": "Xprinter XP-365B, labels and bills",
+            "w": "One small printer that does both labels and receipts.",
+            "s0": "Labels and receipts",
+            "s1": "203 dpi thermal",
+            "s2": "USB"
+          },
+          "budry-wp15t": {
+            "n": "Budry BES-WP15T scale",
+            "w": "A price-computing scale for rice, vegetables and fresh food.",
+            "s0": "Weighs up to 15 kg",
+            "s1": "Display on a pole for customers",
+            "s2": "Runs on mains or battery"
+          },
+          "budry-label": {
+            "n": "Budry barcode label scale",
+            "w": "Weighs, then prints a barcode label that the till scans.",
+            "s0": "Weighs up to 15 kg",
+            "s1": "Prints the item name, weight and barcode",
+            "s2": "Works with Sinhala item names"
+          },
+          "paper-80": {
+            "n": "Bill paper roll, 80 x 80 mm",
+            "w": "Thermal paper for 80 mm bill printers.",
+            "s0": "80 mm wide",
+            "s1": "80 mm across",
+            "s2": "Price for one roll"
+          }
+        },
+        "addSet": "Add this set",
+        "list": {
+          "t": "Your list",
+          "clear": "Clear the list",
+          "send": "Send on WhatsApp"
+        },
+        "hero": {
+          "cta": "See the products",
+          "cta2": "Ready-made sets",
+          "kicker": "POS HARDWARE",
+          "title": "POS machines and prices in Sri Lanka",
+          "lead": "Touch terminals, bill printers, barcode scanners, label printers, scales and cash drawers. Pick what your counter needs and send us the list for a written quotation."
+        },
+        "items": {
+          "kicker": "PRODUCTS",
+          "title": "Hardware for your counter"
+        },
+        "filter": "Filter by type",
+        "add": "Add to list",
+        "nophoto": "Photo on request",
+        "note": "Prices are in Sri Lankan rupees and can change with stock and the exchange rate. We confirm the final price, stock and warranty in writing before you pay.",
+        "plans": "See software plans",
+        "sets": {
+          "kicker": "READY-MADE SETS",
+          "title": "A whole counter in one go",
+          "lead": "Each set is made of the products above. The software plan and setup are quoted separately."
+        },
+        "faq": {
+          "kicker": "QUESTIONS",
+          "title": "Frequently asked questions",
+          "0": {
+            "q": "How much does a POS machine cost in Sri Lanka?",
+            "a": "At Citadel, touch POS terminals start at LKR 145,900. If you already have a Windows PC, a bill printer, barcode scanner and cash drawer together come to LKR 38,270. The Citadel POS software is a separate monthly plan."
+          },
+          "1": {
+            "q": "Can I use the printer or scanner I already have?",
+            "a": "Usually, yes. Citadel POS prints to any 80 mm or 58 mm printer Windows can see, and most USB barcode scanners work as they are. Tell us the models and we will check."
+          },
+          "2": {
+            "q": "Do you set the machines up?",
+            "a": "Yes. Our team connects the hardware, installs Citadel POS and tests a bill with you. Setup is quoted with your order."
+          },
+          "3": {
+            "q": "How do I order?",
+            "a": "Add what you need to your list on this page and send it on WhatsApp. We reply with a written quotation. Nothing is charged on this website."
+          }
+        }
       },
       "howp": {
         "hero": {
@@ -4469,6 +4690,7 @@ window.EXACT_SITE_TRANSLATIONS = {
       "pos-bookshop": "ශ්‍රී ලංකාවේ පොත් හල් සඳහා POS පද්ධතිය | Citadel POS",
       "pos-fresh-food": "ශ්‍රී ලංකාවේ එළවළු, මස් සහ මාළු කඩ සඳහා POS පද්ධතිය | Citadel POS",
       "pos-liquor-store": "ශ්‍රී ලංකාවේ වයින් ස්ටෝර්ස් සහ බාර් සඳහා POS පද්ධතිය | Citadel POS",
+      "pos-hardware": "ශ්‍රී ලංකාවේ POS යන්ත්‍ර, බිල් මුද්‍රණ යන්ත්‍ර සහ ස්කෑනර් මිල | Citadel",
       "how-we-work": "අප වැඩ කරන ආකාරය | Citadel IT Solutions",
       "it-contact": "Citadel IT Solutions අමතන්න",
       "it-404": "පිටුව හමු නොවීය",
@@ -4836,6 +5058,14 @@ window.EXACT_SITE_TRANSLATIONS = {
         }
       },
       "dd": {
+        "pos": {
+          "over": "Citadel POS පද්ධතිය",
+          "overD": "එය කරන දේ සහ ක්‍රියා කරන ආකාරය",
+          "plans": "මෘදුකාංග සැලසුම්",
+          "plansD": "මාසික සහ වාර්ෂික මිල",
+          "hw": "POS දෘඩාංග සහ මිල",
+          "hwD": "ටර්මිනල්, මුද්‍රණ යන්ත්‍ර, ස්කෑනර් සහ ලාච්චු"
+        },
         "about": {
           "overview": "අපි කවුද",
           "overviewD": "සමූහය සහ එය ක්‍රියා කරන ආකාරය",
@@ -5410,6 +5640,18 @@ window.EXACT_SITE_TRANSLATIONS = {
           "kicker": "අප කරන දේ",
           "title": "අප ව්‍යාපාරවලට උදව් කරන ක්‍රම හතරක්"
         },
+        "hw": {
+          "all": "සියලු දෘඩාංග බලන්න",
+          "kicker": "POS දෘඩාංග",
+          "title": "ඔබේ කවුළුවට යන්ත්‍ර, මිල ගණන් සමඟ",
+          "lead": "Citadel POS සමඟ ක්‍රියා කරන ස්පර්ශ ටර්මිනල්, බිල් මුද්‍රණ යන්ත්‍ර, ස්කෑනර්, තරාදි සහ මුදල් ලාච්චු, අපගේ කණ්ඩායම විසින් සකසා දෙනු ලැබේ.",
+          "m": {
+            "beldon-posm900": "Beldon POSM900 ස්පර්ශ ටර්මිනලය",
+            "xp-q80b": "Xprinter XP-Q80B",
+            "beldon-bs1900d": "Beldon BS1900D මේස මත",
+            "budry-wp15t": "Budry BES-WP15T තරාදිය"
+          }
+        },
         "how": {
           "more": "අප වැඩ කරන ආකාරය",
           "kicker": "අප වැඩ කරන ආකාරය",
@@ -5443,6 +5685,18 @@ window.EXACT_SITE_TRANSLATIONS = {
         "title": "ඔබේ ව්‍යාපාරය ගැන අපට කියන්න",
         "lead": "WhatsApp හෝ ඊමේල් මගින් අපට පණිවිඩයක් එවන්න. අපි ඔබ හා සම්බන්ධ වන්නෙමු.",
         "button": "අප අමතන්න"
+      },
+      "poshw": {
+        "all": "සියලු දෘඩාංග බලන්න",
+        "kicker": "POS දෘඩාංග",
+        "title": "ඔබේ කවුළුවට යන්ත්‍ර, මිල ගණන් සමඟ",
+        "lead": "Citadel POS සමඟ ක්‍රියා කරන ස්පර්ශ ටර්මිනල්, බිල් මුද්‍රණ යන්ත්‍ර, ස්කෑනර්, තරාදි සහ මුදල් ලාච්චු, අපගේ කණ්ඩායම විසින් සකසා දෙනු ලැබේ.",
+        "m": {
+          "beldon-posm900": "Beldon POSM900 ස්පර්ශ ටර්මිනලය",
+          "xp-q80b": "Xprinter XP-Q80B",
+          "beldon-bs1900d": "Beldon BS1900D මේස මත",
+          "budry-wp15t": "Budry BES-WP15T තරාදිය"
+        }
       },
       "posfaq": {
         "kicker": "ප්‍රශ්න",
@@ -6327,7 +6581,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -6474,7 +6729,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -6623,7 +6879,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -6765,7 +7022,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -6907,7 +7165,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -7053,7 +7312,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -7201,7 +7461,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -7348,7 +7609,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -7496,7 +7758,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -7642,7 +7905,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -7785,7 +8049,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -7947,7 +8212,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -8095,7 +8361,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -8241,7 +8508,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -8389,7 +8657,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -8531,7 +8800,8 @@ window.EXACT_SITE_TRANSLATIONS = {
           "hw": {
             "kicker": "දෘඩාංග",
             "title": "කවුළුවේදී ඔබට අවශ්‍ය දේ",
-            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු."
+            "lead": "Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.",
+            "cta": "දෘඩාංග සහ මිල බලන්න"
           },
           "h": {
             "0": {
@@ -8617,6 +8887,178 @@ window.EXACT_SITE_TRANSLATIONS = {
         "dry": "වියළි දින",
         "hotel": "හෝටල් බලපත්‍ර දින",
         "perms": "කාර්ය මණ්ඩල අවසර"
+      },
+      "hw": {
+        "all": "සියල්ල",
+        "c": {
+          "terminals": "ස්පර්ශ ටර්මිනල්",
+          "printers": "බිල් මුද්‍රණ යන්ත්‍ර",
+          "scanners": "බාර්කෝඩ් ස්කෑනර්",
+          "labels": "ලේබල් මුද්‍රණ යන්ත්‍ර",
+          "drawers": "මුදල් ලාච්චු",
+          "extras": "තරාදි සහ කඩදාසි"
+        },
+        "set": {
+          "starter": {
+            "n": "ආරම්භක කවුළුව",
+            "d": "දැනටමත් Windows පරිගණකයක් ඇති වෙළඳසැලකට."
+          },
+          "full": {
+            "n": "සම්පූර්ණ වෙළඳසැල් කවුළුව",
+            "d": "වෙළඳසැලක හෝ කුඩා සුපිරි වෙළඳසැලක නව ටිල් එකකට අවශ්‍ය සියල්ල."
+          },
+          "food": {
+            "n": "අවන්හල් කවුළුව",
+            "d": "කවුළුවේ ස්පර්ශ ටිල් එකක් සහ මුළුතැන්ගෙයි දෙවන මුද්‍රණ යන්ත්‍රයක්."
+          }
+        },
+        "p": {
+          "xp-q80b": {
+            "n": "Xprinter XP-Q80B",
+            "w": "බොහෝ වෙළඳසැල් සඳහා දිනපතා භාවිත වන 80 mm බිල් මුද්‍රණ යන්ත්‍රය.",
+            "s0": "80 mm තාප, ස්වයංක්‍රීය කපනය",
+            "s1": "USB සහ ජාල",
+            "s2": "මුදල් ලාච්චුව විවෘත කරයි"
+          },
+          "beldon-bs1908": {
+            "n": "Beldon BS1908 ආධාරකය සමඟ",
+            "w": "අතින් භාවිත කරන්න, නැතහොත් ආධාරකයේ තබා භාණ්ඩ ඒ යටින් යවන්න.",
+            "s0": "1D සහ 2D කේත",
+            "s1": "දුරකථන තිරවල කේත කියවයි",
+            "s2": "ආධාරකය ඇතුළත්"
+          },
+          "drawer-5-8": {
+            "n": "මුදල් ලාච්චුව, නෝට්ටු 5 සහ කාසි 8",
+            "w": "මුදල් බිල්පතක් මුද්‍රණය වන විට ඉබේම විවෘත වේ.",
+            "s0": "යතුරු අගුලක් සහිත වානේ බඳ",
+            "s1": "නෝට්ටු කොටු 5 සහ කාසි කොටු 8",
+            "s2": "බිල් මුද්‍රණ යන්ත්‍රයට සම්බන්ධ වේ"
+          },
+          "beldon-posm900": {
+            "n": "Beldon POSM900 ස්පර්ශ ටර්මිනලය",
+            "w": "දවස පුරා Citadel POS ක්‍රියා කරවීමට කවුළුව සඳහා සියල්ල-එකක ස්පර්ශ පරිගණකයකි.",
+            "s0": "අඟල් 15.6 ස්පර්ශ තිරය",
+            "s1": "Intel Core i5, 8 GB RAM",
+            "s2": "256 GB SSD"
+          },
+          "beldon-bs1900d": {
+            "n": "Beldon BS1900D මේස මත",
+            "w": "කාර්යබහුල සුපිරි වෙළඳසැල් කවුළු සඳහා ඕනෑම කෝණයකින් කියවයි.",
+            "s0": "1D සහ 2D කේත",
+            "s1": "අත් නොයොදා",
+            "s2": "තත්පරයට ස්කෑන් 100"
+          },
+          "beldon-pp991-net": {
+            "n": "Beldon BNPP991 ජාල",
+            "w": "ටිල් එකෙන් ඈත තැබිය හැකි නිසා මුළුතැන්ගෙයි මුද්‍රණ යන්ත්‍රයක් ලෙසද ක්‍රියා කරයි.",
+            "s0": "80 mm තාප",
+            "s1": "ජාල කේබලය",
+            "s2": "තත්පරයට 230 mm දක්වා"
+          },
+          "touch-i5": {
+            "n": "ස්පර්ශ POS ටර්මිනලය, i5",
+            "w": "අඩු මිලැති ස්පර්ශ ටර්මිනලයක්. වෙළඳ නාමය ඔබේ මිල ගණනේදී තහවුරු කරන්නෙමු.",
+            "s0": "අඟල් 15 පන්තියේ ස්පර්ශ තිරය",
+            "s1": "Intel Core i5, 8 GB RAM",
+            "s2": "256 GB SSD"
+          },
+          "beldon-pp991-usb": {
+            "n": "Beldon BNPP991 USB",
+            "w": "එක් ටිල් එකක් සඳහා වේගවත් බිල් මුද්‍රණ යන්ත්‍රයක්.",
+            "s0": "80 mm තාප",
+            "s1": "USB",
+            "s2": "තත්පරයට 230 mm දක්වා"
+          },
+          "beldon-bsd201": {
+            "n": "Beldon BSD201 මේස මත",
+            "w": "නිරන්තර පෝලිමක් ඇති වෙළඳසැල් සඳහා කුඩා මේස ස්කෑනරයක්.",
+            "s0": "පොදු 1D සහ 2D කේත",
+            "s1": "කවුළුව මත සිටියි",
+            "s2": "තත්පරයට ස්කෑන් 60"
+          },
+          "beldon-bs2062r": {
+            "n": "Beldon BS2062R රැහැන් රහිත",
+            "w": "බර භාණ්ඩ වෙත හෝ රාක්ක අතරට රැගෙන යන්න.",
+            "s0": "1D සහ 2D කේත",
+            "s1": "2.4 GHz සහ Bluetooth",
+            "s2": "නැවත ආරෝපණය කළ හැකි බැටරිය"
+          },
+          "xp-365b": {
+            "n": "Xprinter XP-365B, ලේබල් සහ බිල්",
+            "w": "ලේබල් සහ රිසිට්පත් දෙකම කරන එක් කුඩා මුද්‍රණ යන්ත්‍රයක්.",
+            "s0": "ලේබල් සහ රිසිට්පත්",
+            "s1": "203 dpi තාප",
+            "s2": "USB"
+          },
+          "budry-wp15t": {
+            "n": "Budry BES-WP15T තරාදිය",
+            "w": "සහල්, එළවළු සහ නැවුම් ආහාර සඳහා මිල ගණනය කරන තරාදියක්.",
+            "s0": "15 kg දක්වා කිරයි",
+            "s1": "ගනුදෙනුකරුවන් සඳහා කණුවක තිරය",
+            "s2": "විදුලියෙන් හෝ බැටරියෙන් ක්‍රියා කරයි"
+          },
+          "budry-label": {
+            "n": "Budry බාර්කෝඩ් ලේබල් තරාදිය",
+            "w": "කිරා, ටිල් එක ස්කෑන් කරන බාර්කෝඩ් ලේබලයක් මුද්‍රණය කරයි.",
+            "s0": "15 kg දක්වා කිරයි",
+            "s1": "භාණ්ඩයේ නම, බර සහ බාර්කෝඩ් මුද්‍රණය කරයි",
+            "s2": "සිංහල භාණ්ඩ නම් සමඟ ක්‍රියා කරයි"
+          },
+          "paper-80": {
+            "n": "බිල් කඩදාසි රෝලය, 80 x 80 mm",
+            "w": "80 mm බිල් මුද්‍රණ යන්ත්‍ර සඳහා තාප කඩදාසි.",
+            "s0": "පළල 80 mm",
+            "s1": "විෂ්කම්භය 80 mm",
+            "s2": "එක් රෝලයක මිල"
+          }
+        },
+        "addSet": "මෙම කට්ටලය එක් කරන්න",
+        "list": {
+          "t": "ඔබේ ලැයිස්තුව",
+          "clear": "ලැයිස්තුව හිස් කරන්න",
+          "send": "WhatsApp හරහා යවන්න"
+        },
+        "hero": {
+          "cta": "නිෂ්පාදන බලන්න",
+          "cta2": "සූදානම් කට්ටල",
+          "kicker": "POS දෘඩාංග",
+          "title": "ශ්‍රී ලංකාවේ POS යන්ත්‍ර සහ මිල ගණන්",
+          "lead": "ස්පර්ශ ටර්මිනල්, බිල් මුද්‍රණ යන්ත්‍ර, බාර්කෝඩ් ස්කෑනර්, ලේබල් මුද්‍රණ යන්ත්‍ර, තරාදි සහ මුදල් ලාච්චු. ඔබේ කවුළුවට අවශ්‍ය දේ තෝරා ලිඛිත මිල ගණනක් සඳහා ලැයිස්තුව අපට එවන්න."
+        },
+        "items": {
+          "kicker": "නිෂ්පාදන",
+          "title": "ඔබේ කවුළුව සඳහා දෘඩාංග"
+        },
+        "filter": "වර්ගය අනුව තෝරන්න",
+        "add": "ලැයිස්තුවට එක් කරන්න",
+        "nophoto": "ඡායාරූපය ඉල්ලීම මත",
+        "note": "මිල ගණන් ශ්‍රී ලංකා රුපියල් වලිනි. තොග සහ විනිමය අනුපාතය අනුව වෙනස් විය හැක. ඔබ ගෙවීමට පෙර අවසාන මිල, තොග සහ වගකීම අපි ලිඛිතව තහවුරු කරන්නෙමු.",
+        "plans": "මෘදුකාංග සැලසුම් බලන්න",
+        "sets": {
+          "kicker": "සූදානම් කට්ටල",
+          "title": "එකවර සම්පූර්ණ කවුළුවක්",
+          "lead": "සෑම කට්ටලයක්ම ඉහත නිෂ්පාදන වලින් සැදී ඇත. මෘදුකාංග සැලැස්ම සහ සැකසීම වෙනම මිල කරනු ලැබේ."
+        },
+        "faq": {
+          "kicker": "ප්‍රශ්න",
+          "title": "නිතර අසන ප්‍රශ්න",
+          "0": {
+            "q": "ශ්‍රී ලංකාවේ POS යන්ත්‍රයක මිල කීයද?",
+            "a": "Citadel හි ස්පර්ශ POS ටර්මිනල් LKR 145,900 සිට ආරම්භ වේ. ඔබට දැනටමත් Windows පරිගණකයක් තිබේ නම්, බිල් මුද්‍රණ යන්ත්‍රයක්, බාර්කෝඩ් ස්කෑනරයක් සහ මුදල් ලාච්චුවක් එකතුව LKR 38,270 කි. Citadel POS මෘදුකාංගය වෙනම මාසික සැලැස්මකි."
+          },
+          "1": {
+            "q": "මා සතු මුද්‍රණ යන්ත්‍රය හෝ ස්කෑනරය භාවිත කළ හැකිද?",
+            "a": "බොහෝ විට ඔව්. Windows හඳුනාගන්නා ඕනෑම 80 mm හෝ 58 mm මුද්‍රණ යන්ත්‍රයකට Citadel POS මුද්‍රණය කරන අතර බොහෝ USB බාර්කෝඩ් ස්කෑනර් එලෙසම ක්‍රියා කරයි. මාදිලි අපට කියන්න, අපි පරීක්ෂා කරන්නෙමු."
+          },
+          "2": {
+            "q": "ඔබ යන්ත්‍ර සකසා දෙනවාද?",
+            "a": "ඔව්. අපගේ කණ්ඩායම දෘඩාංග සම්බන්ධ කර, Citadel POS ස්ථාපනය කර, ඔබ සමඟ බිල්පතක් පරීක්ෂා කරයි. සැකසීමේ ගාස්තුව ඔබේ ඇණවුම සමඟ දෙනු ලැබේ."
+          },
+          "3": {
+            "q": "ඇණවුම් කරන්නේ කෙසේද?",
+            "a": "මෙම පිටුවේ ඔබට අවශ්‍ය දේ ඔබේ ලැයිස්තුවට එක් කර WhatsApp හරහා යවන්න. අපි ලිඛිත මිල ගණනක් සමඟ පිළිතුරු දෙන්නෙමු. මෙම වෙබ් අඩවියේ කිසිවක් අය නොකෙරේ."
+          }
+        }
       },
       "howp": {
         "hero": {

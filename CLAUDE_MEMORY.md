@@ -192,3 +192,10 @@ A copy lives in the project files (`/mnt/project-files/CLAUDE_MEMORY.md`); keep 
 - Photos: Higgsfield needs a paid plan now and stock sites are blocked from the build container, so the page reuses `assets/images/dm/dm-ind-*.webp` for the industry tabs and draws everything else in SVG/CSS (no new image files). Real stock photos can drop into the hero or example tabs later.
 - Also fixed site-wide: header links and the language/theme switches were cut off at 1024-1099px (`css/site.css`, tighter nav in 1024-1199px).
 - Checked: no console errors or failed requests, no horizontal scroll at 390/768/1024/1440, steady 60 fps scroll at 4x CPU throttle, LCP ~0.3 s locally, CLS 0.005 desktop / 0.07 phone (title rewraps when Inter Tight arrives, same as the DM page), Sinhala round trip, keyboard tabs, all links resolve. Screenshots in `docs/screenshots/automation/`.
+
+### 2026-12-23 — POS hardware shop page with prices and photos
+- New page `it/pos-machine-prices.html` ("POS hardware and prices", English + Sinhala): 14 products with LKR prices in six groups, three ready-made counter sets, a filter, FAQ and a "Your list" bar that totals items and opens WhatsApp with the list (nothing is charged or stored on a server).
+- Edit products, prices and sets in `scripts/hardware.py` (`HW`, `HW_SETS`), then run `bash scripts/build.sh`. Styles `css/shop.css`, script `js/shop.js`, both synced to `it/` only.
+- Photos: put `<product id>.jpg` files in a folder and run `python3 scripts/prepare-hardware-images.py <folder>`; output is `assets/images/hardware/<id>.webp`. A product with no photo shows an icon and "Photo on request". Still without a photo: `touch-i5`, `xp-365b`, `drawer-5-8`, `paper-80`.
+- Linked from the Citadel POS menu (now a dropdown), footer, IT home, POS page and every industry page. The contact form now reads `?service=` links.
+- To confirm with the owner: right to use the product photos, that these models can be supplied, and a native check of the Sinhala.
