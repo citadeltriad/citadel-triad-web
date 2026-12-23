@@ -991,12 +991,12 @@ window.EXACT_SITE_TRANSLATIONS = {
           "all": "See all hardware",
           "kicker": "POS HARDWARE",
           "title": "Machines for your counter, with prices",
-          "lead": "Touch terminals, bill printers, scanners and cash drawers that work with Citadel POS, set up by our team.",
+          "lead": "Touch terminals, bill printers, scanners, scales and cash drawers that work with Citadel POS, set up by our team.",
           "m": {
-            "touch-i5": "Touch POS terminal, i5",
+            "beldon-posm900": "Beldon POSM900 touch terminal",
             "xp-q80b": "Xprinter XP-Q80B",
-            "xoa-8505": "XOA XB-8505 desktop",
-            "drawer-5-8": "Cash drawer, 5 notes and 8 coins"
+            "beldon-bs1900d": "Beldon BS1900D desktop",
+            "budry-wp15t": "Budry BES-WP15T scale"
           }
         },
         "how": {
@@ -1037,12 +1037,12 @@ window.EXACT_SITE_TRANSLATIONS = {
         "all": "See all hardware",
         "kicker": "POS HARDWARE",
         "title": "Machines for your counter, with prices",
-        "lead": "Touch terminals, bill printers, scanners and cash drawers that work with Citadel POS, set up by our team.",
+        "lead": "Touch terminals, bill printers, scanners, scales and cash drawers that work with Citadel POS, set up by our team.",
         "m": {
-          "touch-i5": "Touch POS terminal, i5",
+          "beldon-posm900": "Beldon POSM900 touch terminal",
           "xp-q80b": "Xprinter XP-Q80B",
-          "xoa-8505": "XOA XB-8505 desktop",
-          "drawer-5-8": "Cash drawer, 5 notes and 8 coins"
+          "beldon-bs1900d": "Beldon BS1900D desktop",
+          "budry-wp15t": "Budry BES-WP15T scale"
         }
       },
       "posfaq": {
@@ -4256,7 +4256,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           },
           "food": {
             "n": "Restaurant counter",
-            "d": "A counter with a customer screen, and a printer in the kitchen."
+            "d": "A touch till at the counter, and a second printer in the kitchen."
           }
         },
         "p": {
@@ -4267,12 +4267,12 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "USB and network",
             "s2": "Opens the cash drawer"
           },
-          "xoa-6221": {
-            "n": "XOA XB-6221 handheld",
-            "w": "A wired scanner that reads barcodes and QR codes.",
+          "beldon-bs1908": {
+            "n": "Beldon BS1908 with stand",
+            "w": "Use it in the hand, or leave it on the stand and pass items under it.",
             "s0": "1D and 2D codes",
-            "s1": "USB cable",
-            "s2": "Handheld"
+            "s1": "Reads codes on phone screens",
+            "s2": "Stand included"
           },
           "drawer-5-8": {
             "n": "Cash drawer, 5 notes and 8 coins",
@@ -4281,81 +4281,60 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "5 note and 8 coin trays",
             "s2": "Connects to the bill printer"
           },
-          "touch-i5": {
-            "n": "Touch POS terminal, i5",
-            "w": "An all-in-one counter PC with a touch screen. Citadel POS comes installed.",
-            "s0": "15-inch class touch screen",
+          "beldon-posm900": {
+            "n": "Beldon POSM900 touch terminal",
+            "w": "An all-in-one touch PC for the counter, with room to run Citadel POS all day.",
+            "s0": "15.6-inch touch screen",
             "s1": "Intel Core i5, 8 GB RAM",
-            "s2": "256 GB SSD, Windows"
+            "s2": "256 GB SSD"
           },
-          "xoa-8505": {
-            "n": "XOA XB-8505 desktop",
-            "w": "Stands on the counter, so both hands stay free.",
-            "s0": "1D and 2D codes",
-            "s1": "Reads from any side",
-            "s2": "Hands-free"
-          },
-          "touch-i5-dual": {
-            "n": "Touch POS terminal, i5, two screens",
-            "w": "The second screen shows customers their items and total as you bill.",
-            "s0": "Touch screen and customer screen",
-            "s1": "Intel Core i5, 8 GB RAM",
-            "s2": "256 GB SSD, Windows"
-          },
-          "xp-a260m": {
-            "n": "Xprinter XP-A260M kitchen printer",
-            "w": "Prints kitchen tickets and sounds an alarm when an order comes in.",
-            "s0": "80 mm thermal, auto cutter",
-            "s1": "USB, network and serial",
-            "s2": "Order alarm"
-          },
-          "xp-e200l-wifi": {
-            "n": "Xprinter XP-E200L Wi-Fi",
-            "w": "For counters where a network cable is hard to run.",
-            "s0": "80 mm thermal, auto cutter",
-            "s1": "USB and Wi-Fi",
-            "s2": "Up to 230 mm a second"
-          },
-          "bixolon-e302k": {
-            "n": "Bixolon SRP-E302K",
-            "w": "A stronger printer for counters that bill all day.",
-            "s0": "80 mm thermal, auto cutter",
-            "s1": "USB",
-            "s2": "Up to 220 mm a second"
-          },
-          "xoa-6221bt": {
-            "n": "XOA XB-6221BT wireless",
-            "w": "Carry it to heavy items or around the shelves.",
-            "s0": "1D and 2D codes",
-            "s1": "Wireless",
-            "s2": "Charging base"
-          },
-          "zebra-ds9308": {
-            "n": "Zebra DS9308",
-            "w": "A compact presentation scanner for busy supermarket tills.",
+          "beldon-bs1900d": {
+            "n": "Beldon BS1900D desktop",
+            "w": "Reads items from any angle, for busy supermarket tills.",
             "s0": "1D and 2D codes",
             "s1": "Hands-free",
-            "s2": "Zebra brand"
+            "s2": "100 scans a second"
           },
-          "xp-t361": {
-            "n": "Xprinter T361",
-            "w": "Prints price and barcode labels, with or without a ribbon.",
-            "s0": "Labels up to about 104 mm wide",
-            "s1": "Thermal transfer and direct thermal",
-            "s2": "USB"
+          "beldon-pp991-net": {
+            "n": "Beldon BNPP991 network",
+            "w": "Sits away from the till, so it also works as a kitchen printer.",
+            "s0": "80 mm thermal",
+            "s1": "Network cable",
+            "s2": "Up to 230 mm a second"
+          },
+          "touch-i5": {
+            "n": "Touch POS terminal, i5",
+            "w": "A lower-cost touch terminal. We confirm the brand in your quotation.",
+            "s0": "15-inch class touch screen",
+            "s1": "Intel Core i5, 8 GB RAM",
+            "s2": "256 GB SSD"
+          },
+          "beldon-pp991-usb": {
+            "n": "Beldon BNPP991 USB",
+            "w": "A fast bill printer for one till.",
+            "s0": "80 mm thermal",
+            "s1": "USB",
+            "s2": "Up to 230 mm a second"
+          },
+          "beldon-bsd201": {
+            "n": "Beldon BSD201 desktop",
+            "w": "A small desktop scanner for shops with a steady queue.",
+            "s0": "Common 1D and 2D codes",
+            "s1": "Stands on the counter",
+            "s2": "60 scans a second"
+          },
+          "beldon-bs2062r": {
+            "n": "Beldon BS2062R wireless",
+            "w": "Carry it to heavy items or around the shelves.",
+            "s0": "1D and 2D codes",
+            "s1": "2.4 GHz and Bluetooth",
+            "s2": "Rechargeable battery"
           },
           "xp-365b": {
             "n": "Xprinter XP-365B, labels and bills",
             "w": "One small printer that does both labels and receipts.",
             "s0": "Labels and receipts",
             "s1": "203 dpi thermal",
-            "s2": "USB"
-          },
-          "xp-420b": {
-            "n": "Xprinter XP-420B",
-            "w": "For wider labels, such as delivery and carton labels.",
-            "s0": "4-inch class labels",
-            "s1": "Direct thermal, no ribbon",
             "s2": "USB"
           },
           "budry-wp15t": {
@@ -4365,9 +4344,16 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "Display on a pole for customers",
             "s2": "Runs on mains or battery"
           },
+          "budry-label": {
+            "n": "Budry barcode label scale",
+            "w": "Weighs, then prints a barcode label that the till scans.",
+            "s0": "Weighs up to 15 kg",
+            "s1": "Prints the item name, weight and barcode",
+            "s2": "Works with Sinhala item names"
+          },
           "paper-80": {
             "n": "Bill paper roll, 80 x 80 mm",
-            "w": "Thermal paper that fits every 80 mm printer on this page.",
+            "w": "Thermal paper for 80 mm bill printers.",
             "s0": "80 mm wide",
             "s1": "80 mm across",
             "s2": "Price for one roll"
@@ -4384,7 +4370,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           "cta2": "Ready-made sets",
           "kicker": "POS HARDWARE",
           "title": "POS machines and prices in Sri Lanka",
-          "lead": "Touch terminals, bill printers, barcode scanners, label printers and cash drawers. Pick what your counter needs and send us the list for a written quotation."
+          "lead": "Touch terminals, bill printers, barcode scanners, label printers, scales and cash drawers. Pick what your counter needs and send us the list for a written quotation."
         },
         "items": {
           "kicker": "PRODUCTS",
@@ -4392,6 +4378,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         },
         "filter": "Filter by type",
         "add": "Add to list",
+        "nophoto": "Photo on request",
         "note": "Prices are in Sri Lankan rupees and can change with stock and the exchange rate. We confirm the final price, stock and warranty in writing before you pay.",
         "plans": "See software plans",
         "sets": {
@@ -4404,7 +4391,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           "title": "Frequently asked questions",
           "0": {
             "q": "How much does a POS machine cost in Sri Lanka?",
-            "a": "At Citadel, a touch POS terminal is LKR 145,900. If you already have a Windows PC, a bill printer, barcode scanner and cash drawer together come to LKR 39,870. The Citadel POS software is a separate monthly plan."
+            "a": "At Citadel, touch POS terminals start at LKR 145,900. If you already have a Windows PC, a bill printer, barcode scanner and cash drawer together come to LKR 38,270. The Citadel POS software is a separate monthly plan."
           },
           "1": {
             "q": "Can I use the printer or scanner I already have?",
@@ -5657,12 +5644,12 @@ window.EXACT_SITE_TRANSLATIONS = {
           "all": "සියලු දෘඩාංග බලන්න",
           "kicker": "POS දෘඩාංග",
           "title": "ඔබේ කවුළුවට යන්ත්‍ර, මිල ගණන් සමඟ",
-          "lead": "Citadel POS සමඟ ක්‍රියා කරන ස්පර්ශ ටර්මිනල්, බිල් මුද්‍රණ යන්ත්‍ර, ස්කෑනර් සහ මුදල් ලාච්චු, අපගේ කණ්ඩායම විසින් සකසා දෙනු ලැබේ.",
+          "lead": "Citadel POS සමඟ ක්‍රියා කරන ස්පර්ශ ටර්මිනල්, බිල් මුද්‍රණ යන්ත්‍ර, ස්කෑනර්, තරාදි සහ මුදල් ලාච්චු, අපගේ කණ්ඩායම විසින් සකසා දෙනු ලැබේ.",
           "m": {
-            "touch-i5": "ස්පර්ශ POS ටර්මිනලය, i5",
+            "beldon-posm900": "Beldon POSM900 ස්පර්ශ ටර්මිනලය",
             "xp-q80b": "Xprinter XP-Q80B",
-            "xoa-8505": "XOA XB-8505 මේස මත",
-            "drawer-5-8": "මුදල් ලාච්චුව, නෝට්ටු 5 සහ කාසි 8"
+            "beldon-bs1900d": "Beldon BS1900D මේස මත",
+            "budry-wp15t": "Budry BES-WP15T තරාදිය"
           }
         },
         "how": {
@@ -5703,12 +5690,12 @@ window.EXACT_SITE_TRANSLATIONS = {
         "all": "සියලු දෘඩාංග බලන්න",
         "kicker": "POS දෘඩාංග",
         "title": "ඔබේ කවුළුවට යන්ත්‍ර, මිල ගණන් සමඟ",
-        "lead": "Citadel POS සමඟ ක්‍රියා කරන ස්පර්ශ ටර්මිනල්, බිල් මුද්‍රණ යන්ත්‍ර, ස්කෑනර් සහ මුදල් ලාච්චු, අපගේ කණ්ඩායම විසින් සකසා දෙනු ලැබේ.",
+        "lead": "Citadel POS සමඟ ක්‍රියා කරන ස්පර්ශ ටර්මිනල්, බිල් මුද්‍රණ යන්ත්‍ර, ස්කෑනර්, තරාදි සහ මුදල් ලාච්චු, අපගේ කණ්ඩායම විසින් සකසා දෙනු ලැබේ.",
         "m": {
-          "touch-i5": "ස්පර්ශ POS ටර්මිනලය, i5",
+          "beldon-posm900": "Beldon POSM900 ස්පර්ශ ටර්මිනලය",
           "xp-q80b": "Xprinter XP-Q80B",
-          "xoa-8505": "XOA XB-8505 මේස මත",
-          "drawer-5-8": "මුදල් ලාච්චුව, නෝට්ටු 5 සහ කාසි 8"
+          "beldon-bs1900d": "Beldon BS1900D මේස මත",
+          "budry-wp15t": "Budry BES-WP15T තරාදිය"
         }
       },
       "posfaq": {
@@ -8922,7 +8909,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           },
           "food": {
             "n": "අවන්හල් කවුළුව",
-            "d": "ගනුදෙනුකරු තිරයක් සහිත කවුළුවක් සහ මුළුතැන්ගෙයි මුද්‍රණ යන්ත්‍රයක්."
+            "d": "කවුළුවේ ස්පර්ශ ටිල් එකක් සහ මුළුතැන්ගෙයි දෙවන මුද්‍රණ යන්ත්‍රයක්."
           }
         },
         "p": {
@@ -8933,12 +8920,12 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "USB සහ ජාල",
             "s2": "මුදල් ලාච්චුව විවෘත කරයි"
           },
-          "xoa-6221": {
-            "n": "XOA XB-6221 අතින් ගෙන යන",
-            "w": "බාර්කෝඩ් සහ QR කේත කියවන රැහැන් සහිත ස්කෑනරයක්.",
+          "beldon-bs1908": {
+            "n": "Beldon BS1908 ආධාරකය සමඟ",
+            "w": "අතින් භාවිත කරන්න, නැතහොත් ආධාරකයේ තබා භාණ්ඩ ඒ යටින් යවන්න.",
             "s0": "1D සහ 2D කේත",
-            "s1": "USB කේබලය",
-            "s2": "අතින් ගෙන යන"
+            "s1": "දුරකථන තිරවල කේත කියවයි",
+            "s2": "ආධාරකය ඇතුළත්"
           },
           "drawer-5-8": {
             "n": "මුදල් ලාච්චුව, නෝට්ටු 5 සහ කාසි 8",
@@ -8947,81 +8934,60 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "නෝට්ටු කොටු 5 සහ කාසි කොටු 8",
             "s2": "බිල් මුද්‍රණ යන්ත්‍රයට සම්බන්ධ වේ"
           },
-          "touch-i5": {
-            "n": "ස්පර්ශ POS ටර්මිනලය, i5",
-            "w": "ස්පර්ශ තිරයක් සහිත සියල්ල-එකක කවුළු පරිගණකයකි. Citadel POS ස්ථාපනය කර ලැබේ.",
-            "s0": "අඟල් 15 පන්තියේ ස්පර්ශ තිරය",
+          "beldon-posm900": {
+            "n": "Beldon POSM900 ස්පර්ශ ටර්මිනලය",
+            "w": "දවස පුරා Citadel POS ක්‍රියා කරවීමට කවුළුව සඳහා සියල්ල-එකක ස්පර්ශ පරිගණකයකි.",
+            "s0": "අඟල් 15.6 ස්පර්ශ තිරය",
             "s1": "Intel Core i5, 8 GB RAM",
-            "s2": "256 GB SSD, Windows"
+            "s2": "256 GB SSD"
           },
-          "xoa-8505": {
-            "n": "XOA XB-8505 මේස මත",
-            "w": "කවුළුව මත සිටින නිසා දෑත් දෙකම නිදහස්ය.",
-            "s0": "1D සහ 2D කේත",
-            "s1": "ඕනෑම පැත්තකින් කියවයි",
-            "s2": "අත් නොයොදා"
-          },
-          "touch-i5-dual": {
-            "n": "ස්පර්ශ POS ටර්මිනලය, i5, තිර දෙකක්",
-            "w": "ඔබ බිල් කරන විට දෙවන තිරය ගනුදෙනුකරුවන්ට භාණ්ඩ සහ එකතුව පෙන්වයි.",
-            "s0": "ස්පර්ශ තිරය සහ ගනුදෙනුකරු තිරය",
-            "s1": "Intel Core i5, 8 GB RAM",
-            "s2": "256 GB SSD, Windows"
-          },
-          "xp-a260m": {
-            "n": "Xprinter XP-A260M මුළුතැන්ගෙයි මුද්‍රණ යන්ත්‍රය",
-            "w": "මුළුතැන්ගෙයි ටිකට් මුද්‍රණය කර ඇණවුමක් පැමිණි විට නාදයක් නිකුත් කරයි.",
-            "s0": "80 mm තාප, ස්වයංක්‍රීය කපනය",
-            "s1": "USB, ජාල සහ serial",
-            "s2": "ඇණවුම් නාදය"
-          },
-          "xp-e200l-wifi": {
-            "n": "Xprinter XP-E200L Wi-Fi",
-            "w": "ජාල කේබලයක් ඇදීමට අපහසු කවුළු සඳහා.",
-            "s0": "80 mm තාප, ස්වයංක්‍රීය කපනය",
-            "s1": "USB සහ Wi-Fi",
-            "s2": "තත්පරයට 230 mm දක්වා"
-          },
-          "bixolon-e302k": {
-            "n": "Bixolon SRP-E302K",
-            "w": "දවස පුරා බිල් කරන කවුළු සඳහා ශක්තිමත් මුද්‍රණ යන්ත්‍රයක්.",
-            "s0": "80 mm තාප, ස්වයංක්‍රීය කපනය",
-            "s1": "USB",
-            "s2": "තත්පරයට 220 mm දක්වා"
-          },
-          "xoa-6221bt": {
-            "n": "XOA XB-6221BT රැහැන් රහිත",
-            "w": "බර භාණ්ඩ වෙත හෝ රාක්ක අතරට රැගෙන යන්න.",
-            "s0": "1D සහ 2D කේත",
-            "s1": "රැහැන් රහිත",
-            "s2": "ආරෝපණ පාදම"
-          },
-          "zebra-ds9308": {
-            "n": "Zebra DS9308",
-            "w": "කාර්යබහුල සුපිරි වෙළඳසැල් කවුළු සඳහා කුඩා මේස ස්කෑනරයක්.",
+          "beldon-bs1900d": {
+            "n": "Beldon BS1900D මේස මත",
+            "w": "කාර්යබහුල සුපිරි වෙළඳසැල් කවුළු සඳහා ඕනෑම කෝණයකින් කියවයි.",
             "s0": "1D සහ 2D කේත",
             "s1": "අත් නොයොදා",
-            "s2": "Zebra වෙළඳ නාමය"
+            "s2": "තත්පරයට ස්කෑන් 100"
           },
-          "xp-t361": {
-            "n": "Xprinter T361",
-            "w": "රිබනයක් සමඟ හෝ රහිතව මිල සහ බාර්කෝඩ් ලේබල් මුද්‍රණය කරයි.",
-            "s0": "පළල 104 mm පමණ දක්වා ලේබල්",
-            "s1": "තාප හුවමාරු සහ සෘජු තාප",
-            "s2": "USB"
+          "beldon-pp991-net": {
+            "n": "Beldon BNPP991 ජාල",
+            "w": "ටිල් එකෙන් ඈත තැබිය හැකි නිසා මුළුතැන්ගෙයි මුද්‍රණ යන්ත්‍රයක් ලෙසද ක්‍රියා කරයි.",
+            "s0": "80 mm තාප",
+            "s1": "ජාල කේබලය",
+            "s2": "තත්පරයට 230 mm දක්වා"
+          },
+          "touch-i5": {
+            "n": "ස්පර්ශ POS ටර්මිනලය, i5",
+            "w": "අඩු මිලැති ස්පර්ශ ටර්මිනලයක්. වෙළඳ නාමය ඔබේ මිල ගණනේදී තහවුරු කරන්නෙමු.",
+            "s0": "අඟල් 15 පන්තියේ ස්පර්ශ තිරය",
+            "s1": "Intel Core i5, 8 GB RAM",
+            "s2": "256 GB SSD"
+          },
+          "beldon-pp991-usb": {
+            "n": "Beldon BNPP991 USB",
+            "w": "එක් ටිල් එකක් සඳහා වේගවත් බිල් මුද්‍රණ යන්ත්‍රයක්.",
+            "s0": "80 mm තාප",
+            "s1": "USB",
+            "s2": "තත්පරයට 230 mm දක්වා"
+          },
+          "beldon-bsd201": {
+            "n": "Beldon BSD201 මේස මත",
+            "w": "නිරන්තර පෝලිමක් ඇති වෙළඳසැල් සඳහා කුඩා මේස ස්කෑනරයක්.",
+            "s0": "පොදු 1D සහ 2D කේත",
+            "s1": "කවුළුව මත සිටියි",
+            "s2": "තත්පරයට ස්කෑන් 60"
+          },
+          "beldon-bs2062r": {
+            "n": "Beldon BS2062R රැහැන් රහිත",
+            "w": "බර භාණ්ඩ වෙත හෝ රාක්ක අතරට රැගෙන යන්න.",
+            "s0": "1D සහ 2D කේත",
+            "s1": "2.4 GHz සහ Bluetooth",
+            "s2": "නැවත ආරෝපණය කළ හැකි බැටරිය"
           },
           "xp-365b": {
             "n": "Xprinter XP-365B, ලේබල් සහ බිල්",
             "w": "ලේබල් සහ රිසිට්පත් දෙකම කරන එක් කුඩා මුද්‍රණ යන්ත්‍රයක්.",
             "s0": "ලේබල් සහ රිසිට්පත්",
             "s1": "203 dpi තාප",
-            "s2": "USB"
-          },
-          "xp-420b": {
-            "n": "Xprinter XP-420B",
-            "w": "බෙදාහැරීමේ සහ පෙට්ටි ලේබල් වැනි පළල් ලේබල් සඳහා.",
-            "s0": "අඟල් 4 පන්තියේ ලේබල්",
-            "s1": "සෘජු තාප, රිබනයක් නැත",
             "s2": "USB"
           },
           "budry-wp15t": {
@@ -9031,9 +8997,16 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "ගනුදෙනුකරුවන් සඳහා කණුවක තිරය",
             "s2": "විදුලියෙන් හෝ බැටරියෙන් ක්‍රියා කරයි"
           },
+          "budry-label": {
+            "n": "Budry බාර්කෝඩ් ලේබල් තරාදිය",
+            "w": "කිරා, ටිල් එක ස්කෑන් කරන බාර්කෝඩ් ලේබලයක් මුද්‍රණය කරයි.",
+            "s0": "15 kg දක්වා කිරයි",
+            "s1": "භාණ්ඩයේ නම, බර සහ බාර්කෝඩ් මුද්‍රණය කරයි",
+            "s2": "සිංහල භාණ්ඩ නම් සමඟ ක්‍රියා කරයි"
+          },
           "paper-80": {
             "n": "බිල් කඩදාසි රෝලය, 80 x 80 mm",
-            "w": "මෙම පිටුවේ සෑම 80 mm මුද්‍රණ යන්ත්‍රයකටම ගැළපෙන තාප කඩදාසි.",
+            "w": "80 mm බිල් මුද්‍රණ යන්ත්‍ර සඳහා තාප කඩදාසි.",
             "s0": "පළල 80 mm",
             "s1": "විෂ්කම්භය 80 mm",
             "s2": "එක් රෝලයක මිල"
@@ -9050,7 +9023,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           "cta2": "සූදානම් කට්ටල",
           "kicker": "POS දෘඩාංග",
           "title": "ශ්‍රී ලංකාවේ POS යන්ත්‍ර සහ මිල ගණන්",
-          "lead": "ස්පර්ශ ටර්මිනල්, බිල් මුද්‍රණ යන්ත්‍ර, බාර්කෝඩ් ස්කෑනර්, ලේබල් මුද්‍රණ යන්ත්‍ර සහ මුදල් ලාච්චු. ඔබේ කවුළුවට අවශ්‍ය දේ තෝරා ලිඛිත මිල ගණනක් සඳහා ලැයිස්තුව අපට එවන්න."
+          "lead": "ස්පර්ශ ටර්මිනල්, බිල් මුද්‍රණ යන්ත්‍ර, බාර්කෝඩ් ස්කෑනර්, ලේබල් මුද්‍රණ යන්ත්‍ර, තරාදි සහ මුදල් ලාච්චු. ඔබේ කවුළුවට අවශ්‍ය දේ තෝරා ලිඛිත මිල ගණනක් සඳහා ලැයිස්තුව අපට එවන්න."
         },
         "items": {
           "kicker": "නිෂ්පාදන",
@@ -9058,6 +9031,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         },
         "filter": "වර්ගය අනුව තෝරන්න",
         "add": "ලැයිස්තුවට එක් කරන්න",
+        "nophoto": "ඡායාරූපය ඉල්ලීම මත",
         "note": "මිල ගණන් ශ්‍රී ලංකා රුපියල් වලිනි. තොග සහ විනිමය අනුපාතය අනුව වෙනස් විය හැක. ඔබ ගෙවීමට පෙර අවසාන මිල, තොග සහ වගකීම අපි ලිඛිතව තහවුරු කරන්නෙමු.",
         "plans": "මෘදුකාංග සැලසුම් බලන්න",
         "sets": {
@@ -9070,7 +9044,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           "title": "නිතර අසන ප්‍රශ්න",
           "0": {
             "q": "ශ්‍රී ලංකාවේ POS යන්ත්‍රයක මිල කීයද?",
-            "a": "Citadel හි ස්පර්ශ POS ටර්මිනලයක් LKR 145,900 කි. ඔබට දැනටමත් Windows පරිගණකයක් තිබේ නම්, බිල් මුද්‍රණ යන්ත්‍රයක්, බාර්කෝඩ් ස්කෑනරයක් සහ මුදල් ලාච්චුවක් එකතුව LKR 39,870 කි. Citadel POS මෘදුකාංගය වෙනම මාසික සැලැස්මකි."
+            "a": "Citadel හි ස්පර්ශ POS ටර්මිනල් LKR 145,900 සිට ආරම්භ වේ. ඔබට දැනටමත් Windows පරිගණකයක් තිබේ නම්, බිල් මුද්‍රණ යන්ත්‍රයක්, බාර්කෝඩ් ස්කෑනරයක් සහ මුදල් ලාච්චුවක් එකතුව LKR 38,270 කි. Citadel POS මෘදුකාංගය වෙනම මාසික සැලැස්මකි."
           },
           "1": {
             "q": "මා සතු මුද්‍රණ යන්ත්‍රය හෝ ස්කෑනරය භාවිත කළ හැකිද?",
