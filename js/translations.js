@@ -4238,12 +4238,12 @@ window.EXACT_SITE_TRANSLATIONS = {
       "hw": {
         "all": "All",
         "c": {
-          "terminals": "Touch terminals",
+          "terminals": "Terminals and PCs",
           "printers": "Bill printers",
           "scanners": "Barcode scanners",
           "labels": "Label printers",
           "drawers": "Cash drawers",
-          "extras": "Scales and paper"
+          "extras": "Scales, paper and labels"
         },
         "set": {
           "starter": {
@@ -4302,12 +4302,54 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "Network cable",
             "s2": "Up to 230 mm a second"
           },
+          "dbl-i3-dual": {
+            "n": "DBL i3 touch terminal, two screens",
+            "w": "The cashier works on one screen while the customer follows the bill on the other.",
+            "s0": "15.6-inch touch screen, 11.3-inch customer screen",
+            "s1": "Intel Core i3 (10th gen), 8 GB RAM",
+            "s2": "256 GB SSD"
+          },
+          "dbl-i3": {
+            "n": "DBL i3 touch terminal",
+            "w": "One tidy touch till for a shop, cafe or pharmacy.",
+            "s0": "15.6-inch touch screen",
+            "s1": "Intel Core i3 (10th gen), 8 GB RAM",
+            "s2": "256 GB SSD"
+          },
+          "dbl-i5-dual": {
+            "n": "DBL i5 touch terminal, two screens",
+            "w": "A customer screen for less, on an older i5 processor.",
+            "s0": "15.6-inch touch screen, 11.3-inch customer screen",
+            "s1": "Intel Core i5 (5th gen), 8 GB RAM",
+            "s2": "256 GB SSD"
+          },
           "beldon-sp999": {
             "n": "Beldon SP999 touch terminal",
             "w": "A lower-cost touch till with a small price display facing the customer.",
             "s0": "15.6-inch touch screen",
             "s1": "Intel Core i7 (4th gen), 8 GB RAM",
             "s2": "256 GB SSD, Wi-Fi"
+          },
+          "pc-i3-set": {
+            "n": "Used i3 PC, full set",
+            "w": "A low-cost computer for a first till, with everything to plug in and start.",
+            "s0": "Intel Core i3 (3rd gen), 8 GB RAM",
+            "s1": "128 GB SSD and 500 GB hard disk",
+            "s2": "22-inch monitor, keyboard and mouse"
+          },
+          "xp-t80q": {
+            "n": "Xprinter XP-T80Q",
+            "w": "A small square printer for a counter with little space.",
+            "s0": "80 mm thermal, auto cutter",
+            "s1": "USB",
+            "s2": "Compact body"
+          },
+          "xp-q838l": {
+            "n": "Xprinter XP-Q838L",
+            "w": "A bill printer with a lift-up lid, so changing the roll is quick.",
+            "s0": "80 mm thermal",
+            "s1": "USB",
+            "s2": "Paper loads from the top"
           },
           "beldon-pp991-usb": {
             "n": "Beldon BNPP991 USB",
@@ -4316,12 +4358,40 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "USB",
             "s2": "Up to 230 mm a second"
           },
+          "aoqi-a8": {
+            "n": "AOQI A8 wireless",
+            "w": "A low-cost cordless scanner with a small USB receiver for the till.",
+            "s0": "1D and 2D codes",
+            "s1": "2.4 GHz wireless",
+            "s2": "USB receiver"
+          },
+          "scanner-wired-1d": {
+            "n": "Wired laser scanner",
+            "w": "A simple hand scanner for ordinary product barcodes.",
+            "s0": "1D barcodes only",
+            "s1": "USB cable, nothing to charge",
+            "s2": "Trigger grip"
+          },
+          "aoqi-aq6180": {
+            "n": "AOQI AQ6180 desktop",
+            "w": "Stands on the counter, so the cashier keeps both hands free.",
+            "s0": "1D and 2D codes",
+            "s1": "Reads from any angle",
+            "s2": "USB"
+          },
           "beldon-bsd201": {
             "n": "Beldon BSD201 desktop",
             "w": "A small desktop scanner for shops with a steady queue.",
             "s0": "Common 1D and 2D codes",
             "s1": "Stands on the counter",
             "s2": "60 scans a second"
+          },
+          "luckydoor-l600e": {
+            "n": "Luckydoor L600E desktop",
+            "w": "Pass the item in front of it and the code is read.",
+            "s0": "1D and 2D codes",
+            "s1": "Hands-free",
+            "s2": "USB"
           },
           "beldon-bs2062r": {
             "n": "Beldon BS2062R wireless",
@@ -4330,12 +4400,26 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "2.4 GHz and Bluetooth",
             "s2": "Rechargeable battery"
           },
+          "xp-t361u": {
+            "n": "Xprinter XP-T361U, labels and bills",
+            "w": "A lower-cost way to print shelf labels and receipts on one machine.",
+            "s0": "Rolls 20 to 80 mm wide",
+            "s1": "203 dpi thermal",
+            "s2": "USB"
+          },
           "xp-365b": {
             "n": "Xprinter XP-365B, labels and bills",
             "w": "One small printer that does both labels and receipts.",
             "s0": "Labels and receipts",
             "s1": "203 dpi thermal",
             "s2": "USB"
+          },
+          "drawer-5n8c": {
+            "n": "Standard cash drawer",
+            "w": "A plain metal drawer for a single till.",
+            "s0": "5 note and 8 coin trays",
+            "s1": "Key lock",
+            "s2": "Connects to the bill printer"
           },
           "budry-wp15t": {
             "n": "Budry BES-WP15T scale",
@@ -4356,6 +4440,13 @@ window.EXACT_SITE_TRANSLATIONS = {
             "w": "Thermal paper for 80 mm bill printers.",
             "s0": "80 mm wide",
             "s1": "80 mm across",
+            "s2": "Price for one roll"
+          },
+          "label-38x25": {
+            "n": "Barcode label roll, 38 x 25 mm",
+            "w": "Sticky labels for price tags and product barcodes.",
+            "s0": "1,000 labels on a roll",
+            "s1": "Direct thermal, no ink or ribbon",
             "s2": "Price for one roll"
           }
         },
@@ -4378,6 +4469,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         },
         "filter": "Filter by type",
         "add": "Add to list",
+        "nophoto": "Photo on request",
         "note": "Prices are in Sri Lankan rupees and can change with stock and the exchange rate. We confirm the final price, stock and warranty in writing before you pay.",
         "plans": "See software plans",
         "sets": {
@@ -8890,12 +8982,12 @@ window.EXACT_SITE_TRANSLATIONS = {
       "hw": {
         "all": "සියල්ල",
         "c": {
-          "terminals": "ස්පර්ශ ටර්මිනල්",
+          "terminals": "ටර්මිනල් සහ පරිගණක",
           "printers": "බිල් මුද්‍රණ යන්ත්‍ර",
           "scanners": "බාර්කෝඩ් ස්කෑනර්",
           "labels": "ලේබල් මුද්‍රණ යන්ත්‍ර",
           "drawers": "මුදල් ලාච්චු",
-          "extras": "තරාදි සහ කඩදාසි"
+          "extras": "තරාදි, කඩදාසි සහ ලේබල්"
         },
         "set": {
           "starter": {
@@ -8954,12 +9046,54 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "ජාල කේබලය",
             "s2": "තත්පරයට 230 mm දක්වා"
           },
+          "dbl-i3-dual": {
+            "n": "DBL i3 ස්පර්ශ ටර්මිනලය, තිර දෙකක්",
+            "w": "අයකැමි එක් තිරයක වැඩ කරන අතර ගනුදෙනුකරු අනෙක් තිරයෙන් බිල්පත බලයි.",
+            "s0": "අඟල් 15.6 ස්පර්ශ තිරය, අඟල් 11.3 ගනුදෙනුකරු තිරය",
+            "s1": "Intel Core i3 (10 වන පරම්පරාව), 8 GB RAM",
+            "s2": "256 GB SSD"
+          },
+          "dbl-i3": {
+            "n": "DBL i3 ස්පර්ශ ටර්මිනලය",
+            "w": "වෙළඳසැලක්, කැෆේ එකක් හෝ ඔසුසලක් සඳහා පිළිවෙළ ස්පර්ශ ටිල් එකක්.",
+            "s0": "අඟල් 15.6 ස්පර්ශ තිරය",
+            "s1": "Intel Core i3 (10 වන පරම්පරාව), 8 GB RAM",
+            "s2": "256 GB SSD"
+          },
+          "dbl-i5-dual": {
+            "n": "DBL i5 ස්පර්ශ ටර්මිනලය, තිර දෙකක්",
+            "w": "පැරණි i5 සකසනයක් සමඟ, අඩු මිලකට ගනුදෙනුකරු තිරයක්.",
+            "s0": "අඟල් 15.6 ස්පර්ශ තිරය, අඟල් 11.3 ගනුදෙනුකරු තිරය",
+            "s1": "Intel Core i5 (5 වන පරම්පරාව), 8 GB RAM",
+            "s2": "256 GB SSD"
+          },
           "beldon-sp999": {
             "n": "Beldon SP999 ස්පර්ශ ටර්මිනලය",
             "w": "ගනුදෙනුකරු දෙසට මිල පෙන්වන කුඩා තිරයක් සහිත අඩු මිලැති ස්පර්ශ ටිල් එකක්.",
             "s0": "අඟල් 15.6 ස්පර්ශ තිරය",
             "s1": "Intel Core i7 (4 වන පරම්පරාව), 8 GB RAM",
             "s2": "256 GB SSD, Wi-Fi"
+          },
+          "pc-i3-set": {
+            "n": "භාවිත කළ i3 පරිගණකය, සම්පූර්ණ කට්ටලය",
+            "w": "පළමු ටිල් එක සඳහා අඩු මිලැති පරිගණකයක්, සම්බන්ධ කර ආරම්භ කිරීමට අවශ්‍ය සියල්ල සමඟ.",
+            "s0": "Intel Core i3 (3 වන පරම්පරාව), 8 GB RAM",
+            "s1": "128 GB SSD සහ 500 GB දෘඪ තැටිය",
+            "s2": "අඟල් 22 මොනිටරය, යතුරු පුවරුව සහ මූසිකය"
+          },
+          "xp-t80q": {
+            "n": "Xprinter XP-T80Q",
+            "w": "ඉඩ අඩු කවුළුවකට කුඩා හතරැස් මුද්‍රණ යන්ත්‍රයක්.",
+            "s0": "80 mm තාප, ස්වයංක්‍රීය කපනය",
+            "s1": "USB",
+            "s2": "කුඩා බඳ"
+          },
+          "xp-q838l": {
+            "n": "Xprinter XP-Q838L",
+            "w": "ඉහළට ඔසවන පියනක් ඇති බැවින් රෝලය ඉක්මනින් මාරු කළ හැකි බිල් මුද්‍රණ යන්ත්‍රයක්.",
+            "s0": "80 mm තාප",
+            "s1": "USB",
+            "s2": "කඩදාසි ඉහළින් දමයි"
           },
           "beldon-pp991-usb": {
             "n": "Beldon BNPP991 USB",
@@ -8968,12 +9102,40 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "USB",
             "s2": "තත්පරයට 230 mm දක්වා"
           },
+          "aoqi-a8": {
+            "n": "AOQI A8 රැහැන් රහිත",
+            "w": "ටිල් එකට කුඩා USB ග්‍රාහකයක් සහිත අඩු මිලැති රැහැන් රහිත ස්කෑනරයක්.",
+            "s0": "1D සහ 2D කේත",
+            "s1": "2.4 GHz රැහැන් රහිත",
+            "s2": "USB ග්‍රාහකය"
+          },
+          "scanner-wired-1d": {
+            "n": "රැහැන් සහිත ලේසර් ස්කෑනරය",
+            "w": "සාමාන්‍ය භාණ්ඩ බාර්කෝඩ් සඳහා සරල අත් ස්කෑනරයක්.",
+            "s0": "1D බාර්කෝඩ් පමණි",
+            "s1": "USB කේබලය, ආරෝපණය අවශ්‍ය නැත",
+            "s2": "ට්‍රිගර් අල්ලුව"
+          },
+          "aoqi-aq6180": {
+            "n": "AOQI AQ6180 මේස මත",
+            "w": "කවුළුව මත තබන බැවින් අයකැමිගේ දෑතම නිදහස්ය.",
+            "s0": "1D සහ 2D කේත",
+            "s1": "ඕනෑම කෝණයකින් කියවයි",
+            "s2": "USB"
+          },
           "beldon-bsd201": {
             "n": "Beldon BSD201 මේස මත",
             "w": "නිරන්තර පෝලිමක් ඇති වෙළඳසැල් සඳහා කුඩා මේස ස්කෑනරයක්.",
             "s0": "පොදු 1D සහ 2D කේත",
             "s1": "කවුළුව මත සිටියි",
             "s2": "තත්පරයට ස්කෑන් 60"
+          },
+          "luckydoor-l600e": {
+            "n": "Luckydoor L600E මේස මත",
+            "w": "භාණ්ඩය ඉදිරියෙන් යවන විට කේතය කියවයි.",
+            "s0": "1D සහ 2D කේත",
+            "s1": "අත් නොයොදා",
+            "s2": "USB"
           },
           "beldon-bs2062r": {
             "n": "Beldon BS2062R රැහැන් රහිත",
@@ -8982,12 +9144,26 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "2.4 GHz සහ Bluetooth",
             "s2": "නැවත ආරෝපණය කළ හැකි බැටරිය"
           },
+          "xp-t361u": {
+            "n": "Xprinter XP-T361U, ලේබල් සහ බිල්",
+            "w": "රාක්ක ලේබල් සහ රිසිට්පත් එකම යන්ත්‍රයකින් අඩු වියදමකින් මුද්‍රණය කරන්න.",
+            "s0": "පළල 20 සිට 80 mm දක්වා රෝල්",
+            "s1": "203 dpi තාප",
+            "s2": "USB"
+          },
           "xp-365b": {
             "n": "Xprinter XP-365B, ලේබල් සහ බිල්",
             "w": "ලේබල් සහ රිසිට්පත් දෙකම කරන එක් කුඩා මුද්‍රණ යන්ත්‍රයක්.",
             "s0": "ලේබල් සහ රිසිට්පත්",
             "s1": "203 dpi තාප",
             "s2": "USB"
+          },
+          "drawer-5n8c": {
+            "n": "සම්මත මුදල් ලාච්චුව",
+            "w": "එක් ටිල් එකක් සඳහා සරල ලෝහ ලාච්චුවක්.",
+            "s0": "නෝට්ටු කොටු 5 සහ කාසි කොටු 8",
+            "s1": "යතුරු අගුල",
+            "s2": "බිල් මුද්‍රණ යන්ත්‍රයට සම්බන්ධ වේ"
           },
           "budry-wp15t": {
             "n": "Budry BES-WP15T තරාදිය",
@@ -9008,6 +9184,13 @@ window.EXACT_SITE_TRANSLATIONS = {
             "w": "80 mm බිල් මුද්‍රණ යන්ත්‍ර සඳහා තාප කඩදාසි.",
             "s0": "පළල 80 mm",
             "s1": "විෂ්කම්භය 80 mm",
+            "s2": "එක් රෝලයක මිල"
+          },
+          "label-38x25": {
+            "n": "බාර්කෝඩ් ලේබල් රෝලය, 38 x 25 mm",
+            "w": "මිල ටැග් සහ භාණ්ඩ බාර්කෝඩ් සඳහා ඇලෙන ලේබල්.",
+            "s0": "රෝලයක ලේබල් 1,000",
+            "s1": "සෘජු තාප, තීන්ත හෝ රිබන් අවශ්‍ය නැත",
             "s2": "එක් රෝලයක මිල"
           }
         },
@@ -9030,6 +9213,7 @@ window.EXACT_SITE_TRANSLATIONS = {
         },
         "filter": "වර්ගය අනුව තෝරන්න",
         "add": "ලැයිස්තුවට එක් කරන්න",
+        "nophoto": "ඡායාරූපය ඉල්ලීම මත",
         "note": "මිල ගණන් ශ්‍රී ලංකා රුපියල් වලිනි. තොග සහ විනිමය අනුපාතය අනුව වෙනස් විය හැක. ඔබ ගෙවීමට පෙර අවසාන මිල, තොග සහ වගකීම අපි ලිඛිතව තහවුරු කරන්නෙමු.",
         "plans": "මෘදුකාංග සැලසුම් බලන්න",
         "sets": {

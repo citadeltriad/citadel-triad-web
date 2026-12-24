@@ -204,3 +204,8 @@ A copy lives in the project files (`/mnt/project-files/CLAUDE_MEMORY.md`); keep 
 - All 14 hardware products now have a photo. The unbranded i5 terminal and cash drawer became exact models: `beldon-sp999` (LKR 145,900) and `beldon-cd333i` (LKR 18,900). The set totals follow automatically.
 - QA covered all 70 pages of the three sites at desktop light, desktop dark, tablet and phone (280 page loads), every internal link and anchor, forms, menus, filters, the quotation list, plan switch, language and theme.
 - Fixed: Sinhala POS page asked for its dark hero picture at a wrong address (`data-dark` added to `ASSET_ATTRS` in `scripts/build-si.py`); clicking the Citadel POS menu right after hovering closed it again (`js/app.js`).
+
+### 2026-12-24 — 13 more hardware products
+- `it/pos-machine-prices.html` now lists 27 products (25 with a photo). New: three DBL touch terminals, a used i3 PC set, Xprinter XP-T80Q, XP-Q838L and XP-T361U, AOQI A8 and AQ6180, Luckydoor L600E, a wired laser scanner, a standard cash drawer and a barcode label roll. All are in `HW` in `scripts/hardware.py`.
+- Xprinter XP-365B is now LKR 26,990. "Touch terminals" is now "Terminals and PCs", and "Scales and paper" is now "Scales, paper and labels".
+- No photo yet for `dbl-i5-dual` and `pc-i3-set` (they show "Photo on request").
