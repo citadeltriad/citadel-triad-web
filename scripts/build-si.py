@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 IT = 'https://it.citadeltriad.com'
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
-ASSET_ATTRS = {'href', 'src', 'srcset', 'data-src', 'data-hero-light', 'data-hero-dark', 'imagesrcset'}
+ASSET_ATTRS = {'href', 'src', 'srcset', 'data-src', 'data-hero-light', 'data-hero-dark', 'data-dark', 'data-dark-srcset', 'imagesrcset'}
 ASSET_RE = re.compile(r'(^|,\s*)(css/|js/|assets/)')
 
 def load_bank():

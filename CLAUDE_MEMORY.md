@@ -196,6 +196,11 @@ A copy lives in the project files (`/mnt/project-files/CLAUDE_MEMORY.md`); keep 
 ### 2026-12-23 — POS hardware shop page with prices and photos
 - New page `it/pos-machine-prices.html` ("POS hardware and prices", English + Sinhala): 14 products with LKR prices in six groups, three ready-made counter sets, a filter, FAQ and a "Your list" bar that totals items and opens WhatsApp with the list (nothing is charged or stored on a server).
 - Edit products, prices and sets in `scripts/hardware.py` (`HW`, `HW_SETS`), then run `bash scripts/build.sh`. Styles `css/shop.css`, script `js/shop.js`, both synced to `it/` only.
-- Photos: put `<product id>.jpg` files in a folder and run `python3 scripts/prepare-hardware-images.py <folder>`; output is `assets/images/hardware/<id>.webp`. A product with no photo shows an icon and "Photo on request". Still without a photo: `touch-i5`, `xp-365b`, `drawer-5-8`, `paper-80`.
+- Photos: put `<product id>.jpg` files in a folder and run `python3 scripts/prepare-hardware-images.py <folder>`; output is `assets/images/hardware/<id>.webp`. A product with no photo shows an icon and "Photo on request".
 - Linked from the Citadel POS menu (now a dropdown), footer, IT home, POS page and every industry page. The contact form now reads `?service=` links.
 - To confirm with the owner: right to use the product photos, that these models can be supplied, and a native check of the Sinhala.
+
+### 2026-12-24 — Last four product photos and full-site QA
+- All 14 hardware products now have a photo. The unbranded i5 terminal and cash drawer became exact models: `beldon-sp999` (LKR 145,900) and `beldon-cd333i` (LKR 18,900). The set totals follow automatically.
+- QA covered all 70 pages of the three sites at desktop light, desktop dark, tablet and phone (280 page loads), every internal link and anchor, forms, menus, filters, the quotation list, plan switch, language and theme.
+- Fixed: Sinhala POS page asked for its dark hero picture at a wrong address (`data-dark` added to `ASSET_ATTRS` in `scripts/build-si.py`); clicking the Citadel POS menu right after hovering closed it again (`js/app.js`).

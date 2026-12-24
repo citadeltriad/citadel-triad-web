@@ -1127,9 +1127,11 @@ function initializeNavMenus() {
   menus.forEach(dd => {
     const trigger = dd.querySelector('.nav-dd-trigger');
     let timer;
-    dd.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(timer); closeAll(dd); setOpen(dd, true); });
+    // A mouse opens the menu on hover, so the first click after that must not close it again.
+    let hoverOpened = false;
+    dd.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(timer); closeAll(dd); if (!dd.classList.contains('is-open')) hoverOpened = true; setOpen(dd, true); });
     dd.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; timer = setTimeout(() => setOpen(dd, false), 160); });
-    trigger.addEventListener('click', () => { const open = !dd.classList.contains('is-open'); closeAll(dd); setOpen(dd, open); });
+    trigger.addEventListener('click', () => { if (hoverOpened && dd.classList.contains('is-open')) { hoverOpened = false; return; } hoverOpened = false; const open = !dd.classList.contains('is-open'); closeAll(dd); setOpen(dd, open); });
     trigger.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown') { e.preventDefault(); closeAll(dd); setOpen(dd, true); dd.querySelector('.nav-dd-link[href]')?.focus(); }
     });

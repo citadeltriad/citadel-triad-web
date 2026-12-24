@@ -26,9 +26,9 @@ HW = [
   ('beldon-posm900', 'terminals', ('Beldon POSM900 touch terminal', 'Beldon POSM900 ස්පර්ශ ටර්මිනලය'), 208900,
    ('An all-in-one touch PC for the counter, with room to run Citadel POS all day.', 'දවස පුරා Citadel POS ක්‍රියා කරවීමට කවුළුව සඳහා සියල්ල-එකක ස්පර්ශ පරිගණකයකි.'),
    [('15.6-inch touch screen', 'අඟල් 15.6 ස්පර්ශ තිරය'), ('Intel Core i5, 8 GB RAM', 'Intel Core i5, 8 GB RAM'), ('256 GB SSD', '256 GB SSD')]),
-  ('touch-i5', 'terminals', ('Touch POS terminal, i5', 'ස්පර්ශ POS ටර්මිනලය, i5'), 145900,
-   ('A lower-cost touch terminal. We confirm the brand in your quotation.', 'අඩු මිලැති ස්පර්ශ ටර්මිනලයක්. වෙළඳ නාමය ඔබේ මිල ගණනේදී තහවුරු කරන්නෙමු.'),
-   [('15-inch class touch screen', 'අඟල් 15 පන්තියේ ස්පර්ශ තිරය'), ('Intel Core i5, 8 GB RAM', 'Intel Core i5, 8 GB RAM'), ('256 GB SSD', '256 GB SSD')]),
+  ('beldon-sp999', 'terminals', ('Beldon SP999 touch terminal', 'Beldon SP999 ස්පර්ශ ටර්මිනලය'), 145900,
+   ('A lower-cost touch till with a small price display facing the customer.', 'ගනුදෙනුකරු දෙසට මිල පෙන්වන කුඩා තිරයක් සහිත අඩු මිලැති ස්පර්ශ ටිල් එකක්.'),
+   [('15.6-inch touch screen', 'අඟල් 15.6 ස්පර්ශ තිරය'), ('Intel Core i7 (4th gen), 8 GB RAM', 'Intel Core i7 (4 වන පරම්පරාව), 8 GB RAM'), ('256 GB SSD, Wi-Fi', '256 GB SSD, Wi-Fi')]),
   ('xp-q80b', 'printers', ('Xprinter XP-Q80B', 'Xprinter XP-Q80B'), 15290,
    ('The everyday 80 mm bill printer for most shops.', 'බොහෝ වෙළඳසැල් සඳහා දිනපතා භාවිත වන 80 mm බිල් මුද්‍රණ යන්ත්‍රය.'),
    [('80 mm thermal, auto cutter', '80 mm තාප, ස්වයංක්‍රීය කපනය'), ('USB and network', 'USB සහ ජාල'), ('Opens the cash drawer', 'මුදල් ලාච්චුව විවෘත කරයි')]),
@@ -53,9 +53,9 @@ HW = [
   ('xp-365b', 'labels', ('Xprinter XP-365B, labels and bills', 'Xprinter XP-365B, ලේබල් සහ බිල්'), 28590,
    ('One small printer that does both labels and receipts.', 'ලේබල් සහ රිසිට්පත් දෙකම කරන එක් කුඩා මුද්‍රණ යන්ත්‍රයක්.'),
    [('Labels and receipts', 'ලේබල් සහ රිසිට්පත්'), ('203 dpi thermal', '203 dpi තාප'), ('USB', 'USB')]),
-  ('drawer-5-8', 'drawers', ('Cash drawer, 5 notes and 8 coins', 'මුදල් ලාච්චුව, නෝට්ටු 5 සහ කාසි 8'), 14890,
-   ('Opens by itself when a cash bill is printed.', 'මුදල් බිල්පතක් මුද්‍රණය වන විට ඉබේම විවෘත වේ.'),
-   [('Steel body with a key lock', 'යතුරු අගුලක් සහිත වානේ බඳ'), ('5 note and 8 coin trays', 'නෝට්ටු කොටු 5 සහ කාසි කොටු 8'), ('Connects to the bill printer', 'බිල් මුද්‍රණ යන්ත්‍රයට සම්බන්ධ වේ')]),
+  ('beldon-cd333i', 'drawers', ('Beldon CD333I cash drawer', 'Beldon CD333I මුදල් ලාච්චුව'), 18900,
+   ('A heavy-duty drawer that opens by itself when a cash bill is printed.', 'මුදල් බිල්පතක් මුද්‍රණය වන විට ඉබේම විවෘත වන ශක්තිමත් ලාච්චුවක්.'),
+   [('Metal body with a key lock', 'යතුරු අගුලක් සහිත ලෝහ බඳ'), ('5 note and 8 coin trays', 'නෝට්ටු කොටු 5 සහ කාසි කොටු 8'), ('Connects to the bill printer', 'බිල් මුද්‍රණ යන්ත්‍රයට සම්බන්ධ වේ')]),
   ('budry-wp15t', 'extras', ('Budry BES-WP15T scale', 'Budry BES-WP15T තරාදිය'), 42990,
    ('A price-computing scale for rice, vegetables and fresh food.', 'සහල්, එළවළු සහ නැවුම් ආහාර සඳහා මිල ගණනය කරන තරාදියක්.'),
    [('Weighs up to 15 kg', '15 kg දක්වා කිරයි'), ('Display on a pole for customers', 'ගනුදෙනුකරුවන් සඳහා කණුවක තිරය'), ('Runs on mains or battery', 'විදුලියෙන් හෝ බැටරියෙන් ක්‍රියා කරයි')]),
@@ -68,16 +68,16 @@ HW = [
 ]
 HW_BY = {h[0]: h for h in HW}
 HW_SETS = [  # key, name, who it is for, product ids
-  ('starter', ('Starter counter', 'ආරම්භක කවුළුව'), ('For a shop that already has a Windows PC.', 'දැනටමත් Windows පරිගණකයක් ඇති වෙළඳසැලකට.'), ['xp-q80b', 'beldon-bs1908', 'drawer-5-8']),
-  ('full', ('Complete shop counter', 'සම්පූර්ණ වෙළඳසැල් කවුළුව'), ('Everything for a new till in a shop or mini market.', 'වෙළඳසැලක හෝ කුඩා සුපිරි වෙළඳසැලක නව ටිල් එකකට අවශ්‍ය සියල්ල.'), ['beldon-posm900', 'xp-q80b', 'beldon-bs1900d', 'drawer-5-8']),
-  ('food', ('Restaurant counter', 'අවන්හල් කවුළුව'), ('A touch till at the counter, and a second printer in the kitchen.', 'කවුළුවේ ස්පර්ශ ටිල් එකක් සහ මුළුතැන්ගෙයි දෙවන මුද්‍රණ යන්ත්‍රයක්.'), ['beldon-posm900', 'xp-q80b', 'beldon-pp991-net', 'drawer-5-8']),
+  ('starter', ('Starter counter', 'ආරම්භක කවුළුව'), ('For a shop that already has a Windows PC.', 'දැනටමත් Windows පරිගණකයක් ඇති වෙළඳසැලකට.'), ['xp-q80b', 'beldon-bs1908', 'beldon-cd333i']),
+  ('full', ('Complete shop counter', 'සම්පූර්ණ වෙළඳසැල් කවුළුව'), ('Everything for a new till in a shop or mini market.', 'වෙළඳසැලක හෝ කුඩා සුපිරි වෙළඳසැලක නව ටිල් එකකට අවශ්‍ය සියල්ල.'), ['beldon-posm900', 'xp-q80b', 'beldon-bs1900d', 'beldon-cd333i']),
+  ('food', ('Restaurant counter', 'අවන්හල් කවුළුව'), ('A touch till at the counter, and a second printer in the kitchen.', 'කවුළුවේ ස්පර්ශ ටිල් එකක් සහ මුළුතැන්ගෙයි දෙවන මුද්‍රණ යන්ත්‍රයක්.'), ['beldon-posm900', 'xp-q80b', 'beldon-pp991-net', 'beldon-cd333i']),
 ]
 HW_NOTE = ('Prices are in Sri Lankan rupees and can change with stock and the exchange rate. We confirm the final price, stock and warranty in writing before you pay.',
            'මිල ගණන් ශ්‍රී ලංකා රුපියල් වලිනි. තොග සහ විනිමය අනුපාතය අනුව වෙනස් විය හැක. ඔබ ගෙවීමට පෙර අවසාන මිල, තොග සහ වගකීම අපි ලිඛිතව තහවුරු කරන්නෙමු.')
 HW_FAQ = [
   (('How much does a POS machine cost in Sri Lanka?', 'ශ්‍රී ලංකාවේ POS යන්ත්‍රයක මිල කීයද?'),
-   (f'At Citadel, touch POS terminals start at LKR {HW_BY["touch-i5"][3]:,}. If you already have a Windows PC, a bill printer, barcode scanner and cash drawer together come to LKR {sum(HW_BY[i][3] for i in HW_SETS[0][3]):,}. The Citadel POS software is a separate monthly plan.',
-    f'Citadel හි ස්පර්ශ POS ටර්මිනල් LKR {HW_BY["touch-i5"][3]:,} සිට ආරම්භ වේ. ඔබට දැනටමත් Windows පරිගණකයක් තිබේ නම්, බිල් මුද්‍රණ යන්ත්‍රයක්, බාර්කෝඩ් ස්කෑනරයක් සහ මුදල් ලාච්චුවක් එකතුව LKR {sum(HW_BY[i][3] for i in HW_SETS[0][3]):,} කි. Citadel POS මෘදුකාංගය වෙනම මාසික සැලැස්මකි.')),
+   (f'At Citadel, touch POS terminals start at LKR {HW_BY["beldon-sp999"][3]:,}. If you already have a Windows PC, a bill printer, barcode scanner and cash drawer together come to LKR {sum(HW_BY[i][3] for i in HW_SETS[0][3]):,}. The Citadel POS software is a separate monthly plan.',
+    f'Citadel හි ස්පර්ශ POS ටර්මිනල් LKR {HW_BY["beldon-sp999"][3]:,} සිට ආරම්භ වේ. ඔබට දැනටමත් Windows පරිගණකයක් තිබේ නම්, බිල් මුද්‍රණ යන්ත්‍රයක්, බාර්කෝඩ් ස්කෑනරයක් සහ මුදල් ලාච්චුවක් එකතුව LKR {sum(HW_BY[i][3] for i in HW_SETS[0][3]):,} කි. Citadel POS මෘදුකාංගය වෙනම මාසික සැලැස්මකි.')),
   (('Can I use the printer or scanner I already have?', 'මා සතු මුද්‍රණ යන්ත්‍රය හෝ ස්කෑනරය භාවිත කළ හැකිද?'),
    ('Usually, yes. Citadel POS prints to any 80 mm or 58 mm printer Windows can see, and most USB barcode scanners work as they are. Tell us the models and we will check.',
     'බොහෝ විට ඔව්. Windows හඳුනාගන්නා ඕනෑම 80 mm හෝ 58 mm මුද්‍රණ යන්ත්‍රයකට Citadel POS මුද්‍රණය කරන අතර බොහෝ USB බාර්කෝඩ් ස්කෑනර් එලෙසම ක්‍රියා කරයි. මාදිලි අපට කියන්න, අපි පරීක්ෂා කරන්නෙමු.')),
