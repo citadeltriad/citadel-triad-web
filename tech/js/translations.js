@@ -4274,10 +4274,10 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "Reads codes on phone screens",
             "s2": "Stand included"
           },
-          "drawer-5-8": {
-            "n": "Cash drawer, 5 notes and 8 coins",
-            "w": "Opens by itself when a cash bill is printed.",
-            "s0": "Steel body with a key lock",
+          "beldon-cd333i": {
+            "n": "Beldon CD333I cash drawer",
+            "w": "A heavy-duty drawer that opens by itself when a cash bill is printed.",
+            "s0": "Metal body with a key lock",
             "s1": "5 note and 8 coin trays",
             "s2": "Connects to the bill printer"
           },
@@ -4302,12 +4302,12 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "Network cable",
             "s2": "Up to 230 mm a second"
           },
-          "touch-i5": {
-            "n": "Touch POS terminal, i5",
-            "w": "A lower-cost touch terminal. We confirm the brand in your quotation.",
-            "s0": "15-inch class touch screen",
-            "s1": "Intel Core i5, 8 GB RAM",
-            "s2": "256 GB SSD"
+          "beldon-sp999": {
+            "n": "Beldon SP999 touch terminal",
+            "w": "A lower-cost touch till with a small price display facing the customer.",
+            "s0": "15.6-inch touch screen",
+            "s1": "Intel Core i7 (4th gen), 8 GB RAM",
+            "s2": "256 GB SSD, Wi-Fi"
           },
           "beldon-pp991-usb": {
             "n": "Beldon BNPP991 USB",
@@ -4378,7 +4378,6 @@ window.EXACT_SITE_TRANSLATIONS = {
         },
         "filter": "Filter by type",
         "add": "Add to list",
-        "nophoto": "Photo on request",
         "note": "Prices are in Sri Lankan rupees and can change with stock and the exchange rate. We confirm the final price, stock and warranty in writing before you pay.",
         "plans": "See software plans",
         "sets": {
@@ -4391,7 +4390,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           "title": "Frequently asked questions",
           "0": {
             "q": "How much does a POS machine cost in Sri Lanka?",
-            "a": "At Citadel, touch POS terminals start at LKR 145,900. If you already have a Windows PC, a bill printer, barcode scanner and cash drawer together come to LKR 38,270. The Citadel POS software is a separate monthly plan."
+            "a": "At Citadel, touch POS terminals start at LKR 145,900. If you already have a Windows PC, a bill printer, barcode scanner and cash drawer together come to LKR 42,280. The Citadel POS software is a separate monthly plan."
           },
           "1": {
             "q": "Can I use the printer or scanner I already have?",
@@ -8927,10 +8926,10 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "දුරකථන තිරවල කේත කියවයි",
             "s2": "ආධාරකය ඇතුළත්"
           },
-          "drawer-5-8": {
-            "n": "මුදල් ලාච්චුව, නෝට්ටු 5 සහ කාසි 8",
-            "w": "මුදල් බිල්පතක් මුද්‍රණය වන විට ඉබේම විවෘත වේ.",
-            "s0": "යතුරු අගුලක් සහිත වානේ බඳ",
+          "beldon-cd333i": {
+            "n": "Beldon CD333I මුදල් ලාච්චුව",
+            "w": "මුදල් බිල්පතක් මුද්‍රණය වන විට ඉබේම විවෘත වන ශක්තිමත් ලාච්චුවක්.",
+            "s0": "යතුරු අගුලක් සහිත ලෝහ බඳ",
             "s1": "නෝට්ටු කොටු 5 සහ කාසි කොටු 8",
             "s2": "බිල් මුද්‍රණ යන්ත්‍රයට සම්බන්ධ වේ"
           },
@@ -8955,12 +8954,12 @@ window.EXACT_SITE_TRANSLATIONS = {
             "s1": "ජාල කේබලය",
             "s2": "තත්පරයට 230 mm දක්වා"
           },
-          "touch-i5": {
-            "n": "ස්පර්ශ POS ටර්මිනලය, i5",
-            "w": "අඩු මිලැති ස්පර්ශ ටර්මිනලයක්. වෙළඳ නාමය ඔබේ මිල ගණනේදී තහවුරු කරන්නෙමු.",
-            "s0": "අඟල් 15 පන්තියේ ස්පර්ශ තිරය",
-            "s1": "Intel Core i5, 8 GB RAM",
-            "s2": "256 GB SSD"
+          "beldon-sp999": {
+            "n": "Beldon SP999 ස්පර්ශ ටර්මිනලය",
+            "w": "ගනුදෙනුකරු දෙසට මිල පෙන්වන කුඩා තිරයක් සහිත අඩු මිලැති ස්පර්ශ ටිල් එකක්.",
+            "s0": "අඟල් 15.6 ස්පර්ශ තිරය",
+            "s1": "Intel Core i7 (4 වන පරම්පරාව), 8 GB RAM",
+            "s2": "256 GB SSD, Wi-Fi"
           },
           "beldon-pp991-usb": {
             "n": "Beldon BNPP991 USB",
@@ -9031,7 +9030,6 @@ window.EXACT_SITE_TRANSLATIONS = {
         },
         "filter": "වර්ගය අනුව තෝරන්න",
         "add": "ලැයිස්තුවට එක් කරන්න",
-        "nophoto": "ඡායාරූපය ඉල්ලීම මත",
         "note": "මිල ගණන් ශ්‍රී ලංකා රුපියල් වලිනි. තොග සහ විනිමය අනුපාතය අනුව වෙනස් විය හැක. ඔබ ගෙවීමට පෙර අවසාන මිල, තොග සහ වගකීම අපි ලිඛිතව තහවුරු කරන්නෙමු.",
         "plans": "මෘදුකාංග සැලසුම් බලන්න",
         "sets": {
@@ -9044,7 +9042,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           "title": "නිතර අසන ප්‍රශ්න",
           "0": {
             "q": "ශ්‍රී ලංකාවේ POS යන්ත්‍රයක මිල කීයද?",
-            "a": "Citadel හි ස්පර්ශ POS ටර්මිනල් LKR 145,900 සිට ආරම්භ වේ. ඔබට දැනටමත් Windows පරිගණකයක් තිබේ නම්, බිල් මුද්‍රණ යන්ත්‍රයක්, බාර්කෝඩ් ස්කෑනරයක් සහ මුදල් ලාච්චුවක් එකතුව LKR 38,270 කි. Citadel POS මෘදුකාංගය වෙනම මාසික සැලැස්මකි."
+            "a": "Citadel හි ස්පර්ශ POS ටර්මිනල් LKR 145,900 සිට ආරම්භ වේ. ඔබට දැනටමත් Windows පරිගණකයක් තිබේ නම්, බිල් මුද්‍රණ යන්ත්‍රයක්, බාර්කෝඩ් ස්කෑනරයක් සහ මුදල් ලාච්චුවක් එකතුව LKR 42,280 කි. Citadel POS මෘදුකාංගය වෙනම මාසික සැලැස්මකි."
           },
           "1": {
             "q": "මා සතු මුද්‍රණ යන්ත්‍රය හෝ ස්කෑනරය භාවිත කළ හැකිද?",
