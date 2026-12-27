@@ -508,7 +508,7 @@ html[data-theme="dark"] .grp-card.is-placeholder { background: transparent; }
 .home-page {
   display: flex;
   flex-direction: column;
-  gap: clamp(4rem, 8vw, 7.5rem);
+  gap: clamp(3.25rem, 6vw, 5.75rem);
   padding-bottom: clamp(3rem, 6vw, 5rem);
 }
 .home-section { margin: 0; }
@@ -699,3 +699,99 @@ html[data-theme="dark"] .home-hero-img-dark { display: block; }
   letter-spacing: 0.06em;
 }
 .live-dot { display: none !important; }
+
+/* ---------- Photos on the group site ----------
+   They sit only where a section was empty: beside a heading, at the foot of a short card,
+   behind the end of the contact band. */
+.grp-photo { position: relative; margin: 0; overflow: hidden; border-radius: 22px; background: var(--surface-raised); }
+.grp-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+html[data-theme="dark"] .grp-photo img { filter: brightness(0.84); }
+.grp-photo figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.5rem 1.1rem 0.8rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: #fff;
+  background: linear-gradient(to top, rgba(8, 10, 14, 0.66), transparent);
+}
+
+/* Heading with a photo beside it */
+.grp-head-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 1.6vw, 1.25rem);
+  align-items: end;
+  margin-bottom: clamp(1rem, 1.6vw, 1.25rem);
+}
+.grp-head-photo .grp-head { margin-bottom: clamp(0.5rem, 1.5vw, 1.25rem); }
+.grp-head-photo .grp-photo { height: clamp(170px, 15vw, 216px); }
+
+/* Short cards: the photo fades in from the foot of the card */
+.grp-card.has-peek { overflow: hidden; padding-bottom: 10.5rem; }
+.grp-photo.grp-card-peek {
+  position: absolute;
+  inset: auto 0 0;
+  height: 11rem;
+  border-radius: 0;
+  background: none;
+  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
+  mask-image: linear-gradient(to top, #000 35%, transparent);
+}
+html[data-theme="dark"] .grp-card-peek img { filter: brightness(0.62); }
+
+/* News and blog photos */
+.grp-photo.post-thumb { aspect-ratio: 2 / 1; border-radius: 14px; margin: -0.6rem -0.6rem 0.35rem; }
+.grp-photo.post-photo { aspect-ratio: 2.2 / 1; margin-top: 1.75rem; }
+.post-photo + .post-body { border-top: 0; padding-top: 0; }
+
+/* Contact band: the photo fades in behind the button */
+.grp-cta.has-photo { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(170px, 16vw, 230px); }
+.grp-photo.grp-cta-photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 54%;
+  border-radius: 0;
+  background: none;
+  -webkit-mask-image: linear-gradient(to left, #000 45%, transparent);
+  mask-image: linear-gradient(to left, #000 45%, transparent);
+}
+@media (min-width: 641px) {
+  .grp-cta.has-photo > div:not(.grp-photo) { max-width: 47%; } /* text stays clear of the photo */
+}
+
+/* Three steps and a photo in the fourth column */
+.grp-steps-photo { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: clamp(1rem, 2vw, 1.5rem); }
+.grp-steps-photo .how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grp-steps-photo .grp-photo { min-height: 210px; }
+
+/* Contact page: fills the column under the contact cards */
+.contact-cards:has(.contact-photo) { align-self: stretch; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto minmax(200px, 1fr); }
+.contact-photo { grid-column: 1 / -1; }
+.contact-photo img,
+.grp-steps-photo .grp-photo img { position: absolute; inset: 0; }
+
+@media (max-width: 1023px) {
+  .grp-steps-photo { grid-template-columns: 1fr; }
+  .grp-steps-photo .how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grp-steps-photo .grp-photo { display: none; }
+}
+@media (max-width: 899px) {
+  .grp-head-photo { grid-template-columns: 1fr; }
+  .grp-head-photo .grp-photo { height: auto; aspect-ratio: 3.1 / 1; }
+}
+@media (max-width: 640px) {
+  .grp-head-photo .grp-photo { aspect-ratio: 2.2 / 1; }
+  .contact-cards:has(.contact-photo) { grid-template-columns: 1fr; grid-template-rows: none; }
+  .contact-photo { min-height: 200px; }
+  .grp-steps-photo .how-steps { grid-template-columns: 1fr; }
+  .grp-cta.has-photo { padding-bottom: 11rem; }
+  .grp-photo.grp-cta-photo {
+    inset: auto 0 0;
+    width: 100%;
+    height: 11rem;
+    -webkit-mask-image: linear-gradient(to top, #000 45%, transparent);
+    mask-image: linear-gradient(to top, #000 45%, transparent);
+  }
+}

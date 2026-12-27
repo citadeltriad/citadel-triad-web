@@ -606,6 +606,12 @@ window.EXACT_SITE_TRANSLATIONS = {
           "title": "Our sectors"
         }
       },
+      "photo": {
+        "dusk": "Colombo at dusk",
+        "sigiriya": "Sigiriya, the island's rock fortress",
+        "night": "Colombo at night",
+        "colombo": "Colombo"
+      },
       "why": {
         "0": {
           "t": "Specialists in every field",
@@ -5349,6 +5355,12 @@ window.EXACT_SITE_TRANSLATIONS = {
           "kicker": "ක්ෂේත්‍ර සහ සමාගම්",
           "title": "අපගේ ක්ෂේත්‍ර"
         }
+      },
+      "photo": {
+        "dusk": "සැඳෑ කාලයේ කොළඹ",
+        "sigiriya": "සීගිරිය, දිවයිනේ පර්වත බලකොටුව",
+        "night": "රාත්‍රී කාලයේ කොළඹ",
+        "colombo": "කොළඹ"
       },
       "why": {
         "0": {

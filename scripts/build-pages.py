@@ -54,6 +54,38 @@ ICONS = {
 def btn(href, key, en, si, kind='primary'):
     return f'<a href="{href}" class="grp-btn grp-btn-{kind}"><span {T(key, en, si)}>{e(en)}</span>{ARROW}</a>'
 
+# Photos on the group site: assets/images/group/<name>-<width>.webp, made by scripts/prepare-group-images.py
+# (size of the largest file, then the smaller width).
+GROUP_PHOTOS = {
+  'colombo-dusk': (1360, 432, 680),
+  'colombo-night': (1360, 432, 680),
+  'sigiriya': (1360, 432, 680),
+  'colombo-day': (1100, 660, 560),
+  'colombo-cta': (1360, 440, 680),
+  'homes': (720, 400, 400),
+  'horizon': (720, 400, 400),
+  'desk': (720, 600, 400),
+  'post-pos': (960, 480, 560),
+  'post-iot': (960, 480, 560),
+  'post-it': (960, 480, 560),
+  'post-tech': (960, 480, 560),
+  'post-website': (960, 480, 560),
+  'post-itsite': (960, 480, 560),
+}
+
+def photo(name, sizes, cap=None, cls='', tag='figure'):
+    """A photo, decorative unless it has a caption: cap = (key, en, si)."""
+    w, h, small = GROUP_PHOTOS[name]
+    img = (f'<img src="assets/images/group/{name}-{w}.webp" srcset="assets/images/group/{name}-{small}.webp {small}w, assets/images/group/{name}-{w}.webp {w}w" '
+           f'sizes="{sizes}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">')
+    c = tx('figcaption', *cap, cls='font-sinhala-body') if cap else ''
+    hidden = '' if cap else ' aria-hidden="true"'
+    return f'<{tag} class="grp-photo {cls}"{hidden}>{img}{c}</{tag}>'
+
+def head_photo(head, name, cap=None):
+    """Section heading with a wide photo in the empty half beside it."""
+    return f'<div class="grp-head-photo">{head}' + photo(name, '(max-width: 899px) 100vw, 680px', cap) + '</div>'
+
 def head_block(key, kicker, title, lead, row_btn=None, hid=None):
     k = tx('span', key+'.kicker', *kicker, cls='grp-kicker font-sinhala-heading')
     h = tx('h2', key+'.title', *title, cls='grp-title font-sinhala-heading', extra=(f'id="{hid}" ' if hid else '') + 'data-split data-split-scroll')
@@ -120,8 +152,9 @@ def section(inner, cls='grp-section', reveal=True, sid=None):
     i = f' id="{sid}"' if sid else ''
     return f'<section{i} class="{cls}"{r}>{inner}</section>'
 
-def cta(key, title, lead, href, button):
-    return ('<section class="grp-cta" data-reveal="up"><div>' + tx('h2', key+'.title', *title, cls='font-sinhala-heading')
+def cta(key, title, lead, href, button, pic=None):
+    return (f'<section class="grp-cta{" has-photo" if pic else ""}" data-reveal="up">'
+            + (photo(pic, '(max-width: 899px) 100vw, 900px', cls='grp-cta-photo', tag='div') if pic else '') + '<div>' + tx('h2', key+'.title', *title, cls='font-sinhala-heading')
             + tx('p', key+'.lead', *lead, cls='font-sinhala-body') + '</div>' + btn(href, key+'.button', *button) + '</section>')
 
 def steps(key, items, cls='how-steps'):
@@ -565,7 +598,7 @@ def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='
     open(path, 'w').write(doc)
 
 # ------------------------------------------------------------------ shared: contact page
-def contact_page(path, site, ns, topics, intro_title, intro_lead, desc, ld):
+def contact_page(path, site, ns, topics, intro_title, intro_lead, desc, ld, pic=''):
     opts = ''.join(f'<option value="{e(t[0])}" {T(f"{ns}.contact.topics.{i}", *t)}>{e(t[0])}</option>' for i, t in enumerate(topics))
     cards = (
       f'<a class="contact-card" data-contact-href="whatsapp" href="https://wa.me/94762441238" target="_blank" rel="noopener noreferrer">'
@@ -596,7 +629,7 @@ def contact_page(path, site, ns, topics, intro_title, intro_lead, desc, ld):
     main = (f'<section class="grp-section contact-intro">' + tx('span', f'{ns}.contact.kicker', 'CONTACT', 'සම්බන්ධ වන්න', cls='grp-kicker font-sinhala-heading')
             + tx('h1', f'{ns}.contact.title', *intro_title, cls='grp-title font-sinhala-heading')
             + tx('p', f'{ns}.contact.lead', *intro_lead, cls='grp-lead font-sinhala-body') + '</section>'
-            + f'<section class="grp-section"><div class="contact-layout"><div class="contact-form-wrap">{form}</div><div class="contact-cards">{cards}</div></div></section>')
+            + f'<section class="grp-section"><div class="contact-layout"><div class="contact-form-wrap">{form}</div><div class="contact-cards">{cards}{pic}</div></div></section>')
     page_id = {'group': 'contact', 'it': 'it-contact', 'tech': 'tc-contact'}[site]
     title = intro_title if site == 'tech' else ('Contact Citadel Triad', 'Citadel Triad අමතන්න') if site == 'group' else ('Contact Citadel IT Solutions', 'Citadel IT Solutions අමතන්න')
     page(path, site, page_id, title, desc, main, extra_js='\n  <script src="js/contact.js" defer></script>', ld=ld)
@@ -659,6 +692,9 @@ def sector_cards():
                  + tx('p', key+'.desc', *desc, cls='grp-card-desc font-sinhala-body')
                  + (tags(key+'.tags', tg) if tg else '')
                  + (f'<span class="grp-card-link"><span {T(key+".link", *link)}>{e(link[0])}</span>{ARROW}</span>' if link else ''))
+        if not link:  # no tags or link yet: a photo fades in where the card would be empty
+            cls += ' has-peek'
+            inner += photo('horizon' if ph else 'homes', '(max-width: 639px) 100vw, 360px', cls='grp-card-peek', tag='div')
         out.append(f'<{tag}{h} class="{cls}">{inner}</{tag}>')
     return '<div class="grp-companies grp-companies-4">' + ''.join(out) + '</div>'
 
@@ -686,7 +722,7 @@ JOURNEY = [
 GROUP_CTA = lambda: cta('g.cta', ('Talk to Citadel Triad', 'Citadel Triad සමඟ කතා කරන්න'),
     ('Tell us what you need and we will connect you with the right Citadel company.',
      'ඔබට අවශ්‍ය දේ අපට කියන්න. අපි ඔබව නිවැරදි Citadel සමාගම සමඟ සම්බන්ධ කරන්නෙමු.'),
-    'contact.html', ('Contact us', 'අප අමතන්න'))
+    'contact.html', ('Contact us', 'අප අමතන්න'), pic='colombo-cta')
 
 # ------------------------------------------------------------------ news and blog articles
 # body blocks: ('p', en, si) | ('h2', en, si) | ('ul', [(en, si), ...])
@@ -795,12 +831,16 @@ BLOG = [
        ]),
 ]
 
-def post_cards(items, ns, kind):
+POST_PHOTOS = {'g.blog': ('post-pos', 'post-iot', 'post-it'), 'g.news': ('post-tech', 'post-website', 'post-itsite')}
+
+def post_cards(items, ns, kind, photos=True):
     out = []
     for i, it in enumerate(items):
         meta = (tx('span', f'{ns}.{i}.date', *it['date'], cls='post-date font-sinhala-body')
                 + (tx('span', f'{ns}.{i}.tag', *it['tag'], cls='post-tag font-sinhala-heading') if it.get('tag') else ''))
-        out.append(f'<a href="{it["slug"]}" class="grp-card post-card"><div class="post-meta">{meta}</div>'
+        out.append(f'<a href="{it["slug"]}" class="grp-card post-card">'
+                   + (photo(POST_PHOTOS[ns][i], '(max-width: 640px) 100vw, 440px', cls='post-thumb', tag='div') if photos else '')
+                   + f'<div class="post-meta">{meta}</div>'
                    + tx('h3', f'{ns}.{i}.title', *it['title'], cls='grp-card-name font-sinhala-heading')
                    + tx('p', f'{ns}.{i}.summary', *it['summary'], cls='grp-card-desc font-sinhala-body')
                    + f'<span class="grp-card-link"><span {T(f"{ns}.read", "Read more", "තව කියවන්න")}>Read more</span>{ARROW}</span></a>')
@@ -823,6 +863,7 @@ def article_page(it, ns, i, kind):
             + tx('h1', k+'.title', *it['title'], cls='grp-title font-sinhala-heading', extra='id="pageHeading"')
             + f'<p class="post-byline font-sinhala-body"><span {T(k+".date", *it["date"])}>{e(it["date"][0])}</span>{by}</p>'
             + tx('p', k+'.summary', *it['summary'], cls='grp-lead font-sinhala-body')
+            + photo(POST_PHOTOS[ns][i], '(max-width: 800px) 100vw, 760px', cls='post-photo')
             + '<div class="post-body">' + ''.join(body) + '</div></article>'
             + GROUP_CTA())
     ld = {"@context": "https://schema.org", "@type": "NewsArticle" if kind == 'news' else "BlogPosting", "headline": it['title'][0],
@@ -848,10 +889,10 @@ def build_group():
               ('Each sector is served by a dedicated Citadel company with its own team and website.',
                'සෑම ක්ෂේත්‍රයකටම තමන්ගේම කණ්ඩායමක් සහ වෙබ් අඩවියක් සහිත කැපවූ Citadel සමාගමක් සේවය කරයි.'),
               row_btn=btn('sectors.html', 'g.home.sec.all', 'All sectors', 'සියලු ක්ෂේත්‍ර', kind='outline')) + sector_cards(), cls='home-section')
-        + section(head_block('g.home.why', ('WHY CITADEL', 'ඇයි Citadel'), ('What you can expect from every Citadel company', 'සෑම Citadel සමාගමකින්ම ඔබට බලාපොරොත්තු විය හැකි දේ'), None)
+        + section(head_photo(head_block('g.home.why', ('WHY CITADEL', 'ඇයි Citadel'), ('What you can expect from every Citadel company', 'සෑම Citadel සමාගමකින්ම ඔබට බලාපොරොත්තු විය හැකි දේ'), None), 'colombo-dusk', ('g.photo.dusk', 'Colombo at dusk', 'සැඳෑ කාලයේ කොළඹ'))
               + features('g.why', WHY), cls='home-section')
         + section(head_block('g.home.news', ('NEWS', 'පුවත්'), ('Latest from the group', 'සමූහයෙන් නවතම පුවත්'), None,
-              row_btn=btn('news.html', 'g.home.news.all', 'All news', 'සියලු පුවත්', kind='outline')) + post_cards(NEWS, 'g.news', 'news'), cls='home-section')
+              row_btn=btn('news.html', 'g.home.news.all', 'All news', 'සියලු පුවත්', kind='outline')) + post_cards(NEWS, 'g.news', 'news', photos=False), cls='home-section')
         + section(head_block('g.home.blog', ('BLOG', 'බ්ලොග්'), ('Practical advice for business owners', 'ව්‍යාපාර හිමියන් සඳහා ප්‍රායෝගික උපදෙස්'), None,
               row_btn=btn('blog.html', 'g.home.blog.all', 'All articles', 'සියලු ලිපි', kind='outline')) + post_cards(BLOG, 'g.blog', 'blog'), cls='home-section')
         + note('g.home.inv', ('Investors and partners', 'ආයෝජකයන් සහ හවුල්කරුවන්'),
@@ -883,7 +924,7 @@ def build_group():
               ('Citadel Triad is the parent company of the group. Rather than offering everything under one name, it builds a separate company for each sector, led by people who know that field, and gives each the standards and support of the group.',
                'Citadel Triad යනු සමූහයේ මව් සමාගමයි. සියල්ල එක නමක් යටතේ ලබා දෙනවා වෙනුවට, එය එක් එක් ක්ෂේත්‍රය සඳහා එම ක්ෂේත්‍රය දන්නා අය විසින් මෙහෙයවන වෙනම සමාගමක් ගොඩනගා, සෑම එකකටම සමූහයේ ප්‍රමිතීන් සහ සහාය ලබා දෙයි.'))
               + facts('g.facts', GROUP_FACTS, cls='grp-facts grp-facts-panel') + '</div>')
-        + section(head_block('g.about.vm', ('VISION AND MISSION', 'දැක්ම සහ මෙහෙවර'), ('What we are working towards', 'අප වැඩ කරන්නේ කුමක් සඳහාද'), None)
+        + section(head_photo(head_block('g.about.vm', ('VISION AND MISSION', 'දැක්ම සහ මෙහෙවර'), ('What we are working towards', 'අප වැඩ කරන්නේ කුමක් සඳහාද'), None), 'sigiriya', ('g.photo.sigiriya', 'Sigiriya, the island\'s rock fortress', 'සීගිරිය, දිවයිනේ පර්වත බලකොටුව'))
               + features('g.about.vmi', [
                   (('Our vision', 'අපගේ දැක්ම'), ('To be a trusted Sri Lankan group whose companies lead in every sector they serve.', 'තමන් සේවය කරන සෑම ක්ෂේත්‍රයකම සමාගම් ඉදිරියෙන් සිටින, විශ්වාසනීය ශ්‍රී ලාංකේය සමූහයක් වීම.')),
                   (('Our mission', 'අපගේ මෙහෙවර'), ('To build specialist companies that solve real problems for customers, deliver what they promise and support customers for the long term.', 'ගනුදෙනුකරුවන්ගේ සැබෑ ගැටලු විසඳන, පොරොන්දු වූ දේ ලබා දෙන සහ දිගු කාලීනව ගනුදෙනුකරුවන්ට සහාය දෙන විශේෂඥ සමාගම් ගොඩනැගීම.')),
@@ -914,7 +955,7 @@ def build_group():
                   (('Companies', 'සමාගම්'), ('1 operating, 1 launching, 1 planned', '1 ක්‍රියාත්මකයි, 1 දියත් කෙරෙමින්, 1 සැලසුම් කර ඇත')),
                   (('Investor contact', 'ආයෝජක සම්බන්ධතා'), ('hello@citadeltriad.com', 'hello@citadeltriad.com')),
                   (('Reports', 'වාර්තා'), ('Published here when available', 'ලබා ගත හැකි වූ විට මෙහි ප්‍රකාශයට පත් කෙරේ'))], cls='grp-facts grp-facts-panel') + '</div>')
-        + section(head_block('g.inv.app', ('OUR APPROACH', 'අපගේ ප්‍රවේශය'), ('How the group grows', 'සමූහය වර්ධනය වන ආකාරය'), None)
+        + section(head_photo(head_block('g.inv.app', ('OUR APPROACH', 'අපගේ ප්‍රවේශය'), ('How the group grows', 'සමූහය වර්ධනය වන ආකාරය'), None), 'colombo-night', ('g.photo.night', 'Colombo at night', 'රාත්‍රී කාලයේ කොළඹ'))
               + features('g.inv.apps', [
                   (('Focused companies', 'අවධානය යොමු කළ සමාගම්'), ('Each company serves one sector, with its own management, team and customers.', 'සෑම සමාගමක්ම තමන්ගේම කළමනාකාරිත්වය, කණ්ඩායම සහ ගනුදෙනුකරුවන් සමඟ එක් ක්ෂේත්‍රයකට සේවය කරයි.')),
                   (('One sector at a time', 'වරකට එක් ක්ෂේත්‍රයක්'), ('A new company is started only when the previous one is established.', 'නව සමාගමක් ආරම්භ කරන්නේ පෙර සමාගම ස්ථාපිත වූ පසුව පමණි.')),
@@ -922,14 +963,14 @@ def build_group():
                   (('Long-term ownership', 'දිගුකාලීන හිමිකාරිත්වය'), ('The group builds companies to own and grow, not to sell quickly.', 'සමූහය සමාගම් ගොඩනගන්නේ ඉක්මනින් විකිණීමට නොව, හිමිකර ගෙන වර්ධනය කිරීමටයි.')),
               ]))
         + section(head_block('g.inv.opp', ('OPPORTUNITIES', 'අවස්ථා'), ('Ways to work with the group', 'සමූහය සමඟ කටයුතු කළ හැකි ආකාර'), None)
-              + steps('g.inv.opps', [
+              + '<div class="grp-steps-photo">' + steps('g.inv.opps', [
                   (('Strategic partnerships', 'උපායමාර්ගික හවුල්කාරිත්ව'), ('Distribution, technology and service partners for Citadel companies.', 'Citadel සමාගම් සඳහා බෙදාහැරීම්, තාක්ෂණ සහ සේවා හවුල්කරුවන්.')),
                   (('Pilot partners for Citadel Triad Technologies', 'Citadel Triad Technologies සඳහා පරීක්ෂණ හවුල්කරුවන්'), ('Businesses that want to test new IoT products in real conditions.', 'සැබෑ තත්ත්වයන් යටතේ නව IoT නිෂ්පාදන අත්හදා බැලීමට කැමති ව්‍යාපාර.')),
                   (('Investment in new companies', 'නව සමාගම්වල ආයෝජනය'), ('Discussions with investors about the group\'s planned companies, including Citadel Real Estate.', 'Citadel Real Estate ඇතුළු සමූහයේ සැලසුම් කළ සමාගම් පිළිබඳව ආයෝජකයන් සමඟ සාකච්ඡා.')),
-              ]))
+              ]) + photo('desk', '340px') + '</div>')
         + cta('g.inv.cta', ('Discuss an investment or partnership', 'ආයෝජනයක් හෝ හවුල්කාරිත්වයක් ගැන සාකච්ඡා කරන්න'),
               ('Send us a short note about your interest and we will arrange a meeting.', 'ඔබේ උනන්දුව ගැන කෙටි සටහනක් එවන්න. අපි හමුවක් සකස් කරන්නෙමු.'),
-              'contact.html?topic=investor', ('Contact investor relations', 'ආයෝජක සබඳතා අමතන්න')))
+              'contact.html?topic=investor', ('Contact investor relations', 'ආයෝජක සබඳතා අමතන්න'), pic='colombo-cta'))
     page('investors.html', 'group', 'investors', ('Investor Relations | Citadel Triad', 'ආයෝජක සබඳතා | Citadel Triad'),
          'Investor relations for the Citadel Triad Group, Colombo, Sri Lanka: how the group is organised, how it grows and how to discuss an investment or partnership.', main, ld=ORG)
 
@@ -955,7 +996,8 @@ def build_group():
         ('Investor relations', 'ආයෝජක සබඳතා'), ('Media enquiries', 'මාධ්‍ය විමසීම්'), ('Careers', 'රැකියා'), ('Something else', 'වෙනත් දෙයක්')],
         ('Contact Citadel Triad', 'Citadel Triad අමතන්න'),
         ('Send us a message and we will pass it to the right Citadel company.', 'අපට පණිවිඩයක් එවන්න. අපි එය නිවැරදි Citadel සමාගම වෙත යොමු කරන්නෙමු.'),
-        'Contact the Citadel Triad Group in Colombo, Sri Lanka, by WhatsApp, phone or email.', ORG)
+        'Contact the Citadel Triad Group in Colombo, Sri Lanka, by WhatsApp, phone or email.', ORG,
+        pic=photo('colombo-day', '(max-width: 899px) 100vw, 520px', ('g.photo.colombo', 'Colombo', 'කොළඹ'), cls='contact-photo'))
 
     page_404('404.html', 'group')
 
