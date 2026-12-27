@@ -11,7 +11,9 @@ for site in it tech; do
   cp js/app.js js/motion.js js/translations.js js/translations-si.js js/contact.js js/pos.js js/pos-i18n.js "$site/js/"
   rm -rf "$site/assets/images" "$site/assets/vendor" "$site/assets/fonts"
   cp -R assets/images assets/vendor assets/fonts "$site/assets/"
-  rm -rf "$site/assets/images/group" # photos used on the group site only
+  # Photos used on one site only (see scripts/site_photos.py)
+  rm -rf "$site/assets/images/group"
+  if [ "$site" = it ]; then rm -rf "$site/assets/images/iot"; else rm -rf "$site/assets/images/service" "$site/assets/images/trade" "$site/assets/images/dm" "$site/assets/images/hardware" "$site/assets/images/infra"; fi
   cp _headers "$site/_headers"
   echo "Synced shared files into $site/"
 done

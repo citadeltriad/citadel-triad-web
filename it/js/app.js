@@ -584,8 +584,19 @@ function initializeSmartNavigation() {
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !mobileNavPanel.hidden) {
+      if (mobileNavPanel.hidden) return;
+      if (e.key === 'Escape') {
         closeMobileNavigation(true);
+      } else if (e.key === 'Tab') {
+        // Keep the keyboard inside the open menu: the page behind it is covered
+        const stops = [...mobileNavPanel.querySelectorAll('a[href], button, summary')].filter(el => el.getClientRects().length);
+        const first = stops[0];
+        const last = stops[stops.length - 1];
+        const inside = mobileNavPanel.contains(document.activeElement);
+        if (e.shiftKey ? (!inside || document.activeElement === first) : (!inside || document.activeElement === last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
       }
     });
 
@@ -716,6 +727,9 @@ function initializeSmoothScroll() {
           } else {
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
+          // Move the keyboard and screen reader to the same place as the eye
+          if (!target.matches('a[href], button, input, select, textarea, summary, [tabindex]')) target.setAttribute('tabindex', '-1');
+          target.focus({ preventScroll: true });
         }
       }
     });

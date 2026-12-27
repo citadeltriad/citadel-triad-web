@@ -11,7 +11,7 @@
   font-size: 0.66rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent-blue);
+  color: var(--accent-ink);
   padding: 0.55rem 0.8rem 0.1rem;
 }
 .mega-group-label:not(:first-child) {
@@ -27,7 +27,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-blue);
+  color: var(--accent-ink);
 }
 .grp-title {
   font-family: var(--font-heading);
@@ -251,7 +251,7 @@ a.grp-card:focus-visible { outline: 2px solid var(--accent-blue); outline-offset
   place-items: center;
   background: rgba(37, 99, 235, 0.08);
   border: 1px solid var(--border-blue);
-  color: var(--accent-blue);
+  color: var(--accent-ink);
 }
 .grp-card-mark svg { width: 22px; height: 22px; }
 .grp-status {
@@ -300,7 +300,7 @@ a.grp-card:focus-visible { outline: 2px solid var(--accent-blue); outline-offset
   justify-content: space-between;
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--accent-blue);
+  color: var(--accent-ink);
 }
 .grp-card-link svg { width: 16px; height: 16px; transition: transform var(--motion-ui); }
 a.grp-card:hover .grp-card-link svg { transform: translateX(3px); }
@@ -344,7 +344,7 @@ a.grp-card:hover .grp-card-link svg { transform: translateX(3px); }
 .grp-feature-num {
   font-family: ui-monospace, Consolas, monospace;
   font-size: 0.78rem;
-  color: var(--accent-blue);
+  color: var(--accent-ink);
 }
 .grp-feature h3 {
   font-family: var(--font-heading);
@@ -452,8 +452,7 @@ a.grp-card:hover .grp-card-link svg { transform: translateX(3px); }
   font-weight: 500;
   letter-spacing: -0.05em;
   line-height: 1;
-  color: var(--text-primary);
-  opacity: 0.12;
+  color: var(--text-muted);
 }
 .grp-404 .grp-title, .grp-404 .grp-lead { margin-left: auto; margin-right: auto; }
 .grp-404 .grp-hero-actions { justify-content: center; }
@@ -616,7 +615,7 @@ html[data-theme="dark"] .home-hero-img-dark { display: block; }
 .cap-card + .cap-card .cap-link { left: 1.5rem; }
 .cap-link svg { width: 16px; height: 16px; }
 .cap-card:hover .cap-link { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
-.cap-card:hover h3 { color: var(--accent-blue); }
+.cap-card:hover h3 { color: var(--accent-ink); }
 .cap-card:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 4px; }
 
 /* Industries */
@@ -654,7 +653,7 @@ html[data-theme="dark"] .home-hero-img-dark { display: block; }
   gap: clamp(1rem, 2vw, 1.5rem);
 }
 .how-step { padding-top: 1.25rem; border-top: 2px solid var(--text-primary); }
-.how-num { font-size: 0.85rem; font-weight: 600; color: var(--accent-blue); }
+.how-num { font-size: 0.85rem; font-weight: 600; color: var(--accent-ink); }
 .how-step h3 {
   margin: 0.8rem 0 0.5rem;
   font-family: var(--font-heading);
@@ -794,4 +793,112 @@ html[data-theme="dark"] .grp-card-peek img { filter: brightness(0.62); }
     -webkit-mask-image: linear-gradient(to top, #000 45%, transparent);
     mask-image: linear-gradient(to top, #000 45%, transparent);
   }
+}
+
+/* ---------- Photos and pictures inside cards (all three sites) ---------- */
+.grp-feature.has-pic, .grp-card.has-top { overflow: hidden; }
+.grp-feature.has-pic { padding: 0; display: flex; flex-direction: column; }
+.grp-photo.grp-feature-pic { aspect-ratio: 16 / 10; border-radius: 0; }
+.grp-feature.has-pic .grp-feature-text { padding: clamp(1.15rem, 2vw, 1.5rem); }
+
+/* Photo beside the text, two cards to a row */
+@media (min-width: 900px) {
+  .grp-features.is-wide.has-pics:has(> .has-pic) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grp-features.is-wide .grp-feature.has-pic { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); }
+  .grp-features.is-wide .grp-feature-pic { aspect-ratio: auto; min-height: 250px; }
+  .grp-features.is-wide .grp-feature-pic img { position: absolute; inset: 0; }
+  .grp-features.is-wide .grp-feature-text { align-self: center; }
+}
+
+/* A photo that closes the last row of the grid */
+.grp-features-fill { min-height: 180px; }
+.grp-features-fill img { position: absolute; inset: 0; }
+@media (min-width: 900px) {
+  .grp-features.has-fill { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grp-features.has-fill:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grp-features-fill:nth-child(5) { grid-column: span 2; }
+}
+@media (min-width: 640px) and (max-width: 899px) {
+  .grp-features-fill:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 3 / 1; }
+}
+@media (max-width: 639px) { .grp-features-fill { aspect-ratio: 16 / 9; } }
+
+/* Product picture or icon beside the text */
+.grp-feature.has-media { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 1.15rem; align-items: center; }
+.grp-feature-media { width: 96px; height: 96px; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid var(--border-subtle); display: grid; place-items: center; }
+.grp-feature-media img { width: 100%; height: 100%; object-fit: contain; }
+.grp-feature-media.is-icon { background: rgba(37, 99, 235, 0.08); border-color: var(--border-blue); color: var(--accent-ink); }
+.grp-feature-media.is-icon svg { width: 38px; height: 38px; }
+
+/* Cards with a photo on top */
+.grp-photo.grp-card-photo {
+  --pad: clamp(1.35rem, 2.4vw, 1.9rem);
+  margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 0.35rem;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+.grp-card-photo img, .grp-feature-pic img, .cap-photo img { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+a.grp-card:hover .grp-card-photo img, .cap-card:hover .cap-photo img { transform: scale(1.035); }
+
+/* Two cards on a row: photo on the left */
+.ind-hub-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) {
+  .ind-hub-2 .grp-card.has-top { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: clamp(1.35rem, 2.4vw, 1.9rem); }
+  .ind-hub-2 .grp-card-photo { grid-row: 1 / -1; aspect-ratio: auto; margin: calc(var(--pad) * -1) 0 calc(var(--pad) * -1) calc(var(--pad) * -1); min-height: 260px; }
+  .ind-hub-2 .grp-card-photo img { position: absolute; inset: 0; }
+  .ind-hub-2 .grp-card.has-top > :not(.grp-card-photo) { grid-column: 2; }
+}
+
+/* Steps with photos */
+.how-steps.has-pics .how-step { padding-top: 0; border-top: 0; }
+.grp-photo.how-pic { aspect-ratio: 16 / 10; margin-bottom: 1.1rem; }
+
+/* Services on the IT home page */
+.cap-grid:has(.cap-photo) { border-top: 0; gap: clamp(0.9rem, 1.6vw, 1.25rem); }
+.cap-grid:has(.cap-photo) .cap-card, .cap-grid:has(.cap-photo) .cap-card + .cap-card { padding: 0 0 3.6rem; border: 0; }
+.cap-grid:has(.cap-photo) .cap-card .cap-link, .cap-grid:has(.cap-photo) .cap-card + .cap-card .cap-link { left: 0; bottom: 0; }
+.grp-photo.cap-photo { aspect-ratio: 4 / 3; margin-bottom: 0.5rem; }
+
+/* Technologies: how a reading travels */
+.tc-flow { list-style: none; margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); padding: clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.25rem); border-radius: 24px; background: var(--ink-bg); color: var(--ink-text); }
+html[data-theme="dark"] .tc-flow { border: 1px solid var(--border-subtle); }
+.tc-flow-step { position: relative; }
+.tc-flow-step:not(:last-child)::before { content: ""; position: absolute; top: 28px; left: 72px; right: calc(clamp(1rem, 2.5vw, 2.25rem) * -1 + 14px); border-top: 2px dashed rgba(125, 168, 255, 0.4); }
+.tc-flow-icon { width: 56px; height: 56px; border-radius: 17px; display: grid; place-items: center; background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.4); color: #9DBBFF; }
+.tc-flow-icon svg { width: 27px; height: 27px; }
+.tc-flow h3 { margin: 1rem 0 0.35rem; font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; letter-spacing: -0.015em; color: #fff; }
+.tc-flow p { margin: 0; font-size: 0.92rem; line-height: 1.55; color: rgba(245, 245, 246, 0.74); }
+
+.post-more .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Tablets: photo cards stay in rows, and an odd last card fills its row */
+@media (min-width: 641px) and (max-width: 899px) {
+  .ind-hub-group .grp-companies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grp-companies:has(> .has-top:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+  .grp-companies:has(> .has-top:nth-child(3):last-child) .has-top { padding-inline: 1.1rem; }
+  .grp-companies:has(> .has-top:nth-child(3):last-child) .grp-card-photo { --pad: 1.1rem; margin-top: calc(clamp(1.35rem, 2.4vw, 1.9rem) * -1); }
+  .grp-features > .grp-feature:nth-child(odd):last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 899px) {
+  .ind-hub-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tc-flow { grid-template-columns: 1fr; gap: 1.75rem; }
+  .tc-flow-step { padding-left: 76px; min-height: 56px; }
+  .tc-flow-icon { position: absolute; left: 0; top: 0; }
+  .tc-flow h3 { margin-top: 0; }
+  .tc-flow-step:not(:last-child)::before { top: 64px; bottom: -1.4rem; left: 27px; right: auto; border-top: 0; border-left: 2px dashed rgba(125, 168, 255, 0.4); }
+}
+@media (max-width: 640px) {
+  .ind-hub-2, .post-more .post-grid { grid-template-columns: 1fr; }
+  /* A long list of shop types: small photo beside the text, so the page stays short */
+  .ind-hub-group .grp-companies { gap: 0.75rem; }
+  .ind-hub-group .grp-card.has-top { display: grid; grid-template-columns: 34% minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 1.1rem; row-gap: 0.4rem; min-height: 0; padding-block: 1.1rem; }
+  .ind-hub-group .grp-card-photo { grid-row: 1 / -1; aspect-ratio: auto; min-height: 100%; margin: -1.1rem 0 -1.1rem calc(var(--pad) * -1); }
+  .ind-hub-group .grp-card-photo img { position: absolute; inset: 0; }
+  .ind-hub-group .grp-card.has-top > :not(.grp-card-photo) { grid-column: 2; }
+  .ind-hub-group .grp-card-top { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grp-card-photo img, .grp-feature-pic img, .cap-photo img { transition: none; }
+  a.grp-card:hover .grp-card-photo img, .cap-card:hover .cap-photo img { transform: none; }
 }

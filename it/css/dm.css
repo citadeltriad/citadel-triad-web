@@ -66,7 +66,7 @@ html[data-theme="dark"] .dm-page {
   background: var(--accent-blue);
   flex: none;
 }
-.dm-pill-mark { display: inline-flex; color: var(--accent-blue); }
+.dm-pill-mark { display: inline-flex; color: var(--accent-ink); }
 .dm-pill-mark svg { width: 14px; height: 14px; }
 .dm-pill.is-dark {
   background: rgba(255, 255, 255, 0.07);
@@ -402,8 +402,8 @@ html[data-theme="dark"] .dm-hero-lead {
   font-size: clamp(4.5rem, 9vw, 8rem);
   line-height: 0.78;
   letter-spacing: -0.05em;
-  color: var(--text-primary);
-  opacity: 0.1;
+  color: var(--text-muted);
+  opacity: 0.9;
 }
 
 /* Quote card */
@@ -499,8 +499,7 @@ html[data-theme="dark"] .dm-hero-lead {
   font-weight: 600;
   font-size: 1.15rem;
   letter-spacing: -0.02em;
-  color: var(--text-muted);
-  opacity: 0.6;
+  color: var(--text-secondary);
 }
 
 /* ==========================================================================
@@ -565,7 +564,7 @@ html[data-theme="dark"] .dm-hero-lead {
   border-radius: 12px;
   display: grid;
   place-items: center;
-  color: var(--accent-blue);
+  color: var(--accent-ink);
   background: var(--surface-raised);
   box-shadow: var(--dm-inset);
 }
@@ -1082,7 +1081,7 @@ html[data-theme="dark"] .dm-dark { border: 1px solid var(--border-subtle); }
   line-height: 1.6;
   color: var(--ink-muted);
 }
-.dm-ind-note a {
+.dm-ind-note a { display: inline-block; padding-block: 0.25rem;
   color: #7DA8FF;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1215,8 +1214,8 @@ html[data-theme="dark"] .dm-dark { border: 1px solid var(--border-subtle); }
 .dm-billing-hint {
   padding: 0.15rem 0.45rem;
   border-radius: 999px;
-  background: rgba(37, 99, 235, 0.12);
-  color: var(--accent-blue);
+  background: rgba(37, 99, 235, 0.1);
+  color: #1D4ED8;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -1284,7 +1283,7 @@ html[data-theme="dark"] .dm-billing-option.is-active .dm-billing-hint {
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.45;
-  color: var(--accent-blue);
+  color: var(--accent-ink);
 }
 html[data-theme="dark"] .dm-plan-sub { color: #8FB0FF; }
 .dm-plan-price {
@@ -1336,7 +1335,7 @@ html[data-theme="dark"] .dm-plan-sub { color: #8FB0FF; }
   height: 20px;
   flex: 0 0 20px;
   margin-top: 0.05em;
-  color: #059669;
+  color: #047857;
 }
 html[data-theme="dark"] .dm-plan-check { color: #34D399; }
 .dm-plan-cta { margin-top: auto; padding-top: 1.5rem; }
@@ -1444,7 +1443,7 @@ html[data-theme="dark"] .dm-plan-check { color: #34D399; }
   flex: none;
   border: 1px solid var(--border-strong);
   border-radius: 50%;
-  color: var(--accent-blue);
+  color: var(--accent-ink);
 }
 .dm-faq-icon::before,
 .dm-faq-icon::after {

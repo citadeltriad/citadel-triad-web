@@ -48,6 +48,14 @@
   src: url('../assets/fonts/inter-tight-600.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Stand-ins while the fonts above load: Arial or Roboto stretched to the same width and height,
+   so the headline does not re-wrap and push the page when the real font arrives. */
+@font-face { font-family: 'Inter Fallback'; font-style: normal; font-weight: 400; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); size-adjust: 106.36%; ascent-override: 91.08%; descent-override: 22.68%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Fallback'; font-style: normal; font-weight: 500; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); size-adjust: 107.54%; ascent-override: 90.08%; descent-override: 22.43%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Fallback'; font-style: normal; font-weight: 600; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold'); size-adjust: 100.79%; ascent-override: 96.12%; descent-override: 23.93%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Tight Fallback'; font-style: normal; font-weight: 400; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); size-adjust: 95.9%; ascent-override: 101.02%; descent-override: 25.15%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Tight Fallback'; font-style: normal; font-weight: 500; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); size-adjust: 98.29%; ascent-override: 98.56%; descent-override: 24.54%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Tight Fallback'; font-style: normal; font-weight: 600; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold'); size-adjust: 93.34%; ascent-override: 103.79%; descent-override: 25.84%; line-gap-override: 0%; }
 
 /* ==========================================================================
    CITADEL TRIAD — CORE TOKENS, BASE, HOME LAYOUT
@@ -143,8 +151,8 @@
   --motion-ui: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Type */
-  --font-heading: 'Inter Tight', 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Inter Tight', 'Inter Tight Fallback', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', system-ui, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
   --font-sinhala-heading: 'Gemunu Libre', 'Noto Sans Sinhala', sans-serif;
   --font-sinhala-body: 'Yaldevi', 'Noto Sans Sinhala', sans-serif;
@@ -251,9 +259,14 @@ html[data-theme="dark"] {
   color-scheme: dark;
 }
 
+/* Accent for text and small icons: the button blue is too dark to read on the dark theme */
+body { --accent-ink: var(--accent-blue); }
+html[data-theme="dark"] body { --accent-ink: #82ABFF; }
+html[data-theme="dark"] body[data-skin="pos"] { --accent-ink: var(--accent-blue); }
+
 /* ---------- SUB-PAGE SKIN ACCENT OVERRIDES ---------- */
 body[data-skin="pos"] {
-  --accent-blue: #059669;
+  --accent-blue: #047857;
   --accent-blue-bright: #10B981;
   --accent-cyan: #06B6D4;
   --border-blue: rgba(16, 185, 129, 0.22);
@@ -345,6 +358,8 @@ body, .overflow-x-hidden { overflow-x: clip !important; }
 a { -webkit-tap-highlight-color: transparent; }
 
 :focus-visible { outline: 2px solid var(--accent-blue-bright); outline-offset: 3px; }
+/* Sections that only take focus after a jump link: no ring around the whole section */
+[tabindex="-1"]:focus { outline: none; }
 
 /* ---------- Sinhala ---------- */
 html[data-lang="si"] { word-break: normal; overflow-wrap: break-word; }
