@@ -35,6 +35,12 @@
   html.has-brand-label .site-header .header-lang-switch { display: none; }
 }
 
+/* Smallest phones: the menu button was pushed out of the capsule on the group site.
+   The language switch is in the mobile menu too. */
+@media (max-width: 379px) {
+  .site-header .header-lang-switch { display: none; }
+}
+
 /* Group note: white logo needs a dark tile */
 .grp-note img { box-sizing: content-box; width: 28px; height: 28px; padding: 8px; border-radius: 12px; background: #0A0A0B; object-fit: cover; object-position: left center; }
 
@@ -287,7 +293,7 @@ section[id] { scroll-margin-top: 110px; }
 /* Scrolled capsule is narrower: with the dropdown arrow on Citadel POS the links touched the
    brand label, so give the capsule a little more room and trim the links. */
 @media (min-width: 1200px) {
-  html.has-brand-label .site-header.is-scrolled .nav-capsule { max-width: min(1200px, calc(100vw - 2rem)); }
+  html.has-brand-label .site-header.is-scrolled .nav-capsule { width: min(1200px, 100%); }
 }
 @media (min-width: 1200px) and (max-width: 1279px) {
   .nav-pill-item { padding: 0.45rem 0.65rem; }
@@ -297,7 +303,8 @@ section[id] { scroll-margin-top: 110px; }
   .nav-pill-item { padding: 0.4rem 0.42rem; }
   .nav-dd-chevron { width: 11px; height: 11px; }
   .nav-dd-trigger { gap: 0.2rem; }
-  .nav-capsule .brand-logo-company { height: 20px; }
+  .nav-capsule .brand-logo-company,
+  .site-header.is-scrolled .brand-logo-company { height: 20px; }
 }
 @media (min-width: 1100px) and (max-width: 1199px) {
   .nav-pill-item { padding: 0.45rem 0.45rem; }

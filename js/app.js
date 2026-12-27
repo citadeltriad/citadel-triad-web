@@ -523,10 +523,12 @@ function initializeSmartNavigation() {
   if (!header) return;
 
   // The capsule stays visible (like the reference) and condenses once you scroll.
+  // Two thresholds, so small scrolls near the top don't flip it back and forth.
   let ticking = false;
   const syncHeaderState = () => {
     ticking = false;
-    header.classList.toggle('is-scrolled', window.scrollY > 24);
+    const condensed = header.classList.contains('is-scrolled');
+    header.classList.toggle('is-scrolled', window.scrollY > (condensed ? 8 : 40));
   };
   syncHeaderState();
   window.addEventListener('scroll', () => {
