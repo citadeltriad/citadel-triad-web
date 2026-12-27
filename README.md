@@ -37,6 +37,7 @@ Each site is a Cloudflare Worker that serves static files, connected to this rep
 - `.assetsignore` keeps repo files (scripts, docs, Markdown, config) off the public site.
 - `_headers` and `_redirects` work the same as on Pages.
 - `it.citadeltriad.com` is live. `_redirects` on the group site sends old URLs and anything under `/it/` to it.
+- Photos: `scripts/site_photos.py` lists every crop, `scripts/prepare-photos.py` makes the files, `docs/photo-credits.md` says where each one came from.
 - `scripts/build.sh` ends with `scripts/cache-bust.py`, which adds `?v=<hash>` to CSS and JS links so visitors get new files after each deploy.
 - The older Pages project `citadel-triad-web` deploys from a different repo (`Citadel-Triad-Org/citadel-triad-web`). Move `citadeltriad.com` from it to `citadel-group` once `citadel-group` is checked.
 

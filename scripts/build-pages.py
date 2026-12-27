@@ -54,29 +54,16 @@ ICONS = {
 def btn(href, key, en, si, kind='primary'):
     return f'<a href="{href}" class="grp-btn grp-btn-{kind}"><span {T(key, en, si)}>{e(en)}</span>{ARROW}</a>'
 
-# Photos on the group site: assets/images/group/<name>-<width>.webp, made by scripts/prepare-group-images.py
-# (size of the largest file, then the smaller width).
-GROUP_PHOTOS = {
-  'colombo-dusk': (1360, 432, 680),
-  'colombo-night': (1360, 432, 680),
-  'sigiriya': (1360, 432, 680),
-  'colombo-day': (1100, 660, 560),
-  'colombo-cta': (1360, 440, 680),
-  'homes': (720, 400, 400),
-  'horizon': (720, 400, 400),
-  'desk': (720, 600, 400),
-  'post-pos': (960, 480, 560),
-  'post-iot': (960, 480, 560),
-  'post-it': (960, 480, 560),
-  'post-tech': (960, 480, 560),
-  'post-website': (960, 480, 560),
-  'post-itsite': (960, 480, 560),
-}
+# Photos: assets/images/<folder>/<name>-<width>.webp, made by scripts/prepare-photos.py.
+# scripts/site_photos.py lists every one: its source, size and crop.
+exec(compile(open('scripts/site_photos.py', encoding='utf-8').read(), 'scripts/site_photos.py', 'exec'))
 
 def photo(name, sizes, cap=None, cls='', tag='figure'):
-    """A photo, decorative unless it has a caption: cap = (key, en, si)."""
-    w, h, small = GROUP_PHOTOS[name]
-    img = (f'<img src="assets/images/group/{name}-{w}.webp" srcset="assets/images/group/{name}-{small}.webp {small}w, assets/images/group/{name}-{w}.webp {w}w" '
+    """A photo, decorative unless it has a caption: cap = (key, en, si). Names without a folder are in group/."""
+    name = name if '/' in name else 'group/' + name
+    _, w, h, small = PHOTOS[name][:4]
+    path = f'assets/images/{name}'
+    img = (f'<img src="{path}-{w}.webp" srcset="{path}-{small}.webp {small}w, {path}-{w}.webp {w}w" '
            f'sizes="{sizes}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">')
     c = tx('figcaption', *cap, cls='font-sinhala-body') if cap else ''
     hidden = '' if cap else ' aria-hidden="true"'
@@ -94,23 +81,31 @@ def head_block(key, kicker, title, lead, row_btn=None, hid=None):
         return f'<div class="grp-head grp-head-row"><div>{k}{h}{l}</div>{row_btn}</div>'
     return f'<div class="grp-head">{k}{h}{l}</div>'
 
-def features(key, items):
+def features(key, items, pics=None, fill=None, wide=False, media=None):
+    """Numbered cards. pics: one photo per card; wide: photo beside the text; media: ready-made
+    HTML per card (a product picture or icon); fill: a photo that closes the last row of the grid."""
     out = []
     for i, (t, d) in enumerate(items):
-        out.append(f'<article class="grp-feature"><span class="grp-feature-num">{i+1:02d}</span>'
+        pic = photo(pics[i], '(max-width: 639px) 100vw, (max-width: 1099px) 50vw, 340px', cls='grp-feature-pic', tag='div') if pics else ''
+        out.append(f'<article class="grp-feature{" has-pic" if pics else ""}{" has-media" if media else ""}">{pic}'
+                   + (media[i] if media else '')
+                   + f'<div class="grp-feature-text"><span class="grp-feature-num" aria-hidden="true">{i+1:02d}</span>'
                    + tx('h3', f'{key}.{i}.t', *t, cls='font-sinhala-heading')
-                   + tx('p', f'{key}.{i}.d', *d, cls='font-sinhala-body') + '</article>')
-    return '<div class="grp-features">' + ''.join(out) + '</div>'
+                   + tx('p', f'{key}.{i}.d', *d, cls='font-sinhala-body') + '</div></article>')
+    if fill:
+        out.append(photo(fill, '(max-width: 899px) 100vw, 860px', cls='grp-features-fill', tag='div'))
+    return f'<div class="grp-features{" has-pics" if pics else ""}{" is-wide" if wide else ""}{" has-fill" if fill else ""}">' + ''.join(out) + '</div>'
 
 def tags(key, items):
     return '<ul class="grp-tags">' + ''.join(tx('li', f'{key}.{i}', *t) for i, t in enumerate(items)) + '</ul>'
 
-def card(key, href, icon, status, status_cls, name, desc, tag_items=None, link=None, featured=False, placeholder=False):
-    cls = 'grp-card' + (' is-featured' if featured else '') + (' is-placeholder' if placeholder else '')
+def card(key, href, icon, status, status_cls, name, desc, tag_items=None, link=None, featured=False, placeholder=False, pic=None):
+    cls = 'grp-card' + (' is-featured' if featured else '') + (' is-placeholder' if placeholder else '') + (' has-top' if pic else '')
     tag = 'a' if href else 'div'
     h = f' href="{href}"' if href else ''
-    inner = (f'<div class="grp-card-top"><span class="grp-card-mark">{ICONS[icon]}</span>'
-             + tx('span', key+'.status', *status, cls=f'grp-status {status_cls} font-sinhala-heading') + '</div>'
+    top = photo(pic, '(max-width: 640px) 100vw, (max-width: 1099px) 50vw, 440px', cls='grp-card-photo', tag='div') if pic else ''
+    inner = (top + (f'<div class="grp-card-top"><span class="grp-card-mark">{ICONS[icon]}</span>'
+             + tx('span', key+'.status', *status, cls=f'grp-status {status_cls} font-sinhala-heading') + '</div>' if icon else '')
              + tx('h3', key+'.name', *name, cls='grp-card-name font-sinhala-heading')
              + tx('p', key+'.desc', *desc, cls='grp-card-desc font-sinhala-body')
              + (tags(key+'.tags', tag_items) if tag_items else '')
@@ -119,8 +114,8 @@ def card(key, href, icon, status, status_cls, name, desc, tag_items=None, link=N
 
 def hero(key, kicker, title, lead, actions='', img='590915'):
     return (f'<section class="grp-hero" aria-labelledby="pageHeading"><div class="grp-hero-media" aria-hidden="true">'
-            '<img class="grp-hero-img-light" src="assets/images/599396.webp" srcset="assets/images/599396-960.webp 960w, assets/images/599396.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async" fetchpriority="high">'
-            '<img class="grp-hero-img-dark" src="assets/images/590915.webp" srcset="assets/images/590915-960.webp 960w, assets/images/590915.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async"></div>'
+            '<img class="grp-hero-img-light" loading="lazy" src="assets/images/599396.webp" srcset="assets/images/599396-960.webp 960w, assets/images/599396.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async" fetchpriority="high">'
+            '<img class="grp-hero-img-dark" loading="lazy" src="assets/images/590915.webp" srcset="assets/images/590915-960.webp 960w, assets/images/590915.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async"></div>'
             '<div class="grp-hero-inner">'
             + tx('span', key+'.kicker', *kicker, cls='grp-kicker font-sinhala-heading')
             + tx('h1', key+'.title', *title, cls='font-sinhala-heading', extra='id="pageHeading" data-split data-split-scroll')
@@ -129,8 +124,8 @@ def hero(key, kicker, title, lead, actions='', img='590915'):
 
 def home_hero(key, kicker, title, lead, actions):
     return ('<section id="top" class="home-hero" aria-labelledby="homeHeading"><div class="home-hero-media" aria-hidden="true">'
-            '<img class="home-hero-img home-hero-img-light" src="assets/images/599396.webp" srcset="assets/images/599396-960.webp 960w, assets/images/599396.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">'
-            '<img class="home-hero-img home-hero-img-dark" src="assets/images/590915.webp" srcset="assets/images/590915-960.webp 960w, assets/images/590915.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async"></div>'
+            '<img class="home-hero-img home-hero-img-light" loading="lazy" src="assets/images/599396.webp" srcset="assets/images/599396-960.webp 960w, assets/images/599396.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">'
+            '<img class="home-hero-img home-hero-img-dark" loading="lazy" src="assets/images/590915.webp" srcset="assets/images/590915-960.webp 960w, assets/images/590915.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async"></div>'
             '<div class="home-hero-inner">'
             + tx('span', key+'.kicker', *kicker, cls='grp-kicker font-sinhala-heading')
             + tx('h1', key+'.title', *title, cls='font-sinhala-heading', extra='id="homeHeading" data-split data-split-scroll')
@@ -157,9 +152,10 @@ def cta(key, title, lead, href, button, pic=None):
             + (photo(pic, '(max-width: 899px) 100vw, 900px', cls='grp-cta-photo', tag='div') if pic else '') + '<div>' + tx('h2', key+'.title', *title, cls='font-sinhala-heading')
             + tx('p', key+'.lead', *lead, cls='font-sinhala-body') + '</div>' + btn(href, key+'.button', *button) + '</section>')
 
-def steps(key, items, cls='how-steps'):
-    return f'<ol class="{cls}">' + ''.join(
-        f'<li class="how-step"><span class="how-num">{i+1:02d}</span>' + tx('h3', f'{key}.{i}.t', *t, cls='font-sinhala-heading')
+def steps(key, items, cls='how-steps', pics=None):
+    return f'<ol class="{cls}{" has-pics" if pics else ""}">' + ''.join(
+        '<li class="how-step">' + (photo(pics[i], '(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 340px', cls='how-pic', tag='div') if pics else '')
+        + f'<span class="how-num" aria-hidden="true">{i+1:02d}</span>' + tx('h3', f'{key}.{i}.t', *t, cls='font-sinhala-heading')
         + tx('p', f'{key}.{i}.d', *d, cls='font-sinhala-body') + '</li>' for i, (t, d) in enumerate(items)) + '</ol>'
 
 def split(key, kicker, title, lead, tag_items, actions, step_items):
@@ -169,7 +165,7 @@ def split(key, kicker, title, lead, tag_items, actions, step_items):
             + (tags(key+'.tags', tag_items) if tag_items else '')
             + (f'<div class="grp-hero-actions">{actions}</div>' if actions else '') + '</div>')
     right = '<ol class="grp-steps">' + ''.join(
-        f'<li class="grp-step"><span class="grp-step-num">{i+1:02d}</span><div>' + tx('h3', f'{key}.s.{i}.t', *t, cls='font-sinhala-heading')
+        f'<li class="grp-step"><span class="grp-step-num" aria-hidden="true">{i+1:02d}</span><div>' + tx('h3', f'{key}.s.{i}.t', *t, cls='font-sinhala-heading')
         + tx('p', f'{key}.s.{i}.d', *d, cls='font-sinhala-body') + '</div></li>' for i, (t, d) in enumerate(step_items)) + '</ol>'
     return f'<section class="grp-section" data-reveal="up"><div class="grp-split">{left}{right}</div></section>'
 
@@ -431,7 +427,7 @@ def header_html(site):
       <a href="#main" class="skip-to-content" data-i18n="runtime.skipToContent">Skip to main content</a>
       <header class="site-header" id="siteHeader">
         <div class="nav-capsule">
-          <a href="index.html" id="brandHomeBtn" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">{logo}</a>
+          <a href="index.html" id="brandHomeBtn" class="brand-dock">{logo}</a>
           <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="runtime.navLabel">
             <div class="primary-nav-links">{desktop}</div>
           </nav>
@@ -440,8 +436,8 @@ def header_html(site):
               <span class="roll-btn-inner">{label}{dup}</span>
             </a>
             <div class="header-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
-              <button type="button" class="language-switch-option" data-language-choice="en" lang="en" aria-label="English">EN</button>
-              <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල">සිං</button>
+              <button type="button" class="language-switch-option" data-language-choice="en" lang="en" aria-label="EN, English">EN</button>
+              <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිං, සිංහල">සිං</button>
             </div>
             {theme_btn}
             <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-controls="mobileNavPanel" aria-expanded="false">
@@ -453,7 +449,7 @@ def header_html(site):
 
       <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Mobile Navigation" data-i18n-aria-label="runtime.navLabel" data-lenis-prevent hidden>
         <div class="mobile-nav-header">
-          <a href="index.html" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">{logo}</a>
+          <a href="index.html" class="brand-dock">{logo}</a>
           <div class="mobile-nav-header-controls">
             {theme_btn}
             <button type="button" id="mobileNavCloseBtn" class="mobile-nav-close-btn" aria-label="Close navigation menu" data-i18n-aria-label="runtime.mobileMenuClose">
@@ -464,8 +460,8 @@ def header_html(site):
         <div class="mobile-nav-links-wrap">{mobile}{cross}</div>
         <div class="mobile-nav-footer-dock">
           <div class="header-lang-switch mobile-lang-switch" role="group" aria-label="Language" data-i18n-aria-label="runtime.languageGroupLabel">
-            <button type="button" class="language-switch-option" data-language-choice="en" lang="en" aria-label="English">EN</button>
-            <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිංහල">සිං</button>
+            <button type="button" class="language-switch-option" data-language-choice="en" lang="en" aria-label="EN, English">EN</button>
+            <button type="button" class="language-switch-option font-sinhala-heading" data-language-choice="si" lang="si" aria-label="සිං, සිංහල">සිං</button>
           </div>
           <a href="contact.html" data-nav="contact" class="roll-btn roll-btn-primary" style="width:100%">
             <span class="roll-btn-inner">{label}{dup}</span>{arrow}
@@ -503,7 +499,7 @@ def footer_html(site):
           <div class="footer-bg-overlay"></div>
         </div>
         <div class="footer-top">
-          <a href="index.html" class="brand-dock" aria-label="Citadel Triad home" data-i18n-aria-label="runtime.brandHomeLabel">{logo}</a>
+          <a href="index.html" class="brand-dock">{logo}</a>
         </div>
         <div class="footer-main-container">
           <div class="footer-cta-row">
@@ -534,6 +530,8 @@ def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='
     rel = path.split('/', 1)[1] if path.startswith(('it/', 'tech/')) else path
     # The server answers /pos for pos.html (and redirects pos.html to /pos), so canonical URLs carry no .html.
     url = base + '/' + clean_path(rel)
+    # The 404 page is served at any address, such as /news/old-page, so its links must start from the site root.
+    base_tag = '\n  <base href="/" />' if rel == '404.html' else ''
     site_name = {'group': 'Citadel Triad', 'it': 'Citadel IT Solutions', 'tech': 'Citadel Triad Technologies'}[site]
     _set('en', f'pageTitles.{page_id}', title[0]); _set('si', f'pageTitles.{page_id}', title[1])
     seo = (f'  <meta name="description" content="{html.escape(desc)}" />\n'
@@ -556,7 +554,7 @@ def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='
     doc = f'''<!DOCTYPE html>
 <html lang="en" data-theme="light" data-lang="en"{' data-page-lang="en"' if bilingual else ''}{hero_attrs}>
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8" />{base_tag}
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="site" content="{site}" />
   <meta name="page-id" content="{page_id}" />
@@ -567,6 +565,7 @@ def page(path, site, page_id, title, desc, main, main_cls='grp-page', extra_js='
   <link rel="icon" type="image/png" href="assets/images/CTFAVICON.png?v=2" />
   <link rel="apple-touch-icon" href="assets/images/CTFAVICON.png?v=2" />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-400.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-500.woff2" crossorigin />
   <meta name="i18n-si" data-src="js/translations-si.js" />{head_extra}
 {BOOT}
   <link rel="stylesheet" href="css/tailwind.css" />
@@ -614,12 +613,12 @@ def contact_page(path, site, ns, topics, intro_title, intro_lead, desc, ld, pic=
       + tx('span', 'chrome.contact.city', 'Colombo, Sri Lanka', 'කොළඹ, ශ්‍රී ලංකාව', cls='contact-card-value') + '</div>')
     form = f'''<form id="enquiryForm" class="contact-form" novalidate data-site="{site}">
           <div class="contact-row">
-            <label class="contact-field"><span {T('chrome.contact.name', 'Your name', 'ඔබගේ නම')}>Your name</span><input id="enqName" name="name" type="text" autocomplete="name" required></label>
+            <label class="contact-field"><span {T('chrome.contact.name', 'Your name', 'ඔබගේ නම')}>Your name</span><input id="enqName" name="name" type="text" autocomplete="name" required aria-describedby="enqError"></label>
             <label class="contact-field"><span {T('chrome.contact.company', 'Business name (optional)', 'ව්‍යාපාරයේ නම (අත්‍යවශ්‍ය නොවේ)')}>Business name (optional)</span><input id="enqCompany" name="company" type="text" autocomplete="organization"></label>
           </div>
           <label class="contact-field"><span {T('chrome.contact.topic', 'What is it about?', 'මෙය කුමක් ගැනද?')}>What is it about?</span><select id="enqTopic" name="topic">{opts}</select></label>
-          <label class="contact-field"><span {T('chrome.contact.message', 'Message', 'පණිවිඩය')}>Message</span><textarea id="enqMessage" name="message" rows="5" required></textarea></label>
-          <p id="enqError" class="contact-error" hidden {T('chrome.contact.error', 'Please add your name and a short message.', 'කරුණාකර ඔබගේ නම සහ කෙටි පණිවිඩයක් ඇතුළත් කරන්න.')}>Please add your name and a short message.</p>
+          <label class="contact-field"><span {T('chrome.contact.message', 'Message', 'පණිවිඩය')}>Message</span><textarea id="enqMessage" name="message" rows="5" required aria-describedby="enqError"></textarea></label>
+          <p id="enqError" class="contact-error" role="alert" hidden {T('chrome.contact.error', 'Please add your name and a short message.', 'කරුණාකර ඔබගේ නම සහ කෙටි පණිවිඩයක් ඇතුළත් කරන්න.')}>Please add your name and a short message.</p>
           <div class="contact-actions">
             <button type="submit" class="grp-btn grp-btn-primary" data-send="whatsapp"><span {T('chrome.contact.sendWhatsapp', 'Send on WhatsApp', 'WhatsApp හරහා යවන්න')}>Send on WhatsApp</span>{ARROW}</button>
             <button type="button" class="grp-btn grp-btn-outline" data-send="email"><span {T('chrome.contact.sendEmail', 'Send by email', 'ඊමේල් මගින් යවන්න')}>Send by email</span>{ARROW}</button>
@@ -833,15 +832,16 @@ BLOG = [
 
 POST_PHOTOS = {'g.blog': ('post-pos', 'post-iot', 'post-it'), 'g.news': ('post-tech', 'post-website', 'post-itsite')}
 
-def post_cards(items, ns, kind, photos=True):
+def post_cards(items, ns, kind, photos=True, level='h3', skip=None):
     out = []
     for i, it in enumerate(items):
+        if i == skip: continue
         meta = (tx('span', f'{ns}.{i}.date', *it['date'], cls='post-date font-sinhala-body')
                 + (tx('span', f'{ns}.{i}.tag', *it['tag'], cls='post-tag font-sinhala-heading') if it.get('tag') else ''))
         out.append(f'<a href="{it["slug"]}" class="grp-card post-card">'
                    + (photo(POST_PHOTOS[ns][i], '(max-width: 640px) 100vw, 440px', cls='post-thumb', tag='div') if photos else '')
                    + f'<div class="post-meta">{meta}</div>'
-                   + tx('h3', f'{ns}.{i}.title', *it['title'], cls='grp-card-name font-sinhala-heading')
+                   + tx(level, f'{ns}.{i}.title', *it['title'], cls='grp-card-name font-sinhala-heading')
                    + tx('p', f'{ns}.{i}.summary', *it['summary'], cls='grp-card-desc font-sinhala-body')
                    + f'<span class="grp-card-link"><span {T(f"{ns}.read", "Read more", "තව කියවන්න")}>Read more</span>{ARROW}</span></a>')
     return '<div class="grp-companies post-grid">' + ''.join(out) + '</div>'
@@ -865,6 +865,9 @@ def article_page(it, ns, i, kind):
             + tx('p', k+'.summary', *it['summary'], cls='grp-lead font-sinhala-body')
             + photo(POST_PHOTOS[ns][i], '(max-width: 800px) 100vw, 760px', cls='post-photo')
             + '<div class="post-body">' + ''.join(body) + '</div></article>'
+            + section(head_block(f'{ns}.more', label, ('Keep reading', 'තවත් කියවන්න'), None,
+                                 row_btn=btn(back[0], f'{ns}.back', *back[1], kind='outline'))
+                      + post_cards(NEWS if kind == 'news' else BLOG, ns, kind, skip=i), cls='grp-section post-more')
             + GROUP_CTA())
     ld = {"@context": "https://schema.org", "@type": "NewsArticle" if kind == 'news' else "BlogPosting", "headline": it['title'][0],
           "publisher": {"@type": "Organization", "name": "Citadel Triad", "url": GROUP + "/"}, "description": it['summary'][0]}
@@ -910,7 +913,7 @@ def build_group():
                   'Citadel Triad එක් එක් ක්ෂේත්‍රයේ වෙනම සමාගමක් හරහා ගනුදෙනුකරුවන්ට සේවය කරයි. සෑම එකකටම තමන්ගේම විශේෂඥයන්, තමන්ගේම වෙබ් අඩවිය සහ සමූහයේ සහාය ඇත.'),
                  btn(IT + '/', 'g.sec.hero.cta1', 'Citadel IT Solutions', 'Citadel IT Solutions') + btn(TECH + '/', 'g.sec.hero.cta2', 'Citadel Triad Technologies', 'Citadel Triad Technologies', kind='ghost'))
         + section(head_block('g.sec.list', ('SECTORS AND COMPANIES', 'ක්ෂේත්‍ර සහ සමාගම්'), ('Our sectors', 'අපගේ ක්ෂේත්‍ර'), None) + sector_cards())
-        + section(head_block('g.home.why', ('WHY CITADEL', 'ඇයි Citadel'), ('What you can expect from every Citadel company', 'සෑම Citadel සමාගමකින්ම ඔබට බලාපොරොත්තු විය හැකි දේ'), None)
+        + section(head_photo(head_block('g.home.why', ('WHY CITADEL', 'ඇයි Citadel'), ('What you can expect from every Citadel company', 'සෑම Citadel සමාගමකින්ම ඔබට බලාපොරොත්තු විය හැකි දේ'), None), 'colombo-night', ('g.photo.night', 'Colombo at night', 'රාත්‍රී කාලයේ කොළඹ'))
               + features('g.why', WHY))
         + GROUP_CTA())
     page('sectors.html', 'group', 'sectors', ('Our Sectors | Citadel Triad', 'අපගේ ක්ෂේත්‍ර | Citadel Triad'),
@@ -977,7 +980,7 @@ def build_group():
     # ---------------- news and blog
     main = (hero('g.newsp.hero', ('NEWS', 'පුවත්'), ('News and announcements', 'පුවත් සහ නිවේදන'),
                  ('Announcements from Citadel Triad and its companies.', 'Citadel Triad සහ එහි සමාගම්වලින් නිවේදන.'))
-        + section(post_cards(NEWS, 'g.news', 'news'))
+        + section(post_cards(NEWS, 'g.news', 'news', level='h2'))
         + note('g.media', ('Media enquiries', 'මාධ්‍ය විමසීම්'),
                ('Journalists can contact the group at hello@citadeltriad.com or on 076 244 1238.', 'මාධ්‍යවේදීන්ට hello@citadeltriad.com හරහා හෝ 076 244 1238 අමතා සමූහය හා සම්බන්ධ විය හැක.'),
                'contact.html?topic=media', ('Contact the media team', 'මාධ්‍ය කණ්ඩායම අමතන්න'), sid='media'))
@@ -986,7 +989,7 @@ def build_group():
 
     main = (hero('g.blogp.hero', ('BLOG', 'බ්ලොග්'), ('Insights for business owners', 'ව්‍යාපාර හිමියන් සඳහා අදහස්'),
                  ('Practical articles from the teams at Citadel IT Solutions and Citadel Triad Technologies.', 'Citadel IT Solutions සහ Citadel Triad Technologies කණ්ඩායම්වලින් ප්‍රායෝගික ලිපි.'))
-        + section(post_cards(BLOG, 'g.blog', 'blog')) + GROUP_CTA())
+        + section(post_cards(BLOG, 'g.blog', 'blog', level='h2')) + GROUP_CTA())
     page('blog.html', 'group', 'blog', ('Blog | Citadel Triad', 'බ්ලොග් | Citadel Triad'), 'Practical articles on point of sale systems, IoT and IT for business owners in Sri Lanka.', main, ld=ORG)
     for i, it in enumerate(BLOG): article_page(it, 'g.blog', i, 'blog')
 
@@ -1015,7 +1018,7 @@ SERVICES = [  # key, href, title, by, desc
 
 IT_CTA = lambda: cta('it.cta', ('Tell us about your business', 'ඔබේ ව්‍යාපාරය ගැන අපට කියන්න'),
                      ('Send us a message on WhatsApp or email and we will get back to you.', 'WhatsApp හෝ ඊමේල් මගින් අපට පණිවිඩයක් එවන්න. අපි ඔබ හා සම්බන්ධ වන්නෙමු.'),
-                     'contact.html', ('Contact us', 'අප අමතන්න'))
+                     'contact.html', ('Contact us', 'අප අමතන්න'), pic='service/cta')
 
 GROUP_NOTE = lambda: note('it.groupNote', ('Part of the Citadel Triad Group', 'Citadel Triad සමූහයේ කොටසකි'),
                           ('Citadel IT Solutions is the IT company of Citadel Triad, a Sri Lankan group of companies headquartered in Colombo.',
@@ -1312,8 +1315,8 @@ def build_dm():
       '</div></section>')
 
     # ---- 3. Channels strip
-    strip_html = ('<div class="dm-strip" data-reveal="up">'
-                  + tx('span', 'it.dm.strip.label', 'Channels we manage', 'අප කළමනාකරණය කරන නාලිකා', cls='dm-strip-label font-sinhala-heading')
+    strip_html = ('<div class="dm-strip" data-reveal="up" role="group" tabindex="0" aria-labelledby="dmStripLabel">'
+                  + tx('span', 'it.dm.strip.label', 'Channels we manage', 'අප කළමනාකරණය කරන නාලිකා', cls='dm-strip-label font-sinhala-heading', extra='id="dmStripLabel"')
                   + '<ul class="dm-strip-marks">' + ''.join(f'<li>{c}</li>' for c in DM_CHANNELS) + '</ul></div>')
 
     # ---- 4. Services hub
@@ -1353,7 +1356,7 @@ def build_dm():
       + T('it.dm.plans.yearlyHint', '2 months free', 'මාස 2ක් නොමිලේ') + '>2 months free</span></button>'
       + '</div></div></div>'
       + '<div class="dm-plan-scroll" role="region" tabindex="0" '
-      + aria('it.dm.plans.region', 'Packages', 'පැකේජ') + '>'
+      + aria('it.dm.plans.region', 'Compare packages', 'පැකේජ සසඳන්න') + '>'
       + '<ul class="dm-plan-grid" role="list">' + ''.join(dm_plan_card(p) for p in DM_PLANS) + '</ul></div>'
       + tx('p', 'it.dm.plans.note',
            'Prices are a guide and do not include ad spend, which you pay to Google or Meta directly. We confirm the final price after a short call about your business.',
@@ -2324,7 +2327,8 @@ def build_auto():
 
 def build_it():
     cap = '<div class="cap-grid">' + ''.join(
-        f'<a href="{href}" class="cap-card{" is-lead" if k == "pos" else ""}">' + tx('span', f'it.svc.{k}.by', *by, cls='cap-by')
+        f'<a href="{href}" class="cap-card{" is-lead" if k == "pos" else ""}">'
+        + photo(f'service/{k}', '(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 340px', cls='cap-photo', tag='div') + tx('span', f'it.svc.{k}.by', *by, cls='cap-by')
         + tx('h3', f'it.svc.{k}.t', *t, cls='font-sinhala-heading') + tx('p', f'it.svc.{k}.d', *d, cls='font-sinhala-body')
         + f'<span class="cap-link" aria-hidden="true">{ARROW}</span></a>' for k, href, t, by, d in SERVICES) + '</div>'
     pos_split = split('it.home.pos', ('CITADEL POS', 'CITADEL POS'), ('One POS system, set up for your industry', 'ඔබේ කර්මාන්තයට සකසන එක් POS පද්ධතියක්'),
@@ -2374,7 +2378,10 @@ def build_it():
               ('Each industry gets the core system plus the modules it needs. Pick yours to see how it works.', 'සෑම කර්මාන්තයකටම මූලික පද්ධතිය සහ එයට අවශ්‍ය මොඩියුල ලැබේ. එය ක්‍රියා කරන ආකාරය බැලීමට ඔබේ ව්‍යාපාරය තෝරන්න.')) + industry_hub_cards('it.ind2hub'))
         + section(head_block('it.indp.other', ('OTHER SERVICES', 'වෙනත් සේවා'), ('For every kind of company', 'සෑම වර්ගයකම සමාගම් සඳහා'),
               ('Digital marketing, business automation and IT infrastructure management are not tied to one industry. Tell us about your business and we will tell you how we can help.',
-               'ඩිජිටල් අලෙවිකරණය, ව්‍යාපාර ස්වයංක්‍රීයකරණය සහ IT යටිතල පහසුකම් කළමනාකරණය එක් කර්මාන්තයකට සීමා නොවේ. ඔබේ ව්‍යාපාරය ගැන අපට කියන්න. අපට උදව් කළ හැකි ආකාරය අපි කියන්නෙමු.')))
+               'ඩිජිටල් අලෙවිකරණය, ව්‍යාපාර ස්වයංක්‍රීයකරණය සහ IT යටිතල පහසුකම් කළමනාකරණය එක් කර්මාන්තයකට සීමා නොවේ. ඔබේ ව්‍යාපාරය ගැන අපට කියන්න. අපට උදව් කළ හැකි ආකාරය අපි කියන්නෙමු.'))
+              + '<div class="grp-companies">' + ''.join(
+                  card(f'it.indp.svc.{k}', href, None, None, '', t, d, link=('Learn more', 'තව දැනගන්න'), pic=f'service/{k}')
+                  for k, href, t, by, d in SERVICES if k != 'pos') + '</div>')
         + IT_CTA())
     page('it/industries.html', 'it', 'industries', ('Industries | Citadel IT Solutions', 'කර්මාන්ත | Citadel IT Solutions'),
          'Citadel POS for 16 trades in Sri Lanka: supermarkets, grocery, vegetable and meat shops, hardware, bookshops, wholesale, clothing, shoes, cafes, restaurants, bakeries, wine stores, pharmacies, salons, phone and electronics shops.', main,
@@ -2387,8 +2394,8 @@ def build_it():
     main = (hero('it.howp.hero', ('HOW WE WORK', 'අප වැඩ කරන ආකාරය'), ('Clear steps, no surprises.', 'පැහැදිලි පියවර, අනපේක්ෂිත දේ නැත.'),
                  ('Every project at Citadel IT Solutions follows the same four steps, whether it is a POS install, a website or an IT takeover.',
                   'POS ස්ථාපනයක්, වෙබ් අඩවියක් හෝ IT භාරගැනීමක් වුවද, Citadel IT Solutions හි සෑම ව්‍යාපෘතියක්ම එකම පියවර හතර අනුගමනය කරයි.'))
-        + section(head_block('it.howp.steps', ('OUR PROCESS', 'අපගේ ක්‍රියාවලිය'), ('From first call to long-term support', 'පළමු ඇමතුමේ සිට දිගුකාලීන සහාය දක්වා'), None) + steps('it.how', HOW))
-        + section(head_block('it.howp.prin', ('OUR PRINCIPLES', 'අපගේ මූලධර්ම'), ('What you can expect from us', 'ඔබට අපෙන් අපේක්ෂා කළ හැකි දේ'), None)
+        + section(head_block('it.howp.steps', ('OUR PROCESS', 'අපගේ ක්‍රියාවලිය'), ('From first call to long-term support', 'පළමු ඇමතුමේ සිට දිගුකාලීන සහාය දක්වා'), None) + steps('it.how', HOW, pics=['service/how-understand', 'service/how-propose', 'service/how-setup', 'service/how-support']))
+        + section(head_photo(head_block('it.howp.prin', ('OUR PRINCIPLES', 'අපගේ මූලධර්ම'), ('What you can expect from us', 'ඔබට අපෙන් අපේක්ෂා කළ හැකි දේ'), None), 'service/counter-wide')
               + features('it.howp.principles', [
                   (('Plain language', 'සරල භාෂාව'), ('We explain what we will do and why, without jargon, in English or Sinhala.', 'අප කරන දේ සහ ඇයි දැයි ඉංග්‍රීසි හෝ සිංහලෙන්, තාක්ෂණික වචන නොමැතිව පැහැදිලි කරමු.')),
                   (('Clear prices', 'පැහැදිලි මිල'), ('You get the price in writing before work starts.', 'වැඩ ආරම්භ කිරීමට පෙර මිල ලිඛිතව ඔබට ලැබේ.')),
@@ -2403,7 +2410,8 @@ def build_it():
         ('IT infrastructure management', 'IT යටිතල පහසුකම් කළමනාකරණය'), ('Something else', 'වෙනත් දෙයක්')],
         ('Contact Citadel IT Solutions', 'Citadel IT Solutions අමතන්න'),
         ('Ask for a Citadel POS demo or tell us what your business needs.', 'Citadel POS ප්‍රදර්ශනයක් ඉල්ලන්න, නැතහොත් ඔබේ ව්‍යාපාරයට අවශ්‍ය දේ අපට කියන්න.'),
-        'Contact Citadel IT Solutions in Colombo, Sri Lanka, by WhatsApp, phone or email for Citadel POS, digital marketing, automation and IT infrastructure.', IT_ORG)
+        'Contact Citadel IT Solutions in Colombo, Sri Lanka, by WhatsApp, phone or email for Citadel POS, digital marketing, automation and IT infrastructure.', IT_ORG,
+        pic=photo('service/contact', '(max-width: 899px) 100vw, 520px', cls='contact-photo', tag='div'))
     page_404('it/404.html', 'it')
 
 # ------------------------------------------------------------------ chrome strings (used by js/app.js)
@@ -2556,7 +2564,7 @@ TECH_ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "
 
 TC_CTA = lambda: cta('tc.cta', ('Have a problem IoT could solve?', 'IoT මගින් විසඳිය හැකි ගැටලුවක් තිබේද?'),
     ('Tell us about it. Pilot partners help shape our first products.', 'ඒ ගැන අපට කියන්න. පරීක්ෂණ හවුල්කරුවන් අපගේ පළමු නිෂ්පාදන හැඩගැස්වීමට උදව් කරයි.'),
-    'contact.html', ('Contact us', 'අප අමතන්න'))
+    'contact.html', ('Contact us', 'අප අමතන්න'), pic='iot/cta')
 
 TC_NOTE = lambda: note('tc.groupNote', ('Part of the Citadel Triad Group', 'Citadel Triad සමූහයේ කොටසකි'),
     ('Citadel Triad Technologies is the IoT and innovation company of Citadel Triad, a Sri Lankan group of companies headquartered in Colombo.',
@@ -2569,6 +2577,25 @@ TC_AREAS = [
   (('Equipment health', 'උපකරණ සෞඛ්‍යය'), ('Status and run-time tracking for pumps, generators and machines, so faults are found before a breakdown.', 'බිඳවැටීමකට පෙර දෝෂ සොයා ගැනීමට, පොම්ප, ජනක සහ යන්ත්‍ර සඳහා තත්ත්වය සහ ක්‍රියාකාරී කාලය නිරීක්ෂණය.')),
   (('Security and safety', 'ආරක්ෂාව සහ සුරක්ෂිතභාවය'), ('Door, motion, smoke and water-leak sensors that notify the right person straight away.', 'නිවැරදි පුද්ගලයාට වහාම දැනුම් දෙන දොර, චලන, දුම් සහ ජල කාන්දු සංවේදක.')),
 ]
+
+TC_AREA_PICS = ['iot/cold', 'iot/energy', 'iot/equipment', 'iot/security']
+
+TC_FLOW = [  # icon, (en, si) title, (en, si) text
+  ('<path d="M12 14.5V5a2.2 2.2 0 0 0-4.4 0v9.5a4 4 0 1 0 4.4 0z"/><path d="M9.8 9v7.5M16 6h4M16 10h3M16 14h4"/>',
+   ('A sensor measures', 'සංවේදකයක් මනියි'), ('Temperature, power, movement or water, where it matters.', 'වැදගත් තැන උෂ්ණත්වය, විදුලිය, චලනය හෝ ජලය.')),
+  ('<rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01M12 13V9M8.5 7.5a5 5 0 0 1 7 0M6 5a8.5 8.5 0 0 1 12 0"/>',
+   ('A gateway sends it', 'ගේට්වේ එකක් එය යවයි'), ('One small box on your site passes every reading on.', 'ඔබේ ස්ථානයේ ඇති කුඩා පෙට්ටියක් සෑම කියවීමක්ම ඉදිරියට යවයි.')),
+  ('<path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8.5 4.8 4.8 0 0 1 17.5 18z"/><path d="m9.5 13 2 2 3.5-3.5"/>',
+   ('Our software checks it', 'අපගේ මෘදුකාංගය එය පරීක්ෂා කරයි'), ('Each reading is compared with the limits you set.', 'සෑම කියවීමක්ම ඔබ සකසන සීමාවන් සමඟ සැසඳේ.')),
+  ('<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2M10 7h4M10 10h4"/>',
+   ('The right person knows', 'නිවැරදි පුද්ගලයා දැනගනියි'), ('An alert by app, SMS or WhatsApp, in time to act.', 'ක්‍රියා කිරීමට වේලාවක් තිබියදී, යෙදුම, SMS හෝ WhatsApp හරහා ඇඟවීමක්.')),
+]
+
+def tc_flow():
+    """How a reading travels, from the sensor to a person. A plain diagram, not a sample screen."""
+    return '<ol class="tc-flow">' + ''.join(
+        f'<li class="tc-flow-step"><span class="tc-flow-icon">{ic(icon)}</span>' + tx('h3', f'tc.flow.{i}.t', *t, cls='font-sinhala-heading')
+        + tx('p', f'tc.flow.{i}.d', *d, cls='font-sinhala-body') + '</li>' for i, (icon, t, d) in enumerate(TC_FLOW)) + '</ol>'
 
 def build_tech():
     # ---------------- home
@@ -2586,17 +2613,17 @@ def build_tech():
               ('Each solution starts from a problem a business already has, and is tested with real users before release.',
                'සෑම විසඳුමක්ම ආරම්භ වන්නේ ව්‍යාපාරයකට දැනටමත් ඇති ගැටලුවකින් වන අතර, නිකුත් කිරීමට පෙර සැබෑ පරිශීලකයන් සමඟ පරීක්ෂා කෙරේ.'),
               row_btn=btn('solutions.html', 'tc.home.what.all', 'All solutions', 'සියලු විසඳුම්', kind='outline'))
-              + features('tc.areas', TC_AREAS), cls='home-section')
+              + features('tc.areas', TC_AREAS, pics=TC_AREA_PICS), cls='home-section')
         + section(head_block('tc.home.who', ('WHO IT IS FOR', 'කා සඳහාද'), ('Built for Sri Lankan businesses', 'ශ්‍රී ලාංකේය ව්‍යාපාර සඳහා ගොඩනගා'), None)
               + '<div class="grp-companies grp-companies-4">'
               + card('tc.who.retail', None, 'cart', ('Retail', 'සිල්ලර'), '', ('Supermarkets and shops', 'සුපිරි වෙළඳසැල් සහ සාප්පු'),
-                     ('Cold chain, energy use and after-hours security.', 'ශීත දාමය, බලශක්ති භාවිතය සහ වැඩ වේලාවෙන් පසු ආරක්ෂාව.'))
+                     ('Cold chain, energy use and after-hours security.', 'ශීත දාමය, බලශක්ති භාවිතය සහ වැඩ වේලාවෙන් පසු ආරක්ෂාව.'), pic='iot/retail')
               + card('tc.who.food', None, 'food', ('Food', 'ආහාර'), '', ('Restaurants and bakeries', 'අවන්හල් සහ බේකරි'),
-                     ('Fridge and freezer temperatures, gas and smoke alerts.', 'ශීතකරණ සහ අධිශීතකරණ උෂ්ණත්වය, ගෑස් සහ දුම් ඇඟවීම්.'))
+                     ('Fridge and freezer temperatures, gas and smoke alerts.', 'ශීතකරණ සහ අධිශීතකරණ උෂ්ණත්වය, ගෑස් සහ දුම් ඇඟවීම්.'), pic='iot/food')
               + card('tc.who.pharma', None, 'pharma', ('Health', 'සෞඛ්‍ය'), '', ('Pharmacies and clinics', 'ෆාමසි සහ සායන'),
-                     ('Temperature records for medicines that must be kept cool.', 'සිසිල්ව තබා ගත යුතු ඖෂධ සඳහා උෂ්ණත්ව වාර්තා.'))
+                     ('Temperature records for medicines that must be kept cool.', 'සිසිල්ව තබා ගත යුතු ඖෂධ සඳහා උෂ්ණත්ව වාර්තා.'), pic='iot/pharma')
               + card('tc.who.ops', None, 'it', ('Operations', 'මෙහෙයුම්'), '', ('Offices, warehouses and factories', 'කාර්යාල, ගබඩා සහ කර්මාන්තශාලා'),
-                     ('Power, equipment health and water-leak detection.', 'විදුලිය, උපකරණ සෞඛ්‍යය සහ ජල කාන්දු හඳුනා ගැනීම.'))
+                     ('Power, equipment health and water-leak detection.', 'විදුලිය, උපකරණ සෞඛ්‍යය සහ ජල කාන්දු හඳුනා ගැනීම.'), pic='iot/ops')
               + '</div>')
         + split('tc.home.pilot', ('PILOT PROGRAM', 'පරීක්ෂණ වැඩසටහන'), ('Start with one problem', 'එක් ගැටලුවකින් ආරම්භ කරන්න'),
               ('We are working with a small number of partner businesses on pilots. You help shape the product and see results in your own business first.',
@@ -2614,10 +2641,10 @@ def build_tech():
                  ('Sensors, devices and software that watch the things that cost money when they go wrong.',
                   'වැරදුණු විට මුදල් වැය වන දේ නිරීක්ෂණය කරන සංවේදක, උපාංග සහ මෘදුකාංග.'),
                  btn('contact.html', 'tc.sol.hero.cta1', 'Talk to us', 'අප අමතන්න'))
-        + section(head_block('tc.sol.areas', ('SOLUTION AREAS', 'විසඳුම් ක්ෂේත්‍ර'), ('What we monitor', 'අප නිරීක්ෂණය කරන දේ'), None) + features('tc.areas', TC_AREAS))
+        + section(head_block('tc.sol.areas', ('SOLUTION AREAS', 'විසඳුම් ක්ෂේත්‍ර'), ('What we monitor', 'අප නිරීක්ෂණය කරන දේ'), None) + features('tc.areas', TC_AREAS, pics=TC_AREA_PICS, wide=True))
         + section(head_block('tc.sol.plat', ('ONE PLATFORM', 'එක් වේදිකාවක්'), ('Every device, one view', 'සෑම උපාංගයක්ම, එක් දසුනක්'),
               ('All our devices report to the same software, so you see every site in one place.', 'අපගේ සියලු උපාංග එකම මෘදුකාංගයට වාර්තා කරන නිසා, ඔබට සෑම ස්ථානයක්ම එක තැනකින් දැකිය හැක.'))
-              + features('tc.sol.platf', [
+              + tc_flow() + features('tc.sol.platf', [
                   (('Dashboard', 'උපකරණ පුවරුව'), ('Live readings and history for every sensor, on a computer or phone.', 'පරිගණකයක හෝ දුරකථනයක, සෑම සංවේදකයක් සඳහාම සජීවී කියවීම් සහ ඉතිහාසය.')),
                   (('Alerts', 'ඇඟවීම්'), ('Notifications by app, SMS or WhatsApp when a reading goes outside the limits you set.', 'ඔබ සකසන සීමාවෙන් කියවීමක් පිටතට ගිය විට යෙදුම, SMS හෝ WhatsApp හරහා දැනුම්දීම්.')),
                   (('Reports', 'වාර්තා'), ('Daily and monthly reports you can share with managers, auditors or inspectors.', 'කළමනාකරුවන්, විගණකයන් හෝ පරීක්ෂකයන් සමඟ බෙදා ගත හැකි දෛනික සහ මාසික වාර්තා.')),
@@ -2631,7 +2658,7 @@ def build_tech():
                  ('Pilot partners test our solutions in their own business, with our team, before general release.',
                   'පරීක්ෂණ හවුල්කරුවන් සාමාන්‍ය නිකුතුවට පෙර, අපගේ කණ්ඩායම සමඟ, තමන්ගේම ව්‍යාපාරය තුළ අපගේ විසඳුම් අත්හදා බලයි.'),
                  btn('contact.html?topic=pilot', 'tc.pilot.hero.cta1', 'Apply to be a pilot partner', 'පරීක්ෂණ හවුල්කරුවෙකු වීමට අයදුම් කරන්න'))
-        + section(head_block('tc.pilot.how', ('HOW IT WORKS', 'එය ක්‍රියා කරන ආකාරය'), ('Four steps', 'පියවර හතරක්'), None)
+        + section(head_photo(head_block('tc.pilot.how', ('HOW IT WORKS', 'එය ක්‍රියා කරන ආකාරය'), ('Four steps', 'පියවර හතරක්'), None), 'iot/pilot-wide')
               + steps('tc.pilot.steps', [
                   (('Talk to us', 'අප සමඟ කතා කරන්න'), ('Tell us about your business and the problem you want to solve.', 'ඔබේ ව්‍යාපාරය සහ ඔබට විසඳීමට අවශ්‍ය ගැටලුව ගැන අපට කියන්න.')),
                   (('Agree the pilot', 'පරීක්ෂණය එකඟ වන්න'), ('We agree in writing what we will measure, where, and for how long.', 'අප මනින්නේ කුමක්ද, කොතැනද, කොපමණ කාලයක්ද යන්න අපි ලිඛිතව එකඟ වෙමු.')),
@@ -2643,7 +2670,7 @@ def build_tech():
                   (('Early access', 'කලින් ප්‍රවේශය'), ('Use the solution in your business before it is generally available.', 'සාමාන්‍යයෙන් ලබා ගත හැකි වීමට පෙර ඔබේ ව්‍යාපාරයේ විසඳුම භාවිතා කරන්න.')),
                   (('A say in the product', 'නිෂ්පාදනයේ හඬක්'), ('Your feedback decides what we build next.', 'අප ඊළඟට ගොඩනගන්නේ කුමක්ද යන්න ඔබේ ප්‍රතිචාර තීරණය කරයි.')),
                   (('Clear terms on data', 'දත්ත පිළිබඳ පැහැදිලි කොන්දේසි'), ('We agree with you in writing how readings from your business are used.', 'ඔබේ ව්‍යාපාරයේ කියවීම් භාවිතා කරන ආකාරය අපි ඔබ සමඟ ලිඛිතව එකඟ වෙමු.')),
-              ]))
+              ], fill='iot/pilot'))
         + TC_CTA())
     page('tech/pilot-program.html', 'tech', 'tc-pilot', ('Pilot Program | Citadel Triad Technologies', 'පරීක්ෂණ වැඩසටහන | Citadel Triad Technologies'),
          'Join the Citadel Triad Technologies pilot program and test IoT solutions in your own business in Sri Lanka.', main, ld=TECH_ORG)
@@ -2653,7 +2680,8 @@ def build_tech():
         ('Equipment health', 'උපකරණ සෞඛ්‍යය'), ('Security and safety', 'ආරක්ෂාව සහ සුරක්ෂිතභාවය'), ('Partnerships', 'හවුල්කාරිත්ව'), ('Something else', 'වෙනත් දෙයක්')],
         ('Contact Citadel Triad Technologies', 'Citadel Triad Technologies අමතන්න'),
         ('Tell us about your business and the problem you want to solve.', 'ඔබේ ව්‍යාපාරය සහ ඔබට විසඳීමට අවශ්‍ය ගැටලුව ගැන අපට කියන්න.'),
-        'Contact Citadel Triad Technologies in Colombo, Sri Lanka, by WhatsApp, phone or email.', TECH_ORG)
+        'Contact Citadel Triad Technologies in Colombo, Sri Lanka, by WhatsApp, phone or email.', TECH_ORG,
+        pic=photo('iot/contact', '(max-width: 899px) 100vw, 520px', cls='contact-photo', tag='div'))
     page_404('tech/404.html', 'tech')
 
 

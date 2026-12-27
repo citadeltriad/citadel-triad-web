@@ -1,12 +1,12 @@
 # Security headers for every page on all three sites. scripts/sync-shared.sh copies this
-# file into it/ and tech/; scripts/cache-bust.py fills in the inline theme script hash below.
+# file into it/ and tech/; scripts/cache-bust.py fills in the inline script hashes below.
 /*
-X-Content-Type-Options: nosniff
-X-Frame-Options: DENY
-Referrer-Policy: strict-origin-when-cross-origin
-Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-Cross-Origin-Opener-Policy: same-origin
-Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' sha256-rzqQmt5brG279LoiU2l4SUBhHCPqiuC2xhINm3XY0wg=; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-OGzK6U4An6xAiEgFeb7wUMf8VfUm6Cz8x3x5dDof3+k=' 'sha256-WeV0WoAw4mLnc5jFVTMZIKkjsMoTthvcOMk/ZcEC2Z4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
 
 # Cache-Control headers for static hosting (Cloudflare Workers assets / Pages).
 # Every CSS/JS/image URL carries ?v=<hash> (scripts/cache-bust.py), so these files

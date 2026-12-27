@@ -608,8 +608,8 @@ window.EXACT_SITE_TRANSLATIONS = {
       },
       "photo": {
         "dusk": "Colombo at dusk",
-        "sigiriya": "Sigiriya, the island's rock fortress",
         "night": "Colombo at night",
+        "sigiriya": "Sigiriya, the island's rock fortress",
         "colombo": "Colombo"
       },
       "why": {
@@ -676,7 +676,11 @@ window.EXACT_SITE_TRANSLATIONS = {
           "b3": "Businesses can request a demonstration of Citadel POS or a proposal directly from the website."
         },
         "back": "All news",
-        "kicker": "NEWS"
+        "kicker": "NEWS",
+        "more": {
+          "kicker": "NEWS",
+          "title": "Keep reading"
+        }
       },
       "blog": {
         "0": {
@@ -734,7 +738,11 @@ window.EXACT_SITE_TRANSLATIONS = {
           "by": "Citadel IT Solutions"
         },
         "back": "All articles",
-        "kicker": "BLOG"
+        "kicker": "BLOG",
+        "more": {
+          "kicker": "BLOG",
+          "title": "Keep reading"
+        }
       },
       "cta": {
         "title": "Talk to Citadel Triad",
@@ -1162,7 +1170,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           "monthly": "Monthly",
           "yearly": "Yearly",
           "yearlyHint": "2 months free",
-          "region": "Packages",
+          "region": "Compare packages",
           "starter": {
             "f0": "Facebook and Instagram",
             "f1": "12 posts a month",
@@ -1724,6 +1732,23 @@ window.EXACT_SITE_TRANSLATIONS = {
           "kicker": "OTHER SERVICES",
           "title": "For every kind of company",
           "lead": "Digital marketing, business automation and IT infrastructure management are not tied to one industry. Tell us about your business and we will tell you how we can help."
+        },
+        "svc": {
+          "marketing": {
+            "name": "Digital Marketing",
+            "desc": "Websites, social media, search and online advertising that give your business a strong digital presence.",
+            "link": "Learn more"
+          },
+          "automation": {
+            "name": "Business Automation",
+            "desc": "Automating the repeated work in your business, from approvals and data entry to reports and notifications.",
+            "link": "Learn more"
+          },
+          "infra": {
+            "name": "IT Infrastructure Management",
+            "desc": "Looking after your computers, networks, cloud accounts, backups and security, so your team can keep working.",
+            "link": "Learn more"
+          }
         }
       },
       "ind2hub": {
@@ -1952,10 +1977,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -2100,10 +2124,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -2250,10 +2273,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -2393,10 +2415,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -2536,10 +2557,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -2683,10 +2703,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -2832,10 +2851,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -2980,10 +2998,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -3129,10 +3146,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -3276,10 +3292,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -3420,10 +3435,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -3583,10 +3597,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -3732,10 +3745,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -3879,10 +3891,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -4028,10 +4039,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -4171,10 +4181,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "PRICE",
             "title": "How much it costs",
             "lead": "Plans start at LKR 2,500 a month for one shop with one till (indicative). Hardware and one-time setup are quoted separately.",
-            "cta": "See all plans"
+            "button": "See all plans"
           },
           "faq": {
             "kicker": "QUESTIONS",
@@ -4683,6 +4692,24 @@ window.EXACT_SITE_TRANSLATIONS = {
             "t": "Reports",
             "d": "Daily and monthly reports you can share with managers, auditors or inspectors."
           }
+        }
+      },
+      "flow": {
+        "0": {
+          "t": "A sensor measures",
+          "d": "Temperature, power, movement or water, where it matters."
+        },
+        "1": {
+          "t": "A gateway sends it",
+          "d": "One small box on your site passes every reading on."
+        },
+        "2": {
+          "t": "Our software checks it",
+          "d": "Each reading is compared with the limits you set."
+        },
+        "3": {
+          "t": "The right person knows",
+          "d": "An alert by app, SMS or WhatsApp, in time to act."
         }
       },
       "pilot": {
@@ -5358,8 +5385,8 @@ window.EXACT_SITE_TRANSLATIONS = {
       },
       "photo": {
         "dusk": "සැඳෑ කාලයේ කොළඹ",
-        "sigiriya": "සීගිරිය, දිවයිනේ පර්වත බලකොටුව",
         "night": "රාත්‍රී කාලයේ කොළඹ",
+        "sigiriya": "සීගිරිය, දිවයිනේ පර්වත බලකොටුව",
         "colombo": "කොළඹ"
       },
       "why": {
@@ -5426,7 +5453,11 @@ window.EXACT_SITE_TRANSLATIONS = {
           "b3": "ව්‍යාපාරවලට වෙබ් අඩවියෙන් සෘජුවම Citadel POS ප්‍රදර්ශනයක් හෝ යෝජනාවක් ඉල්ලා සිටිය හැක."
         },
         "back": "සියලු පුවත්",
-        "kicker": "පුවත්"
+        "kicker": "පුවත්",
+        "more": {
+          "kicker": "පුවත්",
+          "title": "තවත් කියවන්න"
+        }
       },
       "blog": {
         "0": {
@@ -5484,7 +5515,11 @@ window.EXACT_SITE_TRANSLATIONS = {
           "by": "Citadel IT Solutions"
         },
         "back": "සියලු ලිපි",
-        "kicker": "බ්ලොග්"
+        "kicker": "බ්ලොග්",
+        "more": {
+          "kicker": "බ්ලොග්",
+          "title": "තවත් කියවන්න"
+        }
       },
       "cta": {
         "title": "Citadel Triad සමඟ කතා කරන්න",
@@ -5912,7 +5947,7 @@ window.EXACT_SITE_TRANSLATIONS = {
           "monthly": "මාසික",
           "yearly": "වාර්ෂික",
           "yearlyHint": "මාස 2ක් නොමිලේ",
-          "region": "පැකේජ",
+          "region": "පැකේජ සසඳන්න",
           "starter": {
             "f0": "Facebook සහ Instagram",
             "f1": "මසකට පළ කිරීම් 12ක්",
@@ -6474,6 +6509,23 @@ window.EXACT_SITE_TRANSLATIONS = {
           "kicker": "වෙනත් සේවා",
           "title": "සෑම වර්ගයකම සමාගම් සඳහා",
           "lead": "ඩිජිටල් අලෙවිකරණය, ව්‍යාපාර ස්වයංක්‍රීයකරණය සහ IT යටිතල පහසුකම් කළමනාකරණය එක් කර්මාන්තයකට සීමා නොවේ. ඔබේ ව්‍යාපාරය ගැන අපට කියන්න. අපට උදව් කළ හැකි ආකාරය අපි කියන්නෙමු."
+        },
+        "svc": {
+          "marketing": {
+            "name": "ඩිජිටල් අලෙවිකරණය",
+            "desc": "ඔබේ ව්‍යාපාරයට ශක්තිමත් ඩිජිටල් පැවැත්මක් ලබා දෙන වෙබ් අඩවි, සමාජ මාධ්‍ය, සෙවුම් සහ මාර්ගගත දැන්වීම්.",
+            "link": "තව දැනගන්න"
+          },
+          "automation": {
+            "name": "ව්‍යාපාර ස්වයංක්‍රීයකරණය",
+            "desc": "අනුමැතීන් සහ දත්ත ඇතුළත් කිරීමේ සිට වාර්තා සහ දැනුම්දීම් දක්වා, ඔබේ ව්‍යාපාරයේ නැවත නැවත කරන වැඩ ස්වයංක්‍රීය කිරීම.",
+            "link": "තව දැනගන්න"
+          },
+          "infra": {
+            "name": "IT යටිතල පහසුකම් කළමනාකරණය",
+            "desc": "ඔබේ කණ්ඩායමට නොනවත්වා වැඩ කිරීමට හැකි වන සේ ඔබේ පරිගණක, ජාල, වලාකුළු ගිණුම්, උපස්ථ සහ ආරක්ෂාව රැකබලා ගැනීම.",
+            "link": "තව දැනගන්න"
+          }
         }
       },
       "ind2hub": {
@@ -6702,10 +6754,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -6850,10 +6901,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -7000,10 +7050,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -7143,10 +7192,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -7286,10 +7334,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -7433,10 +7480,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -7582,10 +7628,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -7730,10 +7775,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -7879,10 +7923,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -8026,10 +8069,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -8170,10 +8212,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -8333,10 +8374,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -8482,10 +8522,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -8629,10 +8668,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -8778,10 +8816,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -8921,10 +8958,9 @@ window.EXACT_SITE_TRANSLATIONS = {
             }
           },
           "price": {
-            "kicker": "මිල",
             "title": "එය කොපමණ වැය වේද",
             "lead": "සැලසුම් එක් ටිල් එකක් සහිත එක් වෙළඳසැලක් සඳහා මසකට LKR 2,500 සිට ආරම්භ වේ (දළ මිලකි). දෘඩාංග සහ එක් වරක් සැකසීම වෙනම මිල කරනු ලැබේ.",
-            "cta": "සියලු සැලසුම් බලන්න"
+            "button": "සියලු සැලසුම් බලන්න"
           },
           "faq": {
             "kicker": "ප්‍රශ්න",
@@ -9433,6 +9469,24 @@ window.EXACT_SITE_TRANSLATIONS = {
             "t": "වාර්තා",
             "d": "කළමනාකරුවන්, විගණකයන් හෝ පරීක්ෂකයන් සමඟ බෙදා ගත හැකි දෛනික සහ මාසික වාර්තා."
           }
+        }
+      },
+      "flow": {
+        "0": {
+          "t": "සංවේදකයක් මනියි",
+          "d": "වැදගත් තැන උෂ්ණත්වය, විදුලිය, චලනය හෝ ජලය."
+        },
+        "1": {
+          "t": "ගේට්වේ එකක් එය යවයි",
+          "d": "ඔබේ ස්ථානයේ ඇති කුඩා පෙට්ටියක් සෑම කියවීමක්ම ඉදිරියට යවයි."
+        },
+        "2": {
+          "t": "අපගේ මෘදුකාංගය එය පරීක්ෂා කරයි",
+          "d": "සෑම කියවීමක්ම ඔබ සකසන සීමාවන් සමඟ සැසඳේ."
+        },
+        "3": {
+          "t": "නිවැරදි පුද්ගලයා දැනගනියි",
+          "d": "ක්‍රියා කිරීමට වේලාවක් තිබියදී, යෙදුම, SMS හෝ WhatsApp හරහා ඇඟවීමක්."
         }
       },
       "pilot": {

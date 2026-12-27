@@ -204,8 +204,8 @@ def mods_html(k, slug, name):
 
 def ind_hero(k, kicker, title, lead, actions, slug):
     return ('<section class="grp-hero ind-hero" aria-labelledby="pageHeading"><div class="grp-hero-media" aria-hidden="true">'
-            '<img class="grp-hero-img-light" src="assets/images/599396.webp" srcset="assets/images/599396-960.webp 960w, assets/images/599396.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async" fetchpriority="high">'
-            '<img class="grp-hero-img-dark" src="assets/images/590915.webp" srcset="assets/images/590915-960.webp 960w, assets/images/590915.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async"></div>'
+            '<img class="grp-hero-img-light" loading="lazy" src="assets/images/599396.webp" srcset="assets/images/599396-960.webp 960w, assets/images/599396.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async" fetchpriority="high">'
+            '<img class="grp-hero-img-dark" loading="lazy" src="assets/images/590915.webp" srcset="assets/images/590915-960.webp 960w, assets/images/590915.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async"></div>'
             '<div class="ind-hero-grid"><div class="grp-hero-inner">'
             + tx('span', k + '.kicker', *kicker, cls='grp-kicker font-sinhala-heading')
             + tx('h1', k + '.title', *title, cls='font-sinhala-heading', extra='id="pageHeading" data-split data-split-scroll')

@@ -5,11 +5,13 @@ Also writes the SHA-256 of each site's inline theme script into its _headers, so
 import base64, hashlib, pathlib, re
 
 root = pathlib.Path(__file__).resolve().parent.parent
-LOCAL = r'(?:\.\./)?(?:css|js|assets/(?:vendor|images|fonts))/[\w./-]+\.(?:css|js|webp|png|woff2)'
-pat = re.compile(r'((?:href|src|data-src)=")(' + LOCAL + r')(?:\?v=[0-9a-f]+)?(")')
-srcset_pat = re.compile(r'((?:srcset|imagesrcset)=")([^"]+)(")')
-boot = re.compile(r'<script>\n(.*?)</script>', re.S)
-csp_hash = re.compile(r"sha256-(?:BOOT_HASH|[A-Za-z0-9+/]{20,}={0,2})")
+LOCAL = r'(?:\.\./)?(?:css|js|assets/(?:vendor|images|fonts))/[\w./-]+\.(?:css|js|webp|png)'
+pat = re.compile(r'((?:href|src|data-src|data-dark)=")(' + LOCAL + r')(?:\?v=[0-9a-f]+)?(")')
+# The hero preload in <head> reads data-hero-*; its URLs must match the <img> exactly or the photo downloads twice.
+# Fonts carry no ?v= for the same reason: css/styles.css asks for them without one.
+srcset_pat = re.compile(r'((?:srcset|imagesrcset|data-hero-light|data-hero-dark|data-dark-srcset)=")([^"]+)(")')
+inline_script = re.compile(r'<script(?: type="speculationrules")?>(.*?)</script>', re.S)
+csp_script = re.compile(r"script-src 'self'[^;]*;")
 
 
 def digest(path):
@@ -50,15 +52,15 @@ for site in (root, root / 'it', root / 'tech'):
         if new != html:
             page.write_text(new, encoding='utf-8')
 
-    index = site / 'index.html'
+    # The policy must list every inline script that runs: the theme boot, the prefetch rules, the POS hero.
     headers = site / '_headers'
-    if not (index.exists() and headers.exists()):
+    if not headers.exists():
         continue
-    found = boot.search(index.read_text(encoding='utf-8'))
-    if not found:
-        continue
-    digest_hash = base64.b64encode(hashlib.sha256(found.group(1).encode('utf-8')).digest()).decode()
-    raw = headers.read_bytes().decode('utf-8')
-    updated = csp_hash.sub('sha256-' + digest_hash, raw)
+    found = set()
+    for page in list(site.glob('*.html')) + list((site / 'si').glob('*.html')):
+        found.update(inline_script.findall(page.read_text(encoding='utf-8')))
+    hashes = sorted("'sha256-" + base64.b64encode(hashlib.sha256(x.encode('utf-8')).digest()).decode() + "'" for x in found)
+    raw = headers.read_text(encoding='utf-8')
+    updated = csp_script.sub("script-src 'self' " + ' '.join(hashes) + ';', raw)
     if updated != raw:
         headers.write_bytes(updated.encode('utf-8'))

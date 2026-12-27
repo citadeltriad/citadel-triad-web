@@ -2,7 +2,7 @@
    (company label in the header, footer extras, 4-up cards, contact page). */
 
 /* Company name next to the Citadel Triad logo (IT site) */
-.brand-dock { gap: 0.65rem; }
+.brand-dock { gap: 0.65rem; min-height: 32px; }
 .brand-company-label {
   display: inline-block;
   padding-left: 0.65rem;
@@ -48,7 +48,7 @@
 @media (min-width: 1024px) {
   .footer-grid.footer-grid-site { grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); }
 }
-.footer-link-muted { display: inline-block; font-size: 0.8125rem; color: rgba(148,163,184,0.6); }
+.footer-link-muted { display: inline-block; font-size: 0.8125rem; color: #A9B4C4; }
 .footer-cross-link {
   display: inline-flex;
   align-items: center;
@@ -63,7 +63,7 @@
 .footer-cross-link:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
 
 /* Lead service card (Citadel POS) */
-.cap-card.is-lead .cap-by { color: var(--accent-blue); }
+.cap-card.is-lead .cap-by { color: var(--accent-ink); }
 
 /* 4-up card grid (industries) */
 .grp-companies.grp-companies-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -189,7 +189,7 @@ html[data-theme="dark"] .grp-hero-img-dark { display: block; }
 @media (max-width: 899px) { .grp-intro { grid-template-columns: 1fr; } }
 
 /* Sector cards: sector label above the company name */
-.grp-card-sector { display: block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 0.3rem; }
+.grp-card-sector { display: block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 0.3rem; }
 
 /* News and blog listings */
 .post-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -199,14 +199,14 @@ html[data-theme="dark"] .grp-hero-img-dark { display: block; }
 .post-card .grp-card-link { margin-top: auto; }
 .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
 .post-date { font-size: 0.8rem; color: var(--text-muted); }
-.post-tag { font-size: 0.72rem; font-weight: 500; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(37, 99, 235, 0.08); color: var(--accent-blue); }
+.post-tag { font-size: 0.72rem; font-weight: 500; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(37, 99, 235, 0.08); color: var(--accent-ink); }
 
 /* Article pages */
 .post-article { max-width: 760px; margin-inline: auto; padding-top: clamp(1.5rem, 4vw, 3rem); }
 .post-article .grp-title { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.12; margin: 0.6rem 0 0.8rem; }
 .post-back { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.88rem; color: var(--text-muted); text-decoration: none; margin-bottom: 1.25rem; }
 .post-back::before { content: ""; width: 0.5rem; height: 0.5rem; border-left: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); }
-.post-back:hover { color: var(--accent-blue); }
+.post-back:hover { color: var(--accent-ink); }
 .post-byline { font-size: 0.88rem; color: var(--text-muted); margin: 0 0 1rem; }
 .post-body { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--border-subtle); }
 .post-body p, .post-body li { font-size: 1.04rem; line-height: 1.75; color: var(--text-body); }
@@ -214,14 +214,14 @@ html[data-theme="dark"] .grp-hero-img-dark { display: block; }
 .post-body h2 { font-family: var(--font-heading); font-size: clamp(1.3rem, 2.4vw, 1.6rem); font-weight: 600; letter-spacing: -0.015em; color: var(--text-primary); margin: 2rem 0 0.8rem; }
 .post-body ul { margin: 0 0 1.25rem; padding-left: 1.25rem; list-style: disc; }
 .post-body li { margin-bottom: 0.55rem; }
-.post-body li::marker { color: var(--accent-blue); }
+.post-body li::marker { color: var(--accent-ink); }
 
 /* Feature grids with 2 or 4 items: avoid a lone card on the last row */
 @media (min-width: 900px) {
   .grp-features:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .grp-features:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.post-back { display: flex; width: fit-content; }
+.post-back { display: flex; width: fit-content; min-height: 28px; }
 
 /* ------------------------------------------------------------------
    Dropdown menus in the header (group and Technologies sites)
@@ -253,13 +253,14 @@ html[data-theme="dark"] .grp-hero-img-dark { display: block; }
   text-decoration: none; color: var(--text-primary);
   transition: background-color 0.18s ease;
 }
-a.nav-dd-link:hover, a.nav-dd-link:focus-visible { background: var(--surface-raised, #F0F0F1); outline: none; }
-a.nav-dd-link:hover .nav-dd-title, a.nav-dd-link:focus-visible .nav-dd-title { color: var(--accent-blue); }
+a.nav-dd-link:hover, a.nav-dd-link:focus-visible { background: var(--surface-raised, #F0F0F1); }
+a.nav-dd-link:focus-visible { outline: 2px solid var(--accent-blue-bright); outline-offset: -2px; }
+a.nav-dd-link:hover .nav-dd-title, a.nav-dd-link:focus-visible .nav-dd-title { color: var(--accent-ink); }
 .nav-dd-title { font-size: 0.9rem; font-weight: 600; letter-spacing: -0.005em; transition: color 0.18s ease; }
 .nav-dd-desc { font-size: 0.78rem; line-height: 1.4; color: var(--text-muted); font-weight: 400; }
 .nav-dd-link.is-muted { opacity: 0.6; cursor: default; }
 .nav-dd-ext { position: absolute; top: 0.8rem; right: 0.8rem; width: 14px; height: 14px; color: var(--text-muted); transition: transform 0.2s ease, color 0.2s ease; }
-a.nav-dd-link:hover .nav-dd-ext { color: var(--accent-blue); transform: translate(2px, -2px); }
+a.nav-dd-link:hover .nav-dd-ext { color: var(--accent-ink); transform: translate(2px, -2px); }
 html[data-theme="dark"] .nav-dd-panel { background: #0F1524; border-color: #1E293B; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
 html[data-theme="dark"] a.nav-dd-link:hover, html[data-theme="dark"] a.nav-dd-link:focus-visible { background: rgba(255, 255, 255, 0.06); }
 @media (prefers-reduced-motion: reduce) { .nav-dd-panel, .nav-dd-chevron { transition: none; } }

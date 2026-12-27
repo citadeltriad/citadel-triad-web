@@ -90,7 +90,7 @@ html[data-theme="dark"] .if-page {
   background: #6B7280;
   flex: none;
 }
-.if-page .dm-pill-mark { display: inline-flex; color: var(--accent-blue); }
+.if-page .dm-pill-mark { display: inline-flex; color: var(--accent-ink); }
 .if-page .dm-pill-mark svg { width: 15px; height: 15px; }
 .if-page .dm-pill.is-dark {
   background: rgba(255, 255, 255, 0.07);
@@ -159,7 +159,7 @@ html[data-theme="dark"] .if-btn-soft { border-color: var(--border-strong); }
   height: 22px;
   border-radius: 50%;
   background: rgba(37, 99, 235, 0.1);
-  color: var(--accent-blue);
+  color: var(--accent-ink);
 }
 .if-tick svg { width: 13px; height: 13px; stroke-width: 2.4; }
 html[data-theme="dark"] .if-tick { background: rgba(96, 165, 250, 0.14); color: #8FB0FF; }
@@ -311,8 +311,7 @@ html.perf-lite .if-sat { animation: none; will-change: auto; }
   font-weight: 600;
   font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.4rem);
   letter-spacing: -0.02em;
-  color: var(--text-muted);
-  opacity: 0.72;
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 
@@ -416,7 +415,7 @@ html.perf-lite .if-sat { animation: none; will-change: auto; }
   border-radius: 14px;
   background: var(--if-icon-bg);
   box-shadow: 0 0 0 1px var(--if-icon-ring), 0 6px 14px -8px rgba(37, 99, 235, 0.55);
-  color: var(--accent-blue);
+  color: var(--accent-ink);
 }
 html[data-theme="dark"] .if-icon { color: #8FB0FF; }
 .if-icon svg { width: 22px; height: 22px; }
@@ -466,7 +465,7 @@ html[data-theme="dark"] .if-icon { color: #8FB0FF; }
   border-radius: 20px;
   background: var(--if-icon-bg);
   box-shadow: 0 0 0 1px var(--if-icon-ring), 0 3px 0 0 var(--if-edge-line), 0 14px 24px -14px rgba(37, 99, 235, 0.7);
-  color: var(--accent-blue);
+  color: var(--accent-ink);
 }
 html[data-theme="dark"] .if-step-tile { color: #8FB0FF; }
 .if-step-tile svg { width: 26px; height: 26px; }
@@ -642,7 +641,7 @@ html[data-lang="si"] .if-report-next { text-transform: none; letter-spacing: 0; 
   padding: 0.3rem 0.65rem;
   border-radius: 999px;
   background: rgba(37, 99, 235, 0.1);
-  color: var(--accent-blue);
+  color: #1D4ED8;
   font-size: 0.72rem;
   font-weight: 600;
 }
@@ -743,7 +742,7 @@ html[data-theme="dark"] .if-way-badge { background: rgba(96, 165, 250, 0.16); co
   flex: none;
   border: 1px solid var(--border-strong);
   border-radius: 50%;
-  color: var(--accent-blue);
+  color: var(--accent-ink);
 }
 .if-faq-icon::before,
 .if-faq-icon::after {

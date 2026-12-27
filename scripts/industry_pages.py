@@ -371,13 +371,37 @@ exec(open('scripts/industry_visuals.py', encoding='utf-8').read())
 IND_BY_SLUG = {d['slug']: d for d in IND}
 IND_SLUGS = [d['slug'] + '.html' for d in IND]
 
+def trade_photo(slug):
+    return 'trade/' + slug.replace('pos-', '', 1)
+
+# The machine we show for each counter item: a product photo from the hardware shop, or an icon where we have none.
+IND_HW_PICS = {
+  'Barcode scanner': 'beldon-bs1908', 'Label-printing weighing scale': 'budry-label', 'Weighing scale': 'budry-wp15t',
+  'Customer display': 'dbl-i3-dual', 'One PC and a receipt printer': 'xp-q80b', 'Receipt printer and cash drawer': 'beldon-cd333i',
+  'Receipt printer and drawer': 'beldon-cd333i', 'Cash drawer': 'beldon-cd333i', 'Receipt printer': 'xp-q80b',
+  'Barcode label printer': 'xp-t361u', 'Label printer': 'xp-t361u', 'Kitchen or bar printer': 'beldon-pp991-net',
+  'Kitchen printer': 'beldon-pp991-net', 'Touch screen PC': 'beldon-posm900',
+}
+IND_HW_ICONS = {
+  'Your phone': ic('<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>'),
+  'A4 printer': ic('<path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><path d="M7 14h10v7H7z"/>'),
+  'Internet connection': ic('<path d="M4 9.5a12 12 0 0 1 16 0M7 13a7.5 7.5 0 0 1 10 0M10 16.4a3 3 0 0 1 4 0M12 19.5h.01"/>'),
+}
+
+def hw_media(name):
+    if name in IND_HW_PICS:
+        return (f'<div class="grp-feature-media" aria-hidden="true"><img src="assets/images/hardware/{IND_HW_PICS[name]}.webp" alt="" '
+                'width="600" height="600" loading="lazy" decoding="async"></div>')
+    return f'<div class="grp-feature-media is-icon" aria-hidden="true">{IND_HW_ICONS[name]}</div>'
+
 def industry_hub_cards(ns):
     out = ''
     for g, (gname, slugs) in enumerate(GROUPS):
+        cols = {2: ' ind-hub-2', 6: '', 4: ' grp-companies-4'}[len(slugs)]
         out += ('<div class="ind-hub-group">' + tx('h3', f'{ns}.g{g}', *gname, cls='ind-hub-title font-sinhala-heading')
-                + '<div class="grp-companies grp-companies-4">' + ''.join(
+                + f'<div class="grp-companies{cols}">' + ''.join(
                     card(f'{ns}.{IND_BY_SLUG[s]["slug"]}', s + '.html', IND_BY_SLUG[s]['icon'], ('Citadel POS', 'Citadel POS'), 'is-live',
-                         IND_BY_SLUG[s]['name'], IND_BY_SLUG[s]['card'], link=('See how it works', 'එය ක්‍රියා කරන ආකාරය බලන්න'))
+                         IND_BY_SLUG[s]['name'], IND_BY_SLUG[s]['card'], link=('See how it works', 'එය ක්‍රියා කරන ආකාරය බලන්න'), pic=trade_photo(s))
                     for s in slugs) + '</div></div>')
     assert sorted(s for _, sl in GROUPS for s in sl) == sorted(IND_BY_SLUG), 'every industry page belongs to one hub group'
     return out
@@ -388,14 +412,14 @@ def build_industry_page(d):
     actions = wa_btn(k + '.wa', d['wa']) + btn('pos.html#pos-pricing', k + '.plans', 'See plans and prices', 'සැලසුම් සහ මිල බලන්න', kind='ghost')
     related = '<div class="grp-companies">' + ''.join(
         card(f'{k}.rel.{i}', s + '.html', IND_BY_SLUG[s]['icon'], ('Citadel POS', 'Citadel POS'), 'is-live',
-             IND_BY_SLUG[s]['name'], IND_BY_SLUG[s]['card'], link=('See how it works', 'එය ක්‍රියා කරන ආකාරය බලන්න'))
+             IND_BY_SLUG[s]['name'], IND_BY_SLUG[s]['card'], link=('See how it works', 'එය ක්‍රියා කරන ආකාරය බලන්න'), pic=trade_photo(s))
         for i, s in enumerate(d['related'])) + '</div>'
     main = (
         ind_hero(k + '.hero', ('CITADEL POS FOR ' + name_en.upper(), 'Citadel POS - ' + d['name'][1]), d['h1'], d['lead'], actions, d['slug'])
         + mods_html(k, d['slug'], d['name'])
         + section(head_block(k + '.feat', ('WHAT IT DOES', 'එය කරන දේ'),
                              ('What Citadel POS does for ' + name_en.lower(), d['name'][1] + ' සඳහා Citadel POS කරන දේ'), None)
-                  + features(k + '.f', d['features']))
+                  + features(k + '.f', d['features'], fill=trade_photo(d['slug'])))
         + section(head_block(k + '.day', ('A DAY WITH CITADEL POS', 'Citadel POS සමඟ දිනයක්'),
                              d.get('day_title') or (('A day in the shop', 'වෙළඳසැලේ දිනයක්') if 'shop' in d['slug'] or 'store' in d['slug'] or 'super' in d['slug']
                                                     else ('A day in the business', 'ව්‍යාපාරයේ දිනයක්')), None)
@@ -403,13 +427,12 @@ def build_industry_page(d):
         + section(head_block(k + '.hw', ('HARDWARE', 'දෘඩාංග'), ('What you need at the counter', 'කවුළුවේදී ඔබට අවශ්‍ය දේ'),
                              ('Citadel POS runs on a Windows PC. We tell you what to buy, or supply and install it for you.',
                               'Citadel POS Windows පරිගණකයක ක්‍රියා කරයි. මිලදී ගත යුතු දේ අපි ඔබට කියන්නෙමු, නැතහොත් එය සපයා ස්ථාපනය කරන්නෙමු.'))
-                  + features(k + '.h', d['hardware'])
+                  + features(k + '.h', d['hardware'], media=[hw_media(t[0]) for t, _ in d['hardware']])
                   + '<div class="grp-hero-actions">' + btn('pos-machine-prices.html', k + '.hw.cta', 'See hardware and prices', 'දෘඩාංග සහ මිල බලන්න', kind='outline') + '</div>')
-        + section(head_block(k + '.price', ('PRICE', 'මිල'), ('How much it costs', 'එය කොපමණ වැය වේද'), PLAN_FROM)
-                  + '<div class="grp-hero-actions">' + btn('pos.html#pos-pricing', k + '.price.cta', 'See all plans', 'සියලු සැලසුම් බලන්න', kind='outline') + '</div>')
+        + cta(k + '.price', ('How much it costs', 'එය කොපමණ වැය වේද'), PLAN_FROM, 'pos.html#pos-pricing', ('See all plans', 'සියලු සැලසුම් බලන්න'), pic='service/counter')
         + faq_block(k + '.faq', d['faq'], 'indFaqHeading')
         + section(head_block(k + '.rel', ('NEARBY TRADES', 'ආසන්න ව්‍යාපාර'), ('Citadel POS for other businesses', 'වෙනත් ව්‍යාපාර සඳහා Citadel POS'), None,
-                             row_btn=btn('industries.html', k + '.rel.all', 'All industries', 'සියලු කර්මාන්ත', kind='ghost')) + related)
+                             row_btn=btn('industries.html', k + '.rel.all', 'All industries', 'සියලු කර්මාන්ත', kind='outline')) + related)
         + IT_CTA())
     url = IT + '/' + d['slug']
     ld = [IT_ORG, pos_app_ld(d['audience'], url), faq_ld(d['faq']),
